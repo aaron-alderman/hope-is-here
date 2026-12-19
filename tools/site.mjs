@@ -106,6 +106,32 @@ ${section('s-responsible-help-judgement')}
 <p class="src2"><a href="evidence.html#proof-responsible-help">What the proofs cover</a> · <a href="${sourceHref('theory/proofs.xml')}">Case XML</a> · <a href="${sourceHref('encounter/modules/care.encounter')}">Encounter rules</a></p>`;
 }
 
+function renderChurchAIHelp() {
+  const cases = all('churchHelpCase');
+  const executed = spawnSync(process.execPath, [
+    'encounter/run.mjs', 'fixture.churchAIHelpMatrix',
+    JSON.stringify({ cases: cases.map(({ attrs }) => attrs) }),
+  ], { cwd: repo, encoding: 'utf8' });
+  if (executed.status !== 0) throw new Error(executed.error?.message || executed.stderr || executed.stdout);
+  const results = JSON.parse(executed.stdout.slice(executed.stdout.indexOf('\n') + 1));
+  if (results.length !== cases.length) throw new Error('Incomplete Church handover comparison');
+  const rows = cases.map((item, i) => {
+    const { title, mode, expected } = item.attrs;
+    if (results[i].verdict !== expected || results[i].mode !== mode) {
+      throw new Error(`Unexpected Church handover verdict for ${item.attrs.id}`);
+    }
+    const allowed = expected === 'admit';
+    return [`<strong>${esc(title)}</strong><br>${text(item)}`,
+      `<span class="kind ${allowed ? 'k-established' : 'k-obstruction'}">${allowed ? 'Pass' : 'Refused'}</span>`];
+  });
+  return `${section('s-church-ai-handover')}
+${pageMenu('Handover evidence', [['#s-church-rehearsal', 'Observed rehearsal'], ['#s-church-human-trial', 'Witnessed human trial still needed']])}
+${section('s-church-rehearsal')}
+${table(['Case', 'Encounter decision'], rows)}
+${section('s-church-human-trial')}
+<p class="src2"><a href="evidence.html#proof-church-ai-help">Lean and Encounter proofs</a> · <a href="${sourceHref('theory/proofs.xml')}">Case XML</a></p>`;
+}
+
 // facts from the generated REL files
 const relText = fs.readFileSync(path.join(repo, 'theory/theory.rel'), 'utf8');
 const relDigest = crypto.createHash('sha256').update(relText).digest('hex');
@@ -156,6 +182,7 @@ const hero = `<div class="hero-frame">
 
 const pages = [
   { file: 'index.html', title: 'Home', body: `
+<p class="walkthrough-link"><a href="care.html#s-church-ai-handover">Church on the Air · Can the operator carry on without the AI?</a></p>
 <p class="walkthrough-link"><a href="care.html#s-responsible-help">Parent–child case · How responsible help changes with capacity</a></p>
 <section class="thesis" id="key1">
   <h2>${esc(thesis.attrs.title)}</h2>
@@ -278,6 +305,8 @@ ${all('appGroup').map(renderFamily).join('')}
   { file: 'care.html', title: 'Care, Kingdom and The Field', body: `
 
 ${section('s-ai-care')}
+<p class="src2"><a href="#s-church-ai-handover">Church on the Air handover</a></p>
+${renderChurchAIHelp()}
 <p class="src2"><a href="#s-care-comparison">Compare the two Encounter cases</a> · <a href="theory.html#s-organizational-care">The general principle of organizational care</a></p>
 ${renderCareComparison()}
 ${section('s-functional-care')}
@@ -315,6 +344,7 @@ ${section('s-public-evidence')}
 <div class="hosts">${[...hostCount].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 30).map(([h, n]) => `<div><span>${esc(h)}</span> ${n}</div>`).join('')}</div>
 ` },
   { file: 'evidence.html', title: 'Proofs and Verification', body: `
+<p class="src2"><a href="#proof-church-ai-help">Church on the Air handover proofs</a> · <a href="care.html#s-church-human-trial">Witnessed human trial still needed</a></p>
 <p class="src2"><a href="#proof-responsible-help">Parent–child case proofs</a> · <a href="care.html#s-responsible-help-judgement">What still needs human judgement</a></p>
 ${section('s-intake-checks')}
 ${section('s-independent-verification')}

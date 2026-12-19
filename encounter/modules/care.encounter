@@ -54,3 +54,48 @@ process care.helpOptions:
     })
     yield if(decision.verdict == "admit", append(acc, response), acc)
   let result = out
+
+# The parent-child policy supplies the same capacity and safeguard checks here.
+# The FKC grant and the human handover record are separate inputs to admission.
+process care.aiHelp:
+  let e = eventInput
+  let h = e.handover
+  let action = if(e.mode == "do", "parent-carries", if(e.mode == "with", "supported-attempt", if(e.mode == "step-back", "child-carries", "unknown")))
+  let help = care.responsibleHelp({
+    capacity = e.capacity
+    burden = "ordinary"
+    response = action
+    affectedNeedsConsidered = e.affectedNeedsConsidered
+    protectedRefusalPreserved = e.protectedRefusalPreserved
+    withinRole = e.withinRole
+    servesAffected = e.servesAffected
+    preservesAgency = e.preservesAgency
+  })
+  let authorized = and(core.named(h.actor), core.named(h.task), e.authorizedTask == h.task, core.named(e.grantRecord), core.named(e.accountableOwner), e.accountableOwner != h.actor, e.recipientAgreed == true)
+  let trial = trust.handover(h)
+  let witness = and(core.named(e.witnessRecord), e.independentReviewRecorded == true, h.witness != e.operator)
+  let custody = and(core.named(e.operator), e.operator == e.accountableOwner, e.operator != h.actor)
+  let modeReady = if(e.mode == "step-back", and(trial.withdrawalAdmitted, witness, custody), if(e.mode == "with", e.personParticipates == true, e.mode == "do"))
+  let gate = core.guard({
+    checks = [
+      {
+        name = "scoped grant, agreement and accountable human owner"
+        ok = authorized
+        kind = "blocking"
+      },
+      {
+        name = "human participation or witnessed independent handover for the chosen mode"
+        ok = modeReady
+        kind = "blocking"
+      }
+    ]
+  })
+  let refused = core.join({
+    a = help.refused
+    b = gate.refused
+  })
+  let result = {
+    mode = e.mode
+    verdict = if(count(refused) == 0, "admit", "refuse")
+    refused = refused
+  }

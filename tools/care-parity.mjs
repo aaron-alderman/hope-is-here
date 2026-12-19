@@ -5,7 +5,8 @@ import { parseModule, parseRel, Program } from '../encounter/enc.mjs';
 
 export function checkCareParity(repo, leanRows) {
   const read = (file) => fs.readFileSync(path.join(repo, 'encounter', file), 'utf8');
-  const modules = ['core.encounter', 'modules/care.encounter'].map((file) => parseModule(read(file), file));
+  const modules = ['core.encounter', 'modules/trust.encounter', 'modules/care.encounter']
+    .map((file) => parseModule(read(file), file));
   const program = new Program(modules, parseRel(read('application.rel')));
   assert.deepEqual(program.admit(), []);
   const rows = leanRows.trim().split(/\r?\n/);

@@ -175,4 +175,90 @@ theorem loss_of_agency_blocks_help (s : Safeguards) (c : Capacity) (b : Burden) 
     (h : s.preservesAgency = false) : permits s c b a = false := by
   simp [permits, h]
 
+inductive AIMode
+  | doWork | workWith | stepBack
+  deriving DecidableEq
+
+structure AIHelp where
+  safeguards : Safeguards
+  capacity : Option Capacity
+  handover : Handover
+  authorizedTask : String
+  grantRecord : String
+  accountableOwner : String
+  operator : String
+  witnessRecord : String
+  independentReviewRecorded : Bool
+  recipientAgreed : Bool
+  personParticipates : Bool
+
+def aiResponse : AIMode → Response
+  | .doWork => .parentCarries
+  | .workWith => .supportedAttempt
+  | .stepBack => .childCarries
+
+def aiAuthorized (e : AIHelp) : Bool :=
+  e.handover.actor != "" && e.handover.task != "" && e.authorizedTask == e.handover.task && e.grantRecord != "" &&
+    e.accountableOwner != "" && e.accountableOwner != e.handover.actor && e.recipientAgreed
+
+def aiModeReady (e : AIHelp) : AIMode → Bool
+  | .doWork => true
+  | .workWith => e.personParticipates
+  | .stepBack =>
+    withdraw e.handover &&
+      (e.witnessRecord != "" && e.independentReviewRecorded && e.handover.witness != e.operator) &&
+      (e.operator != "" && e.operator == e.accountableOwner && e.operator != e.handover.actor)
+
+def aiHelp (e : AIHelp) (m : AIMode) : Bool :=
+  let fit := match e.capacity with
+    | some c => permits e.safeguards c .ordinary (aiResponse m)
+    | none => false
+  aiAuthorized e && fit && aiModeReady e m
+
+theorem ai_help_requires_matching_grant (e : AIHelp) (m : AIMode)
+    (h : e.authorizedTask ≠ e.handover.task) : aiHelp e m = false := by
+  simp [aiHelp, aiAuthorized, h]
+
+theorem working_with_requires_participation (e : AIHelp)
+    (h : e.personParticipates = false) : aiHelp e .workWith = false := by
+  simp [aiHelp, aiModeReady, h]
+
+theorem ai_step_back_requires_accepted_trial (e : AIHelp) (h : aiHelp e .stepBack = true) :
+    withdraw e.handover = true := by
+  simp only [aiHelp, aiModeReady, Bool.and_eq_true] at h
+  exact h.2.1.1
+
+theorem ai_step_back_refuses_operator_as_witness (e : AIHelp)
+    (h : e.handover.witness = e.operator) : aiHelp e .stepBack = false := by
+  simp [aiHelp, aiModeReady, h]
+
+theorem ai_step_back_requires_ai_absence (e : AIHelp) (h : aiHelp e .stepBack = true) :
+    e.handover.originatingAIAbsent = true :=
+  (withdrawal_requires_demonstration e.handover (ai_step_back_requires_accepted_trial e h)).2.2.2.2.1
+
+def churchReviewedExample : AIHelp :=
+  let task := "Church on the Air / Maya stair camera, scene revision 11"
+  { safeguards := fixtureSafeguards
+    capacity := some .ready
+    handover := ⟨"originating AI", "separate reviewer", task, task, true, true, true, true, true, true, true⟩
+    authorizedTask := task
+    grantRecord := "hypothetical camera workbench grant"
+    accountableOwner := "camera operator"
+    operator := "camera operator"
+    witnessRecord := "hypothetical reviewer record"
+    independentReviewRecorded := true
+    recipientAgreed := true
+    personParticipates := true }
+
+theorem church_modes_under_stated_conditions :
+    aiHelp { churchReviewedExample with capacity := some .unable } .doWork = true ∧
+    aiHelp { churchReviewedExample with capacity := some .learning } .workWith = true ∧
+    aiHelp churchReviewedExample .stepBack = true := by decide
+
+theorem church_technical_checks_alone_do_not_transfer_custody :
+    let e := churchReviewedExample
+    aiHelp { e with handover := { e.handover with originatingAIAbsent := false } } .stepBack = false ∧
+    aiHelp { e with handover := { e.handover with recovered := false } } .stepBack = false ∧
+    aiHelp { e with handover := { e.handover with recipientAccepted := false } } .stepBack = false := by decide
+
 end Care

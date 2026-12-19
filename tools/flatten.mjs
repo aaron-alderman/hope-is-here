@@ -55,6 +55,7 @@ const SCHEMA = {
   careCase: [['id', 'title', 'variant', 'expected'], []],
   helpCase: [['id', 'title', 'capacity', 'burden', 'expected'], []],
   helpResponse: [['id', 'title', 'response'], []],
+  churchHelpCase: [['id', 'title', 'mode', 'variant', 'capacity', 'expected'], []],
 };
 const NESTED = ['p', 'proof', 'carried'];
 const CHILDREN = {

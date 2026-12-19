@@ -56,3 +56,10 @@ import Care
 #print axioms Care.protected_refusal_blocks_help
 #print axioms Care.authority_outside_role_blocks_help
 #print axioms Care.loss_of_agency_blocks_help
+#print axioms Care.ai_help_requires_matching_grant
+#print axioms Care.working_with_requires_participation
+#print axioms Care.ai_step_back_requires_accepted_trial
+#print axioms Care.ai_step_back_refuses_operator_as_witness
+#print axioms Care.ai_step_back_requires_ai_absence
+#print axioms Care.church_modes_under_stated_conditions
+#print axioms Care.church_technical_checks_alone_do_not_transfer_custody

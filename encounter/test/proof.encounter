@@ -2499,6 +2499,124 @@ process proof.responsibleHelp:
     otherwise "the example requires a declared capacity"
   let result = true
 
+process fixture.churchAIHelp:
+  let e = eventInput
+  assert includes(["observed", "standard", "passive", "ai-present", "missing-recovery", "missing-support", "self-witness", "not-accepted", "wrong-scope"], e.variant)
+    otherwise "declare a known Church handover case"
+  let task = "Church on the Air / Maya stair camera, scene revision 11"
+  let actual = e.variant == "observed"
+  let witnessTrial = and(not(actual), e.mode == "step-back")
+  let result = care.aiHelp({
+    mode = e.mode
+    capacity = if(actual, null, e.capacity)
+    authorizedTask = if(or(actual, e.variant == "wrong-scope"), "", task)
+    grantRecord = if(actual, "", "hypothetical camera workbench grant")
+    accountableOwner = if(actual, "", "camera operator")
+    operator = "camera operator"
+    witnessRecord = if(witnessTrial, "hypothetical reviewer record", "")
+    independentReviewRecorded = witnessTrial
+    recipientAgreed = not(actual)
+    personParticipates = and(not(actual), e.mode == "with", e.variant != "passive")
+    affectedNeedsConsidered = true
+    protectedRefusalPreserved = true
+    withinRole = true
+    servesAffected = true
+    preservesAgency = true
+    handover = {
+      actor = "originating AI"
+      witness = if(witnessTrial, if(e.variant == "self-witness", "camera operator", "separate reviewer"), "")
+      task = task
+      observedTask = task
+      inspected = or(actual, witnessTrial)
+      operated = or(actual, witnessTrial)
+      maintained = or(actual, witnessTrial)
+      recovered = and(or(actual, witnessTrial), e.variant != "missing-recovery")
+      originatingAIAbsent = and(witnessTrial, e.variant != "ai-present")
+      necessarySupportRetained = e.variant != "missing-support"
+      recipientAccepted = and(witnessTrial, e.variant != "not-accepted")
+    }
+  })
+
+process fixture.churchAIHelpMatrix:
+  let result = fold eventInput.cases as item using out = []:
+    yield append(out, fixture.churchAIHelp(item))
+
+process proof.churchAIHelp:
+  let cases = [
+    {
+      variant = "observed"
+      mode = "step-back"
+      capacity = "ready"
+      expected = "refuse"
+    },
+    {
+      variant = "standard"
+      mode = "do"
+      capacity = "unable"
+      expected = "admit"
+    },
+    {
+      variant = "standard"
+      mode = "with"
+      capacity = "learning"
+      expected = "admit"
+    },
+    {
+      variant = "passive"
+      mode = "with"
+      capacity = "learning"
+      expected = "refuse"
+    },
+    {
+      variant = "standard"
+      mode = "step-back"
+      capacity = "ready"
+      expected = "admit"
+    },
+    {
+      variant = "ai-present"
+      mode = "step-back"
+      capacity = "ready"
+      expected = "refuse"
+    },
+    {
+      variant = "missing-recovery"
+      mode = "step-back"
+      capacity = "ready"
+      expected = "refuse"
+    },
+    {
+      variant = "missing-support"
+      mode = "step-back"
+      capacity = "ready"
+      expected = "refuse"
+    },
+    {
+      variant = "self-witness"
+      mode = "step-back"
+      capacity = "ready"
+      expected = "refuse"
+    },
+    {
+      variant = "not-accepted"
+      mode = "step-back"
+      capacity = "ready"
+      expected = "refuse"
+    },
+    {
+      variant = "wrong-scope"
+      mode = "do"
+      capacity = "unable"
+      expected = "refuse"
+    }
+  ]
+  let passed = fold cases as example using ok = true:
+    let decision = fixture.churchAIHelp(example)
+    assert decision.verdict == example.expected
+      otherwise "Church handover policy returned an unexpected verdict"
+    yield ok
+  let result = passed
+
 process proof.all:
   let result = {
     science = proof.science({ run = true })
@@ -2517,6 +2635,7 @@ process proof.all:
     trust = proof.trust({ run = true })
     care = proof.care({ run = true })
     responsibleHelp = proof.responsibleHelp({ run = true })
+    churchAIHelp = proof.churchAIHelp({ run = true })
     relational = proof.relational({ run = true })
     aster = proof.aster({ run = true })
     attest = proof.attest({ run = true })
