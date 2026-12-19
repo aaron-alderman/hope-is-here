@@ -6,6 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { checkFrontierParity } from './frontier-parity.mjs';
+import { checkCareParity } from './care-parity.mjs';
 
 const repo = fileURLToPath(new URL('..', import.meta.url));
 const dir = path.join(repo, 'lean');
@@ -30,6 +31,7 @@ const tmp = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'hope-is-here
 const env = { ...process.env, LEAN_PATH: [tmp, libdir].join(path.delimiter) };
 let out;
 let frontierCases;
+let careCases;
 try {
   for (const f of ORDER) {
     execFileSync(lean, ['-o', path.join(tmp, `${f}.olean`), path.join(dir, `${f}.lean`)], { env });
@@ -37,6 +39,8 @@ try {
   out = execFileSync(lean, [path.join(dir, 'Audit.lean')], { encoding: 'utf8', env });
   const rows = execFileSync(lean, ['--run', path.join(dir, 'FrontierParity.lean')], { encoding: 'utf8', env });
   frontierCases = checkFrontierParity(repo, rows);
+  const helpRows = execFileSync(lean, ['--run', path.join(dir, 'CareParity.lean')], { encoding: 'utf8', env });
+  careCases = checkCareParity(repo, helpRows);
 } finally {
   for (const f of ORDER) fs.rmSync(path.join(tmp, `${f}.olean`), { force: true });
   fs.rmdirSync(tmp);
@@ -55,7 +59,7 @@ const target = path.join(dir, 'audit.rel');
 const n = facts.filter((f) => f[1] === 'a').length;
 if (process.argv.includes('--check')) {
   const same = fs.existsSync(target) && fs.readFileSync(target, 'utf8') === body;
-  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? 'matches' : 'DIFFERS FROM'} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases} cases`);
+  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? 'matches' : 'DIFFERS FROM'} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases} cases; Care agrees in ${careCases} cases`);
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(target, body);

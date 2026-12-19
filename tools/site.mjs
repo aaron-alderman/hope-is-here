@@ -79,6 +79,33 @@ function renderCareComparison() {
 <p class="src2"><a href="${sourceHref('theory/proofs.xml')}">Walkthrough XML</a> · <a href="${sourceHref('encounter/test/proof.encounter')}">Encounter fixture</a></p>`;
 }
 
+function renderResponsibleHelp() {
+  const cases = all('helpCase');
+  const responses = new Map(all('helpResponse').map(({ attrs }) => [attrs.response, attrs.title]));
+  const contexts = cases.map(({ attrs }) => ({ capacity: attrs.capacity, burden: attrs.burden }));
+  const executed = spawnSync(process.execPath, [
+    'encounter/run.mjs', 'fixture.parentChildHelpMatrix',
+    JSON.stringify({ contexts, responses: [...responses.keys()] }),
+  ], { cwd: repo, encoding: 'utf8' });
+  if (executed.status !== 0) throw new Error(executed.error?.message || executed.stderr || executed.stdout);
+  const allowed = JSON.parse(executed.stdout.slice(executed.stdout.indexOf('\n') + 1));
+  if (allowed.length !== cases.length) throw new Error('Incomplete Encounter responsible-help comparison');
+  const rows = cases.map((item, i) => {
+    const { title, expected } = item.attrs;
+    if (!Array.isArray(allowed[i]) || allowed[i].join(' ') !== expected ||
+        allowed[i].some((response) => !responses.has(response))) {
+      throw new Error(`Unexpected Encounter responsible-help verdict for ${item.attrs.id}`);
+    }
+    return [`<strong>${esc(title)}</strong><br>${text(item)}`,
+      allowed[i].map((response) => esc(responses.get(response))).join('<br>')];
+  });
+  return `${section('s-responsible-help')}
+${table(['Situation', 'Responses that pass in Encounter'], rows)}
+${section('s-responsible-help-checks')}
+${section('s-responsible-help-judgement')}
+<p class="src2"><a href="evidence.html#proof-responsible-help">What the proofs cover</a> · <a href="${sourceHref('theory/proofs.xml')}">Case XML</a> · <a href="${sourceHref('encounter/modules/care.encounter')}">Encounter rules</a></p>`;
+}
+
 // facts from the generated REL files
 const relText = fs.readFileSync(path.join(repo, 'theory/theory.rel'), 'utf8');
 const relDigest = crypto.createHash('sha256').update(relText).digest('hex');
@@ -129,6 +156,7 @@ const hero = `<div class="hero-frame">
 
 const pages = [
   { file: 'index.html', title: 'Home', body: `
+<p class="walkthrough-link"><a href="care.html#s-responsible-help">Parent–child case · How responsible help changes with capacity</a></p>
 <section class="thesis" id="key1">
   <h2>${esc(thesis.attrs.title)}</h2>
   <div class="src">${esc(thesis.attrs.author)} · <a href="${esc(thesis.attrs.url)}">${esc(thesis.attrs.date)}, on X</a> ${badge(thesis.attrs.kind)}</div>
@@ -254,6 +282,7 @@ ${section('s-ai-care')}
 ${renderCareComparison()}
 ${section('s-functional-care')}
 <p class="src2"><a href="${esc(byId['ref-shared-hundred-agents'].attrs.url)}">The hundred-agent thought experiment</a> · <a href="${esc(byId['ref-shared-care-model'].attrs.url)}">The relational care and trust discussion</a></p>
+${renderResponsibleHelp()}
 
 ${section('s-kingdom')}
 <p><a href="${esc(byId['ref-1-samuel-8'].attrs.url)}">Read 1 Samuel 8</a> ·
@@ -286,6 +315,7 @@ ${section('s-public-evidence')}
 <div class="hosts">${[...hostCount].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 30).map(([h, n]) => `<div><span>${esc(h)}</span> ${n}</div>`).join('')}</div>
 ` },
   { file: 'evidence.html', title: 'Proofs and Verification', body: `
+<p class="src2"><a href="#proof-responsible-help">Parent–child case proofs</a> · <a href="care.html#s-responsible-help-judgement">What still needs human judgement</a></p>
 ${section('s-intake-checks')}
 ${section('s-independent-verification')}
 <p class="src2"><a href="frontier.html#s-frontier">Inspect the frontier rules</a> · <a href="model.html#s-falsification">Read the proposed test of a shared mechanism</a></p>

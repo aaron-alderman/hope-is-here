@@ -2422,6 +2422,83 @@ process proof.organizationalCare:
     otherwise "Both examples meet the same organizational care test"
   let result = true
 
+process fixture.parentChildHelpMatrix:
+  let e = eventInput
+  let result = fold e.contexts as situation using rows = []:
+    let allowed = care.helpOptions({
+      capacity = situation.capacity
+      burden = situation.burden
+      responses = e.responses
+      affectedNeedsConsidered = true
+      protectedRefusalPreserved = true
+      withinRole = true
+      servesAffected = true
+      preservesAgency = true
+    })
+    yield append(rows, allowed)
+
+process proof.responsibleHelp:
+  let rows = fixture.parentChildHelpMatrix({
+    contexts = [
+      {
+        capacity = "unable"
+        burden = "ordinary"
+      },
+      {
+        capacity = "learning"
+        burden = "ordinary"
+      },
+      {
+        capacity = "ready"
+        burden = "ordinary"
+      },
+      {
+        capacity = "ready"
+        burden = "unfair-transfer"
+      },
+      {
+        capacity = "ready"
+        burden = "unnecessary"
+      }
+    ]
+    responses = ["parent-carries", "carry-together", "supported-attempt", "child-carries", "intervene", "remove"]
+  })
+  assert at(rows, 0) == ["parent-carries"]
+    otherwise "a child who cannot carry the task needs someone to carry it"
+  assert at(rows, 1) == ["carry-together", "supported-attempt"]
+    otherwise "the learner can be helped in two ways without taking over or leaving them unsupported"
+  assert at(rows, 2) == ["supported-attempt", "child-carries"]
+    otherwise "a capable child can carry the task"
+  assert at(rows, 3) == ["intervene"]
+    otherwise "an unfair transfer calls for intervention in this case"
+  assert at(rows, 4) == ["remove"]
+    otherwise "a removable unnecessary burden should be removed in this case"
+  let coercive = care.responsibleHelp({
+    capacity = "learning"
+    burden = "ordinary"
+    response = "carry-together"
+    affectedNeedsConsidered = true
+    protectedRefusalPreserved = false
+    withinRole = true
+    servesAffected = true
+    preservesAgency = true
+  })
+  let unknown = care.responsibleHelp({
+    capacity = "unknown"
+    burden = "unnecessary"
+    response = "remove"
+    affectedNeedsConsidered = true
+    protectedRefusalPreserved = true
+    withinRole = true
+    servesAffected = true
+    preservesAgency = true
+  })
+  assert coercive.refused == ["protected refusal respected"]
+    otherwise "a fitting response cannot override a protected refusal"
+  assert unknown.verdict == "refuse"
+    otherwise "the example requires a declared capacity"
+  let result = true
+
 process proof.all:
   let result = {
     science = proof.science({ run = true })
@@ -2439,6 +2516,7 @@ process proof.all:
     regard = proof.regard({ run = true })
     trust = proof.trust({ run = true })
     care = proof.care({ run = true })
+    responsibleHelp = proof.responsibleHelp({ run = true })
     relational = proof.relational({ run = true })
     aster = proof.aster({ run = true })
     attest = proof.attest({ run = true })

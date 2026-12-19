@@ -53,6 +53,8 @@ const SCHEMA = {
   proofClaim: [['id', 'title', 'scope'], []],
   careExample: [['id', 'title', 'scope', 'institution', 'responder', 'action'], []],
   careCase: [['id', 'title', 'variant', 'expected'], []],
+  helpCase: [['id', 'title', 'capacity', 'burden', 'expected'], []],
+  helpResponse: [['id', 'title', 'response'], []],
 };
 const NESTED = ['p', 'proof', 'carried'];
 const CHILDREN = {

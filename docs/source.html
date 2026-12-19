@@ -3452,6 +3452,10 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
     The recipient can accept a witnessed outcome as one credit toward reliance on a particular actor in a particular context. The receipt records a verified outcome, preserved options and ownership of consequences. Self-report, evidence from another scope and a receipt the recipient declines leave the ledger unchanged. Processing the same receipt twice has the same effect as processing it once. The credit counts accepted evidence within the submitted model. Witness labels are checked for distinctness from the actor. Real identity, independence and reliance need evidence beyond the fixture.
     &lt;proof ref=&quot;lean:Care.admitted_care_earns_one&quot;/&gt;&lt;proof ref=&quot;lean:Care.outside_scope_earns_nothing&quot;/&gt;&lt;proof ref=&quot;lean:Care.no_credit_without_acceptance&quot;/&gt;&lt;proof ref=&quot;lean:Care.self_witness_earns_nothing&quot;/&gt;&lt;proof ref=&quot;lean:Care.same_receipt_twice&quot;/&gt;
   &lt;/proofClaim&gt;
+  &lt;proofClaim id=&quot;proof-responsible-help&quot; title=&quot;More than one response can pass, and capacity can change which responses pass&quot; scope=&quot;Lean theorems and Encounter fixture · one declared task&quot;&gt;
+    With the same safeguards satisfied, helping a learner can mean carrying the task together or letting the child lead with backup available. In the model, taking over an ordinary task passes when the child cannot carry it and ceases to pass once they are learning. Leaving the task with the child passes once they can carry it. Breaching protected refusal, acting outside the caregiver’s role or removing agency defeats admission even when the response fits the stated capacity.
+    &lt;proof ref=&quot;lean:Care.learning_allows_two_distinct_responses&quot;/&gt;&lt;proof ref=&quot;lean:Care.capacity_changes_responsible_help&quot;/&gt;&lt;proof ref=&quot;lean:Care.protected_refusal_blocks_help&quot;/&gt;&lt;proof ref=&quot;lean:Care.authority_outside_role_blocks_help&quot;/&gt;&lt;proof ref=&quot;lean:Care.loss_of_agency_blocks_help&quot;/&gt;&lt;proof ref=&quot;module:proof.responsibleHelp&quot;/&gt;
+  &lt;/proofClaim&gt;
   &lt;proofClaim id=&quot;proof-kenotic-handover&quot; title=&quot;Withdrawal requires a demonstration without the originating AI&quot; scope=&quot;Lean theorem and Encounter fixture · one declared task&quot;&gt;
     A withdrawal decision requires a witnessed trial of inspection, operation, maintenance and recovery on the same task. The originating AI must be absent, necessary support must stay available, and the recipient must accept the handover. The rule states what has to be demonstrated before release. Performance on a different task or under future conditions needs its own evidence.
     &lt;proof ref=&quot;lean:Care.withdrawal_requires_demonstration&quot;/&gt;&lt;proof ref=&quot;lean:Care.withdrawal_requires_same_task&quot;/&gt;
@@ -3516,6 +3520,29 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
     &lt;p&gt;Compare equivalent tasks with routine reminders and with those reminders withheld, keeping authorization and independent safeguards in place in both runs. Compare the results at completion, at handover and after the agent stops. Record incorrect claims, pursuit of the wrong objective, premature completion, unresolved hazards, maintenance burden, and whether another person can use and repair the result. The difference estimates reliance on prompting under those test conditions.&lt;/p&gt;
     &lt;p&gt;Kenotic assistance uses its capabilities to leave people better able to continue without it. Automate work for which the purpose and acceptance criteria are agreed, and keep authority with those entitled to decide what matters and accept the consequences. Test a handover by asking whether someone else can inspect, maintain and correct the work after the assistant withdraws. Preserve necessary ongoing care and independent oversight.&lt;/p&gt;
     &lt;p&gt;Care runs from the actor toward the person or system affected. Trust runs back from a recipient willing to rely. Care, competence and integrity can supply evidence of trustworthiness over time. Calibrate trust to the evidence, the domain and the stakes. A new task or a serious failure can call for renewed review, even when trust was well earned elsewhere.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;s-responsible-help&quot; title=&quot;Responsible help as capacity changes&quot;&gt;
+    &lt;p&gt;Galatians 6:2 calls people to bear one another’s burdens. Galatians 6:5 calls each person to bear their own. The parent–child example holds those responsibilities together for one task. Love keeps everyone&#39;s good in view, boundaries protect refusal and developing agency, and entrusted power serves those affected.&lt;/p&gt;
+    &lt;p&gt;In Aaron’s Christian account, care participates in Christ’s love. John 19:30 gives this practice a limit in the sufficiency of what Christ has finished. A caregiver can share responsibility, accept help, and rest while arranging any support that remains necessary.&lt;/p&gt;
+    &lt;p&gt;The examples below hold the safeguards fixed and vary capacity or the kind of burden. Encounter shows every response that passes under those inputs. In practice, capacity belongs to this task and can change over time. The supplied checks need evidence and judgement from the people involved, including the child in a manner appropriate to their capacity.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;helpResponse id=&quot;help-parent-carries&quot; response=&quot;parent-carries&quot; title=&quot;Parent carries the task&quot;/&gt;
+  &lt;helpResponse id=&quot;help-carry-together&quot; response=&quot;carry-together&quot; title=&quot;Carry it together&quot;/&gt;
+  &lt;helpResponse id=&quot;help-supported-attempt&quot; response=&quot;supported-attempt&quot; title=&quot;Let the child lead with backup available&quot;/&gt;
+  &lt;helpResponse id=&quot;help-child-carries&quot; response=&quot;child-carries&quot; title=&quot;Child carries the task&quot;/&gt;
+  &lt;helpResponse id=&quot;help-intervene&quot; response=&quot;intervene&quot; title=&quot;Intervene to stop the unfair transfer&quot;/&gt;
+  &lt;helpResponse id=&quot;help-remove&quot; response=&quot;remove&quot; title=&quot;Remove the unnecessary burden&quot;/&gt;
+  &lt;helpCase id=&quot;help-case-unable&quot; title=&quot;The child cannot carry this task&quot; capacity=&quot;unable&quot; burden=&quot;ordinary&quot; expected=&quot;parent-carries&quot;&gt;The task is worthwhile and the child needs direct help.&lt;/helpCase&gt;
+  &lt;helpCase id=&quot;help-case-learning&quot; title=&quot;The child is learning this task&quot; capacity=&quot;learning&quot; burden=&quot;ordinary&quot; expected=&quot;carry-together supported-attempt&quot;&gt;The same task is worthwhile and a responsible adult can stay available while the child practises.&lt;/helpCase&gt;
+  &lt;helpCase id=&quot;help-case-ready&quot; title=&quot;The child can carry this task&quot; capacity=&quot;ready&quot; burden=&quot;ordinary&quot; expected=&quot;supported-attempt child-carries&quot;&gt;The same task remains worthwhile. The child can carry it and can ask for help if circumstances change.&lt;/helpCase&gt;
+  &lt;helpCase id=&quot;help-case-transfer&quot; title=&quot;The burden is being passed unfairly&quot; capacity=&quot;ready&quot; burden=&quot;unfair-transfer&quot; expected=&quot;intervene&quot;&gt;A person with responsibility for the situation can stop the transfer and address its effects.&lt;/helpCase&gt;
+  &lt;helpCase id=&quot;help-case-unnecessary&quot; title=&quot;The burden serves no useful purpose&quot; capacity=&quot;ready&quot; burden=&quot;unnecessary&quot; expected=&quot;remove&quot;&gt;The person with authority can remove the burden from the situation.&lt;/helpCase&gt;
+  &lt;section id=&quot;s-responsible-help-checks&quot; title=&quot;What the checks establish&quot;&gt;
+    &lt;p&gt;Lean proves that the model admits two distinct responses in the learning case and that changing capacity changes which responses pass. It also proves that a breach of protected refusal, action outside the caregiver’s role, or loss of agency blocks any response in the model.&lt;/p&gt;
+    &lt;p&gt;Encounter runs the five examples in the table and checks the responses against the expectations in the XML. The release verifier also compares Lean and Encounter across all 1,728 combinations of the declared capacity states, burden types, responses and safeguard flags.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;s-responsible-help-judgement&quot; title=&quot;What people still need to judge&quot;&gt;
+    &lt;p&gt;People must establish what this child can do in this task, who else bears the effects, what refusal is protected, and who has authority to act. Those judgements may change as the child learns or the circumstances shift. When several responses pass, choosing among them still requires listening to the child and weighing the situation with those responsible. The examples use declared inputs, with no observations from an actual family.&lt;/p&gt;
   &lt;/section&gt;
   &lt;reference id=&quot;ref-shared-care-model&quot; group=&quot;direct&quot; url=&quot;https://chatgpt.com/share/6b26bdaa-e8bc-83ec-a57f-8c04d9ae8531&quot; title=&quot;Relational dynamics, care and trust&quot;&gt;Aaron and ChatGPT’s exploratory discussion of relational dynamics, functional care, supervision and calibrated trust.&lt;/reference&gt;
   &lt;reference id=&quot;ref-shared-hundred-agents&quot; group=&quot;direct&quot; url=&quot;https://chatgpt.com/share/6b26bdba-811c-83ec-943f-205c8a74219d&quot; title=&quot;A hundred agents and the work of care&quot;&gt;Aaron and ChatGPT’s thought experiment about safeguards, human judgment and successful handover.&lt;/reference&gt;
@@ -3628,7 +3655,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 <details id="source-theory/theory.rel">
 <summary><code>theory/theory.rel</code></summary>
 <pre><code># Generated from theory/theory.xml, theory/authoring.xml, theory/applications.xml, theory/proofs.xml, theory/programme.xml, theory/records.xml, theory/provenance.xml, theory/walkthrough.xml, theory/evidence.xml by tools/flatten.mjs. Do not edit; edit the XML.
-(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.2&quot;)
+(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.3&quot;)
 (&quot;admission&quot;, &quot;date&quot;, &quot;2026-12-19&quot;)
 (&quot;admission&quot;, &quot;authors&quot;, &quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot;)
 (&quot;admission&quot;, &quot;direction&quot;, &quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot;)
@@ -3736,14 +3763,16 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;M9&quot;, &quot;a&quot;, &quot;principle&quot;)
 (&quot;M9&quot;, &quot;kind&quot;, &quot;norm&quot;)
 (&quot;M9&quot;, &quot;owners&quot;, &quot;aaron&quot;)
-(&quot;M9&quot;, &quot;title&quot;, &quot;Judgement stays with those who bear the consequence&quot;)
-(&quot;M9&quot;, &quot;text&quot;, &quot;Agents propose, rehearse, verify and execute. People with real stakes judge. Policy is judgement made in advance. An incentive is not a stake.&quot;)
+(&quot;M9&quot;, &quot;title&quot;, &quot;Power serves those affected&quot;)
+(&quot;M9&quot;, &quot;text&quot;, &quot;People who bear the consequences have standing to be heard, exercise protected refusal, receive reasons and challenge decisions. Carers and other people with entrusted authority act within their role and remain accountable for how they use it. Where capacity or a duty of care calls for intervention, act proportionately and preserve the agency people can exercise. Agents propose, rehearse, verify and act within their grants. Policy is judgement made in advance and remains open to review.&quot;)
 (&quot;M9&quot;, &quot;provedBy&quot;, &quot;module:judgement.eligible&quot;)
+(&quot;M9&quot;, &quot;provedBy&quot;, &quot;lean:Care.authority_outside_role_blocks_help&quot;)
+(&quot;M9&quot;, &quot;provedBy&quot;, &quot;lean:Care.protected_refusal_blocks_help&quot;)
 (&quot;M10&quot;, &quot;a&quot;, &quot;principle&quot;)
 (&quot;M10&quot;, &quot;kind&quot;, &quot;norm&quot;)
 (&quot;M10&quot;, &quot;owners&quot;, &quot;aaron&quot;)
-(&quot;M10&quot;, &quot;title&quot;, &quot;The ground is named, not proved&quot;)
-(&quot;M10&quot;, &quot;text&quot;, &quot;The theory rests on a commitment it cannot derive: that truth, and the good of those affected, are worth seeking. Aaron names that ground Jesus. The theory leaves the slot open and does not claim to fill it.&quot;)
+(&quot;M10&quot;, &quot;title&quot;, &quot;Unconditional love, with boundaries, where power serves&quot;)
+(&quot;M10&quot;, &quot;text&quot;, &quot;Truth and the good of every person are worth seeking. Each person is worthy of love independently of their usefulness, including the person offering help. Love keeps boundaries answerable to the good of those affected. Boundaries protect refusal and keep sacrifice freely given. Power serves under those commitments. More than one response may honour them in the same situation. Aaron names Jesus as the ground of this commitment.&quot;)
 (&quot;M11&quot;, &quot;a&quot;, &quot;principle&quot;)
 (&quot;M11&quot;, &quot;kind&quot;, &quot;norm&quot;)
 (&quot;M11&quot;, &quot;owners&quot;, &quot;aaron&quot;)
@@ -4209,6 +4238,8 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;modules/relational.encounter&quot;, &quot;level&quot;, &quot;L4&quot;)
 (&quot;modules/trust.encounter&quot;, &quot;a&quot;, &quot;module&quot;)
 (&quot;modules/trust.encounter&quot;, &quot;level&quot;, &quot;L4&quot;)
+(&quot;modules/care.encounter&quot;, &quot;a&quot;, &quot;module&quot;)
+(&quot;modules/care.encounter&quot;, &quot;level&quot;, &quot;L4&quot;)
 (&quot;modules/regard.encounter&quot;, &quot;a&quot;, &quot;module&quot;)
 (&quot;modules/regard.encounter&quot;, &quot;level&quot;, &quot;L4&quot;)
 (&quot;modules/covenant.encounter&quot;, &quot;a&quot;, &quot;module&quot;)
@@ -5047,6 +5078,16 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;proof-care-credit&quot;, &quot;provedBy&quot;, &quot;lean:Care.no_credit_without_acceptance&quot;)
 (&quot;proof-care-credit&quot;, &quot;provedBy&quot;, &quot;lean:Care.self_witness_earns_nothing&quot;)
 (&quot;proof-care-credit&quot;, &quot;provedBy&quot;, &quot;lean:Care.same_receipt_twice&quot;)
+(&quot;proof-responsible-help&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
+(&quot;proof-responsible-help&quot;, &quot;title&quot;, &quot;More than one response can pass, and capacity can change which responses pass&quot;)
+(&quot;proof-responsible-help&quot;, &quot;scope&quot;, &quot;Lean theorems and Encounter fixture · one declared task&quot;)
+(&quot;proof-responsible-help&quot;, &quot;text&quot;, &quot;With the same safeguards satisfied, helping a learner can mean carrying the task together or letting the child lead with backup available. In the model, taking over an ordinary task passes when the child cannot carry it and ceases to pass once they are learning. Leaving the task with the child passes once they can carry it. Breaching protected refusal, acting outside the caregiver’s role or removing agency defeats admission even when the response fits the stated capacity.&quot;)
+(&quot;proof-responsible-help&quot;, &quot;provedBy&quot;, &quot;lean:Care.learning_allows_two_distinct_responses&quot;)
+(&quot;proof-responsible-help&quot;, &quot;provedBy&quot;, &quot;lean:Care.capacity_changes_responsible_help&quot;)
+(&quot;proof-responsible-help&quot;, &quot;provedBy&quot;, &quot;lean:Care.protected_refusal_blocks_help&quot;)
+(&quot;proof-responsible-help&quot;, &quot;provedBy&quot;, &quot;lean:Care.authority_outside_role_blocks_help&quot;)
+(&quot;proof-responsible-help&quot;, &quot;provedBy&quot;, &quot;lean:Care.loss_of_agency_blocks_help&quot;)
+(&quot;proof-responsible-help&quot;, &quot;provedBy&quot;, &quot;module:proof.responsibleHelp&quot;)
 (&quot;proof-kenotic-handover&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
 (&quot;proof-kenotic-handover&quot;, &quot;title&quot;, &quot;Withdrawal requires a demonstration without the originating AI&quot;)
 (&quot;proof-kenotic-handover&quot;, &quot;scope&quot;, &quot;Lean theorem and Encounter fixture · one declared task&quot;)
@@ -5188,6 +5229,66 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;s-functional-care&quot;, &quot;p3&quot;, &quot;Compare equivalent tasks with routine reminders and with those reminders withheld, keeping authorization and independent safeguards in place in both runs. Compare the results at completion, at handover and after the agent stops. Record incorrect claims, pursuit of the wrong objective, premature completion, unresolved hazards, maintenance burden, and whether another person can use and repair the result. The difference estimates reliance on prompting under those test conditions.&quot;)
 (&quot;s-functional-care&quot;, &quot;p4&quot;, &quot;Kenotic assistance uses its capabilities to leave people better able to continue without it. Automate work for which the purpose and acceptance criteria are agreed, and keep authority with those entitled to decide what matters and accept the consequences. Test a handover by asking whether someone else can inspect, maintain and correct the work after the assistant withdraws. Preserve necessary ongoing care and independent oversight.&quot;)
 (&quot;s-functional-care&quot;, &quot;p5&quot;, &quot;Care runs from the actor toward the person or system affected. Trust runs back from a recipient willing to rely. Care, competence and integrity can supply evidence of trustworthiness over time. Calibrate trust to the evidence, the domain and the stakes. A new task or a serious failure can call for renewed review, even when trust was well earned elsewhere.&quot;)
+(&quot;s-responsible-help&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-responsible-help&quot;, &quot;title&quot;, &quot;Responsible help as capacity changes&quot;)
+(&quot;s-responsible-help&quot;, &quot;p1&quot;, &quot;Galatians 6:2 calls people to bear one another’s burdens. Galatians 6:5 calls each person to bear their own. The parent–child example holds those responsibilities together for one task. Love keeps everyone&#39;s good in view, boundaries protect refusal and developing agency, and entrusted power serves those affected.&quot;)
+(&quot;s-responsible-help&quot;, &quot;p2&quot;, &quot;In Aaron’s Christian account, care participates in Christ’s love. John 19:30 gives this practice a limit in the sufficiency of what Christ has finished. A caregiver can share responsibility, accept help, and rest while arranging any support that remains necessary.&quot;)
+(&quot;s-responsible-help&quot;, &quot;p3&quot;, &quot;The examples below hold the safeguards fixed and vary capacity or the kind of burden. Encounter shows every response that passes under those inputs. In practice, capacity belongs to this task and can change over time. The supplied checks need evidence and judgement from the people involved, including the child in a manner appropriate to their capacity.&quot;)
+(&quot;help-parent-carries&quot;, &quot;a&quot;, &quot;helpResponse&quot;)
+(&quot;help-parent-carries&quot;, &quot;response&quot;, &quot;parent-carries&quot;)
+(&quot;help-parent-carries&quot;, &quot;title&quot;, &quot;Parent carries the task&quot;)
+(&quot;help-carry-together&quot;, &quot;a&quot;, &quot;helpResponse&quot;)
+(&quot;help-carry-together&quot;, &quot;response&quot;, &quot;carry-together&quot;)
+(&quot;help-carry-together&quot;, &quot;title&quot;, &quot;Carry it together&quot;)
+(&quot;help-supported-attempt&quot;, &quot;a&quot;, &quot;helpResponse&quot;)
+(&quot;help-supported-attempt&quot;, &quot;response&quot;, &quot;supported-attempt&quot;)
+(&quot;help-supported-attempt&quot;, &quot;title&quot;, &quot;Let the child lead with backup available&quot;)
+(&quot;help-child-carries&quot;, &quot;a&quot;, &quot;helpResponse&quot;)
+(&quot;help-child-carries&quot;, &quot;response&quot;, &quot;child-carries&quot;)
+(&quot;help-child-carries&quot;, &quot;title&quot;, &quot;Child carries the task&quot;)
+(&quot;help-intervene&quot;, &quot;a&quot;, &quot;helpResponse&quot;)
+(&quot;help-intervene&quot;, &quot;response&quot;, &quot;intervene&quot;)
+(&quot;help-intervene&quot;, &quot;title&quot;, &quot;Intervene to stop the unfair transfer&quot;)
+(&quot;help-remove&quot;, &quot;a&quot;, &quot;helpResponse&quot;)
+(&quot;help-remove&quot;, &quot;response&quot;, &quot;remove&quot;)
+(&quot;help-remove&quot;, &quot;title&quot;, &quot;Remove the unnecessary burden&quot;)
+(&quot;help-case-unable&quot;, &quot;a&quot;, &quot;helpCase&quot;)
+(&quot;help-case-unable&quot;, &quot;title&quot;, &quot;The child cannot carry this task&quot;)
+(&quot;help-case-unable&quot;, &quot;capacity&quot;, &quot;unable&quot;)
+(&quot;help-case-unable&quot;, &quot;burden&quot;, &quot;ordinary&quot;)
+(&quot;help-case-unable&quot;, &quot;expected&quot;, &quot;parent-carries&quot;)
+(&quot;help-case-unable&quot;, &quot;text&quot;, &quot;The task is worthwhile and the child needs direct help.&quot;)
+(&quot;help-case-learning&quot;, &quot;a&quot;, &quot;helpCase&quot;)
+(&quot;help-case-learning&quot;, &quot;title&quot;, &quot;The child is learning this task&quot;)
+(&quot;help-case-learning&quot;, &quot;capacity&quot;, &quot;learning&quot;)
+(&quot;help-case-learning&quot;, &quot;burden&quot;, &quot;ordinary&quot;)
+(&quot;help-case-learning&quot;, &quot;expected&quot;, &quot;carry-together supported-attempt&quot;)
+(&quot;help-case-learning&quot;, &quot;text&quot;, &quot;The same task is worthwhile and a responsible adult can stay available while the child practises.&quot;)
+(&quot;help-case-ready&quot;, &quot;a&quot;, &quot;helpCase&quot;)
+(&quot;help-case-ready&quot;, &quot;title&quot;, &quot;The child can carry this task&quot;)
+(&quot;help-case-ready&quot;, &quot;capacity&quot;, &quot;ready&quot;)
+(&quot;help-case-ready&quot;, &quot;burden&quot;, &quot;ordinary&quot;)
+(&quot;help-case-ready&quot;, &quot;expected&quot;, &quot;supported-attempt child-carries&quot;)
+(&quot;help-case-ready&quot;, &quot;text&quot;, &quot;The same task remains worthwhile. The child can carry it and can ask for help if circumstances change.&quot;)
+(&quot;help-case-transfer&quot;, &quot;a&quot;, &quot;helpCase&quot;)
+(&quot;help-case-transfer&quot;, &quot;title&quot;, &quot;The burden is being passed unfairly&quot;)
+(&quot;help-case-transfer&quot;, &quot;capacity&quot;, &quot;ready&quot;)
+(&quot;help-case-transfer&quot;, &quot;burden&quot;, &quot;unfair-transfer&quot;)
+(&quot;help-case-transfer&quot;, &quot;expected&quot;, &quot;intervene&quot;)
+(&quot;help-case-transfer&quot;, &quot;text&quot;, &quot;A person with responsibility for the situation can stop the transfer and address its effects.&quot;)
+(&quot;help-case-unnecessary&quot;, &quot;a&quot;, &quot;helpCase&quot;)
+(&quot;help-case-unnecessary&quot;, &quot;title&quot;, &quot;The burden serves no useful purpose&quot;)
+(&quot;help-case-unnecessary&quot;, &quot;capacity&quot;, &quot;ready&quot;)
+(&quot;help-case-unnecessary&quot;, &quot;burden&quot;, &quot;unnecessary&quot;)
+(&quot;help-case-unnecessary&quot;, &quot;expected&quot;, &quot;remove&quot;)
+(&quot;help-case-unnecessary&quot;, &quot;text&quot;, &quot;The person with authority can remove the burden from the situation.&quot;)
+(&quot;s-responsible-help-checks&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-responsible-help-checks&quot;, &quot;title&quot;, &quot;What the checks establish&quot;)
+(&quot;s-responsible-help-checks&quot;, &quot;p1&quot;, &quot;Lean proves that the model admits two distinct responses in the learning case and that changing capacity changes which responses pass. It also proves that a breach of protected refusal, action outside the caregiver’s role, or loss of agency blocks any response in the model.&quot;)
+(&quot;s-responsible-help-checks&quot;, &quot;p2&quot;, &quot;Encounter runs the five examples in the table and checks the responses against the expectations in the XML. The release verifier also compares Lean and Encounter across all 1,728 combinations of the declared capacity states, burden types, responses and safeguard flags.&quot;)
+(&quot;s-responsible-help-judgement&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-responsible-help-judgement&quot;, &quot;title&quot;, &quot;What people still need to judge&quot;)
+(&quot;s-responsible-help-judgement&quot;, &quot;p1&quot;, &quot;People must establish what this child can do in this task, who else bears the effects, what refusal is protected, and who has authority to act. Those judgements may change as the child learns or the circumstances shift. When several responses pass, choosing among them still requires listening to the child and weighing the situation with those responsible. The examples use declared inputs, with no observations from an actual family.&quot;)
 (&quot;ref-shared-care-model&quot;, &quot;a&quot;, &quot;reference&quot;)
 (&quot;ref-shared-care-model&quot;, &quot;group&quot;, &quot;direct&quot;)
 (&quot;ref-shared-care-model&quot;, &quot;url&quot;, &quot;https://chatgpt.com/share/6b26bdaa-e8bc-83ec-a57f-8c04d9ae8531&quot;)
@@ -5466,6 +5567,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;module.level&quot;, &quot;modules/claims.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/relational.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/trust.encounter&quot;, &quot;L4&quot;)
+(&quot;module.level&quot;, &quot;modules/care.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/regard.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/covenant.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/forgive.encounter&quot;, &quot;L4&quot;)
@@ -5483,7 +5585,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 &lt;!-- Hope is here: the admission theory. This file is canonical: structure and prose. The thesis is quoted as Aaron wrote it.
      tools/flatten.mjs turns it into positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
      Proofs: lean/ (the language of proof). Executable model: encounter/. Site: docs/ (generated). Seal: seal.rel. --&gt;
-&lt;theory id=&quot;admission&quot; version=&quot;0.4.2&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
+&lt;theory id=&quot;admission&quot; version=&quot;0.4.3&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
 
   &lt;section id=&quot;s-preface&quot; title=&quot;What this is&quot;&gt;
     &lt;p&gt;Admission is not a theory of everything. It is a theory of how any theory, including itself, earns the right to say something.&lt;/p&gt;
@@ -5526,8 +5628,8 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;principle id=&quot;M6&quot; kind=&quot;established&quot; title=&quot;Conservation in the formation ledger&quot; source=&quot;Formation.run_conserves; Noether 1918 is background&quot;&gt;In the modeled lineage, the sum of the unspent and spent portions of the initial budget is conserved by the defined accounting update.&lt;proof ref=&quot;lean:Formation.run_conserves&quot;/&gt;&lt;proof ref=&quot;lean:Formation.run_budget_never_grows&quot;/&gt;&lt;/principle&gt;
   &lt;principle id=&quot;M7&quot; kind=&quot;established&quot; title=&quot;Selection transforms distributions&quot; source=&quot;Bayes&#39; rule&quot;&gt;Whoever reaches a position is not a sample of the population they came from. Repeated selection compounds the transformation.&lt;/principle&gt;
   &lt;principle id=&quot;M8&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;Remainders are kept, not hidden&quot;&gt;Every admission may carry residuals: named, owned, ageing conditions. A theory without remainders has hidden them.&lt;/principle&gt;
-  &lt;principle id=&quot;M9&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;Judgement stays with those who bear the consequence&quot;&gt;Agents propose, rehearse, verify and execute. People with real stakes judge. Policy is judgement made in advance. An incentive is not a stake.&lt;proof ref=&quot;module:judgement.eligible&quot;/&gt;&lt;/principle&gt;
-  &lt;principle id=&quot;M10&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;The ground is named, not proved&quot;&gt;The theory rests on a commitment it cannot derive: that truth, and the good of those affected, are worth seeking. Aaron names that ground Jesus. The theory leaves the slot open and does not claim to fill it.&lt;/principle&gt;
+  &lt;principle id=&quot;M9&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;Power serves those affected&quot;&gt;People who bear the consequences have standing to be heard, exercise protected refusal, receive reasons and challenge decisions. Carers and other people with entrusted authority act within their role and remain accountable for how they use it. Where capacity or a duty of care calls for intervention, act proportionately and preserve the agency people can exercise. Agents propose, rehearse, verify and act within their grants. Policy is judgement made in advance and remains open to review.&lt;proof ref=&quot;module:judgement.eligible&quot;/&gt;&lt;proof ref=&quot;lean:Care.authority_outside_role_blocks_help&quot;/&gt;&lt;proof ref=&quot;lean:Care.protected_refusal_blocks_help&quot;/&gt;&lt;/principle&gt;
+  &lt;principle id=&quot;M10&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;Unconditional love, with boundaries, where power serves&quot;&gt;Truth and the good of every person are worth seeking. Each person is worthy of love independently of their usefulness, including the person offering help. Love keeps boundaries answerable to the good of those affected. Boundaries protect refusal and keep sacrifice freely given. Power serves under those commitments. More than one response may honour them in the same situation. Aaron names Jesus as the ground of this commitment.&lt;/principle&gt;
   &lt;principle id=&quot;M11&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;Covenant: binding oneself over time&quot;&gt;A covenant is a self-binding, made by the party bound, freely, disclosed, witnessed and recorded. It is the one legitimate way to remove options, and only one&#39;s own. It separates two variables a contract fuses: trust is evidence about the other party; commitment is held by the binder and does not depend on trust. That is why a covenant can survive a betrayal while trust re-forms.&lt;proof ref=&quot;lean:Covenant.cannot_bind_another&quot;/&gt;&lt;proof ref=&quot;lean:Covenant.covenant_commitment_independent&quot;/&gt;&lt;proof ref=&quot;lean:Covenant.contract_ends_below_floor&quot;/&gt;&lt;proof ref=&quot;lean:Covenant.unconditional_stands&quot;/&gt;&lt;proof ref=&quot;lean:Covenant.disciplined_never_dissolves&quot;/&gt;&lt;/principle&gt;
   &lt;principle id=&quot;M12&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;Forgiveness: releasing a claim without erasing the record&quot;&gt;Every other principle handles a breach by recording, pricing, refusing or carrying it. Forgiveness restores without lying about what happened. It releases every claim and renews commitment; it needs only the giver and can always be given again. Without it claims accumulate one for one: bitterness is a count. In the Christian reading this is the centre of the New covenant, the unlock Jesus is understood to provide; that is Aaron&#39;s framing, a theological claim outside the theory&#39;s verdict.&lt;proof ref=&quot;lean:Forgiveness.forgive_releases&quot;/&gt;&lt;proof ref=&quot;lean:Forgiveness.forgive_renews_commitment&quot;/&gt;&lt;proof ref=&quot;lean:Forgiveness.forgive_idem&quot;/&gt;&lt;proof ref=&quot;lean:Forgiveness.unforgiven_accumulates&quot;/&gt;&lt;proof ref=&quot;lean:Forgiveness.forgiven_and_repented_reconciles&quot;/&gt;&lt;/principle&gt;
 
@@ -5676,6 +5778,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;module file=&quot;modules/claims.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/relational.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/trust.encounter&quot; level=&quot;L4&quot;/&gt;
+  &lt;module file=&quot;modules/care.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/regard.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/covenant.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/forgive.encounter&quot; level=&quot;L4&quot;/&gt;
@@ -5802,6 +5905,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/relational.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/trust.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/regard.encounter&quot;)
+(&quot;application&quot;, &quot;module&quot;, &quot;modules/care.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/org.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/discern.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/claims.encounter&quot;)
@@ -7120,6 +7224,67 @@ process attest.verify:
 # The digest an honest VM would produce, for publishing.
 process attest.publish:
   let result = math.hash(eventInput.image)
+</code></pre>
+</details>
+
+<details id="source-encounter/modules/care.encounter">
+<summary><code>encounter/modules/care.encounter</code></summary>
+<pre><code>process-module &quot;temple/surface-process-module/2&quot;
+
+# This policy assesses one bounded task against the submitted context and safeguards.
+process care.responsibleHelp:
+  let e = eventInput
+  let knownCapacity = includes([&quot;unable&quot;, &quot;learning&quot;, &quot;ready&quot;], e.capacity)
+  let learningHelp = and(e.capacity == &quot;learning&quot;, includes([&quot;carry-together&quot;, &quot;supported-attempt&quot;], e.response))
+  let readyHelp = and(e.capacity == &quot;ready&quot;, includes([&quot;child-carries&quot;, &quot;supported-attempt&quot;], e.response))
+  let ordinaryHelp = or(and(e.capacity == &quot;unable&quot;, e.response == &quot;parent-carries&quot;), learningHelp, readyHelp)
+  let fit = if(e.burden == &quot;ordinary&quot;, ordinaryHelp, or(and(e.burden == &quot;unfair-transfer&quot;, e.response == &quot;intervene&quot;), and(e.burden == &quot;unnecessary&quot;, e.response == &quot;remove&quot;)))
+  let result = core.guard({
+    checks = [
+      {
+        name = &quot;known capacity and response suited to the burden&quot;
+        ok = and(knownCapacity, fit)
+        kind = &quot;blocking&quot;
+      },
+      {
+        name = &quot;needs of the child, caregiver and affected people considered&quot;
+        ok = e.affectedNeedsConsidered == true
+        kind = &quot;blocking&quot;
+      },
+      {
+        name = &quot;protected refusal respected&quot;
+        ok = e.protectedRefusalPreserved == true
+        kind = &quot;blocking&quot;
+      },
+      {
+        name = &quot;authority stays within its role&quot;
+        ok = e.withinRole == true
+        kind = &quot;blocking&quot;
+      },
+      {
+        name = &quot;power serves those affected and preserves agency&quot;
+        ok = and(e.servesAffected == true, e.preservesAgency == true)
+        kind = &quot;blocking&quot;
+      }
+    ]
+  })
+
+# Screen every proposed response. Each row carries the supplied safeguards.
+process care.helpOptions:
+  let e = eventInput
+  let out = fold e.responses as response using acc = []:
+    let decision = care.responsibleHelp({
+      capacity = e.capacity
+      burden = e.burden
+      response = response
+      affectedNeedsConsidered = e.affectedNeedsConsidered
+      protectedRefusalPreserved = e.protectedRefusalPreserved
+      withinRole = e.withinRole
+      servesAffected = e.servesAffected
+      preservesAgency = e.preservesAgency
+    })
+    yield if(decision.verdict == &quot;admit&quot;, append(acc, response), acc)
+  let result = out
 </code></pre>
 </details>
 
@@ -11721,6 +11886,83 @@ process proof.organizationalCare:
     otherwise &quot;Both examples meet the same organizational care test&quot;
   let result = true
 
+process fixture.parentChildHelpMatrix:
+  let e = eventInput
+  let result = fold e.contexts as situation using rows = []:
+    let allowed = care.helpOptions({
+      capacity = situation.capacity
+      burden = situation.burden
+      responses = e.responses
+      affectedNeedsConsidered = true
+      protectedRefusalPreserved = true
+      withinRole = true
+      servesAffected = true
+      preservesAgency = true
+    })
+    yield append(rows, allowed)
+
+process proof.responsibleHelp:
+  let rows = fixture.parentChildHelpMatrix({
+    contexts = [
+      {
+        capacity = &quot;unable&quot;
+        burden = &quot;ordinary&quot;
+      },
+      {
+        capacity = &quot;learning&quot;
+        burden = &quot;ordinary&quot;
+      },
+      {
+        capacity = &quot;ready&quot;
+        burden = &quot;ordinary&quot;
+      },
+      {
+        capacity = &quot;ready&quot;
+        burden = &quot;unfair-transfer&quot;
+      },
+      {
+        capacity = &quot;ready&quot;
+        burden = &quot;unnecessary&quot;
+      }
+    ]
+    responses = [&quot;parent-carries&quot;, &quot;carry-together&quot;, &quot;supported-attempt&quot;, &quot;child-carries&quot;, &quot;intervene&quot;, &quot;remove&quot;]
+  })
+  assert at(rows, 0) == [&quot;parent-carries&quot;]
+    otherwise &quot;a child who cannot carry the task needs someone to carry it&quot;
+  assert at(rows, 1) == [&quot;carry-together&quot;, &quot;supported-attempt&quot;]
+    otherwise &quot;the learner can be helped in two ways without taking over or leaving them unsupported&quot;
+  assert at(rows, 2) == [&quot;supported-attempt&quot;, &quot;child-carries&quot;]
+    otherwise &quot;a capable child can carry the task&quot;
+  assert at(rows, 3) == [&quot;intervene&quot;]
+    otherwise &quot;an unfair transfer calls for intervention in this case&quot;
+  assert at(rows, 4) == [&quot;remove&quot;]
+    otherwise &quot;a removable unnecessary burden should be removed in this case&quot;
+  let coercive = care.responsibleHelp({
+    capacity = &quot;learning&quot;
+    burden = &quot;ordinary&quot;
+    response = &quot;carry-together&quot;
+    affectedNeedsConsidered = true
+    protectedRefusalPreserved = false
+    withinRole = true
+    servesAffected = true
+    preservesAgency = true
+  })
+  let unknown = care.responsibleHelp({
+    capacity = &quot;unknown&quot;
+    burden = &quot;unnecessary&quot;
+    response = &quot;remove&quot;
+    affectedNeedsConsidered = true
+    protectedRefusalPreserved = true
+    withinRole = true
+    servesAffected = true
+    preservesAgency = true
+  })
+  assert coercive.refused == [&quot;protected refusal respected&quot;]
+    otherwise &quot;a fitting response cannot override a protected refusal&quot;
+  assert unknown.verdict == &quot;refuse&quot;
+    otherwise &quot;the example requires a declared capacity&quot;
+  let result = true
+
 process proof.all:
   let result = {
     science = proof.science({ run = true })
@@ -11738,6 +11980,7 @@ process proof.all:
     regard = proof.regard({ run = true })
     trust = proof.trust({ run = true })
     care = proof.care({ run = true })
+    responsibleHelp = proof.responsibleHelp({ run = true })
     relational = proof.relational({ run = true })
     aster = proof.aster({ run = true })
     attest = proof.attest({ run = true })
@@ -11818,6 +12061,11 @@ import Care
 #print axioms Care.withdrawal_requires_same_task
 #print axioms Care.identity_refuses_self_attestation
 #print axioms Care.identity_requires_continuity
+#print axioms Care.learning_allows_two_distinct_responses
+#print axioms Care.capacity_changes_responsible_help
+#print axioms Care.protected_refusal_blocks_help
+#print axioms Care.authority_outside_role_blocks_help
+#print axioms Care.loss_of_agency_blocks_help
 </code></pre>
 </details>
 
@@ -11944,7 +12192,87 @@ theorem identity_requires_continuity (i : Identity) (ok : admitIdentity i = true
   simp only [admitIdentity, Bool.and_eq_true, beq_iff_eq] at ok
   exact ⟨ok.1.1.2, ok.1.2.1.2, ok.1.2.2, ok.2.2⟩
 
+inductive Capacity
+  | unable | learning | ready
+  deriving DecidableEq
+
+inductive Burden
+  | ordinary | unfairTransfer | unnecessary
+  deriving DecidableEq
+
+inductive Response
+  | parentCarries | carryTogether | supportedAttempt | childCarries | intervene | remove
+  deriving DecidableEq
+
+structure Safeguards where
+  affectedNeedsConsidered : Bool
+  protectedRefusalPreserved : Bool
+  withinRole : Bool
+  servesAffected : Bool
+  preservesAgency : Bool
+
+def fits (capacity : Capacity) (burden : Burden) (response : Response) : Bool :=
+  match burden, capacity with
+  | .ordinary, .unable =&gt; response == .parentCarries
+  | .ordinary, .learning =&gt; response == .carryTogether || response == .supportedAttempt
+  | .ordinary, .ready =&gt; response == .childCarries || response == .supportedAttempt
+  | .unfairTransfer, _ =&gt; response == .intervene
+  | .unnecessary, _ =&gt; response == .remove
+
+def permits (checks : Safeguards) (capacity : Capacity) (burden : Burden) (response : Response) : Bool :=
+  fits capacity burden response &amp;&amp; checks.affectedNeedsConsidered &amp;&amp;
+    checks.protectedRefusalPreserved &amp;&amp; checks.withinRole &amp;&amp; checks.servesAffected &amp;&amp; checks.preservesAgency
+
+def fixtureSafeguards : Safeguards := ⟨true, true, true, true, true⟩
+
+theorem learning_allows_two_distinct_responses :
+    ∃ a b : Response, a ≠ b ∧ permits fixtureSafeguards .learning .ordinary a = true ∧
+      permits fixtureSafeguards .learning .ordinary b = true := by
+  exact ⟨.carryTogether, .supportedAttempt, fun h =&gt; Response.noConfusion h, rfl, rfl⟩
+
+theorem capacity_changes_responsible_help :
+    permits fixtureSafeguards .unable .ordinary .parentCarries = true ∧
+    permits fixtureSafeguards .learning .ordinary .parentCarries = false ∧
+    permits fixtureSafeguards .learning .ordinary .childCarries = false ∧
+    permits fixtureSafeguards .ready .ordinary .childCarries = true := by decide
+
+theorem protected_refusal_blocks_help (s : Safeguards) (c : Capacity) (b : Burden) (a : Response)
+    (h : s.protectedRefusalPreserved = false) : permits s c b a = false := by
+  simp [permits, h]
+
+theorem authority_outside_role_blocks_help (s : Safeguards) (c : Capacity) (b : Burden) (a : Response)
+    (h : s.withinRole = false) : permits s c b a = false := by
+  simp [permits, h]
+
+theorem loss_of_agency_blocks_help (s : Safeguards) (c : Capacity) (b : Burden) (a : Response)
+    (h : s.preservesAgency = false) : permits s c b a = false := by
+  simp [permits, h]
+
 end Care
+</code></pre>
+</details>
+
+<details id="source-lean/CareParity.lean">
+<summary><code>lean/CareParity.lean</code></summary>
+<pre><code>import Care
+
+open Care
+
+def main : IO Unit := do
+  for (capacityName, capacity) in [(&quot;unable&quot;, Capacity.unable), (&quot;learning&quot;, .learning), (&quot;ready&quot;, .ready)] do
+    for (burdenName, burden) in [(&quot;ordinary&quot;, Burden.ordinary), (&quot;unfair-transfer&quot;, .unfairTransfer), (&quot;unnecessary&quot;, .unnecessary)] do
+      for (responseName, response) in [
+        (&quot;parent-carries&quot;, Response.parentCarries), (&quot;carry-together&quot;, .carryTogether),
+        (&quot;supported-attempt&quot;, .supportedAttempt), (&quot;child-carries&quot;, .childCarries),
+        (&quot;intervene&quot;, .intervene), (&quot;remove&quot;, .remove)] do
+        for needs in [false, true] do
+          for refusal in [false, true] do
+            for role in [false, true] do
+              for service in [false, true] do
+                for agency in [false, true] do
+                  let checks : Safeguards := ⟨needs, refusal, role, service, agency⟩
+                  let verdict := permits checks capacity burden response
+                  IO.println s!&quot;{capacityName},{burdenName},{responseName},{needs},{refusal},{role},{service},{agency},{verdict}&quot;
 </code></pre>
 </details>
 
@@ -12755,6 +13083,16 @@ def main : IO Unit := do
 (&quot;lean:Care.identity_refuses_self_attestation&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
 (&quot;lean:Care.identity_requires_continuity&quot;, &quot;a&quot;, &quot;theorem&quot;)
 (&quot;lean:Care.identity_requires_continuity&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Care.learning_allows_two_distinct_responses&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Care.learning_allows_two_distinct_responses&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:Care.capacity_changes_responsible_help&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Care.capacity_changes_responsible_help&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:Care.protected_refusal_blocks_help&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Care.protected_refusal_blocks_help&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Care.authority_outside_role_blocks_help&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Care.authority_outside_role_blocks_help&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Care.loss_of_agency_blocks_help&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Care.loss_of_agency_blocks_help&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
 </code></pre>
 </details>
 </section>
@@ -12811,6 +13149,40 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+</code></pre>
+</details>
+
+<details id="source-tools/care-parity.mjs">
+<summary><code>tools/care-parity.mjs</code></summary>
+<pre><code>import fs from &#39;node:fs&#39;;
+import path from &#39;node:path&#39;;
+import assert from &#39;node:assert/strict&#39;;
+import { parseModule, parseRel, Program } from &#39;../encounter/enc.mjs&#39;;
+
+export function checkCareParity(repo, leanRows) {
+  const read = (file) =&gt; fs.readFileSync(path.join(repo, &#39;encounter&#39;, file), &#39;utf8&#39;);
+  const modules = [&#39;core.encounter&#39;, &#39;modules/care.encounter&#39;].map((file) =&gt; parseModule(read(file), file));
+  const program = new Program(modules, parseRel(read(&#39;application.rel&#39;)));
+  assert.deepEqual(program.admit(), []);
+  const rows = leanRows.trim().split(/\r?\n/);
+  const inputs = rows.map((row) =&gt; row.slice(0, row.lastIndexOf(&#39;,&#39;)));
+  assert.equal(rows.length, 1728);
+  assert.equal(new Set(inputs).size, rows.length, &#39;Each care case must have unique inputs&#39;);
+
+  for (const row of rows) {
+    const [capacity, burden, response, needs, refusal, role, service, agency, permitted] = row.split(&#39;,&#39;);
+    const outcome = program.run(&#39;care.responsibleHelp&#39;, {
+      capacity, burden, response,
+      affectedNeedsConsidered: needs === &#39;true&#39;,
+      protectedRefusalPreserved: refusal === &#39;true&#39;,
+      withinRole: role === &#39;true&#39;,
+      servesAffected: service === &#39;true&#39;,
+      preservesAgency: agency === &#39;true&#39;,
+    });
+    assert.equal(outcome.verdict, permitted === &#39;true&#39; ? &#39;admit&#39; : &#39;refuse&#39;, `Care parity failed for ${row}`);
+  }
+  return rows.length;
+}
 </code></pre>
 </details>
 
@@ -12871,6 +13243,8 @@ const SCHEMA = {
   proofClaim: [[&#39;id&#39;, &#39;title&#39;, &#39;scope&#39;], []],
   careExample: [[&#39;id&#39;, &#39;title&#39;, &#39;scope&#39;, &#39;institution&#39;, &#39;responder&#39;, &#39;action&#39;], []],
   careCase: [[&#39;id&#39;, &#39;title&#39;, &#39;variant&#39;, &#39;expected&#39;], []],
+  helpCase: [[&#39;id&#39;, &#39;title&#39;, &#39;capacity&#39;, &#39;burden&#39;, &#39;expected&#39;], []],
+  helpResponse: [[&#39;id&#39;, &#39;title&#39;, &#39;response&#39;], []],
 };
 const NESTED = [&#39;p&#39;, &#39;proof&#39;, &#39;carried&#39;];
 const CHILDREN = {
@@ -13042,6 +13416,7 @@ import path from &#39;node:path&#39;;
 import { execFileSync } from &#39;node:child_process&#39;;
 import { fileURLToPath } from &#39;node:url&#39;;
 import { checkFrontierParity } from &#39;./frontier-parity.mjs&#39;;
+import { checkCareParity } from &#39;./care-parity.mjs&#39;;
 
 const repo = fileURLToPath(new URL(&#39;..&#39;, import.meta.url));
 const dir = path.join(repo, &#39;lean&#39;);
@@ -13066,6 +13441,7 @@ const tmp = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), &#39;hope-is-
 const env = { ...process.env, LEAN_PATH: [tmp, libdir].join(path.delimiter) };
 let out;
 let frontierCases;
+let careCases;
 try {
   for (const f of ORDER) {
     execFileSync(lean, [&#39;-o&#39;, path.join(tmp, `${f}.olean`), path.join(dir, `${f}.lean`)], { env });
@@ -13073,6 +13449,8 @@ try {
   out = execFileSync(lean, [path.join(dir, &#39;Audit.lean&#39;)], { encoding: &#39;utf8&#39;, env });
   const rows = execFileSync(lean, [&#39;--run&#39;, path.join(dir, &#39;FrontierParity.lean&#39;)], { encoding: &#39;utf8&#39;, env });
   frontierCases = checkFrontierParity(repo, rows);
+  const helpRows = execFileSync(lean, [&#39;--run&#39;, path.join(dir, &#39;CareParity.lean&#39;)], { encoding: &#39;utf8&#39;, env });
+  careCases = checkCareParity(repo, helpRows);
 } finally {
   for (const f of ORDER) fs.rmSync(path.join(tmp, `${f}.olean`), { force: true });
   fs.rmdirSync(tmp);
@@ -13091,7 +13469,7 @@ const target = path.join(dir, &#39;audit.rel&#39;);
 const n = facts.filter((f) =&gt; f[1] === &#39;a&#39;).length;
 if (process.argv.includes(&#39;--check&#39;)) {
   const same = fs.existsSync(target) &amp;&amp; fs.readFileSync(target, &#39;utf8&#39;) === body;
-  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? &#39;matches&#39; : &#39;DIFFERS FROM&#39;} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases} cases`);
+  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? &#39;matches&#39; : &#39;DIFFERS FROM&#39;} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases} cases; Care agrees in ${careCases} cases`);
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(target, body);
@@ -13318,6 +13696,33 @@ function renderCareComparison() {
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;${sourceHref(&#39;theory/proofs.xml&#39;)}&quot;&gt;Walkthrough XML&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;encounter/test/proof.encounter&#39;)}&quot;&gt;Encounter fixture&lt;/a&gt;&lt;/p&gt;`;
 }
 
+function renderResponsibleHelp() {
+  const cases = all(&#39;helpCase&#39;);
+  const responses = new Map(all(&#39;helpResponse&#39;).map(({ attrs }) =&gt; [attrs.response, attrs.title]));
+  const contexts = cases.map(({ attrs }) =&gt; ({ capacity: attrs.capacity, burden: attrs.burden }));
+  const executed = spawnSync(process.execPath, [
+    &#39;encounter/run.mjs&#39;, &#39;fixture.parentChildHelpMatrix&#39;,
+    JSON.stringify({ contexts, responses: [...responses.keys()] }),
+  ], { cwd: repo, encoding: &#39;utf8&#39; });
+  if (executed.status !== 0) throw new Error(executed.error?.message || executed.stderr || executed.stdout);
+  const allowed = JSON.parse(executed.stdout.slice(executed.stdout.indexOf(&#39;\n&#39;) + 1));
+  if (allowed.length !== cases.length) throw new Error(&#39;Incomplete Encounter responsible-help comparison&#39;);
+  const rows = cases.map((item, i) =&gt; {
+    const { title, expected } = item.attrs;
+    if (!Array.isArray(allowed[i]) || allowed[i].join(&#39; &#39;) !== expected ||
+        allowed[i].some((response) =&gt; !responses.has(response))) {
+      throw new Error(`Unexpected Encounter responsible-help verdict for ${item.attrs.id}`);
+    }
+    return [`&lt;strong&gt;${esc(title)}&lt;/strong&gt;&lt;br&gt;${text(item)}`,
+      allowed[i].map((response) =&gt; esc(responses.get(response))).join(&#39;&lt;br&gt;&#39;)];
+  });
+  return `${section(&#39;s-responsible-help&#39;)}
+${table([&#39;Situation&#39;, &#39;Responses that pass in Encounter&#39;], rows)}
+${section(&#39;s-responsible-help-checks&#39;)}
+${section(&#39;s-responsible-help-judgement&#39;)}
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence.html#proof-responsible-help&quot;&gt;What the proofs cover&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;theory/proofs.xml&#39;)}&quot;&gt;Case XML&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;encounter/modules/care.encounter&#39;)}&quot;&gt;Encounter rules&lt;/a&gt;&lt;/p&gt;`;
+}
+
 // facts from the generated REL files
 const relText = fs.readFileSync(path.join(repo, &#39;theory/theory.rel&#39;), &#39;utf8&#39;);
 const relDigest = crypto.createHash(&#39;sha256&#39;).update(relText).digest(&#39;hex&#39;);
@@ -13368,6 +13773,7 @@ const hero = `&lt;div class=&quot;hero-frame&quot;&gt;
 
 const pages = [
   { file: &#39;index.html&#39;, title: &#39;Home&#39;, body: `
+&lt;p class=&quot;walkthrough-link&quot;&gt;&lt;a href=&quot;care.html#s-responsible-help&quot;&gt;Parent–child case · How responsible help changes with capacity&lt;/a&gt;&lt;/p&gt;
 &lt;section class=&quot;thesis&quot; id=&quot;key1&quot;&gt;
   &lt;h2&gt;${esc(thesis.attrs.title)}&lt;/h2&gt;
   &lt;div class=&quot;src&quot;&gt;${esc(thesis.attrs.author)} · &lt;a href=&quot;${esc(thesis.attrs.url)}&quot;&gt;${esc(thesis.attrs.date)}, on X&lt;/a&gt; ${badge(thesis.attrs.kind)}&lt;/div&gt;
@@ -13493,6 +13899,7 @@ ${section(&#39;s-ai-care&#39;)}
 ${renderCareComparison()}
 ${section(&#39;s-functional-care&#39;)}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;${esc(byId[&#39;ref-shared-hundred-agents&#39;].attrs.url)}&quot;&gt;The hundred-agent thought experiment&lt;/a&gt; · &lt;a href=&quot;${esc(byId[&#39;ref-shared-care-model&#39;].attrs.url)}&quot;&gt;The relational care and trust discussion&lt;/a&gt;&lt;/p&gt;
+${renderResponsibleHelp()}
 
 ${section(&#39;s-kingdom&#39;)}
 &lt;p&gt;&lt;a href=&quot;${esc(byId[&#39;ref-1-samuel-8&#39;].attrs.url)}&quot;&gt;Read 1 Samuel 8&lt;/a&gt; ·
@@ -13525,6 +13932,7 @@ ${section(&#39;s-public-evidence&#39;)}
 &lt;div class=&quot;hosts&quot;&gt;${[...hostCount].sort((a, b) =&gt; b[1] - a[1] || (a[0] &lt; b[0] ? -1 : 1)).slice(0, 30).map(([h, n]) =&gt; `&lt;div&gt;&lt;span&gt;${esc(h)}&lt;/span&gt; ${n}&lt;/div&gt;`).join(&#39;&#39;)}&lt;/div&gt;
 ` },
   { file: &#39;evidence.html&#39;, title: &#39;Proofs and Verification&#39;, body: `
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;#proof-responsible-help&quot;&gt;Parent–child case proofs&lt;/a&gt; · &lt;a href=&quot;care.html#s-responsible-help-judgement&quot;&gt;What still needs human judgement&lt;/a&gt;&lt;/p&gt;
 ${section(&#39;s-intake-checks&#39;)}
 ${section(&#39;s-independent-verification&#39;)}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;frontier.html#s-frontier&quot;&gt;Inspect the frontier rules&lt;/a&gt; · &lt;a href=&quot;model.html#s-falsification&quot;&gt;Read the proposed test of a shared mechanism&lt;/a&gt;&lt;/p&gt;
@@ -13938,8 +14346,8 @@ const canonicalTerms = new Map([
 const requiredSources = [
   ...theorySources, ...publicationSources, &#39;theory/theory.rel&#39;, &#39;theory/links.rel&#39;,
   &#39;encounter/application.rel&#39;, &#39;encounter/enc.mjs&#39;, &#39;encounter/run.mjs&#39;, ledger,
-  &#39;lean/Audit.lean&#39;, &#39;lean/FrontierParity.lean&#39;, &#39;lean/audit.rel&#39;, &#39;lean-toolchain&#39;,
-  &#39;tools/frontier-parity.mjs&#39;,
+  &#39;lean/Audit.lean&#39;, &#39;lean/FrontierParity.lean&#39;, &#39;lean/CareParity.lean&#39;, &#39;lean/audit.rel&#39;, &#39;lean-toolchain&#39;,
+  &#39;tools/frontier-parity.mjs&#39;, &#39;tools/care-parity.mjs&#39;,
   &#39;tools/site.mjs&#39;, &#39;tools/source.mjs&#39;, &#39;tools/publication.mjs&#39;, &#39;tools/stewardship.mjs&#39;, &#39;tools/theory.mjs&#39;, &#39;tools/verify.mjs&#39;,
   &#39;.github/workflows/pages.yml&#39;,
   ...application.filter(([s, p]) =&gt; s === &#39;application&#39; &amp;&amp; p === &#39;module&#39;)

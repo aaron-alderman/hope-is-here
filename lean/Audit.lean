@@ -51,3 +51,8 @@ import Care
 #print axioms Care.withdrawal_requires_same_task
 #print axioms Care.identity_refuses_self_attestation
 #print axioms Care.identity_requires_continuity
+#print axioms Care.learning_allows_two_distinct_responses
+#print axioms Care.capacity_changes_responsible_help
+#print axioms Care.protected_refusal_blocks_help
+#print axioms Care.authority_outside_role_blocks_help
+#print axioms Care.loss_of_agency_blocks_help

@@ -119,4 +119,60 @@ theorem identity_requires_continuity (i : Identity) (ok : admitIdentity i = true
   simp only [admitIdentity, Bool.and_eq_true, beq_iff_eq] at ok
   exact ⟨ok.1.1.2, ok.1.2.1.2, ok.1.2.2, ok.2.2⟩
 
+inductive Capacity
+  | unable | learning | ready
+  deriving DecidableEq
+
+inductive Burden
+  | ordinary | unfairTransfer | unnecessary
+  deriving DecidableEq
+
+inductive Response
+  | parentCarries | carryTogether | supportedAttempt | childCarries | intervene | remove
+  deriving DecidableEq
+
+structure Safeguards where
+  affectedNeedsConsidered : Bool
+  protectedRefusalPreserved : Bool
+  withinRole : Bool
+  servesAffected : Bool
+  preservesAgency : Bool
+
+def fits (capacity : Capacity) (burden : Burden) (response : Response) : Bool :=
+  match burden, capacity with
+  | .ordinary, .unable => response == .parentCarries
+  | .ordinary, .learning => response == .carryTogether || response == .supportedAttempt
+  | .ordinary, .ready => response == .childCarries || response == .supportedAttempt
+  | .unfairTransfer, _ => response == .intervene
+  | .unnecessary, _ => response == .remove
+
+def permits (checks : Safeguards) (capacity : Capacity) (burden : Burden) (response : Response) : Bool :=
+  fits capacity burden response && checks.affectedNeedsConsidered &&
+    checks.protectedRefusalPreserved && checks.withinRole && checks.servesAffected && checks.preservesAgency
+
+def fixtureSafeguards : Safeguards := ⟨true, true, true, true, true⟩
+
+theorem learning_allows_two_distinct_responses :
+    ∃ a b : Response, a ≠ b ∧ permits fixtureSafeguards .learning .ordinary a = true ∧
+      permits fixtureSafeguards .learning .ordinary b = true := by
+  exact ⟨.carryTogether, .supportedAttempt, fun h => Response.noConfusion h, rfl, rfl⟩
+
+theorem capacity_changes_responsible_help :
+    permits fixtureSafeguards .unable .ordinary .parentCarries = true ∧
+    permits fixtureSafeguards .learning .ordinary .parentCarries = false ∧
+    permits fixtureSafeguards .learning .ordinary .childCarries = false ∧
+    permits fixtureSafeguards .ready .ordinary .childCarries = true := by decide
+
+theorem protected_refusal_blocks_help (s : Safeguards) (c : Capacity) (b : Burden) (a : Response)
+    (h : s.protectedRefusalPreserved = false) : permits s c b a = false := by
+  simp [permits, h]
+
+theorem authority_outside_role_blocks_help (s : Safeguards) (c : Capacity) (b : Burden) (a : Response)
+    (h : s.withinRole = false) : permits s c b a = false := by
+  simp [permits, h]
+
+theorem loss_of_agency_blocks_help (s : Safeguards) (c : Capacity) (b : Burden) (a : Response)
+    (h : s.preservesAgency = false) : permits s c b a = false := by
+  simp [permits, h]
+
 end Care

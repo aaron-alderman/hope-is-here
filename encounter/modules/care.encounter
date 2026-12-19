@@ -1,0 +1,56 @@
+process-module "temple/surface-process-module/2"
+
+# This policy assesses one bounded task against the submitted context and safeguards.
+process care.responsibleHelp:
+  let e = eventInput
+  let knownCapacity = includes(["unable", "learning", "ready"], e.capacity)
+  let learningHelp = and(e.capacity == "learning", includes(["carry-together", "supported-attempt"], e.response))
+  let readyHelp = and(e.capacity == "ready", includes(["child-carries", "supported-attempt"], e.response))
+  let ordinaryHelp = or(and(e.capacity == "unable", e.response == "parent-carries"), learningHelp, readyHelp)
+  let fit = if(e.burden == "ordinary", ordinaryHelp, or(and(e.burden == "unfair-transfer", e.response == "intervene"), and(e.burden == "unnecessary", e.response == "remove")))
+  let result = core.guard({
+    checks = [
+      {
+        name = "known capacity and response suited to the burden"
+        ok = and(knownCapacity, fit)
+        kind = "blocking"
+      },
+      {
+        name = "needs of the child, caregiver and affected people considered"
+        ok = e.affectedNeedsConsidered == true
+        kind = "blocking"
+      },
+      {
+        name = "protected refusal respected"
+        ok = e.protectedRefusalPreserved == true
+        kind = "blocking"
+      },
+      {
+        name = "authority stays within its role"
+        ok = e.withinRole == true
+        kind = "blocking"
+      },
+      {
+        name = "power serves those affected and preserves agency"
+        ok = and(e.servesAffected == true, e.preservesAgency == true)
+        kind = "blocking"
+      }
+    ]
+  })
+
+# Screen every proposed response. Each row carries the supplied safeguards.
+process care.helpOptions:
+  let e = eventInput
+  let out = fold e.responses as response using acc = []:
+    let decision = care.responsibleHelp({
+      capacity = e.capacity
+      burden = e.burden
+      response = response
+      affectedNeedsConsidered = e.affectedNeedsConsidered
+      protectedRefusalPreserved = e.protectedRefusalPreserved
+      withinRole = e.withinRole
+      servesAffected = e.servesAffected
+      preservesAgency = e.preservesAgency
+    })
+    yield if(decision.verdict == "admit", append(acc, response), acc)
+  let result = out
