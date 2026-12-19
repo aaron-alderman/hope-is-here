@@ -149,17 +149,6 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 <summary><code>theory/evidence.xml</code></summary>
 <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;supplement&gt;
-  &lt;section id=&quot;s-application-evidence&quot; title=&quot;Evidence from the application suite&quot;&gt;
-    &lt;p&gt;Explore retained application captures from authoring tools, simulation, research, publication and community work. Each caption identifies the surface and what was visible at capture. Open a screenshot at full size or follow its application entry for the surrounding work.&lt;/p&gt;
-  &lt;/section&gt;
-
-  &lt;applicationCapture id=&quot;capture-encounter&quot; title=&quot;Turn an intent into a reviewable change&quot; application=&quot;app-encounter&quot; file=&quot;screenshots/encounter.png&quot; width=&quot;1440&quot; height=&quot;900&quot; alt=&quot;Encounter Authoring form with fields for purpose, change and impact&quot; source=&quot;24 November 2026 workspace audit · encounter-1440.png&quot;&gt;The authoring form asks what should change, why it matters and what it should help the operator achieve. It shows how the method enters the tool before implementation.&lt;/applicationCapture&gt;
-  &lt;applicationCapture id=&quot;capture-semantic-compiler&quot; title=&quot;Inspect stable identities and route contracts&quot; application=&quot;app-semantic-compiler&quot; file=&quot;screenshots/window-semantic-compiler-window.png&quot; width=&quot;1440&quot; height=&quot;900&quot; alt=&quot;Semantic Compiler window with Facts, Contracts, Coverage and Dry run tabs&quot; source=&quot;24 November 2026 workspace audit · window-semantic-compiler-window-1440.png&quot;&gt;The read-only snapshot maps named Identity Management operations to a request and a programme. It demonstrates source inspection before a change is admitted.&lt;/applicationCapture&gt;
-  &lt;applicationCapture id=&quot;capture-one-world&quot; title=&quot;Compare a shipment scenario in One World&quot; application=&quot;app-one-world&quot; file=&quot;screenshots/game-hub.png&quot; width=&quot;1440&quot; height=&quot;900&quot; alt=&quot;Game Hub displaying One World with scenario controls and a small route diagram&quot; source=&quot;24 November 2026 workspace audit · game-hub-1440.png&quot;&gt;The Game Hub hosts an authored One World simulation with a shipment scenario, Foundry inputs and a comparison entry point.&lt;/applicationCapture&gt;
-  &lt;applicationCapture id=&quot;capture-claimipedia&quot; title=&quot;Browse the released claim corpus&quot; application=&quot;app-claimipedia&quot; file=&quot;screenshots/claimipedia-surfaces.png&quot; width=&quot;1440&quot; height=&quot;900&quot; alt=&quot;Claimipedia released-claims screen with search and an example entry&quot; source=&quot;24 November 2026 workspace audit · claimipedia-surfaces-1440.png&quot;&gt;The released reading surface presents searchable claims with their types and points readers toward evidence and reasons. The entries carry their own evidentiary status.&lt;/applicationCapture&gt;
-  &lt;applicationCapture id=&quot;capture-pyramid-material-history&quot; title=&quot;Make a historical research question explorable&quot; application=&quot;app-pyramid-material-history&quot; file=&quot;screenshots/pyramid-material-history.png&quot; width=&quot;1440&quot; height=&quot;900&quot; alt=&quot;Missing Middle research homepage with a labelled pyramid cutaway&quot; source=&quot;24 November 2026 workspace audit · pyramid-material-history-1440.png&quot;&gt;The preview brings a programme introduction, a material-history diagram and routes into the source work into one reading surface.&lt;/applicationCapture&gt;
-  &lt;applicationCapture id=&quot;capture-the-field&quot; title=&quot;Vary the assumptions in a synthetic household&quot; application=&quot;app-the-field&quot; file=&quot;screenshots/the-field.png&quot; width=&quot;1440&quot; height=&quot;900&quot; alt=&quot;The Field with scenario sliders and a table of simulated rounds&quot; source=&quot;24 November 2026 workspace audit · the-field-1440.png&quot;&gt;The model changes assumptions about resources, requests and willingness and exposes the resulting rounds. These are synthetic outcomes under the chosen rules.&lt;/applicationCapture&gt;
-
   &lt;section id=&quot;s-public-evidence&quot; title=&quot;The public trail on X&quot;&gt;
     &lt;p&gt;These posts record when Aaron framed a question, invited participation, published a thesis or announced formal work. Follow the companion artifacts to inspect the work behind an announcement where available.&lt;/p&gt;
   &lt;/section&gt;
@@ -3631,7 +3620,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 <details id="source-theory/theory.rel">
 <summary><code>theory/theory.rel</code></summary>
 <pre><code># Generated from theory/theory.xml, theory/authoring.xml, theory/applications.xml, theory/proofs.xml, theory/programme.xml, theory/records.xml, theory/provenance.xml, theory/walkthrough.xml, theory/evidence.xml by tools/flatten.mjs. Do not edit; edit the XML.
-(&quot;admission&quot;, &quot;version&quot;, &quot;0.4&quot;)
+(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.1&quot;)
 (&quot;admission&quot;, &quot;date&quot;, &quot;2026-12-19&quot;)
 (&quot;admission&quot;, &quot;authors&quot;, &quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot;)
 (&quot;admission&quot;, &quot;direction&quot;, &quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot;)
@@ -5353,139 +5342,44 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;s-provenance&quot;, &quot;admissionModel&quot;, &quot;proof-identity-admission&quot;)
 (&quot;s-provenance&quot;, &quot;evidenceModel&quot;, &quot;proof-frontier&quot;)
 (&quot;s-walkthrough&quot;, &quot;a&quot;, &quot;section&quot;)
-(&quot;s-walkthrough&quot;, &quot;title&quot;, &quot;Application walkthrough&quot;)
-(&quot;s-walkthrough&quot;, &quot;p1&quot;, &quot;Start with the Repair Café. One job connects a request in Ground Zero, an asset in Sim Warehouse, and a scene and review in Church on the Air. Then follow a separate Alyv rehearsal to see how the same handoff pattern applies to service delivery.&quot;)
-(&quot;demo-repair-cafe&quot;, &quot;a&quot;, &quot;walkthroughDemo&quot;)
-(&quot;demo-repair-cafe&quot;, &quot;title&quot;, &quot;Repair Café · Follow one job across three applications&quot;)
-(&quot;demo-repair-cafe&quot;, &quot;file&quot;, &quot;videos/repair-cafe-handoffs.mp4&quot;)
-(&quot;demo-repair-cafe&quot;, &quot;poster&quot;, &quot;videos/repair-cafe-handoffs.jpg&quot;)
-(&quot;demo-repair-cafe&quot;, &quot;source&quot;, &quot;1 min 17 sec · Silent, on-screen text · aaron-dev joined Repair Café making-of retake&quot;)
-(&quot;demo-repair-cafe&quot;, &quot;applications&quot;, &quot;app-ground-zero&quot;)
-(&quot;demo-repair-cafe&quot;, &quot;applications&quot;, &quot;app-sim-warehouse&quot;)
-(&quot;demo-repair-cafe&quot;, &quot;applications&quot;, &quot;app-church-on-the-air&quot;)
-(&quot;demo-repair-cafe&quot;, &quot;text&quot;, &quot;Watch the scene camera follow Maya, the Warehouse open the archived counter, and Ground Zero reject a 668 mm espresso machine for a 620 mm opening. The in-room menu opens the customer&#39;s order. The rehearsal then follows that order to pickup and reopens the paid receipt after an interruption.&quot;)
-(&quot;demo-mayas-business&quot;, &quot;a&quot;, &quot;walkthroughDemo&quot;)
-(&quot;demo-mayas-business&quot;, &quot;title&quot;, &quot;Maya’s business · See the job from the operator’s side&quot;)
-(&quot;demo-mayas-business&quot;, &quot;file&quot;, &quot;videos/mayas-business.mp4&quot;)
-(&quot;demo-mayas-business&quot;, &quot;poster&quot;, &quot;videos/mayas-business.jpg&quot;)
-(&quot;demo-mayas-business&quot;, &quot;source&quot;, &quot;1 min 4 sec · Silent, on-screen text · aaron-dev joined Repair Café story retake&quot;)
-(&quot;demo-mayas-business&quot;, &quot;applications&quot;, &quot;app-kitchen-sink&quot;)
-(&quot;demo-mayas-business&quot;, &quot;applications&quot;, &quot;app-sim-warehouse&quot;)
-(&quot;demo-mayas-business&quot;, &quot;text&quot;, &quot;This scenario follows the parcels into the café, the space reserved for the machine, and the first customer order through collection. It shows what the application handoffs are meant to support in the operator&#39;s world.&quot;)
-(&quot;demo-church-machine&quot;, &quot;a&quot;, &quot;walkthroughDemo&quot;)
-(&quot;demo-church-machine&quot;, &quot;title&quot;, &quot;Church on the Air · Replace a fixture and roll it back&quot;)
-(&quot;demo-church-machine&quot;, &quot;file&quot;, &quot;videos/church-machine-review.mp4&quot;)
-(&quot;demo-church-machine&quot;, &quot;poster&quot;, &quot;videos/church-machine-review.jpg&quot;)
-(&quot;demo-church-machine&quot;, &quot;source&quot;, &quot;17 sec · Silent, on-screen text · aaron-dev Kitchen Sink v2 Church machine review and REVIEW-CUT.rel&quot;)
-(&quot;demo-church-machine&quot;, &quot;applications&quot;, &quot;app-church-on-the-air&quot;)
-(&quot;demo-church-machine&quot;, &quot;text&quot;, &quot;The editorial reconstruction compares the placeholder and the reviewed machine with the same camera, position and machine identity. The final frame shows the original restored after rollback. The underlying receipt concerns the synthetic café fixture.&quot;)
-(&quot;demo-alyv-intake&quot;, &quot;a&quot;, &quot;walkthroughDemo&quot;)
-(&quot;demo-alyv-intake&quot;, &quot;title&quot;, &quot;Alyv · Turn one request into accountable work&quot;)
-(&quot;demo-alyv-intake&quot;, &quot;file&quot;, &quot;videos/alyv-intake.mp4&quot;)
-(&quot;demo-alyv-intake&quot;, &quot;poster&quot;, &quot;videos/alyv-intake.jpg&quot;)
-(&quot;demo-alyv-intake&quot;, &quot;source&quot;, &quot;16 sec · Silent, on-screen text · SuperCRM comes alyv Mission Control rehearsal, intake sequence&quot;)
-(&quot;demo-alyv-intake&quot;, &quot;applications&quot;, &quot;app-super-crm&quot;)
-(&quot;demo-alyv-intake&quot;, &quot;applications&quot;, &quot;app-harborboard&quot;)
-(&quot;demo-alyv-intake&quot;, &quot;text&quot;, &quot;In this separate rehearsal, Alyv’s service-delivery request opens in the event inspector. As the objective is scoped, Harborboard moves that work item to Done and moves the reply into progress. The board retains responsibility for the next step.&quot;)
-(&quot;demo-church-x-sources&quot;, &quot;a&quot;, &quot;walkthroughDemo&quot;)
-(&quot;demo-church-x-sources&quot;, &quot;title&quot;, &quot;Church on the Air · The footage at the start of the edit&quot;)
-(&quot;demo-church-x-sources&quot;, &quot;url&quot;, &quot;https://x.com/TanksAaron/status/2118035556764684571&quot;)
-(&quot;demo-church-x-sources&quot;, &quot;source&quot;, &quot;Public X video thread · @TanksAaron · 5 November 2026 in Perth&quot;)
-(&quot;demo-church-x-sources&quot;, &quot;applications&quot;, &quot;app-church-on-the-air&quot;)
-(&quot;demo-church-x-sources&quot;, &quot;text&quot;, &quot;Aaron posted two Perth Revival clips in this thread. The Church on the Air media archive retains both as source material. This is the footage side of the production workflow. The Repair Café clips above show the application handoffs using a synthetic scene.&quot;)
-(&quot;walkthrough-ground-zero&quot;, &quot;a&quot;, &quot;walkthroughStep&quot;)
-(&quot;walkthrough-ground-zero&quot;, &quot;title&quot;, &quot;Open the job in Ground Zero&quot;)
-(&quot;walkthrough-ground-zero&quot;, &quot;application&quot;, &quot;app-ground-zero&quot;)
-(&quot;walkthrough-ground-zero&quot;, &quot;file&quot;, &quot;screenshots/ground-zero.png&quot;)
-(&quot;walkthrough-ground-zero&quot;, &quot;width&quot;, &quot;1370&quot;)
-(&quot;walkthrough-ground-zero&quot;, &quot;height&quot;, &quot;920&quot;)
-(&quot;walkthrough-ground-zero&quot;, &quot;alt&quot;, &quot;Ground Zero rehearsal desktop with entries for Sim Warehouse and the Foundry letter&quot;)
-(&quot;walkthrough-ground-zero&quot;, &quot;source&quot;, &quot;Repair Café shared fitting rehearsal, Ground Zero inbox capture&quot;)
-(&quot;walkthrough-ground-zero&quot;, &quot;text&quot;, &quot;The Ground Zero inbox gives the repair café work an entry point. Open the relevant item and keep its purpose and references with it as the work moves to another application.&quot;)
-(&quot;walkthrough-sim-warehouse&quot;, &quot;a&quot;, &quot;walkthroughStep&quot;)
-(&quot;walkthrough-sim-warehouse&quot;, &quot;title&quot;, &quot;Find what the job needs in Sim Warehouse&quot;)
-(&quot;walkthrough-sim-warehouse&quot;, &quot;application&quot;, &quot;app-sim-warehouse&quot;)
-(&quot;walkthrough-sim-warehouse&quot;, &quot;file&quot;, &quot;screenshots/sim-warehouse.png&quot;)
-(&quot;walkthrough-sim-warehouse&quot;, &quot;width&quot;, &quot;1440&quot;)
-(&quot;walkthrough-sim-warehouse&quot;, &quot;height&quot;, &quot;900&quot;)
-(&quot;walkthrough-sim-warehouse&quot;, &quot;alt&quot;, &quot;Sim Warehouse catalogue with cards for a café counter and an oak and steel bench&quot;)
-(&quot;walkthrough-sim-warehouse&quot;, &quot;source&quot;, &quot;Repair Café retake, retained Sim Warehouse prototype capture&quot;)
-(&quot;walkthrough-sim-warehouse&quot;, &quot;text&quot;, &quot;The repair café prototype lets the operator find the counter or bench used by the scene. The catalogue gives each object an identity that can carry through to inspection and fitting.&quot;)
-(&quot;walkthrough-church&quot;, &quot;a&quot;, &quot;walkthroughStep&quot;)
-(&quot;walkthrough-church&quot;, &quot;title&quot;, &quot;Review the fit in Church on the Air&quot;)
-(&quot;walkthrough-church&quot;, &quot;application&quot;, &quot;app-church-on-the-air&quot;)
-(&quot;walkthrough-church&quot;, &quot;file&quot;, &quot;screenshots/church-on-the-air.png&quot;)
-(&quot;walkthrough-church&quot;, &quot;width&quot;, &quot;1370&quot;)
-(&quot;walkthrough-church&quot;, &quot;height&quot;, &quot;920&quot;)
-(&quot;walkthrough-church&quot;, &quot;alt&quot;, &quot;Church on the Air workbench showing an espresso machine model next to the paper fit comparison&quot;)
-(&quot;walkthrough-church&quot;, &quot;source&quot;, &quot;Repair Café shared fitting rehearsal, Church paper and 3D capture&quot;)
-(&quot;walkthrough-church&quot;, &quot;text&quot;, &quot;The making-of workbench puts the fit check beside the model. The operator can see the difference between the available opening and the prototype width before deciding what to do next.&quot;)
-(&quot;walkthrough-alyv&quot;, &quot;a&quot;, &quot;walkthroughStep&quot;)
-(&quot;walkthrough-alyv&quot;, &quot;title&quot;, &quot;See the same intake pattern in Alyv&quot;)
-(&quot;walkthrough-alyv&quot;, &quot;application&quot;, &quot;app-super-crm&quot;)
-(&quot;walkthrough-alyv&quot;, &quot;file&quot;, &quot;screenshots/alyv-intake.png&quot;)
-(&quot;walkthrough-alyv&quot;, &quot;width&quot;, &quot;1440&quot;)
-(&quot;walkthrough-alyv&quot;, &quot;height&quot;, &quot;1200&quot;)
-(&quot;walkthrough-alyv&quot;, &quot;alt&quot;, &quot;Mission Control rehearsal showing Alyv intake and the Scope the objective card in the HarborBoard backlog&quot;)
-(&quot;walkthrough-alyv&quot;, &quot;source&quot;, &quot;SuperCRM comes alyv, retained Mission Control intake rehearsal&quot;)
-(&quot;walkthrough-alyv&quot;, &quot;text&quot;, &quot;Alyv’s service-delivery request enters triage and becomes a scoped item in HarborBoard. The separate referral investigation illustrates the next boundary: the public form can be identified while the receiving workflow stays open for someone with authority to confirm.&quot;)
-(&quot;s-application-evidence&quot;, &quot;a&quot;, &quot;section&quot;)
-(&quot;s-application-evidence&quot;, &quot;title&quot;, &quot;Evidence from the application suite&quot;)
-(&quot;s-application-evidence&quot;, &quot;p1&quot;, &quot;Explore retained application captures from authoring tools, simulation, research, publication and community work. Each caption identifies the surface and what was visible at capture. Open a screenshot at full size or follow its application entry for the surrounding work.&quot;)
-(&quot;capture-encounter&quot;, &quot;a&quot;, &quot;applicationCapture&quot;)
-(&quot;capture-encounter&quot;, &quot;title&quot;, &quot;Turn an intent into a reviewable change&quot;)
-(&quot;capture-encounter&quot;, &quot;application&quot;, &quot;app-encounter&quot;)
-(&quot;capture-encounter&quot;, &quot;file&quot;, &quot;screenshots/encounter.png&quot;)
-(&quot;capture-encounter&quot;, &quot;width&quot;, &quot;1440&quot;)
-(&quot;capture-encounter&quot;, &quot;height&quot;, &quot;900&quot;)
-(&quot;capture-encounter&quot;, &quot;alt&quot;, &quot;Encounter Authoring form with fields for purpose, change and impact&quot;)
-(&quot;capture-encounter&quot;, &quot;source&quot;, &quot;24 November 2026 workspace audit · encounter-1440.png&quot;)
-(&quot;capture-encounter&quot;, &quot;text&quot;, &quot;The authoring form asks what should change, why it matters and what it should help the operator achieve. It shows how the method enters the tool before implementation.&quot;)
-(&quot;capture-semantic-compiler&quot;, &quot;a&quot;, &quot;applicationCapture&quot;)
-(&quot;capture-semantic-compiler&quot;, &quot;title&quot;, &quot;Inspect stable identities and route contracts&quot;)
-(&quot;capture-semantic-compiler&quot;, &quot;application&quot;, &quot;app-semantic-compiler&quot;)
-(&quot;capture-semantic-compiler&quot;, &quot;file&quot;, &quot;screenshots/window-semantic-compiler-window.png&quot;)
-(&quot;capture-semantic-compiler&quot;, &quot;width&quot;, &quot;1440&quot;)
-(&quot;capture-semantic-compiler&quot;, &quot;height&quot;, &quot;900&quot;)
-(&quot;capture-semantic-compiler&quot;, &quot;alt&quot;, &quot;Semantic Compiler window with Facts, Contracts, Coverage and Dry run tabs&quot;)
-(&quot;capture-semantic-compiler&quot;, &quot;source&quot;, &quot;24 November 2026 workspace audit · window-semantic-compiler-window-1440.png&quot;)
-(&quot;capture-semantic-compiler&quot;, &quot;text&quot;, &quot;The read-only snapshot maps named Identity Management operations to a request and a programme. It demonstrates source inspection before a change is admitted.&quot;)
-(&quot;capture-one-world&quot;, &quot;a&quot;, &quot;applicationCapture&quot;)
-(&quot;capture-one-world&quot;, &quot;title&quot;, &quot;Compare a shipment scenario in One World&quot;)
-(&quot;capture-one-world&quot;, &quot;application&quot;, &quot;app-one-world&quot;)
-(&quot;capture-one-world&quot;, &quot;file&quot;, &quot;screenshots/game-hub.png&quot;)
-(&quot;capture-one-world&quot;, &quot;width&quot;, &quot;1440&quot;)
-(&quot;capture-one-world&quot;, &quot;height&quot;, &quot;900&quot;)
-(&quot;capture-one-world&quot;, &quot;alt&quot;, &quot;Game Hub displaying One World with scenario controls and a small route diagram&quot;)
-(&quot;capture-one-world&quot;, &quot;source&quot;, &quot;24 November 2026 workspace audit · game-hub-1440.png&quot;)
-(&quot;capture-one-world&quot;, &quot;text&quot;, &quot;The Game Hub hosts an authored One World simulation with a shipment scenario, Foundry inputs and a comparison entry point.&quot;)
-(&quot;capture-claimipedia&quot;, &quot;a&quot;, &quot;applicationCapture&quot;)
-(&quot;capture-claimipedia&quot;, &quot;title&quot;, &quot;Browse the released claim corpus&quot;)
-(&quot;capture-claimipedia&quot;, &quot;application&quot;, &quot;app-claimipedia&quot;)
-(&quot;capture-claimipedia&quot;, &quot;file&quot;, &quot;screenshots/claimipedia-surfaces.png&quot;)
-(&quot;capture-claimipedia&quot;, &quot;width&quot;, &quot;1440&quot;)
-(&quot;capture-claimipedia&quot;, &quot;height&quot;, &quot;900&quot;)
-(&quot;capture-claimipedia&quot;, &quot;alt&quot;, &quot;Claimipedia released-claims screen with search and an example entry&quot;)
-(&quot;capture-claimipedia&quot;, &quot;source&quot;, &quot;24 November 2026 workspace audit · claimipedia-surfaces-1440.png&quot;)
-(&quot;capture-claimipedia&quot;, &quot;text&quot;, &quot;The released reading surface presents searchable claims with their types and points readers toward evidence and reasons. The entries carry their own evidentiary status.&quot;)
-(&quot;capture-pyramid-material-history&quot;, &quot;a&quot;, &quot;applicationCapture&quot;)
-(&quot;capture-pyramid-material-history&quot;, &quot;title&quot;, &quot;Make a historical research question explorable&quot;)
-(&quot;capture-pyramid-material-history&quot;, &quot;application&quot;, &quot;app-pyramid-material-history&quot;)
-(&quot;capture-pyramid-material-history&quot;, &quot;file&quot;, &quot;screenshots/pyramid-material-history.png&quot;)
-(&quot;capture-pyramid-material-history&quot;, &quot;width&quot;, &quot;1440&quot;)
-(&quot;capture-pyramid-material-history&quot;, &quot;height&quot;, &quot;900&quot;)
-(&quot;capture-pyramid-material-history&quot;, &quot;alt&quot;, &quot;Missing Middle research homepage with a labelled pyramid cutaway&quot;)
-(&quot;capture-pyramid-material-history&quot;, &quot;source&quot;, &quot;24 November 2026 workspace audit · pyramid-material-history-1440.png&quot;)
-(&quot;capture-pyramid-material-history&quot;, &quot;text&quot;, &quot;The preview brings a programme introduction, a material-history diagram and routes into the source work into one reading surface.&quot;)
-(&quot;capture-the-field&quot;, &quot;a&quot;, &quot;applicationCapture&quot;)
-(&quot;capture-the-field&quot;, &quot;title&quot;, &quot;Vary the assumptions in a synthetic household&quot;)
-(&quot;capture-the-field&quot;, &quot;application&quot;, &quot;app-the-field&quot;)
-(&quot;capture-the-field&quot;, &quot;file&quot;, &quot;screenshots/the-field.png&quot;)
-(&quot;capture-the-field&quot;, &quot;width&quot;, &quot;1440&quot;)
-(&quot;capture-the-field&quot;, &quot;height&quot;, &quot;900&quot;)
-(&quot;capture-the-field&quot;, &quot;alt&quot;, &quot;The Field with scenario sliders and a table of simulated rounds&quot;)
-(&quot;capture-the-field&quot;, &quot;source&quot;, &quot;24 November 2026 workspace audit · the-field-1440.png&quot;)
-(&quot;capture-the-field&quot;, &quot;text&quot;, &quot;The model changes assumptions about resources, requests and willingness and exposes the resulting rounds. These are synthetic outcomes under the chosen rules.&quot;)
+(&quot;s-walkthrough&quot;, &quot;title&quot;, &quot;How the applications fit together&quot;)
+(&quot;s-walkthrough&quot;, &quot;p1&quot;, &quot;Begin with a situation, an outcome someone needs, and the people who can act on it. The method asks what must carry forward when work moves to another application. An asset can keep its identity across two views. A proposed change can carry its source and reviewer into a production decision. The authority to act still comes from the receiving context.&quot;)
+(&quot;suite-authoring&quot;, &quot;a&quot;, &quot;suitePath&quot;)
+(&quot;suite-authoring&quot;, &quot;title&quot;, &quot;From an intention to an inspectable change&quot;)
+(&quot;suite-authoring&quot;, &quot;applications&quot;, &quot;app-usewords-lightning&quot;)
+(&quot;suite-authoring&quot;, &quot;applications&quot;, &quot;app-encounter&quot;)
+(&quot;suite-authoring&quot;, &quot;applications&quot;, &quot;app-semantic-compiler&quot;)
+(&quot;suite-authoring&quot;, &quot;handoff&quot;, &quot;The scoped proposal, source revision, declared effects and anyone entitled to accept them.&quot;)
+(&quot;suite-authoring&quot;, &quot;status&quot;, &quot;Encounter Authoring and Usewords have bounded examples of review and revision. The compiler catalogue records routes, contracts and coverage.&quot;)
+(&quot;suite-authoring&quot;, &quot;text&quot;, &quot;Usewords scopes a matter and checks a proposal against its brief. Encounter Authoring makes the source change explicit and reviewable. The Semantic Compiler gives a reviewer a way to inspect how a named operation reaches a target in a particular context.&quot;)
+(&quot;suite-worlds&quot;, &quot;a&quot;, &quot;suitePath&quot;)
+(&quot;suite-worlds&quot;, &quot;title&quot;, &quot;From a place to an asset to a production decision&quot;)
+(&quot;suite-worlds&quot;, &quot;applications&quot;, &quot;app-ground-zero&quot;)
+(&quot;suite-worlds&quot;, &quot;applications&quot;, &quot;app-sim-warehouse&quot;)
+(&quot;suite-worlds&quot;, &quot;applications&quot;, &quot;app-church-on-the-air&quot;)
+(&quot;suite-worlds&quot;, &quot;applications&quot;, &quot;app-worldwright&quot;)
+(&quot;suite-worlds&quot;, &quot;handoff&quot;, &quot;The place or asset identity, the context that gives it meaning, and the decision the receiving application must make.&quot;)
+(&quot;suite-worlds&quot;, &quot;status&quot;, &quot;The case studies give the scope of the retained checks, including the limits of the rendering and production paths.&quot;)
+(&quot;suite-worlds&quot;, &quot;text&quot;, &quot;Ground Zero gives someone a place to begin. Sim Warehouse puts assets and simulations into an inspectable context. Church on the Air uses named material and review decisions in production. Worldwright explores how named places, relationships and features can be composed into a world.&quot;)
+(&quot;suite-service&quot;, &quot;a&quot;, &quot;suitePath&quot;)
+(&quot;suite-service&quot;, &quot;title&quot;, &quot;From a service request to a decision someone owns&quot;)
+(&quot;suite-service&quot;, &quot;applications&quot;, &quot;app-super-crm&quot;)
+(&quot;suite-service&quot;, &quot;applications&quot;, &quot;app-harborboard&quot;)
+(&quot;suite-service&quot;, &quot;applications&quot;, &quot;app-steward-handover&quot;)
+(&quot;suite-service&quot;, &quot;handoff&quot;, &quot;The request, the relevant source, the person responsible for deciding, and any question that remains open.&quot;)
+(&quot;suite-service&quot;, &quot;status&quot;, &quot;The Alyv case study records a referral routing question that remained open for someone with authority to answer.&quot;)
+(&quot;suite-service&quot;, &quot;text&quot;, &quot;Alyv connects a referral to its local service policy. Harborboard gives the work a place to be assigned and followed. A steward handover asks what another person would need to inspect the record, act on it, and recover if something goes wrong.&quot;)
+(&quot;suite-care&quot;, &quot;a&quot;, &quot;suitePath&quot;)
+(&quot;suite-care&quot;, &quot;title&quot;, &quot;From an offer of help to a result someone can check&quot;)
+(&quot;suite-care&quot;, &quot;applications&quot;, &quot;app-temple3&quot;)
+(&quot;suite-care&quot;, &quot;applications&quot;, &quot;app-fkc&quot;)
+(&quot;suite-care&quot;, &quot;applications&quot;, &quot;app-ai-care&quot;)
+(&quot;suite-care&quot;, &quot;applications&quot;, &quot;app-claimipedia&quot;)
+(&quot;suite-care&quot;, &quot;applications&quot;, &quot;app-the-field&quot;)
+(&quot;suite-care&quot;, &quot;applications&quot;, &quot;app-kingdom&quot;)
+(&quot;suite-care&quot;, &quot;handoff&quot;, &quot;The granted scope, the witnessed effect, any refusal, and the evidence people need to correct the record.&quot;)
+(&quot;suite-care&quot;, &quot;status&quot;, &quot;The proofs cover specific rules for credit, witness independence and handover. Wider safety and flourishing claims remain open to testing.&quot;)
+(&quot;suite-care&quot;, &quot;text&quot;, &quot;Temple3 supplies witnessed transitions. FKC explores how that discipline can bound agent work, and AI Care asks whether the person receiving help retains a meaningful choice. Claimipedia makes claims and their grounds available for inspection. The Field and Kingdom explore how those questions arise in households and communities.&quot;)
 (&quot;s-public-evidence&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-public-evidence&quot;, &quot;title&quot;, &quot;The public trail on X&quot;)
 (&quot;s-public-evidence&quot;, &quot;p1&quot;, &quot;These posts record when Aaron framed a question, invited participation, published a thesis or announced formal work. Follow the companion artifacts to inspect the work behind an announcement where available.&quot;)
@@ -5562,7 +5456,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 &lt;!-- Hope is here: the admission theory. This file is canonical: structure and prose. The thesis is quoted as Aaron wrote it.
      tools/flatten.mjs turns it into positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
      Proofs: lean/ (the language of proof). Executable model: encounter/. Site: docs/ (generated). Seal: seal.rel. --&gt;
-&lt;theory id=&quot;admission&quot; version=&quot;0.4&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
+&lt;theory id=&quot;admission&quot; version=&quot;0.4.1&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
 
   &lt;section id=&quot;s-preface&quot; title=&quot;What this is&quot;&gt;
     &lt;p&gt;Admission is not a theory of everything. It is a theory of how any theory, including itself, earns the right to say something.&lt;/p&gt;
@@ -5834,18 +5728,13 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 <summary><code>theory/walkthrough.xml</code></summary>
 <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;supplement&gt;
-  &lt;section id=&quot;s-walkthrough&quot; title=&quot;Application walkthrough&quot;&gt;
-    &lt;p&gt;Start with the Repair Café. One job connects a request in Ground Zero, an asset in Sim Warehouse, and a scene and review in Church on the Air. Then follow a separate Alyv rehearsal to see how the same handoff pattern applies to service delivery.&lt;/p&gt;
+  &lt;section id=&quot;s-walkthrough&quot; title=&quot;How the applications fit together&quot;&gt;
+    &lt;p&gt;Begin with a situation, an outcome someone needs, and the people who can act on it. The method asks what must carry forward when work moves to another application. An asset can keep its identity across two views. A proposed change can carry its source and reviewer into a production decision. The authority to act still comes from the receiving context.&lt;/p&gt;
   &lt;/section&gt;
-  &lt;walkthroughDemo id=&quot;demo-repair-cafe&quot; title=&quot;Repair Café · Follow one job across three applications&quot; file=&quot;videos/repair-cafe-handoffs.mp4&quot; poster=&quot;videos/repair-cafe-handoffs.jpg&quot; source=&quot;1 min 17 sec · Silent, on-screen text · aaron-dev joined Repair Café making-of retake&quot; applications=&quot;app-ground-zero app-sim-warehouse app-church-on-the-air&quot;&gt;Watch the scene camera follow Maya, the Warehouse open the archived counter, and Ground Zero reject a 668 mm espresso machine for a 620 mm opening. The in-room menu opens the customer&#39;s order. The rehearsal then follows that order to pickup and reopens the paid receipt after an interruption.&lt;/walkthroughDemo&gt;
-  &lt;walkthroughDemo id=&quot;demo-mayas-business&quot; title=&quot;Maya’s business · See the job from the operator’s side&quot; file=&quot;videos/mayas-business.mp4&quot; poster=&quot;videos/mayas-business.jpg&quot; source=&quot;1 min 4 sec · Silent, on-screen text · aaron-dev joined Repair Café story retake&quot; applications=&quot;app-kitchen-sink app-sim-warehouse&quot;&gt;This scenario follows the parcels into the café, the space reserved for the machine, and the first customer order through collection. It shows what the application handoffs are meant to support in the operator&#39;s world.&lt;/walkthroughDemo&gt;
-  &lt;walkthroughDemo id=&quot;demo-church-machine&quot; title=&quot;Church on the Air · Replace a fixture and roll it back&quot; file=&quot;videos/church-machine-review.mp4&quot; poster=&quot;videos/church-machine-review.jpg&quot; source=&quot;17 sec · Silent, on-screen text · aaron-dev Kitchen Sink v2 Church machine review and REVIEW-CUT.rel&quot; applications=&quot;app-church-on-the-air&quot;&gt;The editorial reconstruction compares the placeholder and the reviewed machine with the same camera, position and machine identity. The final frame shows the original restored after rollback. The underlying receipt concerns the synthetic café fixture.&lt;/walkthroughDemo&gt;
-  &lt;walkthroughDemo id=&quot;demo-alyv-intake&quot; title=&quot;Alyv · Turn one request into accountable work&quot; file=&quot;videos/alyv-intake.mp4&quot; poster=&quot;videos/alyv-intake.jpg&quot; source=&quot;16 sec · Silent, on-screen text · SuperCRM comes alyv Mission Control rehearsal, intake sequence&quot; applications=&quot;app-super-crm app-harborboard&quot;&gt;In this separate rehearsal, Alyv’s service-delivery request opens in the event inspector. As the objective is scoped, Harborboard moves that work item to Done and moves the reply into progress. The board retains responsibility for the next step.&lt;/walkthroughDemo&gt;
-  &lt;walkthroughDemo id=&quot;demo-church-x-sources&quot; title=&quot;Church on the Air · The footage at the start of the edit&quot; url=&quot;https://x.com/TanksAaron/status/2118035556764684571&quot; source=&quot;Public X video thread · @TanksAaron · 5 November 2026 in Perth&quot; applications=&quot;app-church-on-the-air&quot;&gt;Aaron posted two Perth Revival clips in this thread. The Church on the Air media archive retains both as source material. This is the footage side of the production workflow. The Repair Café clips above show the application handoffs using a synthetic scene.&lt;/walkthroughDemo&gt;
-  &lt;walkthroughStep id=&quot;walkthrough-ground-zero&quot; title=&quot;Open the job in Ground Zero&quot; application=&quot;app-ground-zero&quot; file=&quot;screenshots/ground-zero.png&quot; width=&quot;1370&quot; height=&quot;920&quot; alt=&quot;Ground Zero rehearsal desktop with entries for Sim Warehouse and the Foundry letter&quot; source=&quot;Repair Café shared fitting rehearsal, Ground Zero inbox capture&quot;&gt;The Ground Zero inbox gives the repair café work an entry point. Open the relevant item and keep its purpose and references with it as the work moves to another application.&lt;/walkthroughStep&gt;
-  &lt;walkthroughStep id=&quot;walkthrough-sim-warehouse&quot; title=&quot;Find what the job needs in Sim Warehouse&quot; application=&quot;app-sim-warehouse&quot; file=&quot;screenshots/sim-warehouse.png&quot; width=&quot;1440&quot; height=&quot;900&quot; alt=&quot;Sim Warehouse catalogue with cards for a café counter and an oak and steel bench&quot; source=&quot;Repair Café retake, retained Sim Warehouse prototype capture&quot;&gt;The repair café prototype lets the operator find the counter or bench used by the scene. The catalogue gives each object an identity that can carry through to inspection and fitting.&lt;/walkthroughStep&gt;
-  &lt;walkthroughStep id=&quot;walkthrough-church&quot; title=&quot;Review the fit in Church on the Air&quot; application=&quot;app-church-on-the-air&quot; file=&quot;screenshots/church-on-the-air.png&quot; width=&quot;1370&quot; height=&quot;920&quot; alt=&quot;Church on the Air workbench showing an espresso machine model next to the paper fit comparison&quot; source=&quot;Repair Café shared fitting rehearsal, Church paper and 3D capture&quot;&gt;The making-of workbench puts the fit check beside the model. The operator can see the difference between the available opening and the prototype width before deciding what to do next.&lt;/walkthroughStep&gt;
-  &lt;walkthroughStep id=&quot;walkthrough-alyv&quot; title=&quot;See the same intake pattern in Alyv&quot; application=&quot;app-super-crm&quot; file=&quot;screenshots/alyv-intake.png&quot; width=&quot;1440&quot; height=&quot;1200&quot; alt=&quot;Mission Control rehearsal showing Alyv intake and the Scope the objective card in the HarborBoard backlog&quot; source=&quot;SuperCRM comes alyv, retained Mission Control intake rehearsal&quot;&gt;Alyv’s service-delivery request enters triage and becomes a scoped item in HarborBoard. The separate referral investigation illustrates the next boundary: the public form can be identified while the receiving workflow stays open for someone with authority to confirm.&lt;/walkthroughStep&gt;
+  &lt;suitePath id=&quot;suite-authoring&quot; title=&quot;From an intention to an inspectable change&quot; applications=&quot;app-usewords-lightning app-encounter app-semantic-compiler&quot; handoff=&quot;The scoped proposal, source revision, declared effects and anyone entitled to accept them.&quot; status=&quot;Encounter Authoring and Usewords have bounded examples of review and revision. The compiler catalogue records routes, contracts and coverage.&quot;&gt;Usewords scopes a matter and checks a proposal against its brief. Encounter Authoring makes the source change explicit and reviewable. The Semantic Compiler gives a reviewer a way to inspect how a named operation reaches a target in a particular context.&lt;/suitePath&gt;
+  &lt;suitePath id=&quot;suite-worlds&quot; title=&quot;From a place to an asset to a production decision&quot; applications=&quot;app-ground-zero app-sim-warehouse app-church-on-the-air app-worldwright&quot; handoff=&quot;The place or asset identity, the context that gives it meaning, and the decision the receiving application must make.&quot; status=&quot;The case studies give the scope of the retained checks, including the limits of the rendering and production paths.&quot;&gt;Ground Zero gives someone a place to begin. Sim Warehouse puts assets and simulations into an inspectable context. Church on the Air uses named material and review decisions in production. Worldwright explores how named places, relationships and features can be composed into a world.&lt;/suitePath&gt;
+  &lt;suitePath id=&quot;suite-service&quot; title=&quot;From a service request to a decision someone owns&quot; applications=&quot;app-super-crm app-harborboard app-steward-handover&quot; handoff=&quot;The request, the relevant source, the person responsible for deciding, and any question that remains open.&quot; status=&quot;The Alyv case study records a referral routing question that remained open for someone with authority to answer.&quot;&gt;Alyv connects a referral to its local service policy. Harborboard gives the work a place to be assigned and followed. A steward handover asks what another person would need to inspect the record, act on it, and recover if something goes wrong.&lt;/suitePath&gt;
+  &lt;suitePath id=&quot;suite-care&quot; title=&quot;From an offer of help to a result someone can check&quot; applications=&quot;app-temple3 app-fkc app-ai-care app-claimipedia app-the-field app-kingdom&quot; handoff=&quot;The granted scope, the witnessed effect, any refusal, and the evidence people need to correct the record.&quot; status=&quot;The proofs cover specific rules for credit, witness independence and handover. Wider safety and flourishing claims remain open to testing.&quot;&gt;Temple3 supplies witnessed transitions. FKC explores how that discipline can bound agent work, and AI Care asks whether the person receiving help retains a meaningful choice. Claimipedia makes claims and their grounds available for inspection. The Field and Kingdom explore how those questions arise in households and communities.&lt;/suitePath&gt;
 &lt;/supplement&gt;
 </code></pre>
 </details>
@@ -12992,9 +12881,7 @@ const SCHEMA = {
   application: [[&#39;id&#39;, &#39;title&#39;, &#39;group&#39;, &#39;stage&#39;, &#39;evidence&#39;], [&#39;related&#39;, &#39;url&#39;]],
   methodStep: [[&#39;id&#39;, &#39;title&#39;], []],
   caseStudy: [[&#39;id&#39;, &#39;title&#39;, &#39;application&#39;, &#39;context&#39;, &#39;capabilities&#39;, &#39;composition&#39;, &#39;evidence&#39;], []],
-  walkthroughStep: [[&#39;id&#39;, &#39;title&#39;, &#39;application&#39;, &#39;file&#39;, &#39;width&#39;, &#39;height&#39;, &#39;alt&#39;, &#39;source&#39;], []],
-  walkthroughDemo: [[&#39;id&#39;, &#39;title&#39;, &#39;source&#39;], [&#39;file&#39;, &#39;poster&#39;, &#39;url&#39;, &#39;applications&#39;]],
-  applicationCapture: [[&#39;id&#39;, &#39;title&#39;, &#39;application&#39;, &#39;file&#39;, &#39;width&#39;, &#39;height&#39;, &#39;alt&#39;, &#39;source&#39;], []],
+  suitePath: [[&#39;id&#39;, &#39;title&#39;, &#39;applications&#39;, &#39;handoff&#39;, &#39;status&#39;], []],
   publicMilestone: [[&#39;id&#39;, &#39;title&#39;, &#39;reference&#39;, &#39;date&#39;], [&#39;artifact&#39;]],
   proofClaim: [[&#39;id&#39;, &#39;title&#39;, &#39;scope&#39;], []],
   careExample: [[&#39;id&#39;, &#39;title&#39;, &#39;scope&#39;, &#39;institution&#39;, &#39;responder&#39;, &#39;action&#39;], []],
@@ -13043,28 +12930,6 @@ const check = (node) =&gt; {
   if (node.tag === &#39;carried&#39; &amp;&amp; !ids.has(node.attrs.module)) fail(node, `carried module ${node.attrs.module} is not declared as a &lt;module&gt;`);
   if (node.tag === &#39;module&#39; &amp;&amp; !fs.existsSync(path.join(repo, &#39;encounter&#39;, node.attrs.file))) fail(node, `module file encounter/${node.attrs.file} does not exist`);
   if (node.tag === &#39;image&#39; &amp;&amp; !fs.existsSync(path.join(repo, node.attrs.file))) fail(node, `image ${node.attrs.file} does not exist`);
-  if (node.tag === &#39;walkthroughStep&#39; || node.tag === &#39;applicationCapture&#39;) {
-    const { file, width, height, alt, source } = node.attrs;
-    if (!/^screenshots\/[a-z0-9-]+\.png$/.test(file ?? &#39;&#39;) ||
-        !fs.statSync(path.join(repo, &#39;docs&#39;, file), { throwIfNoEntry: false })?.isFile()) {
-      fail(node, &#39;application image must be a local PNG under docs/screenshots&#39;);
-    }
-    if (![width, height].every((value) =&gt; /^[1-9]\d*$/.test(value ?? &#39;&#39;)) || !alt?.trim() || !source?.trim()) {
-      fail(node, &#39;application image needs positive dimensions, alt text and a source&#39;);
-    }
-  }
-  if (node.tag === &#39;walkthroughDemo&#39;) {
-    const { file, poster, url } = node.attrs;
-    if (!file &amp;&amp; !url) fail(node, &#39;walkthrough demo needs a recording or an external URL&#39;);
-    if (file &amp;&amp; (!/^videos\/[a-z0-9-]+\.mp4$/.test(file) ||
-        !fs.statSync(path.join(repo, &#39;docs&#39;, file), { throwIfNoEntry: false })?.isFile())) {
-      fail(node, &#39;walkthrough recording must be a local MP4 under docs/videos&#39;);
-    }
-    if (poster &amp;&amp; (!file || !/^videos\/[a-z0-9-]+\.jpg$/.test(poster) ||
-        !fs.statSync(path.join(repo, &#39;docs&#39;, poster), { throwIfNoEntry: false })?.isFile())) {
-      fail(node, &#39;walkthrough poster must be a local JPG under docs/videos and accompany a recording&#39;);
-    }
-  }
   if (node.attrs.url &amp;&amp; !/^https:\/\//.test(node.attrs.url)) fail(node, `url must be https: ${node.attrs.url}`);
   if (node.tag === &#39;application&#39; &amp;&amp; ids.get(node.attrs.group)?.tag !== &#39;appGroup&#39;) {
     fail(node, `group=&quot;${node.attrs.group}&quot; does not name an application group`);
@@ -13452,29 +13317,14 @@ const publicationSection = (id) =&gt; renderPublication(publication.get(id), esc
 
 const applicationLink = (id, page = &#39;&#39;) =&gt; `&lt;a href=&quot;${page}#${esc(id)}&quot;&gt;${esc(byId[id].attrs.title)}&lt;/a&gt;`;
 const applications = all(&#39;application&#39;);
-const walkthrough = all(&#39;walkthroughStep&#39;);
-const captures = all(&#39;applicationCapture&#39;);
-const demos = all(&#39;walkthroughDemo&#39;);
+const suitePaths = all(&#39;suitePath&#39;);
 const pageMenu = (label, items) =&gt; `&lt;nav class=&quot;page-menu&quot; aria-label=&quot;${esc(label)}&quot;&gt;&lt;ul&gt;${items.map(([href, name]) =&gt;
   `&lt;li&gt;&lt;a href=&quot;${esc(href)}&quot;&gt;${esc(name)}&lt;/a&gt;&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ul&gt;&lt;/nav&gt;`;
-const showScreenshot = (step) =&gt; {
-  const { file, width, height, alt, source } = step.attrs;
-  return `&lt;figure class=&quot;app-shot&quot;&gt;
-&lt;a href=&quot;${esc(file)}&quot;&gt;&lt;img src=&quot;${esc(file)}&quot; alt=&quot;${esc(alt)}&quot; width=&quot;${esc(width)}&quot; height=&quot;${esc(height)}&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/a&gt;
-&lt;figcaption&gt;${esc(source)} · &lt;a href=&quot;${esc(file)}&quot;&gt;Open full size&lt;/a&gt;&lt;/figcaption&gt;
-&lt;/figure&gt;`;
-};
 const renderApplication = (app) =&gt; {
   const { id, title, stage, evidence, related, url } = app.attrs;
   const links = related ? related.split(/\s+/).map((appId) =&gt; applicationLink(appId)).join(&#39; · &#39;) : &#39;&#39;;
   return `&lt;details class=&quot;app&quot; id=&quot;${esc(id)}&quot;&gt;&lt;summary&gt;&lt;strong&gt;${esc(title)}&lt;/strong&gt;&lt;span&gt;${esc(stage)}&lt;/span&gt;&lt;/summary&gt;
 &lt;div class=&quot;app-body&quot;&gt;&lt;p&gt;${text(app)}&lt;/p&gt;&lt;p class=&quot;src2&quot;&gt;Evidence · ${esc(evidence)}${url ? ` · &lt;a href=&quot;${esc(url)}&quot;&gt;Public source&lt;/a&gt;` : &#39;&#39;}&lt;/p&gt;
-${demos.filter((demo) =&gt; demo.attrs.applications?.split(/\s+/).includes(id)).map((demo) =&gt;
-  `&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;walkthrough.html#${esc(demo.attrs.id)}&quot;&gt;${esc(demo.attrs.title)}&lt;/a&gt;&lt;/p&gt;`).join(&#39;&#39;)}
-${walkthrough.filter((step) =&gt; step.attrs.application === id).map((step) =&gt;
-  `&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;walkthrough.html#${esc(step.attrs.id)}&quot;&gt;See this handoff in the walkthrough&lt;/a&gt;&lt;/p&gt;`).join(&#39;&#39;)}
-${captures.filter((capture) =&gt; capture.attrs.application === id).map((capture) =&gt;
-  `&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;captures.html#${esc(capture.attrs.id)}&quot;&gt;See the retained capture&lt;/a&gt;&lt;/p&gt;`).join(&#39;&#39;)}
 ${links ? `&lt;p class=&quot;src2&quot;&gt;Related · ${links}&lt;/p&gt;` : &#39;&#39;}&lt;/div&gt;&lt;/details&gt;`;
 };
 const renderFamily = (group) =&gt; `&lt;section id=&quot;${esc(group.attrs.id)}&quot; class=&quot;app-family&quot;&gt;
@@ -13505,7 +13355,7 @@ const pages = [
 &lt;/section&gt;
 
 ${section(&#39;s-preface&#39;)}
-&lt;p class=&quot;walkthrough-link&quot;&gt;&lt;a href=&quot;walkthrough.html&quot;&gt;Watch the applications working →&lt;/a&gt;&lt;/p&gt;
+&lt;p class=&quot;walkthrough-link&quot;&gt;&lt;a href=&quot;walkthrough.html&quot;&gt;Explore how the applications fit together →&lt;/a&gt;&lt;/p&gt;
 ` },
   { file: &#39;theory.html&#39;, title: &#39;Theory&#39;, body: `
 ${section(&#39;s-programme&#39;)}
@@ -13584,22 +13434,14 @@ ${section(&#39;s-remedy-deadlines&#39;)}
 ` },
   { file: &#39;walkthrough.html&#39;, title: &#39;Walkthrough&#39;, body: `
 ${section(&#39;s-walkthrough&#39;)}
-${pageMenu(&#39;Walkthrough chapters&#39;, [[&#39;#demo-repair-cafe&#39;, &#39;Repair Café&#39;], [&#39;#demo-mayas-business&#39;, &#39;Maya’s business&#39;],
-  [&#39;#demo-church-machine&#39;, &#39;Fixture review&#39;], [&#39;#demo-alyv-intake&#39;, &#39;Alyv intake&#39;], [&#39;#demo-church-x-sources&#39;, &#39;Production footage on X&#39;]])}
-&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;care.html#s-care-comparison&quot;&gt;Compare organizational care in the AI and Family Court examples&lt;/a&gt;&lt;/p&gt;
-&lt;div class=&quot;demo-list&quot;&gt;${demos.map((demo) =&gt; {
-  const { id, title, file, poster, source, url, applications: demoApps } = demo.attrs;
-  return `&lt;article class=&quot;case-study&quot; id=&quot;${esc(id)}&quot;&gt;&lt;h3&gt;${esc(title)}&lt;/h3&gt;&lt;p&gt;${text(demo)}&lt;/p&gt;
-${file ? `&lt;video controls playsinline preload=&quot;none&quot;${poster ? ` poster=&quot;${esc(poster)}&quot;` : &#39;&#39;} aria-label=&quot;${esc(title)}&quot;&gt;&lt;source src=&quot;${esc(file)}&quot; type=&quot;video/mp4&quot;&gt;&lt;a href=&quot;${esc(file)}&quot;&gt;Open recording&lt;/a&gt;&lt;/video&gt;` : &#39;&#39;}
-&lt;p class=&quot;src2&quot;&gt;${esc(source)}${file ? ` · &lt;a href=&quot;${esc(file)}&quot;&gt;Open recording&lt;/a&gt;` : &#39;&#39;}${url ? ` · &lt;a href=&quot;${esc(url)}&quot;&gt;Watch on X&lt;/a&gt;` : &#39;&#39;}&lt;/p&gt;
-${demoApps ? `&lt;p class=&quot;src2&quot;&gt;${demoApps.split(/\s+/).map((appId) =&gt; applicationLink(appId, &#39;applications.html&#39;)).join(&#39; · &#39;)}&lt;/p&gt;` : &#39;&#39;}&lt;/article&gt;`;
-}).join(&#39;&#39;)}&lt;/div&gt;
-&lt;details class=&quot;walkthrough-stills&quot;&gt;&lt;summary&gt;Follow the application handoffs in screenshots&lt;/summary&gt;
-&lt;ol class=&quot;walkthrough-steps&quot;&gt;${walkthrough.map((step) =&gt;
-  `&lt;li id=&quot;${esc(step.attrs.id)}&quot;&gt;&lt;h3&gt;${esc(step.attrs.title)}&lt;/h3&gt;&lt;p&gt;${text(step)}&lt;/p&gt;
-${showScreenshot(step)}
-&lt;p class=&quot;src2&quot;&gt;${applicationLink(step.attrs.application, &#39;applications.html&#39;)}&lt;/p&gt;&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ol&gt;&lt;/details&gt;
-${pageMenu(&#39;Continue exploring&#39;, [[&#39;applications.html&#39;, &#39;Browse the catalogue&#39;], [&#39;method.html&#39;, &#39;Read the authoring method&#39;], [&#39;captures.html&#39;, &#39;See more captures&#39;]])}
+${pageMenu(&#39;Explore the application relationships&#39;, suitePaths.map((route) =&gt; [&#39;#&#39; + route.attrs.id, route.attrs.title]))}
+${suitePaths.map((route) =&gt; {
+  const { id, title, applications: appIds, handoff, status } = route.attrs;
+  return `&lt;article class=&quot;case-study&quot; id=&quot;${esc(id)}&quot;&gt;&lt;h3&gt;${esc(title)}&lt;/h3&gt;&lt;p&gt;${text(route)}&lt;/p&gt;
+&lt;dl&gt;&lt;dt&gt;What carries forward&lt;/dt&gt;&lt;dd&gt;${esc(handoff)}&lt;/dd&gt;&lt;dt&gt;Evidence and scope&lt;/dt&gt;&lt;dd&gt;${esc(status)}&lt;/dd&gt;&lt;/dl&gt;
+&lt;p class=&quot;src2&quot;&gt;${appIds.split(/\s+/).map((appId) =&gt; applicationLink(appId, &#39;applications.html&#39;)).join(&#39; · &#39;)}&lt;/p&gt;&lt;/article&gt;`;
+}).join(&#39;&#39;)}
+${pageMenu(&#39;Continue exploring&#39;, [[&#39;applications.html&#39;, &#39;Browse the catalogue&#39;], [&#39;method.html&#39;, &#39;Read the authoring method&#39;], [&#39;evidence.html&#39;, &#39;Inspect the proofs&#39;]])}
 ` },
   { file: &#39;method.html&#39;, title: &#39;Encounter and the Lightning Method&#39;, body: `
 
@@ -13634,16 +13476,9 @@ ${applicationLink(&#39;app-kingdom&#39;, &#39;applications.html&#39;)} · ${appl
 &lt;a href=&quot;${esc(byId[&#39;ref-field-v2&#39;].attrs.url)}&quot;&gt;Published household model&lt;/a&gt; · &lt;a href=&quot;#s-ai-care&quot;&gt;FKC and AI Care&lt;/a&gt;&lt;/p&gt;
 
 ` },
-  { file: &#39;captures.html&#39;, title: &#39;Application Captures&#39;, body: `
-${section(&#39;s-application-evidence&#39;)}
-${all(&#39;appGroup&#39;).map((group) =&gt; {
-  const examples = captures.filter((capture) =&gt; byId[capture.attrs.application].attrs.group === group.attrs.id);
-  if (!examples.length) return &#39;&#39;;
-  return `&lt;h3&gt;${esc(group.attrs.title)}&lt;/h3&gt;&lt;div class=&quot;grid&quot;&gt;${examples.map((capture) =&gt;
-    `&lt;article class=&quot;card&quot; id=&quot;${esc(capture.attrs.id)}&quot;&gt;&lt;h4&gt;${esc(capture.attrs.title)}&lt;/h4&gt;
-&lt;p&gt;${text(capture)}&lt;/p&gt;${showScreenshot(capture)}
-&lt;p class=&quot;src2&quot;&gt;${applicationLink(capture.attrs.application, &#39;applications.html&#39;)}&lt;/p&gt;&lt;/article&gt;`).join(&#39;&#39;)}&lt;/div&gt;`;
-}).join(&#39;&#39;)}
+  { file: &#39;captures.html&#39;, title: &#39;Application Evidence&#39;, body: `
+&lt;h2 id=&quot;s-application-evidence&quot;&gt;Explore the applications&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;walkthrough.html&quot;&gt;See how the applications fit together&lt;/a&gt; or &lt;a href=&quot;evidence.html&quot;&gt;inspect the proofs and verification&lt;/a&gt;.&lt;/p&gt;
 ` },
   { file: &#39;public-work.html&#39;, title: &#39;Public Trail and References&#39;, body: `
 ${section(&#39;s-public-evidence&#39;)}
@@ -13709,7 +13544,7 @@ const navigation = [
   [&#39;Home&#39;, &#39;index.html&#39;], [&#39;Walkthrough&#39;, &#39;walkthrough.html&#39;], [&#39;Applications&#39;, &#39;applications.html&#39;],
   [&#39;Research&#39;, [[&#39;Theory&#39;, &#39;theory.html&#39;], [&#39;Model and predictions&#39;, &#39;model.html&#39;], [&#39;Encounter and Lightning&#39;, &#39;method.html&#39;],
     [&#39;Care, Kingdom and The Field&#39;, &#39;care.html&#39;], [&#39;Frontier&#39;, &#39;frontier.html&#39;], [&#39;Corrections&#39;, &#39;corrections.html&#39;]]],
-  [&#39;Evidence&#39;, [[&#39;Proofs and verification&#39;, &#39;evidence.html&#39;], [&#39;Application captures&#39;, &#39;captures.html&#39;], [&#39;Public trail and references&#39;, &#39;public-work.html&#39;]]],
+  [&#39;Evidence&#39;, [[&#39;Proofs and verification&#39;, &#39;evidence.html&#39;], [&#39;Public trail and references&#39;, &#39;public-work.html&#39;]]],
   [&#39;About&#39;, [[&#39;Stewardship and authorship&#39;, &#39;stewardship.html&#39;], [&#39;Application source&#39;, &#39;source.html&#39;]]],
 ];
 const siteNav = (current) =&gt; {
@@ -13768,9 +13603,6 @@ nav.toc&gt;ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-
 .nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
 .nav-group li a{display:block;padding:6px 8px}
 .page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
-.demo-list video{display:block;width:100%;aspect-ratio:16/9;background:#050a17;border:1px solid var(--line);border-radius:10px}
-.walkthrough-stills{margin-top:22px}
-.walkthrough-stills summary{cursor:pointer;color:var(--gold)}
 nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
 main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
 h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
@@ -13824,13 +13656,6 @@ tr:last-child td{border-bottom:0}
 .app summary span{margin-left:.45em;color:var(--dim);font:500 12px/1.4 system-ui,sans-serif}
 .app-body{padding:0 13px 8px}
 .app-body p{margin-bottom:8px}
-.app-shot{margin:14px 0}
-.app-shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
-.app-shot figcaption{margin-top:7px;color:var(--dim);font:500 12px/1.45 system-ui,sans-serif}
-.walkthrough-steps{padding-inline-start:1.4em}
-.walkthrough-steps li{margin-bottom:27px;padding-inline-start:7px}
-.walkthrough-steps li::marker{color:var(--gold);font-weight:600}
-.walkthrough-steps h3{margin:0 0 6px}
 .walkthrough-link a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:8px}
 .case-study{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
 .case-study h3{margin-top:0}
@@ -13866,8 +13691,6 @@ function openLinkedApplication() {
     return;
   }
   if (target instanceof HTMLDetailsElement &amp;&amp; target.classList.contains(&#39;app&#39;)) target.open = true;
-  const disclosure = target?.closest(&#39;.walkthrough-stills&#39;);
-  if (disclosure) { disclosure.open = true; target.scrollIntoView(); }
 }
 openLinkedApplication();
 window.addEventListener(&#39;hashchange&#39;, openLinkedApplication);

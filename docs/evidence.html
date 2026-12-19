@@ -47,9 +47,6 @@ nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wra
 .nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
 .nav-group li a{display:block;padding:6px 8px}
 .page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
-.demo-list video{display:block;width:100%;aspect-ratio:16/9;background:#050a17;border:1px solid var(--line);border-radius:10px}
-.walkthrough-stills{margin-top:22px}
-.walkthrough-stills summary{cursor:pointer;color:var(--gold)}
 nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
 main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
 h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
@@ -103,13 +100,6 @@ tr:last-child td{border-bottom:0}
 .app summary span{margin-left:.45em;color:var(--dim);font:500 12px/1.4 system-ui,sans-serif}
 .app-body{padding:0 13px 8px}
 .app-body p{margin-bottom:8px}
-.app-shot{margin:14px 0}
-.app-shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
-.app-shot figcaption{margin-top:7px;color:var(--dim);font:500 12px/1.45 system-ui,sans-serif}
-.walkthrough-steps{padding-inline-start:1.4em}
-.walkthrough-steps li{margin-bottom:27px;padding-inline-start:7px}
-.walkthrough-steps li::marker{color:var(--gold);font-weight:600}
-.walkthrough-steps h3{margin:0 0 6px}
 .walkthrough-link a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:8px}
 .case-study{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
 .case-study h3{margin-top:0}
@@ -133,7 +123,7 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <nav class="toc" aria-label="Reading paths"><ul>
 <li><a href="index.html">Home</a></li><li><a href="walkthrough.html">Walkthrough</a></li><li><a href="applications.html">Applications</a></li><li><details class="nav-group"><summary>Research</summary>
 <ul><li><a href="theory.html">Theory</a></li><li><a href="model.html">Model and predictions</a></li><li><a href="method.html">Encounter and Lightning</a></li><li><a href="care.html">Care, Kingdom and The Field</a></li><li><a href="frontier.html">Frontier</a></li><li><a href="corrections.html">Corrections</a></li></ul></details></li><li><details class="nav-group"><summary class="current-group">Evidence</summary>
-<ul><li><a href="evidence.html" aria-current="page">Proofs and verification</a></li><li><a href="captures.html">Application captures</a></li><li><a href="public-work.html">Public trail and references</a></li></ul></details></li><li><details class="nav-group"><summary>About</summary>
+<ul><li><a href="evidence.html" aria-current="page">Proofs and verification</a></li><li><a href="public-work.html">Public trail and references</a></li></ul></details></li><li><details class="nav-group"><summary>About</summary>
 <ul><li><a href="stewardship.html">Stewardship and authorship</a></li><li><a href="source.html">Application source</a></li></ul></details></li>
 </ul></nav><main>
 
@@ -171,8 +161,8 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <p>An implicated publisher cannot hear or close its own complaint while an affected person can request independent review. Both delivery orders give the same inactive admission after a valid cancellation, and a stale replica cannot authorize fresh action. A resolved case leaves the ordinary view and an assigned, accepting successor can recover only the record needed for an appeal after a witnessed handover. These checks exercise declared authority and supplied observations.</p><div class="proofs"><a class="proof" href="source.html#source-encounter%2Ftest%2Fproof.encounter" title="module:proof.records">Encounter · records</a></div></article></div>
 
 <h2 id="s-check">How to check it</h2><p>node tools/verify.mjs checks the XML, REL, Encounter proofs and layering, source catalog, and file seal. It compares the recorded Lean audit when Lean is installed. Release verification requires Lean and runs the application's stewardship gate before publication.</p><p>The seal cannot attest itself (M4). Record the verified root digest in the commit and release notes, where others can compare it.</p>
-<div class="facts">theory/theory.xml  → 1922 positive facts (theory/theory.rel)
-theory.rel sha256  d810353c3953660a0b85b76f5ae4532db6bcadc0ef4f12130f9ab6dd69b4982f
+<div class="facts">theory/theory.xml  → 1827 positive facts (theory/theory.rel)
+theory.rel sha256  f0010a8a2ca38effc7e26b06f194b9a7217e1aac5bd578865822571f811423c6
 Lean 4.21.0       49 theorems, no sorry, no declared axioms (39 rest on no axioms at all)
 Encounter          27 proof groups; declared call edges checked for layering
 corpus links       1603 (theory/links.rel)
@@ -183,7 +173,7 @@ node tools/verify.mjs</div>
 <p class="src2">The release check, <code>node tools/verify.mjs --release</code>, requires Lean 4.21.0. Compare the root digest in <code>seal.rel</code> with the digest in the release notes when available.</p>
 <p class="src2"><a href="stewardship.html#christian-stewardship-covenant">Christian Stewardship Covenant</a> · <a href="source.html#licensing">Licensing source</a></p>
 
-<p class="moved-anchor" id="s-application-evidence"><a href="captures.html#s-application-evidence">Continue in Application Captures</a></p><p class="moved-anchor" id="capture-encounter"><a href="captures.html#capture-encounter">Continue in Application Captures</a></p><p class="moved-anchor" id="capture-semantic-compiler"><a href="captures.html#capture-semantic-compiler">Continue in Application Captures</a></p><p class="moved-anchor" id="capture-one-world"><a href="captures.html#capture-one-world">Continue in Application Captures</a></p><p class="moved-anchor" id="capture-claimipedia"><a href="captures.html#capture-claimipedia">Continue in Application Captures</a></p><p class="moved-anchor" id="capture-pyramid-material-history"><a href="captures.html#capture-pyramid-material-history">Continue in Application Captures</a></p><p class="moved-anchor" id="capture-the-field"><a href="captures.html#capture-the-field">Continue in Application Captures</a></p><p class="moved-anchor" id="s-public-evidence"><a href="public-work.html#s-public-evidence">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-geometric-crystals"><a href="public-work.html#milestone-geometric-crystals">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-monster-hunt"><a href="public-work.html#milestone-monster-hunt">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-hope"><a href="public-work.html#milestone-hope">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-thesis"><a href="public-work.html#milestone-thesis">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-lean"><a href="public-work.html#milestone-lean">Continue in Public Trail and References</a></p><p class="moved-anchor" id="references"><a href="public-work.html#references">Continue in Public Trail and References</a></p><p class="moved-anchor" id="christian-stewardship-covenant"><a href="stewardship.html#christian-stewardship-covenant">Continue in Stewardship and Authorship</a></p><p class="moved-anchor" id="license"><a href="stewardship.html#license">Continue in Stewardship and Authorship</a></p><p class="moved-anchor" id="provenance"><a href="stewardship.html#provenance">Continue in Stewardship and Authorship</a></p><p class="moved-anchor" id="artwork-generated-for-this-candidate"><a href="stewardship.html#artwork-generated-for-this-candidate">Continue in Stewardship and Authorship</a></p><p class="moved-anchor" id="reader-guide"><a href="stewardship.html#reader-guide">Continue in Stewardship and Authorship</a></p>
+<p class="moved-anchor" id="s-application-evidence"><a href="captures.html#s-application-evidence">Continue in Application Evidence</a></p><p class="moved-anchor" id="s-public-evidence"><a href="public-work.html#s-public-evidence">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-geometric-crystals"><a href="public-work.html#milestone-geometric-crystals">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-monster-hunt"><a href="public-work.html#milestone-monster-hunt">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-hope"><a href="public-work.html#milestone-hope">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-thesis"><a href="public-work.html#milestone-thesis">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-lean"><a href="public-work.html#milestone-lean">Continue in Public Trail and References</a></p><p class="moved-anchor" id="references"><a href="public-work.html#references">Continue in Public Trail and References</a></p><p class="moved-anchor" id="christian-stewardship-covenant"><a href="stewardship.html#christian-stewardship-covenant">Continue in Stewardship and Authorship</a></p><p class="moved-anchor" id="license"><a href="stewardship.html#license">Continue in Stewardship and Authorship</a></p><p class="moved-anchor" id="provenance"><a href="stewardship.html#provenance">Continue in Stewardship and Authorship</a></p><p class="moved-anchor" id="artwork-generated-for-this-candidate"><a href="stewardship.html#artwork-generated-for-this-candidate">Continue in Stewardship and Authorship</a></p><p class="moved-anchor" id="reader-guide"><a href="stewardship.html#reader-guide">Continue in Stewardship and Authorship</a></p>
 </main>
 <footer>Hope is here · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
@@ -194,8 +184,6 @@ function openLinkedApplication() {
     return;
   }
   if (target instanceof HTMLDetailsElement && target.classList.contains('app')) target.open = true;
-  const disclosure = target?.closest('.walkthrough-stills');
-  if (disclosure) { disclosure.open = true; target.scrollIntoView(); }
 }
 openLinkedApplication();
 window.addEventListener('hashchange', openLinkedApplication);

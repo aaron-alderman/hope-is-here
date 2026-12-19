@@ -48,9 +48,7 @@ const SCHEMA = {
   application: [['id', 'title', 'group', 'stage', 'evidence'], ['related', 'url']],
   methodStep: [['id', 'title'], []],
   caseStudy: [['id', 'title', 'application', 'context', 'capabilities', 'composition', 'evidence'], []],
-  walkthroughStep: [['id', 'title', 'application', 'file', 'width', 'height', 'alt', 'source'], []],
-  walkthroughDemo: [['id', 'title', 'source'], ['file', 'poster', 'url', 'applications']],
-  applicationCapture: [['id', 'title', 'application', 'file', 'width', 'height', 'alt', 'source'], []],
+  suitePath: [['id', 'title', 'applications', 'handoff', 'status'], []],
   publicMilestone: [['id', 'title', 'reference', 'date'], ['artifact']],
   proofClaim: [['id', 'title', 'scope'], []],
   careExample: [['id', 'title', 'scope', 'institution', 'responder', 'action'], []],
@@ -99,28 +97,6 @@ const check = (node) => {
   if (node.tag === 'carried' && !ids.has(node.attrs.module)) fail(node, `carried module ${node.attrs.module} is not declared as a <module>`);
   if (node.tag === 'module' && !fs.existsSync(path.join(repo, 'encounter', node.attrs.file))) fail(node, `module file encounter/${node.attrs.file} does not exist`);
   if (node.tag === 'image' && !fs.existsSync(path.join(repo, node.attrs.file))) fail(node, `image ${node.attrs.file} does not exist`);
-  if (node.tag === 'walkthroughStep' || node.tag === 'applicationCapture') {
-    const { file, width, height, alt, source } = node.attrs;
-    if (!/^screenshots\/[a-z0-9-]+\.png$/.test(file ?? '') ||
-        !fs.statSync(path.join(repo, 'docs', file), { throwIfNoEntry: false })?.isFile()) {
-      fail(node, 'application image must be a local PNG under docs/screenshots');
-    }
-    if (![width, height].every((value) => /^[1-9]\d*$/.test(value ?? '')) || !alt?.trim() || !source?.trim()) {
-      fail(node, 'application image needs positive dimensions, alt text and a source');
-    }
-  }
-  if (node.tag === 'walkthroughDemo') {
-    const { file, poster, url } = node.attrs;
-    if (!file && !url) fail(node, 'walkthrough demo needs a recording or an external URL');
-    if (file && (!/^videos\/[a-z0-9-]+\.mp4$/.test(file) ||
-        !fs.statSync(path.join(repo, 'docs', file), { throwIfNoEntry: false })?.isFile())) {
-      fail(node, 'walkthrough recording must be a local MP4 under docs/videos');
-    }
-    if (poster && (!file || !/^videos\/[a-z0-9-]+\.jpg$/.test(poster) ||
-        !fs.statSync(path.join(repo, 'docs', poster), { throwIfNoEntry: false })?.isFile())) {
-      fail(node, 'walkthrough poster must be a local JPG under docs/videos and accompany a recording');
-    }
-  }
   if (node.attrs.url && !/^https:\/\//.test(node.attrs.url)) fail(node, `url must be https: ${node.attrs.url}`);
   if (node.tag === 'application' && ids.get(node.attrs.group)?.tag !== 'appGroup') {
     fail(node, `group="${node.attrs.group}" does not name an application group`);

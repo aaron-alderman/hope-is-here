@@ -98,29 +98,14 @@ const publicationSection = (id) => renderPublication(publication.get(id), esc);
 
 const applicationLink = (id, page = '') => `<a href="${page}#${esc(id)}">${esc(byId[id].attrs.title)}</a>`;
 const applications = all('application');
-const walkthrough = all('walkthroughStep');
-const captures = all('applicationCapture');
-const demos = all('walkthroughDemo');
+const suitePaths = all('suitePath');
 const pageMenu = (label, items) => `<nav class="page-menu" aria-label="${esc(label)}"><ul>${items.map(([href, name]) =>
   `<li><a href="${esc(href)}">${esc(name)}</a></li>`).join('')}</ul></nav>`;
-const showScreenshot = (step) => {
-  const { file, width, height, alt, source } = step.attrs;
-  return `<figure class="app-shot">
-<a href="${esc(file)}"><img src="${esc(file)}" alt="${esc(alt)}" width="${esc(width)}" height="${esc(height)}" loading="lazy" decoding="async"></a>
-<figcaption>${esc(source)} · <a href="${esc(file)}">Open full size</a></figcaption>
-</figure>`;
-};
 const renderApplication = (app) => {
   const { id, title, stage, evidence, related, url } = app.attrs;
   const links = related ? related.split(/\s+/).map((appId) => applicationLink(appId)).join(' · ') : '';
   return `<details class="app" id="${esc(id)}"><summary><strong>${esc(title)}</strong><span>${esc(stage)}</span></summary>
 <div class="app-body"><p>${text(app)}</p><p class="src2">Evidence · ${esc(evidence)}${url ? ` · <a href="${esc(url)}">Public source</a>` : ''}</p>
-${demos.filter((demo) => demo.attrs.applications?.split(/\s+/).includes(id)).map((demo) =>
-  `<p class="src2"><a href="walkthrough.html#${esc(demo.attrs.id)}">${esc(demo.attrs.title)}</a></p>`).join('')}
-${walkthrough.filter((step) => step.attrs.application === id).map((step) =>
-  `<p class="src2"><a href="walkthrough.html#${esc(step.attrs.id)}">See this handoff in the walkthrough</a></p>`).join('')}
-${captures.filter((capture) => capture.attrs.application === id).map((capture) =>
-  `<p class="src2"><a href="captures.html#${esc(capture.attrs.id)}">See the retained capture</a></p>`).join('')}
 ${links ? `<p class="src2">Related · ${links}</p>` : ''}</div></details>`;
 };
 const renderFamily = (group) => `<section id="${esc(group.attrs.id)}" class="app-family">
@@ -151,7 +136,7 @@ const pages = [
 </section>
 
 ${section('s-preface')}
-<p class="walkthrough-link"><a href="walkthrough.html">Watch the applications working →</a></p>
+<p class="walkthrough-link"><a href="walkthrough.html">Explore how the applications fit together →</a></p>
 ` },
   { file: 'theory.html', title: 'Theory', body: `
 ${section('s-programme')}
@@ -230,22 +215,14 @@ ${section('s-remedy-deadlines')}
 ` },
   { file: 'walkthrough.html', title: 'Walkthrough', body: `
 ${section('s-walkthrough')}
-${pageMenu('Walkthrough chapters', [['#demo-repair-cafe', 'Repair Café'], ['#demo-mayas-business', 'Maya’s business'],
-  ['#demo-church-machine', 'Fixture review'], ['#demo-alyv-intake', 'Alyv intake'], ['#demo-church-x-sources', 'Production footage on X']])}
-<p class="src2"><a href="care.html#s-care-comparison">Compare organizational care in the AI and Family Court examples</a></p>
-<div class="demo-list">${demos.map((demo) => {
-  const { id, title, file, poster, source, url, applications: demoApps } = demo.attrs;
-  return `<article class="case-study" id="${esc(id)}"><h3>${esc(title)}</h3><p>${text(demo)}</p>
-${file ? `<video controls playsinline preload="none"${poster ? ` poster="${esc(poster)}"` : ''} aria-label="${esc(title)}"><source src="${esc(file)}" type="video/mp4"><a href="${esc(file)}">Open recording</a></video>` : ''}
-<p class="src2">${esc(source)}${file ? ` · <a href="${esc(file)}">Open recording</a>` : ''}${url ? ` · <a href="${esc(url)}">Watch on X</a>` : ''}</p>
-${demoApps ? `<p class="src2">${demoApps.split(/\s+/).map((appId) => applicationLink(appId, 'applications.html')).join(' · ')}</p>` : ''}</article>`;
-}).join('')}</div>
-<details class="walkthrough-stills"><summary>Follow the application handoffs in screenshots</summary>
-<ol class="walkthrough-steps">${walkthrough.map((step) =>
-  `<li id="${esc(step.attrs.id)}"><h3>${esc(step.attrs.title)}</h3><p>${text(step)}</p>
-${showScreenshot(step)}
-<p class="src2">${applicationLink(step.attrs.application, 'applications.html')}</p></li>`).join('')}</ol></details>
-${pageMenu('Continue exploring', [['applications.html', 'Browse the catalogue'], ['method.html', 'Read the authoring method'], ['captures.html', 'See more captures']])}
+${pageMenu('Explore the application relationships', suitePaths.map((route) => ['#' + route.attrs.id, route.attrs.title]))}
+${suitePaths.map((route) => {
+  const { id, title, applications: appIds, handoff, status } = route.attrs;
+  return `<article class="case-study" id="${esc(id)}"><h3>${esc(title)}</h3><p>${text(route)}</p>
+<dl><dt>What carries forward</dt><dd>${esc(handoff)}</dd><dt>Evidence and scope</dt><dd>${esc(status)}</dd></dl>
+<p class="src2">${appIds.split(/\s+/).map((appId) => applicationLink(appId, 'applications.html')).join(' · ')}</p></article>`;
+}).join('')}
+${pageMenu('Continue exploring', [['applications.html', 'Browse the catalogue'], ['method.html', 'Read the authoring method'], ['evidence.html', 'Inspect the proofs']])}
 ` },
   { file: 'method.html', title: 'Encounter and the Lightning Method', body: `
 
@@ -280,16 +257,9 @@ ${applicationLink('app-kingdom', 'applications.html')} · ${applicationLink('app
 <a href="${esc(byId['ref-field-v2'].attrs.url)}">Published household model</a> · <a href="#s-ai-care">FKC and AI Care</a></p>
 
 ` },
-  { file: 'captures.html', title: 'Application Captures', body: `
-${section('s-application-evidence')}
-${all('appGroup').map((group) => {
-  const examples = captures.filter((capture) => byId[capture.attrs.application].attrs.group === group.attrs.id);
-  if (!examples.length) return '';
-  return `<h3>${esc(group.attrs.title)}</h3><div class="grid">${examples.map((capture) =>
-    `<article class="card" id="${esc(capture.attrs.id)}"><h4>${esc(capture.attrs.title)}</h4>
-<p>${text(capture)}</p>${showScreenshot(capture)}
-<p class="src2">${applicationLink(capture.attrs.application, 'applications.html')}</p></article>`).join('')}</div>`;
-}).join('')}
+  { file: 'captures.html', title: 'Application Evidence', body: `
+<h2 id="s-application-evidence">Explore the applications</h2>
+<p><a href="walkthrough.html">See how the applications fit together</a> or <a href="evidence.html">inspect the proofs and verification</a>.</p>
 ` },
   { file: 'public-work.html', title: 'Public Trail and References', body: `
 ${section('s-public-evidence')}
@@ -355,7 +325,7 @@ const navigation = [
   ['Home', 'index.html'], ['Walkthrough', 'walkthrough.html'], ['Applications', 'applications.html'],
   ['Research', [['Theory', 'theory.html'], ['Model and predictions', 'model.html'], ['Encounter and Lightning', 'method.html'],
     ['Care, Kingdom and The Field', 'care.html'], ['Frontier', 'frontier.html'], ['Corrections', 'corrections.html']]],
-  ['Evidence', [['Proofs and verification', 'evidence.html'], ['Application captures', 'captures.html'], ['Public trail and references', 'public-work.html']]],
+  ['Evidence', [['Proofs and verification', 'evidence.html'], ['Public trail and references', 'public-work.html']]],
   ['About', [['Stewardship and authorship', 'stewardship.html'], ['Application source', 'source.html']]],
 ];
 const siteNav = (current) => {
@@ -414,9 +384,6 @@ nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wra
 .nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
 .nav-group li a{display:block;padding:6px 8px}
 .page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
-.demo-list video{display:block;width:100%;aspect-ratio:16/9;background:#050a17;border:1px solid var(--line);border-radius:10px}
-.walkthrough-stills{margin-top:22px}
-.walkthrough-stills summary{cursor:pointer;color:var(--gold)}
 nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
 main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
 h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
@@ -470,13 +437,6 @@ tr:last-child td{border-bottom:0}
 .app summary span{margin-left:.45em;color:var(--dim);font:500 12px/1.4 system-ui,sans-serif}
 .app-body{padding:0 13px 8px}
 .app-body p{margin-bottom:8px}
-.app-shot{margin:14px 0}
-.app-shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
-.app-shot figcaption{margin-top:7px;color:var(--dim);font:500 12px/1.45 system-ui,sans-serif}
-.walkthrough-steps{padding-inline-start:1.4em}
-.walkthrough-steps li{margin-bottom:27px;padding-inline-start:7px}
-.walkthrough-steps li::marker{color:var(--gold);font-weight:600}
-.walkthrough-steps h3{margin:0 0 6px}
 .walkthrough-link a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:8px}
 .case-study{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
 .case-study h3{margin-top:0}
@@ -512,8 +472,6 @@ function openLinkedApplication() {
     return;
   }
   if (target instanceof HTMLDetailsElement && target.classList.contains('app')) target.open = true;
-  const disclosure = target?.closest('.walkthrough-stills');
-  if (disclosure) { disclosure.open = true; target.scrollIntoView(); }
 }
 openLinkedApplication();
 window.addEventListener('hashchange', openLinkedApplication);
