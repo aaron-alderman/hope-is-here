@@ -1,0 +1,141 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ regard
+# Each person starts from their own zero point; the ideal is unconditional regard.
+# Microinteractions leave microbiases. Proxies form from them, and ossify without
+# encounter. Culture is a silent field that moves everyone's proxies at once.
+
+# ---------------------------------------------------------------- proxies
+# One step of a proxy (the shortcut judgement held about someone).
+#   encounter: the proxy moves towards what was actually met, at the current plasticity.
+#   no encounter: nothing corrects it, and plasticity hardens.
+#   field: the cultural field nudges it either way, encounter or not.
+process regard.step:
+  let e = eventInput
+  let s = e.state
+  let met = e.event.kind == "encounter"
+  let moved = if(met, s.proxy + (s.plasticity * (e.event.signal - s.proxy)), s.proxy)
+  let fielded = math.clamp(moved + e.field, -1, 1)
+  let result = {
+    proxy = fielded
+    plasticity = if(met, s.plasticity, s.plasticity * (1 - e.hardening))
+  }
+
+process regard.life:
+  let e = eventInput
+  let start = {
+    proxy = e.zero
+    plasticity = e.plasticity
+  }
+  let out = fold e.events as ev using s = start:
+    yield regard.step({
+      state = s
+      event = ev
+      field = e.field
+      hardening = e.hardening
+    })
+  let result = out
+
+# ---------------------------------------------------------------- responsibility
+# "I didn't do anything" is checked against the ledger: a foreseeable omission counts.
+# Self-delusion is the gap between what I report and what is attributed to me.
+process regard.attributed:
+  let e = eventInput
+  let total = fold e.ledger as x using acc = 0:
+    let mine = x.by == e.me
+    let counts = or(x.kind == "act", and(x.kind == "omission", x.foreseeable))
+    yield if(and(mine, counts), acc + x.effect, acc)
+  let result = total
+
+process regard.account:
+  let e = eventInput
+  let owned = regard.attributed({
+    me = e.me
+    ledger = e.ledger
+  })
+  let gap = owned - e.reported
+  let result = {
+    attributed = owned
+    reported = e.reported
+    gap = gap
+    reading = if(math.abs(gap) < 0.001, "owned", "self-delusion: the ledger and the story differ")
+  }
+
+# ---------------------------------------------------------------- second-order influence
+# Shape the choice space, never the chooser. A break of core.guard:
+#   no option removed, nothing hidden, and the gradient points along the person's
+#   own declared orientation, not the influencer's.
+process regard.influence:
+  let e = eventInput
+  let kept = fold e.before as o using acc = true:
+    yield and(acc, includes(e.after, o))
+  let result = core.guard({
+    checks = [
+      {
+        name = "no option removed"
+        ok = kept
+        kind = "blocking"
+      },
+      {
+        name = "disclosed"
+        ok = e.disclosed
+        kind = "blocking"
+      },
+      {
+        name = "along the person's own orientation"
+        ok = e.toward == e.person.orientation
+        kind = "blocking"
+      },
+      {
+        name = "the choice stays theirs"
+        ok = not(or(e.forced, false))
+        kind = "blocking"
+      }
+    ]
+  })
+
+# ---------------------------------------------------------------- power serves
+# Power used over someone must leave them no worse off, be judged by those affected,
+# and is flagged when it serves its holder more than its subject.
+process regard.powerUse:
+  let e = eventInput
+  let result = core.guard({
+    checks = [
+      {
+        name = "the subject is not made worse off"
+        ok = e.forSubject >= 0
+        kind = "blocking"
+      },
+      {
+        name = "judged by those affected"
+        ok = e.judgedByAffected
+        kind = "blocking"
+      },
+      {
+        name = "serves the subject at least as much as the holder"
+        ok = e.forSubject >= e.forHolder
+        kind = "residual"
+      }
+    ]
+  })
+
+# Day zero: a rule that confers power is not admitted without naming whom it serves,
+# and giving those people the review.
+process regard.genesis:
+  let p = eventInput.policy
+  let reviewed = fold p.subjects as s using acc = true:
+    yield and(acc, includes(p.reviewBy, s))
+  let result = core.guard({
+    checks = [
+      {
+        name = "names whom the power serves"
+        ok = or(not(p.confersPower), count(p.serves) > 0)
+        kind = "blocking"
+      },
+      {
+        name = "those subject to it review it"
+        ok = or(not(p.confersPower), reviewed)
+        kind = "blocking"
+      }
+    ]
+  })

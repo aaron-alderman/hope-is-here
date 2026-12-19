@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<supplement>
+  <section id="s-programme" title="Seven commitments and claims">
+    <p>This programme begins with a question about power. Who bears the effects of an action, who can refuse it, and who can correct it when it goes wrong? We give each claim a scope, say what would count as evidence, and keep open the possibility that the architecture itself needs correction.</p>
+    <p>Care means attending to what people say they need, preserving meaningful choices and refusal wherever people can exercise it, assigning responsibility for consequences, and following through on repair. Where lawful authority can compel a person, the duty to give reasons, to hear those affected and to provide independent review grows stronger.</p>
+  </section>
+  <section id="s-relational-model" title="The relational model behind the claims">
+    <p>In each case, distinguish the actors and their changing conditions, their relationships, what constrains them, which actions they can take, how they choose, what ends guide them, and what follows. Ask which of these change when roles or circumstances are exchanged. People retain equal worth across those differences.</p>
+    <p>An action changes the conditions for later action. A capability becomes influence through a relationship or an institution that carries its effects. How common a trait is and how much influence it has are separate measurements. A rare configuration can matter greatly when it has leverage, and many ordinary contributions can matter through coordination. Report benefits, harms and transferred costs separately so a favorable average cannot hide an unacceptable burden.</p>
+    <p>Apply the same accounting across time. Ask who can keep an essential function going, what resources or relationships sustain it, which limits cannot be traded away, and who inherits the effects. The conjecture is that growing freedom and leverage increase the importance of sustained responsibility. Evidence would have to account for competence, safeguards and incentives as well as care.</p>
+  </section>
+
+  <claim id="programme-ai" kind="conditional" title="1. Power without care is dangerous"
+      test="For a specified exercise of power, identify who bears its effects, what safeguards apply, and who can investigate and repair harm when those safeguards fail."
+      kill="Narrow or withdraw a claimed gap when independent evidence shows the safeguards operate and an effective remedy reaches those affected.">
+    A person, organisation or automated system can exercise authority and still cause harm that its checks fail to capture. If every condition supplied to a modeled guard passes, the guard admits the action. The wider concern is what happens to people when an institution fails to notice or repair the effects of its decisions.
+    <proof ref="lean:Formation.guard_refuse_iff"/>
+  </claim>
+  <claim id="programme-safety" kind="conjecture" title="2. Bounded authority and accountable care improve correction"
+      test="Trace comparable failures from authorization through independent review to a verified remedy. Compare unauthorized effects, harmful delay, and how much work the people affected have to do to get a correction."
+      kill="An unauthorized effect within the claimed boundary, a review path that cannot reach anyone empowered to act, or failure to improve the declared outcomes defeats the corresponding claim.">
+    Name the authority before the action, preserve independent evidence of its effects, and give someone responsibility and sufficient authority to pursue correction. In the guarded software model, execution implies authorization when every in-scope effect crosses the guard and missing authorization fails a blocking check. FKC and AI Care are one application of the wider design. Whether the design improves outcomes in a deployment or institution needs evidence from that setting.
+    <proof ref="lean:Formation.guard_refuse_iff"/><proof ref="lean:Formation.keeps_sound"/>
+  </claim>
+  <claim id="programme-civilization" kind="conjecture" title="3. A full architecture for civilization"
+      test="Declare a domain inventory and walk whole journeys across households, work, learning, governance, justice, physical infrastructure, and ecological limits. Identify responsible authorities and check each critical handoff."
+      kill="A necessary human function or cross-domain journey without an accountable composition leaves the stated inventory incomplete.">
+    Completeness has a scope. For every essential function in a declared inventory, the architecture must name a context, responsible roles, capacities, permitted effects, failure cases and a path for remedy. The application suite supplies witnesses for particular functions and handoffs. The full civilization claim is a coverage hypothesis, with new domains and dependencies recorded as the inventory grows.
+  </claim>
+  <claim id="programme-flourishing" kind="norm" owners="aaron" title="4. A working definition of human flourishing">
+    People flourish where they have the material capacity and freedom to live, can participate in truthful and caring relationships, can undertake meaningful work and service, and can correct or repair what goes wrong. Evaluate a proposed change across those dimensions with the people affected. Preserve protected options and boundaries, disclose who gains and who bears the cost, and record whose outcome is unknown or disputed. Gains on one dimension carry no automatic authority to override protected choices on another.
+    <proof ref="lean:Formation.keeps_sound"/><proof ref="lean:Covenant.cannot_bind_another"/>
+  </claim>
+  <claim id="programme-kenosis" kind="assumption" title="5. The ground is a kenotic God" source="Philippians 2:5–11">
+    Aaron confesses that God’s self-giving in Christ grounds this work. Power is received for service. Love can bear a cost freely, and a person cannot volunteer another person’s sacrifice. The theology gives the design its orientation. The covenant model gives the last rule a precise local form.
+    <proof ref="lean:Covenant.cannot_bind_another"/>
+  </claim>
+  <claim id="programme-correction" kind="conditional" title="6. The frontier can correct the theory that carries it"
+      test="Introduce a valid counterexample to an open claim and a failed premise to a declared conditional. Check their recorded revisions and inspect where dependent claims still need review."
+      kill="A relevant challenge that cannot be registered, or a declared dependency that survives its failed premise without review, defeats the corresponding correction claim.">
+    In the current model, a targeted counterexample closes an open slot, and a failed premise makes a directly dependent conditional indeterminate. A wider correction process would repeat this across recorded dependencies until every affected claim had been reconsidered. That promise depends on evidence reaching the system and on dependencies being declared. Agreement through repeated runs can coexist with error. The ambition is an open frontier where competing claims, proofs, observations, disagreements and unknowns can all be held and revised as knowledge grows.
+    <proof ref="lean:Frontier.counterexample_closes"/><proof ref="lean:Frontier.premise_drags"/><proof ref="lean:Formation.fixedPoint_without_faithfulness"/>
+  </claim>
+  <claim id="programme-hope" kind="norm" owners="aaron" title="7. Hope is that enough of us care and act together">
+    The hope is that enough people care about the future to act together, bear a cost freely, tell the truth about what happens, and repair the harm they cause. Aaron names this a work of the Holy Spirit. He calls the question of whether we can do it together the Great Filter. Participation remains a free act. All are welcome to contribute, question, test, and correct this work. The invitation is open to people of any belief or none. Authority to act for others comes through the people affected and the applicable grants.
+  </claim>
+  <section id="s-organizational-care" title="Organizational care and correction">
+    <p>Before acting, an organisation names who has authority and what limits apply. After acting, it looks for effects that its original checks could have missed. People affected can be heard through an independent route. When harm is found, a named office owns the response, escalates missed deadlines, and checks whether the remedy reached the people affected. The institution carries the work of correction even if nobody has the time, safety or resources to complain.</p>
+    <p>For AI, FKC addresses bounded capabilities, attributable authority and independent verification. AI Care addresses the effects on people and who can refuse, review or repair an action. Useful tests include whether a harmful effect is detected without a user complaint and whether an accountable human can investigate it, contain it and verify the repair.</p>
+    <p>Australian family law is a different application of the same principle. The 2024 parenting reforms provide a setting for asking whether the institutions responsible for implementation can identify affected families, hear children safely, and pursue an authorized remedy without relying on families to prompt each step. A court or other legally empowered body retains its own authority over binding decisions. The follow-up, remedy and escalation rules here are proposed standards for organizational care.</p>
+    <p>The two synthetic cases share one test. Monitoring must find the harm, the responsible institution must open the case, and a missed deadline must trigger a dispatch to someone authorized to act. A verified remedy and communicated reasons complete the trace. If affected people had to chase the correction, the trace fails even when a remedy eventually arrived.</p>
+  </section>
+</supplement>

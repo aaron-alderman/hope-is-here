@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofs and Verification · Hope is here</title>
+<meta name="description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hope is here">
+<meta property="og:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/evidence.html">
+<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TanksAaron">
+<meta name="twitter:creator" content="@TanksAaron">
+<meta name="twitter:title" content="Hope is here">
+<meta name="twitter:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/evidence.html">
+<style>
+@font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Cinzel;src:url("fonts/Cinzel-Variable.ttf") format("truetype");font-weight:400 900;font-display:swap}
+:root{--night:#070d22;--deep:#0d1838;--ink:#e9ecf5;--dim:#a9b3cf;--gold:#e7c46b;--gold2:#b8913a;--line:rgba(231,196,107,.22);--card:rgba(255,255,255,.035)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}a:hover{color:#fff}
+.hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(300px,51vw,680px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
+.hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
+.hero-wordmark{margin:0;padding:26px 16px 12px;display:grid;text-align:center;color:#ffe9ae;text-shadow:0 3px 18px #050c21,0 1px 2px #050c21}
+.hero-wordmark .script{font:400 clamp(107px,16vw,224px)/.78 Allura,"Segoe Script",cursive}
+.hero-wordmark .roman{font:650 clamp(33px,6.4vw,88px)/1.1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.17em;padding-left:.17em}
+header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
+header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
+header.lead .by{color:var(--ink);font-size:16px;margin-bottom:8px}
+header.lead .direction{max-width:620px;margin:0 auto 8px;color:var(--dim);font-size:15px}
+header.lead .edition{margin:0;color:var(--dim);font:500 12px/1.5 system-ui,sans-serif}
+nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
+nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
+.nav-group{position:relative}
+.nav-group summary{cursor:pointer;color:var(--ink)}
+.nav-group summary.current-group{color:var(--gold)}
+.nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
+.nav-group li a{display:block;padding:6px 8px}
+.page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
+.demo-list video{display:block;width:100%;aspect-ratio:16/9;background:#050a17;border:1px solid var(--line);border-radius:10px}
+.walkthrough-stills{margin-top:22px}
+.walkthrough-stills summary{cursor:pointer;color:var(--gold)}
+nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
+h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
+h3{font-size:19px;margin:26px 0 6px;color:var(--gold)}
+p{margin:0 0 14px}
+.thesis{margin:30px 0 10px;padding:28px 30px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(231,196,107,.08),rgba(231,196,107,.02))}
+.thesis h2{border:0;margin:0 0 6px;padding:0;font-size:25px}
+.thesis .src{font:500 13px/1.4 system-ui,sans-serif;color:var(--dim);margin-bottom:16px}
+.thesis p:last-of-type{font-size:21px;color:var(--gold);margin-top:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:17px;color:#fff}
+.card .id{font:600 12px/1 system-ui,sans-serif;color:var(--gold);letter-spacing:.08em}
+.card p{font-size:15.5px;color:#d4d9e8;margin:8px 0 0}
+.kind{display:inline-block;font:600 10.5px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+.k-norm{color:#8fb8ff}.k-established{color:#7fe0a8}.k-result{color:#7fd6e0}.k-conjecture{color:var(--gold)}.k-analogy{color:#d7a6ff}.k-obstruction{color:#ff9a8a}.k-assumption{color:#c8c8c8}.k-indeterminate{color:#9aa3bd}.k-conditional{color:#ffd28a}
+.src2{font:500 12.5px/1.4 system-ui,sans-serif;color:var(--dim);margin-top:8px}
+.proofs{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.proof{font:500 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(127,224,168,.1);color:#9be8bb;text-decoration:none;border:1px solid rgba(127,224,168,.25)}
+.proof:hover{color:#fff}
+.table{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
+th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
+tr:last-child td{border-bottom:0}
+.care-comparison{table-layout:fixed}
+.care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
+.care-comparison th,.care-comparison td{overflow-wrap:anywhere}
+.care-comparison tbody th{background:none}
+.care-note{display:block;margin-top:5px;font:400 12px/1.45 system-ui,sans-serif;color:var(--dim)}
+.care-refusals{margin:7px 0 0;padding-left:16px;font:400 12px/1.45 system-ui,sans-serif}
+.care-comparison .kind{margin-left:0}
+.loop{font:500 14px/1.7 system-ui,sans-serif;color:var(--gold);text-align:center;padding:14px;border:1px dashed var(--line);border-radius:10px;margin:14px 0}
+.choir{font-style:italic;color:var(--gold)}
+.refs{list-style:none;padding:0;margin:10px 0}
+.refs li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.refs li b{font-weight:600}
+.refs .u{font:500 12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);word-break:break-all}
+.hosts{columns:3 180px;font:500 13.5px/1.7 system-ui,sans-serif;color:var(--dim);margin:8px 0 0}
+.hosts span{color:var(--ink)}
+.facts{font:500 14px/1.8 ui-monospace,Menlo,Consolas,monospace;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;white-space:pre}
+.method-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0;padding:0;list-style-position:inside}
+.method-steps li{padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.method-steps li::marker{color:var(--gold);font-weight:600}
+.method-steps strong{color:var(--gold);margin-left:.35em}
+.method-steps p{margin:6px 0 0;font-size:15px}
+.app-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start;gap:8px 12px}
+.app{border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.app:target{border-color:var(--gold)}
+.app summary{padding:10px 13px;cursor:pointer}
+.app summary span{margin-left:.45em;color:var(--dim);font:500 12px/1.4 system-ui,sans-serif}
+.app-body{padding:0 13px 8px}
+.app-body p{margin-bottom:8px}
+.app-shot{margin:14px 0}
+.app-shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.app-shot figcaption{margin-top:7px;color:var(--dim);font:500 12px/1.45 system-ui,sans-serif}
+.walkthrough-steps{padding-inline-start:1.4em}
+.walkthrough-steps li{margin-bottom:27px;padding-inline-start:7px}
+.walkthrough-steps li::marker{color:var(--gold);font-weight:600}
+.walkthrough-steps h3{margin:0 0 6px}
+.walkthrough-link a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:8px}
+.case-study{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.case-study h3{margin-top:0}
+.case-study dl{display:grid;grid-template-columns:minmax(94px,auto) 1fr;gap:6px 14px;margin:10px 0}
+.case-study dt{font-weight:600;color:var(--gold)}
+.case-study dd{margin:0}
+.proof-claim .scope{margin-top:0;color:var(--dim)}
+.stewardship{margin-top:54px;padding:22px 25px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.stewardship h2{border:0;margin-top:0;padding-top:0}
+.stewardship li{margin-bottom:5px}
+[id]{scroll-margin-top:64px}
+.moved-anchor:not(:target){display:none}
+nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
+footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
+@media (max-width:600px){body{font-size:16px}.thesis{padding:20px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="lead"><h1 class="paper-title">Proofs and Verification</h1></header>
+<nav class="toc" aria-label="Reading paths"><ul>
+<li><a href="index.html">Home</a></li><li><a href="walkthrough.html">Walkthrough</a></li><li><a href="applications.html">Applications</a></li><li><details class="nav-group"><summary>Research</summary>
+<ul><li><a href="theory.html">Theory</a></li><li><a href="model.html">Model and predictions</a></li><li><a href="method.html">Encounter and Lightning</a></li><li><a href="care.html">Care, Kingdom and The Field</a></li><li><a href="frontier.html">Frontier</a></li><li><a href="corrections.html">Corrections</a></li></ul></details></li><li><details class="nav-group"><summary class="current-group">Evidence</summary>
+<ul><li><a href="evidence.html" aria-current="page">Proofs and verification</a></li><li><a href="captures.html">Application captures</a></li><li><a href="public-work.html">Public trail and references</a></li></ul></details></li><li><details class="nav-group"><summary>About</summary>
+<ul><li><a href="stewardship.html">Stewardship and authorship</a></li><li><a href="source.html">Application source</a></li></ul></details></li>
+</ul></nav><main>
+
+<h2 id="s-proofs">What the proofs establish</h2><p>Each Lean theorem applies to a defined model. Lean 4.21.0 reports no axiom dependencies for the original 39 theorems in Formation, Frontier, Covenant and Forgiveness. The constructive rewrites preserve their stated premises. The audit records dependencies for each theorem. The Encounter assertions exercise the staged application. Empirical, institutional and theological claims still require evidence appropriate to each claim.</p>
+<div class="grid"><article class="card proof-claim" id="proof-care-credit">
+<h3>Care earns one credit in the relationship where it was observed</h3><p class="src2 scope">Lean theorem and Encounter fixture · scoped evidence ledger</p>
+<p>The recipient can accept a witnessed outcome as one credit toward reliance on a particular actor in a particular context. The receipt records a verified outcome, preserved options and ownership of consequences. Self-report, evidence from another scope and a receipt the recipient declines leave the ledger unchanged. Processing the same receipt twice has the same effect as processing it once. The credit counts accepted evidence. It grants no new permission.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.admitted_care_earns_one">Lean · admitted_care_earns_one</a><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.outside_scope_earns_nothing">Lean · outside_scope_earns_nothing</a><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.no_credit_without_acceptance">Lean · no_credit_without_acceptance</a><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.self_witness_earns_nothing">Lean · self_witness_earns_nothing</a><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.same_receipt_twice">Lean · same_receipt_twice</a></div></article><article class="card proof-claim" id="proof-kenotic-handover">
+<h3>Withdrawal requires a demonstration without the originating AI</h3><p class="src2 scope">Lean theorem and Encounter fixture · one declared task</p>
+<p>A withdrawal decision requires a witnessed trial of inspection, operation, maintenance and recovery on the same task. The originating AI must be absent, necessary support must stay available, and the recipient must accept the handover. The rule states what has to be demonstrated before release. Performance on a different task or under future conditions needs its own evidence.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.withdrawal_requires_demonstration">Lean · withdrawal_requires_demonstration</a><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.withdrawal_requires_same_task">Lean · withdrawal_requires_same_task</a></div></article><article class="card proof-claim" id="proof-identity-admission">
+<h3>I am who I am · witnessed continuity</h3><p class="src2 scope">Lean theorem and Encounter fixture · admission of a recorded identity claim</p>
+<p>The candidate names a subject and a previously recorded commitment. Admission requires the subject to match the record and observed conduct to match the same commitment. A fresh observation by a witness distinct from the claimant must support the observation. This establishes continuity within the submitted record, subject to the reliability of the witness and the record. In Exodus 3:14 the name is a divine self-disclosure. This admission rule uses the phrase as a prompt for accountable identity within a human system.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.identity_refuses_self_attestation">Lean · identity_refuses_self_attestation</a><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.identity_requires_continuity">Lean · identity_requires_continuity</a><a class="proof" href="source.html#source-encounter%2Ftest%2Fproof.encounter" title="module:proof.care">Encounter · care</a></div></article><article class="card proof-claim" id="proof-admission">
+<h3>Admission can fail closed</h3><p class="src2 scope">Lean theorem · supplied checks</p>
+<p>The modeled guard refuses exactly when a supplied blocking check fails. A clean admission means every supplied check passed. A modeled promotion advances at most one rung and stays at its current rung when it requires judgment and judgment is absent. These results depend on the checks the caller supplies.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.guard_refuse_iff">Lean · guard_refuse_iff</a><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.guard_admit_all_ok">Lean · guard_admit_all_ok</a><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.promote_one_step">Lean · promote_one_step</a><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.promote_needs_judge">Lean · promote_needs_judge</a></div></article><article class="card proof-claim" id="proof-replication">
+<h3>Replication spends a finite budget</h3><p class="src2 scope">Lean theorem · lineage model</p>
+<p>Across any finite sequence of generation costs in the modeled lineage, the sum of remaining and spent budget is conserved. Replication never increases the remaining budget. This theorem applies to the accounting rule represented in the model.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.run_conserves">Lean · run_conserves</a><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.run_budget_never_grows">Lean · run_budget_never_grows</a></div></article><article class="card proof-claim" id="proof-rebuild">
+<h3>Reproducibility and faithfulness are distinct</h3><p class="src2 scope">Lean counterexample and conditional theorem · compiler model</p>
+<p>The compiler model contains an unfaithful builder whose repeated builds agree. Comparison against a faithful seed exposes a nonzero modeled taint when the comparison function is injective. This makes the case for an independent witness and states the assumptions that give that witness force in the model.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.fixedPoint_without_faithfulness">Lean · fixedPoint_without_faithfulness</a><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.diverse_build_detects">Lean · diverse_build_detects</a></div></article><article class="card proof-claim" id="proof-frontier">
+<h3>A claim changes according to the evidence it receives</h3><p class="src2 scope">Lean theorem · typed frontier</p>
+<p>No finite sequence of modeled evidence promotes an analogy. A targeted counterexample closes an open slot. A premise event makes a conditional that lists that premise indeterminate. Only a named owner can reclassify a norm. Establishment requires proof addressed to a mathematical conjecture.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.analogy_never_promoted">Lean · analogy_never_promoted</a><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.counterexample_closes">Lean · counterexample_closes</a><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.premise_drags">Lean · premise_drags</a><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.norm_changes_only_by_owner">Lean · norm_changes_only_by_owner</a><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.established_only_by_proof">Lean · established_only_by_proof</a></div></article><article class="card proof-claim" id="proof-agency">
+<h3>Options, self-binding and trust have separate rules</h3><p class="src2 scope">Lean theorem · covenant and option-list models</p>
+<p>If the option check passes, every listed prior option is still present. The covenant predicate refuses when the party binding and the party bound differ, regardless of the submitted consent or disclosure values. Holding a covenant commitment in the model is independent of the current trust value.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.keeps_sound">Lean · keeps_sound</a><a class="proof" href="source.html#source-lean%2FCovenant.lean" title="lean:Covenant.cannot_bind_another">Lean · cannot_bind_another</a><a class="proof" href="source.html#source-lean%2FCovenant.lean" title="lean:Covenant.covenant_commitment_independent">Lean · covenant_commitment_independent</a></div></article><article class="card proof-claim" id="proof-record">
+<h3>Forgiveness releases claims and preserves evidence</h3><p class="src2 scope">Lean theorem · relationship-state model</p>
+<p>Forgiveness releases the modeled claims and renews commitment while preserving the breach record and trust. Repeated forgiveness leaves the same state as one act of forgiveness. The reconciliation operation leaves the prior state unchanged when repentance is absent or claims are still held. After the same sequence of breaches, trust has the same value whether or not forgiveness was applied along the way.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.forgive_releases">Lean · forgive_releases</a><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.forgive_renews_commitment">Lean · forgive_renews_commitment</a><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.forgive_keeps_record">Lean · forgive_keeps_record</a><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.forgive_keeps_trust">Lean · forgive_keeps_trust</a><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.forgive_idem">Lean · forgive_idem</a><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.no_reconciliation_without_repentance">Lean · no_reconciliation_without_repentance</a><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.no_reconciliation_while_claims_held">Lean · no_reconciliation_while_claims_held</a><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.forgiveness_does_not_buy_trust">Lean · forgiveness_does_not_buy_trust</a></div></article><article class="card proof-claim" id="proof-executable">
+<h3>The application exercises its own boundaries</h3><p class="src2 scope">Encounter verification · executable fixtures</p>
+<p>The release verifier runs the formation application through its authored module graph and checks the direction of its declared calls. The fixtures exercise promotion, bootstrapping, tool admission, trust, regard, covenant and forgiveness. Tests for the publisher’s covenant exercise admission with source and terms present and refusal when release evidence is missing. These checks describe this application and its tested cases.</p><div class="proofs"><a class="proof" href="source.html#source-encounter%2Ftest%2Fproof.encounter" title="module:proof.all">Encounter · all</a><a class="proof" href="source.html#source-encounter%2Ftest%2Fproof.encounter" title="module:proof.aster">Encounter · aster</a><a class="proof" href="source.html#source-encounter%2Ftest%2Fproof.encounter" title="module:proof.regard">Encounter · regard</a><a class="proof" href="source.html#source-encounter%2Ftest%2Fproof.encounter" title="module:proof.covenant">Encounter · covenant</a></div></article><article class="card proof-claim" id="proof-organizational-care">
+<h3>The institution completes correction without being chased</h3><p class="src2 scope">Encounter model · paired synthetic AI and Australian family law cases</p>
+<p>The same Encounter check uses supplied case records for an AI-assisted service error and a family law reform follow-up. It checks for verified detection through monitoring, a case opened by the responsible institution, a clock-triggered dispatch to an authorized recipient when delivery is late, and independently verified delivery with reasons communicated. Both examples refuse missed harm, complaint-only detection, missed escalation, unauthorized or unverified delivery, and a remedy that people had to chase. A passing trace shows what the model requires. The examples make no finding about a real service or court.</p><div class="proofs"><a class="proof" href="source.html#source-encounter%2Fmodules%2Frecords.encounter" title="module:records.organizationalCare">Encounter · organizationalCare</a><a class="proof" href="source.html#source-encounter%2Ftest%2Fproof.encounter" title="module:proof.organizationalCare">Encounter · organizationalCare</a></div></article><article class="card proof-claim" id="proof-rule-change-follow-up">
+<h3>A rule change can trigger follow-up before anyone appeals</h3><p class="src2 scope">Encounter model · declared applicability and synthetic cases</p>
+<p>A consequential change triggers outcome monitoring. In-scope cases with unknown impact are screened, cases potentially affected require follow-up, and a serious safety signal triggers urgent independent review. The exercise uses supplied impact and safety assessments. It leaves unsafe contact closed while keeping the follow-up duty active.</p><div class="proofs"><a class="proof" href="source.html#source-encounter%2Ftest%2Fproof.encounter" title="module:proof.ruleChangeFollowUp">Encounter · ruleChangeFollowUp</a></div></article><article class="card proof-claim" id="proof-duty-to-remedy">
+<h3>A harm finding starts a remedy without an appeal</h3><p class="src2 scope">Encounter model · supplied findings, authority and receipts</p>
+<p>A harm finding opens a response. Interim action and binding decisions require separately scoped authority. An unacknowledged referral leaves responsibility with the institution. A later verified outcome can close the modeled duty. The exercise covers a lawful administrative repair, an authorized referral and the risk of closing a case before any remedy is delivered.</p><div class="proofs"><a class="proof" href="source.html#source-encounter%2Ftest%2Fproof.encounter" title="module:proof.harmRemedy">Encounter · harmRemedy</a></div></article><article class="card proof-claim" id="proof-remedy-deadlines">
+<h3>Missed deadlines trigger escalation without family contact</h3><p class="src2 scope">Encounter model · supplied clock, original milestones and scoped authority</p>
+<p>Time alone flags an overdue remedy in an underfunded office. An unacknowledged referral leaves the original deadline and owner visible. The model emits requests for an authorized remedy recipient and an authorized resource recipient, and an authority gap is explicit when a route is unavailable. Acceptance transfers ownership without clearing the deadline. Verified late delivery ends escalation and retains the missed date.</p><div class="proofs"><a class="proof" href="source.html#source-encounter%2Ftest%2Fproof.encounter" title="module:proof.remedyDeadlines">Encounter · remedyDeadlines</a></div></article><article class="card proof-claim" id="proof-kenotic-records">
+<h3>Three cases from the kenotic review</h3><p class="src2 scope">Encounter model · supplied authority, synthetic records</p>
+<p>An implicated publisher cannot hear or close its own complaint while an affected person can request independent review. Both delivery orders give the same inactive admission after a valid cancellation, and a stale replica cannot authorize fresh action. A resolved case leaves the ordinary view and an assigned, accepting successor can recover only the record needed for an appeal after a witnessed handover. These checks exercise declared authority and supplied observations.</p><div class="proofs"><a class="proof" href="source.html#source-encounter%2Ftest%2Fproof.encounter" title="module:proof.records">Encounter · records</a></div></article></div>
+
+<h2 id="s-check">How to check it</h2><p>node tools/verify.mjs checks the XML, REL, Encounter proofs and layering, source catalog, and file seal. It compares the recorded Lean audit when Lean is installed. Release verification requires Lean and runs the application's stewardship gate before publication.</p><p>The seal cannot attest itself (M4). Record the verified root digest in the commit and release notes, where others can compare it.</p>
+<div class="facts">theory/theory.xml  → 1922 positive facts (theory/theory.rel)
+theory.rel sha256  d810353c3953660a0b85b76f5ae4532db6bcadc0ef4f12130f9ab6dd69b4982f
+Lean 4.21.0       49 theorems, no sorry, no declared axioms (39 rest on no axioms at all)
+Encounter          27 proof groups; declared call edges checked for layering
+corpus links       1603 (theory/links.rel)
+
+git clone https://github.com/aaron-alderman/hope-is-here
+cd hope-is-here
+node tools/verify.mjs</div>
+<p class="src2">The release check, <code>node tools/verify.mjs --release</code>, requires Lean 4.21.0. Compare the root digest in <code>seal.rel</code> with the digest in the release notes when available.</p>
+<p class="src2"><a href="stewardship.html#christian-stewardship-covenant">Christian Stewardship Covenant</a> · <a href="source.html#licensing">Licensing source</a></p>
+
+<p class="moved-anchor" id="s-application-evidence"><a href="captures.html#s-application-evidence">Continue in Application Captures</a></p><p class="moved-anchor" id="capture-encounter"><a href="captures.html#capture-encounter">Continue in Application Captures</a></p><p class="moved-anchor" id="capture-semantic-compiler"><a href="captures.html#capture-semantic-compiler">Continue in Application Captures</a></p><p class="moved-anchor" id="capture-one-world"><a href="captures.html#capture-one-world">Continue in Application Captures</a></p><p class="moved-anchor" id="capture-claimipedia"><a href="captures.html#capture-claimipedia">Continue in Application Captures</a></p><p class="moved-anchor" id="capture-pyramid-material-history"><a href="captures.html#capture-pyramid-material-history">Continue in Application Captures</a></p><p class="moved-anchor" id="capture-the-field"><a href="captures.html#capture-the-field">Continue in Application Captures</a></p><p class="moved-anchor" id="s-public-evidence"><a href="public-work.html#s-public-evidence">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-geometric-crystals"><a href="public-work.html#milestone-geometric-crystals">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-monster-hunt"><a href="public-work.html#milestone-monster-hunt">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-hope"><a href="public-work.html#milestone-hope">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-thesis"><a href="public-work.html#milestone-thesis">Continue in Public Trail and References</a></p><p class="moved-anchor" id="milestone-lean"><a href="public-work.html#milestone-lean">Continue in Public Trail and References</a></p><p class="moved-anchor" id="references"><a href="public-work.html#references">Continue in Public Trail and References</a></p><p class="moved-anchor" id="christian-stewardship-covenant"><a href="stewardship.html#christian-stewardship-covenant">Continue in Stewardship and Authorship</a></p><p class="moved-anchor" id="license"><a href="stewardship.html#license">Continue in Stewardship and Authorship</a></p><p class="moved-anchor" id="provenance"><a href="stewardship.html#provenance">Continue in Stewardship and Authorship</a></p><p class="moved-anchor" id="artwork-generated-for-this-candidate"><a href="stewardship.html#artwork-generated-for-this-candidate">Continue in Stewardship and Authorship</a></p><p class="moved-anchor" id="reader-guide"><a href="stewardship.html#reader-guide">Continue in Stewardship and Authorship</a></p>
+</main>
+<footer>Hope is here · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<script>
+function openLinkedApplication() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.classList.contains('moved-anchor')) {
+    location.replace(target.querySelector('a').href);
+    return;
+  }
+  if (target instanceof HTMLDetailsElement && target.classList.contains('app')) target.open = true;
+  const disclosure = target?.closest('.walkthrough-stills');
+  if (disclosure) { disclosure.open = true; target.scrollIntoView(); }
+}
+openLinkedApplication();
+window.addEventListener('hashchange', openLinkedApplication);
+const navGroups = [...document.querySelectorAll('.nav-group')];
+document.addEventListener('click', (event) => {
+  navGroups.filter((group) => !group.contains(event.target)).forEach((group) => { group.open = false; });
+});
+document.addEventListener('keydown', (event) => {
+  const active = document.activeElement?.closest('.nav-group[open]');
+  if (event.key === 'Escape' && active) {
+    active.open = false;
+    active.querySelector('summary').focus();
+  }
+});
+</script>
+</body>
+</html>

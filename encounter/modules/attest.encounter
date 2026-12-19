@@ -1,0 +1,53 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ attestation
+# Two independent VMs run the same image. Agreement on the digest is the attestation.
+# In this harness the digest is math.hash; in Temple it is the sha256 that pins a dataset.
+
+process attest.run:
+  let e = eventInput
+  let result = {
+    vm = e.vm
+    digest = math.hash(e.image + e.vm.taint)
+  }
+
+# A break of core.guard: two runs on independent VMs, compared with each other
+# and with the published digest.
+process attest.verify:
+  let e = eventInput
+  let a = attest.run({
+    image = e.image
+    vm = e.vmA
+  })
+  let b = attest.run({
+    image = e.image
+    vm = e.vmB
+  })
+  let g = core.guard({
+    checks = [
+      {
+        name = "independent VMs"
+        ok = e.vmA.owner != e.vmB.owner
+        kind = "blocking"
+      },
+      {
+        name = "both VMs agree"
+        ok = a.digest == b.digest
+        kind = "blocking"
+      },
+      {
+        name = "matches the published digest"
+        ok = a.digest == e.published
+        kind = "blocking"
+      }
+    ]
+  })
+  let result = {
+    verdict = g.verdict
+    refused = g.refused
+    digest = a.digest
+  }
+
+# The digest an honest VM would produce, for publishing.
+process attest.publish:
+  let result = math.hash(eventInput.image)

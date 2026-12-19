@@ -1,0 +1,47 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ metabolism
+# How the process changes itself. Rules change only through this ladder.
+
+process metabolism.ladder:
+  let result = [
+    "observed",
+    "diagnosed",
+    "optioned",
+    "simulated",
+    "canaried",
+    "rolling",
+    "standard",
+    "reaped"
+  ]
+
+# The metabolism break of core.promote: its own ladder; a new standard needs judgement.
+process metabolism.promote:
+  let e = eventInput
+  let result = core.promote({
+    ladder = metabolism.ladder({ of = "default" })
+    fact = e.fact
+    to = e.to
+    checks = e.checks
+    evidence = e.evidence
+    judgementRequired = includes([
+      "canaried",
+      "standard",
+      "reaped"
+    ], e.to)
+    judged = e.judged
+  })
+
+# The old standard is reaped only when policy matches.
+process metabolism.reapable:
+  let e = eventInput
+  let result = and(e.dependents == 0, e.ageDays >= e.policyMinDays, e.successor == "standard")
+
+# Payout window follows the lifecycle: full while the old is still supported,
+# taper while it is reaped.
+process metabolism.window:
+  let e = eventInput
+  let result = {
+    full = e.supportYears
+    taper = e.reapYears
+  }

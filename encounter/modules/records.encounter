@@ -1,0 +1,236 @@
+process-module "temple/surface-process-module/2"
+
+# Authority and witness checks are supplied by the caller. The fold is a view
+# over a retained event history, so delivery order and duplicates do not revive an admission.
+process records.admission:
+  let e = eventInput
+  let initial = {
+    admitted = false
+    cancelled = false
+  }
+  let seen = fold e.events as item using state = initial:
+    let scoped = and(item.admission == e.admission, item.scope == e.scope, item.witnessed == true)
+    yield {
+      admitted = or(state.admitted, and(scoped, item.type == "admit", item.by == e.admitter))
+      cancelled = or(state.cancelled, and(scoped, item.type == "cancel", includes(e.cancellers, item.by)))
+    }
+  let cancelled = seen.cancelled == true
+  let active = and(seen.admitted, not(cancelled))
+  let result = {
+    active = active
+    reviewDependants = and(seen.admitted, cancelled)
+    canAct = and(active, e.authorityCurrent == true)
+  }
+
+process records.review:
+  let e = eventInput
+  let c = e.case
+  let personAffected = includes(c.affected, e.by)
+  let independent = and(e.by != c.respondent, not(includes(c.conflicted, e.by)), includes(c.reviewers, e.by))
+  let assigned = and(independent, c.id == e.assignedCase, e.assignmentActive == true, e.reasonRecorded == true)
+  let recovery = and(e.purpose == "appeal", personAffected, c.appealAvailable == true)
+  let hearing = and(assigned, e.purpose == "hearing", c.status == "open")
+  let appeal = and(assigned, e.purpose == "appeal", c.status == "resolved", c.appealAvailable == true, e.handoverAdmitted == true, e.handoverCase == c.id)
+  let result = {
+    ordinaryCaseVisible = and(c.status == "open", c.publicHearing == true)
+    canRequest = or(and(personAffected, e.purpose == "hearing", c.status == "open"), recovery)
+    canHear = hearing
+    canClose = and(hearing, e.closureRecorded == true)
+    canRecover = appeal
+    record = if(appeal, c.appealRecord, null)
+  }
+
+# Classify follow-up from a declared rule change and case scope. This returns
+# duties to the responsible institution; the caller supplies lawful access and safety checks.
+process records.followUp:
+  let e = eventInput
+  let monitoring = e.change.consequential == true
+  let scopes = if(isArray(e.change.scopes), e.change.scopes, [])
+  let inScope = and(monitoring, includes(scopes, e.case.scope))
+  let impacted = includes(["possible", "confirmed"], e.case.impact)
+  let screen = and(inScope, not(impacted), e.case.impact != "unaffected")
+  let follow = and(inScope, impacted)
+  let urgent = and(or(screen, follow), e.case.seriousSafetySignal == true)
+  let safeContact = and(follow, e.case.contactAuthorized == true, e.case.safeToContact == true)
+  let result = {
+    monitorOutcomes = monitoring
+    screenCase = screen
+    followUpRequired = follow
+    independentReviewRequired = urgent
+    directContactAllowed = safeContact
+    safeAlternativeRequired = and(follow, not(safeContact))
+  }
+
+# Supplied authority covers a particular case and action. A referral receipt
+# is distinct from the independently verified receipt for a delivered remedy.
+process records.remedy:
+  let e = eventInput
+  let harm = includes(["credible", "confirmed"], e.finding)
+  let actionScope = and(e.authority.active == true, e.authority.case == e.case)
+  let grants = if(isArray(e.authority.grants), e.authority.grants, [])
+  let protect = and(harm, e.urgent == true, actionScope, includes(grants, "interim-protection"))
+  let kind = e.action
+  let granted = and(actionScope, includes(grants, kind))
+  let qualified = or(kind == "administrative-repair", and(kind == "binding-order", e.authority.independent == true))
+  let decide = and(e.finding == "confirmed", granted, qualified, e.fairProcess == true)
+  let accepted = and(harm, e.referral.case == e.case, e.referral.action == kind,
+    e.referral.accepted == true, e.referral.authorized == true, e.referral.recipient != "", e.referral.recipient != null)
+  let delivered = and(decide, e.outcome.case == e.case, e.outcome.action == kind,
+    e.outcome.delivered == true, e.outcome.independentlyVerified == true, e.outcome.reasonsCommunicated == true)
+  let result = {
+    caseRequired = harm
+    interimProtectionAllowed = protect
+    decisionAllowed = decide
+    accountableOwner = if(accepted, e.referral.recipient, e.institution)
+    institutionMustEscalate = and(harm, not(decide), not(accepted))
+    keepCaseOpen = and(harm, not(delivered))
+  }
+
+process records.escalationRoute:
+  let e = eventInput
+  let r = e.route
+  let named = and(r.recipient != null, r.recipient != "", concat(r.recipient) == r.recipient)
+  let grants = if(isArray(r.grants), r.grants, [])
+  let result = and(named, r.active == true, r.case == e.case, includes(grants, e.grant),
+    or(not(e.independenceRequired), r.independent == true))
+
+# Read the original milestone from the case schedule, using the host's clock.
+# The result contains dispatch requests, so a host can retry by case, milestone
+# and original deadline without changing case ownership or starting a new clock.
+process records.remedyDeadline:
+  let e = eventInput
+  let d = e.milestone
+  let remedy = records.remedy(e.remedy)
+  let valid = and(d.case == e.remedy.case, includes(["triage", "decision", "delivery"], d.phase),
+    d.originalDueAt != null, e.now != null)
+  let delivery = d.phase == "delivery"
+  let completedAt = if(delivery, e.remedy.outcome.completedAt, e.completion.completedAt)
+  let receipt = and(e.completion.case == d.case, e.completion.phase == d.phase, e.completion.verified == true)
+  let completed = and(valid, completedAt != null, completedAt <= e.now, if(delivery, not(remedy.keepCaseOpen), receipt))
+  let overdue = and(remedy.keepCaseOpen, valid, not(completed), e.now >= d.originalDueAt)
+  let missed = or(overdue, and(remedy.caseRequired, completed, completedAt != null, completedAt > d.originalDueAt))
+  let grant = if(delivery, "deliver-remedy", if(d.phase == "triage", "safety-triage", e.remedy.action))
+  let authorized = records.escalationRoute({
+    route = e.remedyRoute
+    case = d.case
+    grant = grant
+    independenceRequired = grant == "binding-order"
+  })
+  let resourced = records.escalationRoute({
+    route = e.resourceRoute
+    case = d.case
+    grant = "provide-resources"
+    independenceRequired = false
+  })
+  let capacity = and(overdue, e.underfunded == true)
+  let remedyGap = and(overdue, not(authorized))
+  let resourceGap = and(capacity, not(resourced))
+  let gap = or(remedyGap, resourceGap)
+  let oversight = records.escalationRoute({
+    route = e.oversightRoute
+    case = d.case
+    grant = "review-authority-gap"
+    independenceRequired = true
+  })
+  let result = {
+    originalDueAt = d.originalDueAt
+    missedOriginalDeadline = missed
+    overdue = overdue
+    accountableOwner = remedy.accountableOwner
+    keepCaseOpen = remedy.keepCaseOpen
+    familyActionRequired = false
+    needsScheduleReview = and(remedy.caseRequired, or(not(valid), and(delivery, not(remedy.keepCaseOpen), not(completed))))
+    remedyAuthorityGap = remedyGap
+    resourceAuthorityGap = resourceGap
+    oversightAuthorityGap = and(gap, not(oversight))
+    remedyEscalation = if(and(overdue, authorized), {
+      case = d.case
+      phase = d.phase
+      originalDueAt = d.originalDueAt
+      recipient = e.remedyRoute.recipient
+      grant = grant
+    }, null)
+    resourceEscalation = if(and(capacity, resourced), {
+      case = d.case
+      phase = d.phase
+      originalDueAt = d.originalDueAt
+      recipient = e.resourceRoute.recipient
+      grant = "provide-resources"
+    }, null)
+    oversightEscalation = if(and(gap, oversight), {
+      case = d.case
+      phase = d.phase
+      originalDueAt = d.originalDueAt
+      recipient = e.oversightRoute.recipient
+      grant = "review-authority-gap"
+    }, null)
+  }
+
+# One correction standard for any institution. Inputs are witnessed observations
+# from one case, not a claim that the model has observed a real deployment.
+process records.organizationalCare:
+  let e = eventInput
+  let follow = records.followUp(e.monitoring)
+  let due = records.remedyDeadline({
+    remedy = e.pending
+    milestone = e.milestone
+    now = e.milestone.originalDueAt
+    remedyRoute = e.route
+  })
+  let remedy = records.remedy(e.finished)
+  let final = records.remedyDeadline({
+    remedy = e.finished
+    milestone = e.milestone
+    now = e.verifiedAt
+  })
+  let caseId = e.milestone.case
+  let sameCase = and(caseId != null, caseId != "", e.milestone.phase == "delivery",
+    e.observation.case == caseId, e.opening.case == caseId, e.pending.case == caseId, e.finished.case == caseId,
+    e.pending.institution == e.finished.institution, e.pending.action == e.finished.action)
+  let noticed = and(follow.monitorOutcomes, follow.followUpRequired, e.observation.verified == true,
+    includes(["institution-monitoring", "independent-monitoring"], e.observation.origin))
+  let opened = and(due.keepCaseOpen, e.opening.by == e.pending.institution,
+    e.opening.trigger == "monitoring", e.observation.at != null, e.opening.at != null,
+    e.observation.at <= e.opening.at, e.opening.at <= due.originalDueAt)
+  let completedAt = e.finished.outcome.completedAt
+  let onTime = and(completedAt != null, completedAt <= due.originalDueAt)
+  let escalationSent = and(due.overdue, due.remedyEscalation != null,
+    e.dispatch.trigger == "clock", e.dispatch.request == due.remedyEscalation,
+    e.dispatch.at == due.originalDueAt)
+  let delivered = and(remedy.caseRequired, remedy.decisionAllowed, not(remedy.keepCaseOpen),
+    not(final.needsScheduleReview), completedAt != null, completedAt >= e.opening.at,
+    remedy.accountableOwner != null, remedy.accountableOwner != "", e.finished.authority.by == remedy.accountableOwner)
+  let result = core.guard({
+    checks = [
+      {
+        name = "the trace and authority cover the same case and remedy"
+        ok = sameCase
+        kind = "blocking"
+      },
+      {
+        name = "monitoring found verified harm without waiting for a complaint"
+        ok = noticed
+        kind = "blocking"
+      },
+      {
+        name = "the responsible institution opened its own case"
+        ok = opened
+        kind = "blocking"
+      },
+      {
+        name = "an overdue remedy reached an authorized route at the deadline"
+        ok = or(onTime, escalationSent)
+        kind = "blocking"
+      },
+      {
+        name = "delivery was independently verified and reasons communicated"
+        ok = delivered
+        kind = "blocking"
+      },
+      {
+        name = "affected people did not have to chase the correction"
+        ok = e.affectedPeopleHadToChase == false
+        kind = "blocking"
+      }
+    ]
+  })

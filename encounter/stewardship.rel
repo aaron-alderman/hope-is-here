@@ -1,0 +1,10 @@
+# Publisher's distribution record. An admitted decision needs one rights-evidence
+# reference and a SHA-256 of each covered file. Describe the decision in
+# legal/publication.xml, including its source and applicable terms.
+("encounter-runtime", "release-rights", "admitted")
+("encounter-runtime", "rights-evidence", "First-party Encounter proof runtime")
+("encounter/enc.mjs", "sha256", "8e91c870d4b409b0c76dfb323f11c9e9fe72ce535b520f688b68ec3b11d535a4")
+("artwork", "release-rights", "admitted")
+("artwork", "rights-evidence", "Artwork generated for this candidate")
+("docs/hero.jpg", "sha256", "b585fb0ea73ecf9c56676c8016b6ce569e52d6f6e6458efc6cb28c5e281c3c85")
+("docs/social.jpg", "sha256", "04fe107d3fb81e6ba67c8bbd757311414f60a0bf3ed2e70d1041c1ef4725f320")

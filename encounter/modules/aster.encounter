@@ -1,0 +1,102 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ aster
+# LLM access. Intelligence is a resource priced by attention (proxied by funding).
+# Conversations and parallel agents are managed separately.
+# Tools are typed API calls; there is no operating-system port to call.
+
+# ---------------------------------------------------------------- conversation
+# Each conversation has its own budget, metered before every turn.
+process aster.turn:
+  let e = eventInput
+  let result = compute.meter({
+    budget = e.budget
+    spent = e.spent
+    nextCost = e.tokens * e.price
+  })
+
+# ---------------------------------------------------------------- agent pool
+# Parallelism is a separate limit from spend.
+process aster.pool:
+  let e = eventInput
+  let result = if(e.running < e.limit, "start", "queue")
+
+# ---------------------------------------------------------------- typed tools
+# A call names a registered tool and passes typed arguments, each tagged with its source.
+# Injection through architecture is closed: no shell, no free-form command string.
+# What types cannot stop is persuasion: untrusted text steering which granted tool runs.
+# So an argument from an untrusted source may not fill a consequential field.
+process aster.argOk:
+  let e = eventInput
+  let a = e.arg
+  let s = e.field
+  let typed = and(a.name == s.name, a.type == s.type)
+  let clean = or(not(s.consequential), a.source != "untrusted")
+  let result = and(typed, clean)
+
+process aster.tool:
+  let e = eventInput
+  let spec = fold e.registry as t using acc = null:
+    yield if(t.name == e.call.tool, t, acc)
+  let known = spec != null
+  let fields = if(known, spec.fields, [])
+  let shapeOk = and(known, count(fields) == count(e.call.args))
+  let argsOk = fold range(count(e.call.args)) as k using acc = shapeOk:
+    yield and(acc, if(shapeOk, aster.argOk({
+      arg = at(e.call.args, k - 1)
+      field = at(fields, k - 1)
+    }), false))
+  let result = core.guard({
+    checks = [
+      {
+        name = "registered tool"
+        ok = known
+        kind = "blocking"
+      },
+      {
+        name = "granted"
+        ok = includes(e.grants, e.call.tool)
+        kind = "blocking"
+      },
+      {
+        name = "typed arguments, untrusted text kept out of consequential fields"
+        ok = argsOk
+        kind = "blocking"
+      }
+    ]
+  })
+
+# ---------------------------------------------------------------- replication
+# A child's budget comes out of its parent's. Replication cannot create budget.
+# Each spawn costs more the deeper the lineage, and a tithe of every cost goes to the commons.
+process aster.spawnCost:
+  let e = eventInput
+  let result = e.base * math.pow(e.growth, e.depth)
+
+process aster.lineage:
+  let e = eventInput
+  let start = {
+    pop = 1
+    budget = e.root
+    depth = 0
+    spent = 0
+    tithe = 0
+    alive = true
+  }
+  let out = fold range(e.generations) as g using s = start:
+    let unit = aster.spawnCost({
+      base = e.base
+      growth = e.growth
+      depth = s.depth
+    })
+    let cost = (s.pop * 2) * unit
+    let can = and(s.alive, s.budget >= cost)
+    yield {
+      pop = if(can, s.pop * 2, s.pop)
+      budget = if(can, s.budget - cost, s.budget)
+      depth = if(can, s.depth + 1, s.depth)
+      spent = if(can, s.spent + cost, s.spent)
+      tithe = if(can, s.tithe + (cost * e.titheRate), s.tithe)
+      alive = can
+    }
+  let result = out

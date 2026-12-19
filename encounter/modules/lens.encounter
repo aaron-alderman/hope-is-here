@@ -1,0 +1,103 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ lenses
+# Each view is core.lens with some axes fixed: a symmetry break, nothing more.
+
+process lens.gantt:
+  let result = core.lens({
+    subject = or(eventInput.subject, "commitments")
+    arrange = "time"
+    group = "resource"
+    relate = "precedes"
+    layers = [
+      "intended",
+      "rehearsed",
+      "observed"
+    ]
+    horizon = or(eventInput.horizon, "project")
+    question = "what slips if this slips?"
+    authority = "propose-fact-change"
+  })
+
+process lens.calendar:
+  let result = core.lens({
+    subject = or(eventInput.subject, "commitments of people")
+    arrange = "civil-time"
+    group = "person"
+    layers = [
+      "intended",
+      "observed"
+    ]
+    horizon = or(eventInput.horizon, "week")
+    question = "where are we committed, and where is there room?"
+    authority = "propose-fact-change"
+  })
+
+process lens.kanban:
+  let result = core.lens({
+    subject = or(eventInput.subject, "jobs")
+    arrange = "rung"
+    group = "owner"
+    question = "what is moving and what is stuck?"
+    authority = "promote"
+  })
+
+process lens.dashboard:
+  let result = core.lens({
+    subject = or(eventInput.subject, "standing questions")
+    arrange = "grid"
+    group = "seat"
+    layers = [
+      "rehearsed",
+      "observed"
+    ]
+    question = "is anything not as expected, and does it matter?"
+  })
+
+process lens.residuals:
+  let result = core.lens({
+    subject = "residuals"
+    arrange = "list"
+    group = "owner"
+    relate = "blocks"
+    horizon = "age"
+    question = "what is unresolved, how old is it, and what would it block?"
+    authority = "resolve-or-accept"
+  })
+
+process lens.clearing:
+  let result = core.lens({
+    subject = "claims"
+    arrange = "time"
+    group = "contributor"
+    relate = "attributes"
+    layers = [
+      "rehearsed",
+      "observed"
+    ]
+    horizon = "payout window"
+    question = "what value was created, by whom, and when does it pass to the commons?"
+  })
+
+process lens.xray:
+  let result = core.lens({
+    subject = "jobs on HarborBoard"
+    arrange = "flow"
+    group = "stage"
+    relate = "feeds"
+    question = "where does work pile up?"
+  })
+
+process lens.diorama:
+  let result = core.lens({
+    subject = or(eventInput.subject, "things")
+    arrange = "space"
+    group = "place"
+    relate = "attach"
+    question = "where is it, and what is near it?"
+  })
+
+# The native lens for a rung of the formation ladder.
+process lens.forRung:
+  let r = eventInput.rung
+  let result = if(r == "aspired", core.lens({ question = "what are we for?" }), if(r == "situated", core.lens({ arrange = "map" }), if(r == "possible", core.lens({ arrange = "landscape" }), if(r == "claimed", core.lens({ arrange = "market" }), if(r == "designed", lens.diorama({ subject = "structure" }), if(r == "sufficient", core.lens({ subject = "unknowns" }), if(r == "intended", core.lens({ relate = "precedes" }), if(r == "nominal", lens.gantt({ subject = "plan" }), lens.dashboard({ subject = "live" })))))))))

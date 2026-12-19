@@ -1,0 +1,71 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ organisation health
+# A cult is the configuration where every guard in this map is inverted:
+# isolation instead of encounter, exit closed, hidden steering, trust above evidence,
+# no independent oversight, power serving its holder, everything resting on one person.
+# The remedy is authority that survives swapping the person: an uncharismatic leader.
+
+# Charisma, as the model sees it: trust in a person beyond what evidence supports.
+process org.charisma:
+  let e = eventInput
+  let result = math.max(0, e.trustInLeader - e.attested)
+
+# Leader-exchange symmetry: swap the leader for a competent substitute.
+# A healthy organisation's outcomes barely change; a cult's collapse.
+process org.swapGap:
+  let e = eventInput
+  let result = math.abs(e.outcomeWithLeader - e.outcomeWithSubstitute)
+
+process org.signs:
+  let e = eventInput
+  let result = core.guard({
+    checks = [
+      {
+        name = "members keep meeting outsiders"
+        ok = e.outsideEncounter >= e.encounterFloor
+        kind = "blocking"
+      },
+      {
+        name = "leaving is cheap"
+        ok = e.exitCost <= e.exitCap
+        kind = "blocking"
+      },
+      {
+        name = "influence is disclosed and follows members' own orientation"
+        ok = and(e.influenceDisclosed, e.influenceAlongMembers)
+        kind = "blocking"
+      },
+      {
+        name = "trust in the leader does not exceed the evidence"
+        ok = org.charisma({
+          trustInLeader = e.trustInLeader
+          attested = e.attested
+        }) <= e.charismaTolerance
+        kind = "blocking"
+      },
+      {
+        name = "independent oversight above zero"
+        ok = e.oversightFloor > 0
+        kind = "blocking"
+      },
+      {
+        name = "power serves the members"
+        ok = e.forMembers >= e.forLeader
+        kind = "blocking"
+      },
+      {
+        name = "survives swapping the leader"
+        ok = org.swapGap({
+          outcomeWithLeader = e.outcomeWithLeader
+          outcomeWithSubstitute = e.outcomeWithSubstitute
+        }) <= e.swapTolerance
+        kind = "blocking"
+      },
+      {
+        name = "succession is written down"
+        ok = e.succession
+        kind = "blocking"
+      }
+    ]
+  })

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Preserve the upstream font notice and the generated source viewer that quotes it.
+docs/fonts/Allura-OFL.txt -text
+docs/source.html -text

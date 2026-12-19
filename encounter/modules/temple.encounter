@@ -1,0 +1,57 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ temple to temple
+# The Terry Davis problem: one person's whole world, trusted at ring zero, cannot
+# simply be put on a network. The answer here: the network is one more port.
+# Every crossing is a grant, encrypted, gated, and admitted by policy at every hop.
+
+# One hop's policy: does it admit this class of message on this channel?
+process temple.hopAdmits:
+  let e = eventInput
+  let result = and(includes(e.hop.channels, e.channel), includes(e.hop.classes, e.class))
+
+process temple.send:
+  let e = eventInput
+  let hopsOk = fold e.hops as h using acc = true:
+    yield and(acc, temple.hopAdmits({
+      hop = h
+      channel = e.channel
+      class = e.class
+    }))
+  let g = core.guard({
+    checks = [
+      {
+        name = "sender holds the channel grant"
+        ok = includes(e.from.grants, e.channel)
+        kind = "blocking"
+      },
+      {
+        name = "receiver accepts the channel"
+        ok = includes(e.to.grants, e.channel)
+        kind = "blocking"
+      },
+      {
+        name = "encrypted end to end"
+        ok = e.encrypted
+        kind = "blocking"
+      },
+      {
+        name = "every hop admits it"
+        ok = hopsOk
+        kind = "blocking"
+      },
+      {
+        name = "inside the sender's budget"
+        ok = compute.meter({
+          budget = e.from.budget
+          spent = e.from.spent
+          nextCost = e.cost
+        }) != "stop"
+        kind = "blocking"
+      }
+    ]
+  })
+  let result = {
+    delivered = g.verdict != "refuse"
+    refused = g.refused
+  }

@@ -1,0 +1,2480 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ self-proof
+# The map checks itself in its own language. Any failed assert stops the run.
+# Keywords cannot be names: each, try, when, fold, port, yield, assert.
+
+process proof.promotion:
+  let f = core.fact({
+    subject = "maya.intake"
+    claim = "redesign the intake bench"
+    rung = "designed"
+  })
+  let p = core.promote({
+    fact = f
+    to = "sufficient"
+    checks = [
+      {
+        name = "parts lead time known"
+        ok = true
+        kind = "blocking"
+      },
+      {
+        name = "supplier B untested"
+        ok = false
+        kind = "residual"
+      }
+    ]
+  })
+  assert p.verdict == "admit-with-residual"
+    otherwise "a residual should admit with conditions"
+  assert at(p.fact.residuals, 0) == "supplier B untested"
+    otherwise "the residual should travel with the fact"
+  let skip = core.promote({
+    fact = f
+    to = "actual"
+  })
+  assert not(skip.ok)
+    otherwise "rungs move one at a time"
+  let result = true
+
+process proof.judgement:
+  let f = core.fact({
+    subject = "maya.intake"
+    claim = "new intake process"
+    rung = "sufficient"
+  })
+  let unjudged = formation.promote({
+    fact = f
+    to = "intended"
+  })
+  assert not(unjudged.ok)
+    otherwise "intending needs a judge"
+  let judged = formation.promote({
+    fact = f
+    to = "intended"
+    judged = true
+  })
+  assert judged.ok
+    otherwise "a judged promotion goes through"
+  let agent = judgement.eligible({
+    actor = {
+      kind = "agent"
+      bears = false
+      current = true
+      paidByOutcome = true
+    }
+  })
+  let maya = judgement.eligible({
+    actor = {
+      kind = "human"
+      bears = true
+      current = true
+    }
+  })
+  assert not(agent)
+    otherwise "an incentive is not a stake"
+  assert maya
+    otherwise "the owner bears the consequence"
+  let rk = judgement.route({ kind = "kill" })
+  let rr = judgement.route({ kind = "reorder" })
+  assert rk == "human with a real stake"
+    otherwise "kills go to people"
+  assert rr == "policy, applied by an agent"
+    otherwise "routine goes to policy"
+  let result = true
+
+process proof.bootstrap:
+  let honest = boot.verify({
+    source = 4242
+    first = boot.seed({ of = "seed" })
+    independent = boot.seed({ of = "seed" })
+  })
+  assert honest.verdict == "admit"
+    otherwise "an honest chain should verify"
+  let trojan = boot.verify({
+    source = 4242
+    first = {
+      name = "tainted"
+      digest = 7
+      faithful = false
+      taint = 99
+    }
+    independent = boot.seed({ of = "seed" })
+  })
+  assert trojan.fixedPoint
+    otherwise "a trojan still reaches a fixed point"
+  assert trojan.verdict == "refuse"
+    otherwise "only the diverse build catches it"
+  let llm = boot.verify({
+    source = 4242
+    first = boot.seed({ of = "seed" })
+    independent = boot.seed({ of = "seed" })
+    llmTrusted = true
+  })
+  assert llm.verdict == "refuse"
+    otherwise "the LLM never enters the trusted base"
+  let result = true
+
+process proof.lenses:
+  let g = lens.gantt({ subject = "maya.jobs" })
+  let c = lens.calendar({ subject = "maya.roster" })
+  assert g.arrange == "time"
+    otherwise "a gantt is the lens with time on the main axis"
+  assert c.arrange == "civil-time"
+    otherwise "a calendar is the lens in civil time"
+  let n = lens.forRung({ rung = "nominal" })
+  let i = lens.forRung({ rung = "possible" })
+  assert n.relate == "precedes"
+    otherwise "the nominal rung reads as a gantt"
+  assert i.arrange == "landscape"
+    otherwise "ideas read as a landscape"
+  let result = true
+
+process proof.economy:
+  let s1 = economy.share({
+    year = 1
+    full = 2
+    taper = 2
+  })
+  assert s1 == 1
+    otherwise "full share inside the window"
+  let paid = economy.payout({
+    delta = 100
+    full = 2
+    taper = 2
+  })
+  assert paid == 250
+    otherwise "100 + 100 + 50 + 0"
+  let bad = economy.claim({
+    splits = [
+      {
+        who = "spotter"
+        share = 0.6
+      },
+      {
+        who = "builder"
+        share = 0.6
+      }
+    ]
+    baselineAt = 1
+    changeAt = 2
+    scope = "pool"
+    contributors = [
+      "spotter",
+      "builder"
+    ]
+    steward = "auditor"
+    qualityHeld = true
+  })
+  assert bad.verdict == "refuse"
+    otherwise "a delta is allocated once"
+  let soft = economy.claim({
+    splits = [
+      {
+        who = "builder"
+        share = 1
+      }
+    ]
+    baselineAt = 1
+    changeAt = 2
+    scope = "pool"
+    contributors = ["builder"]
+    steward = "auditor"
+    qualityHeld = false
+  })
+  assert soft.verdict == "admit-with-residual"
+    otherwise "a quality doubt is carried, not hidden"
+  let ks = economy.killSaving({
+    avoidedSpend = 50
+    forgoneValue = 80
+  })
+  assert ks < 0
+    otherwise "killing valuable work is not a saving"
+  let result = true
+
+process proof.metabolism:
+  let reap = metabolism.reapable({
+    dependents = 0
+    ageDays = 400
+    policyMinDays = 365
+    successor = "standard"
+  })
+  assert reap
+    otherwise "reap when policy matches"
+  let f = core.fact({
+    subject = "intake.standard"
+    claim = "v2 intake"
+    rung = "canaried"
+  })
+  let early = metabolism.promote({
+    fact = f
+    to = "rolling"
+  })
+  assert early.ok
+    otherwise "rolling out follows a canary without a new sign-off"
+  let std = metabolism.promote({
+    fact = early.fact
+    to = "standard"
+  })
+  assert not(std.ok)
+    otherwise "a new standard needs judgement"
+  let result = true
+
+process proof.experiments:
+  let a = science.step({
+    model = "railsfirm"
+    rung = "toy"
+    score = 0.2
+    killBelow = 0.5
+  })
+  let b = science.step({
+    model = "selfserve"
+    rung = "toy"
+    score = 0.8
+    killBelow = 0.5
+  })
+  let c = science.step({
+    model = "consultancy"
+    rung = "canary"
+    score = 0.9
+    killBelow = 0.5
+  })
+  assert a.next == "killed"
+    otherwise "the kill criterion stops it"
+  assert b.next == "canary"
+    otherwise "a passing toy goes to canary"
+  assert c.next == "done"
+    otherwise "canary is the top rung"
+  assert b.evidence == "observed"
+    otherwise "a toy produces observed evidence"
+  let m = experiment.maya({ at = "toy" })
+  assert count(m.models) == 3
+    otherwise "all three at once"
+  let result = true
+
+process proof.attest:
+  let honestA = {
+    owner = "ana"
+    taint = 0
+  }
+  let honestB = {
+    owner = "ben"
+    taint = 0
+  }
+  let bent = {
+    owner = "cal"
+    taint = 13
+  }
+  let pub = attest.publish({ image = 777 })
+  let ok = attest.verify({
+    image = 777
+    vmA = honestA
+    vmB = honestB
+    published = pub
+  })
+  assert ok.verdict == "admit"
+    otherwise "two honest independent VMs attest"
+  let caught = attest.verify({
+    image = 777
+    vmA = honestA
+    vmB = bent
+    published = pub
+  })
+  assert caught.verdict == "refuse"
+    otherwise "a bent VM is caught by disagreement"
+  let self = attest.verify({
+    image = 777
+    vmA = honestA
+    vmB = honestA
+    published = pub
+  })
+  assert self.verdict == "refuse"
+    otherwise "a VM cannot attest itself"
+  let result = true
+
+process proof.compute:
+  let go = compute.meter({
+    budget = 100
+    spent = 10
+    nextCost = 5
+  })
+  let ask = compute.meter({
+    budget = 100
+    spent = 78
+    nextCost = 5
+  })
+  let stop = compute.meter({
+    budget = 100
+    spent = 98
+    nextCost = 5
+  })
+  assert go == "go"
+    otherwise "inside budget runs"
+  assert ask == "ask"
+    otherwise "past the alert line a person decides"
+  assert stop == "stop"
+    otherwise "no surprise bill: the unit that would cross the cap never starts"
+  let settled = compute.settle({
+    job = 31
+    price = 10
+    nodeA = {
+      owner = "ana"
+      taint = 0
+    }
+    nodeB = {
+      owner = "ben"
+      taint = 0
+    }
+  })
+  let disputed = compute.settle({
+    job = 31
+    price = 10
+    nodeA = {
+      owner = "ana"
+      taint = 0
+    }
+    nodeB = {
+      owner = "cal"
+      taint = 13
+    }
+  })
+  assert settled.perNode == 5
+    otherwise "attested work is paid"
+  assert disputed.outcome == "dispute"
+    otherwise "unattested work opens a dispute, not a payment"
+  let result = true
+
+process proof.temple:
+  let me = {
+    grants = [
+      "kernel.invoke",
+      "channel.repairs"
+    ]
+    budget = 50
+    spent = 0
+  }
+  let maya = {
+    grants = ["channel.repairs"]
+  }
+  let relay = {
+    channels = ["channel.repairs"]
+    classes = ["job"]
+  }
+  let sent = temple.send({
+    from = me
+    to = maya
+    channel = "channel.repairs"
+    class = "job"
+    encrypted = true
+    hops = [relay, relay]
+    cost = 1
+  })
+  assert sent.delivered
+    otherwise "granted, encrypted, admitted at every hop"
+  let plain = temple.send({
+    from = me
+    to = maya
+    channel = "channel.repairs"
+    class = "job"
+    encrypted = false
+    hops = [relay]
+    cost = 1
+  })
+  assert not(plain.delivered)
+    otherwise "nothing crosses in the clear"
+  let wrongClass = temple.send({
+    from = me
+    to = maya
+    channel = "channel.repairs"
+    class = "bulk"
+    encrypted = true
+    hops = [relay]
+    cost = 1
+  })
+  assert not(wrongClass.delivered)
+    otherwise "a hop refuses a class its policy does not admit"
+  let ungranted = temple.send({
+    from = me
+    to = maya
+    channel = "channel.payroll"
+    class = "job"
+    encrypted = true
+    hops = [relay]
+    cost = 1
+  })
+  assert not(ungranted.delivered)
+    otherwise "no grant, no channel"
+  let result = true
+
+process proof.aster:
+  assert aster.turn({
+    budget = 10
+    spent = 9.9
+    tokens = 1000
+    price = 0.001
+  }) == "stop"
+    otherwise "a conversation stops before it overspends"
+  let q = aster.pool({
+    running = 8
+    limit = 8
+  })
+  assert q == "queue"
+    otherwise "parallelism is capped separately from spend"
+  let registry = [
+    {
+      name = "jobs.post"
+      fields = [
+        {
+          name = "title"
+          type = "text"
+          consequential = false
+        },
+        {
+          name = "payTo"
+          type = "account"
+          consequential = true
+        }
+      ]
+    }
+  ]
+  let good = aster.tool({
+    registry = registry
+    grants = ["jobs.post"]
+    call = {
+      tool = "jobs.post"
+      args = [
+        {
+          name = "title"
+          type = "text"
+          source = "untrusted"
+        },
+        {
+          name = "payTo"
+          type = "account"
+          source = "user"
+        }
+      ]
+    }
+  })
+  assert good.verdict == "admit"
+    otherwise "untrusted text may fill a harmless field"
+  let steered = aster.tool({
+    registry = registry
+    grants = ["jobs.post"]
+    call = {
+      tool = "jobs.post"
+      args = [
+        {
+          name = "title"
+          type = "text"
+          source = "user"
+        },
+        {
+          name = "payTo"
+          type = "account"
+          source = "untrusted"
+        }
+      ]
+    }
+  })
+  assert steered.verdict == "refuse"
+    otherwise "a payee read from a web page is refused"
+  let shell = aster.tool({
+    registry = registry
+    grants = [
+      "jobs.post",
+      "os.exec"
+    ]
+    call = {
+      tool = "os.exec"
+      args = [
+        {
+          name = "cmd"
+          type = "text"
+          source = "untrusted"
+        }
+      ]
+    }
+  })
+  assert shell.verdict == "refuse"
+    otherwise "there is no operating-system tool to call, granted or not"
+  let worm = aster.lineage({
+    root = 1000
+    base = 1
+    growth = 2
+    titheRate = 0.1
+    generations = 40
+  })
+  assert not(worm.alive)
+    otherwise "a self-replicating lineage runs out of budget"
+  assert worm.budget >= 0
+    otherwise "never below zero"
+  assert (worm.budget + worm.spent) == 1000
+    otherwise "replication cannot create budget"
+  assert worm.tithe > 0
+    otherwise "the overflow fed the commons"
+  let result = true
+
+process proof.relational:
+  let c1 = frontier.claim({
+    kind = "hypothesis"
+    test = null
+  })
+  let c2 = frontier.claim({
+    kind = "norm"
+    owners = ["maya"]
+  })
+  assert c1.verdict == "refuse"
+    otherwise "a hypothesis without a test is not admitted"
+  assert c2.verdict == "admit"
+    otherwise "a norm with owners is admitted"
+  let ij = rel.edge({
+    from = "shop"
+    to = "tech"
+    dependency = 0.2
+    exit = 0.8
+  })
+  let ji = rel.edge({
+    from = "tech"
+    to = "shop"
+    dependency = 0.7
+    exit = 0.3
+  })
+  let pw = rel.power({
+    ij = ij
+    ji = ji
+  })
+  assert pw > 0
+    otherwise "broken reciprocity gives the shop power over the tech"
+  let blind = rel.can({
+    action = "order.parts"
+    grants = ["order.parts"]
+    budget = 100
+    cost = 40
+    perceived = []
+  })
+  assert blind.missing == "cognitive"
+    otherwise "permitted and affordable but unseen is still not free"
+  let edges = [
+    rel.edge({
+      from = "bench"
+      to = "front"
+      dependency = 0.6
+    }),
+    rel.edge({
+      from = "bench"
+      to = "supplier"
+      dependency = 0.1
+    })
+  ]
+  let people = [
+    "bench",
+    "front",
+    "supplier",
+    "accounts"
+  ]
+  let direct = [
+    {
+      who = "bench"
+      size = 1
+    }
+  ]
+  let units = [
+    {
+      name = "workshop team"
+      members = [
+        "bench",
+        "front"
+      ]
+    },
+    {
+      name = "whole shop"
+      members = [
+        "bench",
+        "front",
+        "accounts"
+      ]
+    }
+  ]
+  let actors = [
+    {
+      name = "bench"
+      kind = "human"
+      bears = true
+      current = true
+    },
+    {
+      name = "front"
+      kind = "human"
+      bears = true
+      current = true
+    },
+    {
+      name = "accounts"
+      kind = "human"
+      bears = true
+      current = true
+    },
+    {
+      name = "planner"
+      kind = "agent"
+      bears = false
+      current = true
+    }
+  ]
+  let r = rel.route({
+    people = people
+    direct = direct
+    edges = edges
+    threshold = 0.5
+    units = units
+    actors = actors
+  })
+  assert includes(r.affected, "front")
+    otherwise "impact travels along dependency"
+  assert not(includes(r.affected, "accounts"))
+    otherwise "the unaffected are not pulled in"
+  assert r.unit == "workshop team"
+    otherwise "decide at the smallest unit holding everyone affected"
+  assert count(r.judges) == 2
+    otherwise "judged by the affected humans, not the agent, not accounts"
+  let wide = rel.scope({
+    affected = [
+      "bench",
+      "accounts"
+    ]
+    units = units
+  })
+  assert wide == "whole shop"
+    otherwise "wider effect, wider unit"
+  let sel = rel.select({
+    bins = [
+      {
+        x = 1
+        p = 0.5
+        pass = 0.1
+      },
+      {
+        x = 2
+        p = 0.4
+        pass = 0.5
+      },
+      {
+        x = 3
+        p = 0.1
+        pass = 0.9
+      }
+    ]
+  })
+  assert sel.meanAfter > sel.meanBefore
+    otherwise "selection transforms the distribution"
+  let calm = rel.flows({ changes = [1, 1, 0] })
+  let churn = rel.flows({ changes = [5, -4, 1] })
+  assert calm.net == churn.net
+    otherwise "same net"
+  assert churn.destructive > calm.destructive
+    otherwise "different dynamics, visible only when kept apart"
+  let v = rel.viable({
+    stocks = [
+      {
+        name = "money"
+        level = 1000
+        floor = 10
+        critical = false
+      },
+      {
+        name = "trained technicians"
+        level = 1
+        floor = 2
+        critical = true
+      }
+    ]
+  })
+  assert v.verdict == "refuse"
+    otherwise "abundant money does not buy back a critical stock"
+  let result = true
+
+process proof.trust:
+  let t = trust.fromCare({
+    care = {
+      from = "tech"
+      to = "maya"
+      size = 1
+    }
+  })
+  assert and(t.from == "maya", t.to == "tech")
+    otherwise "care from the tech to maya is evidence for maya's trust in the tech"
+  let h = trust.history({
+    start = 0.5
+    alpha = 0.03
+    beta = 0.3
+    events = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1]
+  })
+  assert math.abs(h - 0.5) < 0.000001
+    otherwise "with beta ten times alpha, one betrayal undoes ten years"
+  let claim = frontier.claim({
+    kind = "hypothesis"
+    test = "fit alpha and beta to supplier reorder histories"
+  })
+  assert claim.verdict == "admit"
+    otherwise "beta > alpha enters as a hypothesis with a test, not a fact"
+  let q = trust.calibration({
+    trust = 0.9
+    worthiness = 0.2
+  })
+  assert q == "exploitation risk"
+    otherwise "high trust without trustworthiness is the danger quadrant"
+  let v0 = trust.verifyRate({
+    trust = 0.2
+    attested = 0.9
+    floor = 0.1
+  })
+  let v1 = trust.verifyRate({
+    trust = 0.95
+    attested = 0.95
+    floor = 0.1
+  })
+  let v2 = trust.verifyRate({
+    trust = 0.95
+    attested = 0.3
+    floor = 0.1
+  })
+  assert v1 < v0
+    otherwise "justified trust lowers checking"
+  assert v1 >= 0.1
+    otherwise "never below the independent floor"
+  assert v2 > v1
+    otherwise "trust not backed by attestation does not lower checking"
+  let earned = trust.net({
+    value = 100
+    units = 10
+    checkCost = 5
+    verifyRate = v1
+    correction = 5
+  })
+  let watched = trust.net({
+    value = 100
+    units = 10
+    checkCost = 5
+    verifyRate = v0
+    correction = 5
+  })
+  assert earned > watched
+    otherwise "the same intelligence is worth more once its care is demonstrated"
+  let decline = [0.9, 0.8, 0.7, 0.6, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+  let blind = trust.inherited({
+    trust = 0.9
+    care = 0.9
+    alpha = 0.05
+    beta = 0.3
+    oversightFloor = 0
+    careByYear = decline
+  })
+  let guarded = trust.inherited({
+    trust = 0.9
+    care = 0.9
+    alpha = 0.05
+    beta = 0.3
+    oversightFloor = 0.3
+    careByYear = decline
+  })
+  let smothered = trust.inherited({
+    trust = 0.9
+    care = 0.9
+    alpha = 0.05
+    beta = 0.3
+    oversightFloor = 0.6
+    careByYear = decline
+  })
+  assert blind.reading == "consuming inherited trust"
+    otherwise "without oversight, trust outlives the care behind it"
+  assert guarded.reading == "calibrated"
+    otherwise "an independent floor keeps trust honest"
+  assert smothered.reading == "lost cooperation"
+    otherwise "too much oversight under-trusts"
+  let result = true
+
+process proof.regard:
+  let met = {
+    kind = "encounter"
+    signal = 0
+  }
+  let ick = {
+    kind = "encounter"
+    signal = -0.8
+  }
+  let none = {
+    kind = "none"
+    signal = 0
+  }
+  let kid = regard.life({
+    zero = 0
+    plasticity = 0.5
+    hardening = 0.1
+    field = 0
+    events = [ick, met, met, met, met, met, met, met]
+  })
+  assert math.abs(kid.proxy) < 0.01
+    otherwise "a kindy kid meets the ick again and lets it go"
+  let apart = regard.life({
+    zero = -0.6
+    plasticity = 0.3
+    hardening = 0.2
+    field = 0
+    events = [none, none, none, none, none, none, none, none, none, none, met, met]
+  })
+  let together = regard.life({
+    zero = -0.6
+    plasticity = 0.3
+    hardening = 0.2
+    field = 0
+    events = [met, met, met, met, met, met, met, met, met, met, met, met]
+  })
+  assert apart.plasticity < together.plasticity
+    otherwise "without encounter a proxy hardens"
+  assert math.abs(apart.proxy) > math.abs(together.proxy)
+    otherwise "late encounter barely moves an ossified proxy"
+  let silent = regard.life({
+    zero = 0
+    plasticity = 0.3
+    hardening = 0.1
+    field = -0.03
+    events = [none, none, none, none, none, none, none, none, none, none]
+  })
+  assert silent.proxy < -0.2
+    otherwise "the cultural field moves a proxy with no interaction at all"
+  let contact = frontier.claim({
+    kind = "hypothesis"
+    test = "compare proxy drift with and without repeated encounter"
+  })
+  let ideal = frontier.claim({
+    kind = "norm"
+    owners = [
+      "aaron",
+      "the people it applies to"
+    ]
+  })
+  assert and(contact.verdict == "admit", ideal.verdict == "admit")
+    otherwise "contact enters as a hypothesis; unconditional regard as a norm with owners"
+  let ledger = [
+    {
+      by = "me"
+      kind = "omission"
+      foreseeable = true
+      effect = -2
+    },
+    {
+      by = "me"
+      kind = "act"
+      foreseeable = true
+      effect = 1
+    },
+    {
+      by = "me"
+      kind = "omission"
+      foreseeable = false
+      effect = -5
+    }
+  ]
+  let story = regard.account({
+    me = "me"
+    ledger = ledger
+    reported = 1
+  })
+  let owned = regard.account({
+    me = "me"
+    ledger = ledger
+    reported = -1
+  })
+  assert story.reading != "owned"
+    otherwise "I didn't do anything is caught by the foreseeable omission"
+  assert owned.reading == "owned"
+    otherwise "taking responsibility closes the gap"
+  let person = { orientation = "craft mastery" }
+  let lift = regard.influence({
+    before = ["quit", "stay"]
+    after = [
+      "quit",
+      "stay",
+      "apprentice with the senior tech"
+    ]
+    disclosed = true
+    toward = "craft mastery"
+    person = person
+  })
+  let narrow = regard.influence({
+    before = ["quit", "stay"]
+    after = ["stay"]
+    disclosed = true
+    toward = "craft mastery"
+    person = person
+  })
+  let steer = regard.influence({
+    before = ["quit", "stay"]
+    after = [
+      "quit",
+      "stay",
+      "work weekends"
+    ]
+    disclosed = true
+    toward = "shop throughput"
+    person = person
+  })
+  let hidden = regard.influence({
+    before = ["quit", "stay"]
+    after = [
+      "quit",
+      "stay",
+      "apprentice with the senior tech"
+    ]
+    disclosed = false
+    toward = "craft mastery"
+    person = person
+  })
+  assert lift.verdict == "admit"
+    otherwise "a disclosed new option along their own orientation is a positive gradient"
+  assert narrow.verdict == "refuse"
+    otherwise "removing an option is not second-order influence"
+  assert steer.verdict == "refuse"
+    otherwise "a gradient towards the influencer's goal is steering"
+  assert hidden.verdict == "refuse"
+    otherwise "an undisclosed gradient is manipulation"
+  let harm = regard.powerUse({
+    forSubject = -1
+    forHolder = 3
+    judgedByAffected = true
+  })
+  let tilt = regard.powerUse({
+    forSubject = 1
+    forHolder = 3
+    judgedByAffected = true
+  })
+  let serve = regard.powerUse({
+    forSubject = 3
+    forHolder = 1
+    judgedByAffected = true
+  })
+  assert harm.verdict == "refuse"
+    otherwise "power may not make its subject worse off"
+  assert tilt.verdict == "admit-with-residual"
+    otherwise "power that serves its holder more is carried as a residual"
+  assert serve.verdict == "admit"
+    otherwise "power serves"
+  let g0 = regard.genesis({
+    policy = {
+      confersPower = true
+      serves = []
+      subjects = ["techs"]
+      reviewBy = ["owner"]
+    }
+  })
+  let g1 = regard.genesis({
+    policy = {
+      confersPower = true
+      serves = ["techs", "customers"]
+      subjects = ["techs"]
+      reviewBy = ["techs", "owner"]
+    }
+  })
+  assert g0.verdict == "refuse"
+    otherwise "day zero: no power without naming whom it serves"
+  assert g1.verdict == "admit"
+    otherwise "a rule that names its served and gives them review is admitted"
+  let result = true
+
+process proof.org:
+  let healthy = org.signs({
+    outsideEncounter = 0.6
+    encounterFloor = 0.3
+    exitCost = 0.1
+    exitCap = 0.3
+    influenceDisclosed = true
+    influenceAlongMembers = true
+    trustInLeader = 0.6
+    attested = 0.6
+    charismaTolerance = 0.1
+    oversightFloor = 0.3
+    forMembers = 3
+    forLeader = 1
+    outcomeWithLeader = 0.8
+    outcomeWithSubstitute = 0.75
+    swapTolerance = 0.1
+    succession = true
+  })
+  let cult = org.signs({
+    outsideEncounter = 0.05
+    encounterFloor = 0.3
+    exitCost = 0.9
+    exitCap = 0.3
+    influenceDisclosed = false
+    influenceAlongMembers = false
+    trustInLeader = 0.98
+    attested = 0.2
+    charismaTolerance = 0.1
+    oversightFloor = 0
+    forMembers = 0
+    forLeader = 5
+    outcomeWithLeader = 0.9
+    outcomeWithSubstitute = 0.1
+    swapTolerance = 0.1
+    succession = false
+  })
+  let gifted = org.signs({
+    outsideEncounter = 0.6
+    encounterFloor = 0.3
+    exitCost = 0.1
+    exitCap = 0.3
+    influenceDisclosed = true
+    influenceAlongMembers = true
+    trustInLeader = 0.95
+    attested = 0.6
+    charismaTolerance = 0.1
+    oversightFloor = 0.3
+    forMembers = 3
+    forLeader = 1
+    outcomeWithLeader = 0.9
+    outcomeWithSubstitute = 0.4
+    swapTolerance = 0.1
+    succession = true
+  })
+  assert healthy.verdict == "admit"
+    otherwise "a plain, replaceable leader passes every check"
+  assert count(cult.refused) == 8
+    otherwise "a cult inverts every guard"
+  assert gifted.verdict == "refuse"
+    otherwise "a well-meaning charismatic leader is still a single point of failure"
+  assert count(gifted.refused) == 2
+    otherwise "only charisma and the swap test fail for the gifted leader"
+  let result = true
+
+process proof.discern:
+  let s = discern.season({
+    tenure = 6
+    term = 5
+  })
+  assert s == "rotate"
+    otherwise "seasons: the term ends"
+  let m = discern.mix({
+    cap = 3
+    pairs = [
+      {
+        a = "treasurer"
+        b = "elder"
+        years = 7
+      },
+      {
+        a = "youth"
+        b = "music"
+        years = 2
+      }
+    ]
+  })
+  assert not(m.ok)
+    otherwise "a pair together seven years is a collusion risk"
+  let f = discern.fruit({
+    claimed = 10
+    outcomes = [
+      {
+        value = 2
+        attested = true
+      },
+      {
+        value = 6
+        attested = false
+      }
+    ]
+  })
+  assert f.reading == "words exceed fruit"
+    otherwise "unattested good news is not fruit"
+  let trial = discern.differentWay({
+    cost = 5
+    cap = 10
+    reversible = true
+    disclosed = true
+    harmToNonConsenting = 0
+    review = "after one season"
+  })
+  let grab = discern.differentWay({
+    cost = 5
+    cap = 10
+    reversible = false
+    disclosed = true
+    harmToNonConsenting = 0
+    review = "after one season"
+  })
+  assert trial.verdict == "admit"
+    otherwise "a bounded, reversible, disclosed different way may run without a majority"
+  assert grab.verdict == "refuse"
+    otherwise "an irreversible imposition is not a different way"
+  let talk = discern.conversation({
+    parties = [
+      {
+        statedOtherFairly = true
+        orientationDeclared = true
+        hiddenStake = false
+      },
+      {
+        statedOtherFairly = false
+        orientationDeclared = true
+        hiddenStake = false
+      }
+    ]
+  })
+  assert talk != "discernment"
+    otherwise "until each can state the other fairly, it is not yet discernment"
+  let guarded = discern.bandwidth({
+    channel = 10
+    regard = 0.2
+  })
+  let loved = discern.bandwidth({
+    channel = 10
+    regard = 1
+  })
+  assert loved > (guarded * 2)
+    otherwise "unconditional regard more than doubles what gets through"
+  let result = true
+
+process proof.claims:
+  let s = claims.sort({ run = true })
+  assert count(s.admitted) == 7
+    otherwise "five theorems with sources and two hypotheses with tests are admitted"
+  assert count(s.refused) == 1
+    otherwise "an analogy with no test is refused"
+  let bare = frontier.claim({
+    kind = "identity"
+    source = null
+  })
+  assert bare.verdict == "refuse"
+    otherwise "an identity without a source is not admitted"
+  let result = true
+
+process proof.frontier:
+  let t0 = frontier.theory({ of = "all" })
+  let t1 = frontier.apply({
+    slots = t0
+    evidence = [
+      {
+        slot = "T"
+        type = "proof"
+      },
+      {
+        slot = "P2"
+        type = "replication"
+        independent = true
+      },
+      {
+        slot = "P3"
+        type = "replication"
+        independent = false
+      },
+      {
+        slot = "P1"
+        type = "observation"
+        sign = 1
+      },
+      {
+        slot = "P5"
+        type = "counterexample"
+      },
+      {
+        slot = "O"
+        type = "replication"
+        independent = true
+      },
+      {
+        slot = "O"
+        type = "proof"
+      },
+      {
+        slot = "C"
+        type = "proof"
+      },
+      {
+        slot = "M9"
+        type = "observation"
+        sign = -1
+      },
+      {
+        slot = "M1"
+        type = "review"
+        by = "stranger"
+        newKind = "conjecture"
+      },
+      {
+        slot = "H"
+        type = "premise"
+      }
+    ]
+  })
+  let kT = frontier.kindOf({
+    slots = t1
+    id = "T"
+  })
+  let k2 = frontier.kindOf({
+    slots = t1
+    id = "P2"
+  })
+  let k3 = frontier.kindOf({
+    slots = t1
+    id = "P3"
+  })
+  let s1 = frontier.supportOf({
+    slots = t1
+    id = "P1"
+  })
+  let k5 = frontier.kindOf({
+    slots = t1
+    id = "P5"
+  })
+  let kO = frontier.kindOf({
+    slots = t1
+    id = "O"
+  })
+  let kC = frontier.kindOf({
+    slots = t1
+    id = "C"
+  })
+  let k9 = frontier.kindOf({
+    slots = t1
+    id = "M9"
+  })
+  let k1 = frontier.kindOf({
+    slots = t1
+    id = "M1"
+  })
+  let kB = frontier.kindOf({
+    slots = t1
+    id = "B"
+  })
+  assert kT == "established"
+    otherwise "a proof establishes a mathematical conjecture"
+  assert kC == "conjecture"
+    otherwise "a proof cannot establish an empirical claim"
+  assert k2 == "result"
+    otherwise "independent replication makes a result"
+  assert k3 == "conjecture"
+    otherwise "replication on the same carrier does not count"
+  assert s1 == 1
+    otherwise "an observation moves support one step, not the kind"
+  assert k5 == "obstruction"
+    otherwise "a counterexample closes the slot"
+  assert kO == "analogy"
+    otherwise "an analogy is never promoted, by any evidence"
+  assert k9 == "norm"
+    otherwise "observations do not overturn a norm"
+  assert k1 == "norm"
+    otherwise "only a norm's owners can change it"
+  assert kB == "indeterminate"
+    otherwise "a lost premise drags its conditional down"
+  let norm = frontier.slot({
+    id = "proof-policy"
+    kind = "norm"
+    domain = "mathematical"
+    owners = ["aaron"]
+  })
+  let blocked = frontier.update({
+    slot = norm
+    evidence = {
+      slot = "proof-policy"
+      type = "review"
+      by = "aaron"
+      newKind = "established"
+    }
+  })
+  let revised = frontier.update({
+    slot = norm
+    evidence = {
+      slot = "proof-policy"
+      type = "review"
+      by = "aaron"
+      newKind = "conjecture"
+    }
+  })
+  let proved = frontier.update({
+    slot = revised
+    evidence = {
+      slot = "proof-policy"
+      type = "proof"
+    }
+  })
+  assert blocked == norm
+    otherwise "owner review cannot establish a claim or change the slot on refusal"
+  assert revised.kind == "conjecture"
+    otherwise "owner review can reclassify a norm as a conjecture"
+  assert proved.kind == "established"
+    otherwise "a separate proof can establish the mathematical conjecture"
+  let result = true
+
+process proof.covenant:
+  let vow = covenant.selfBind({
+    binder = "aaron"
+    bound = "aaron"
+    consent = true
+    disclosed = true
+    witnesses = ["church", "family"]
+  })
+  let imposed = covenant.selfBind({
+    binder = "aaron"
+    bound = "someone else"
+    consent = true
+    disclosed = true
+    witnesses = ["church"]
+  })
+  assert vow.verdict == "admit"
+    otherwise "binding oneself, freely, disclosed and witnessed, is a covenant"
+  assert imposed.verdict == "refuse"
+    otherwise "binding another is not a covenant; it is the influence rule's forbidden case"
+  let release = covenant.stewardshipRelease({
+    sourceAvailable = true
+    termsAvailable = true
+    runtimeRights = true
+    artworkRights = true
+  })
+  let sourceMissing = covenant.stewardshipRelease({
+    sourceAvailable = "true"
+    termsAvailable = true
+    runtimeRights = true
+    artworkRights = true
+  })
+  let termsMissing = covenant.stewardshipRelease({
+    sourceAvailable = true
+    runtimeRights = true
+    artworkRights = true
+  })
+  let rightsPending = covenant.stewardshipRelease({
+    sourceAvailable = true
+    termsAvailable = true
+    runtimeRights = false
+    artworkRights = false
+  })
+  assert release.verdict == "admit"
+    otherwise "release evidence binds the publication itself"
+  assert and(sourceMissing.verdict == "refuse", termsMissing.verdict == "refuse")
+    otherwise "the publisher cannot release without source and terms in the application"
+  assert and(rightsPending.verdict == "refuse", count(rightsPending.refused) == 2)
+    otherwise "the publisher cannot release bundled work with unresolved rights"
+  let all = covenant.biblical({ of = "all" })
+  let noah = covenant.onBreach({ covenant = at(all, 0) })
+  let sinai = covenant.onBreach({ covenant = at(all, 2) })
+  let david = covenant.onBreach({ covenant = at(all, 3) })
+  assert noah == "in force"
+    otherwise "an unconditional covenant stands whatever the other party does"
+  assert sinai == "breached: consequences as stated"
+    otherwise "a conditional covenant names consequences"
+  assert david == "in force, with discipline"
+    otherwise "a disciplined covenant corrects without dissolving"
+  let readings = fold all as c using acc = 0:
+    let g = covenant.reading(c)
+    yield if(g.verdict == "admit", acc + 1, acc)
+  assert readings == 5
+    otherwise "each reading is admitted as a reviewed assumption, not as established"
+  let marriage = covenant.make({
+    name = "marriage"
+    binders = [
+      "husband",
+      "wife"
+    ]
+    parties = [
+      "husband",
+      "wife"
+    ]
+    terms = "disciplined"
+    span = "life"
+    sign = "the vows and the ring"
+    heirs = ["children"]
+    exceptions = ["sexual infidelity"]
+  })
+  let stays = covenant.marriageBreach({
+    covenant = marriage
+    breach = "sexual infidelity"
+    chooseRelease = false
+  })
+  let leaves = covenant.marriageBreach({
+    covenant = marriage
+    breach = "sexual infidelity"
+    chooseRelease = true
+  })
+  let quarrel = covenant.marriageBreach({
+    covenant = marriage
+    breach = "a hard year"
+    chooseRelease = true
+  })
+  assert and(stays.status == "married", stays.reconcile == "open")
+    otherwise "after infidelity, reconciliation stays open and release is not required"
+  assert leaves.status == "released"
+    otherwise "the exception permits release when it is chosen"
+  assert quarrel.status == "married"
+    otherwise "a breach outside the exception does not release"
+  let hard = [1, 1, 1, -1, 1, 1, 1, 1]
+  let cov = covenant.relationship({
+    form = "covenant"
+    commitment = 1
+    trust = 0.6
+    alpha = 0.03
+    beta = 0.4
+    events = hard
+    contractFloor = 0.5
+  })
+  let con = covenant.relationship({
+    form = "contract"
+    commitment = 1
+    trust = 0.6
+    alpha = 0.03
+    beta = 0.4
+    events = hard
+    contractFloor = 0.5
+  })
+  assert cov.together
+    otherwise "under covenant, commitment holds while trust re-forms"
+  assert not(con.together)
+    otherwise "under contract, the same betrayal ends it"
+  assert cov.trust == con.trust
+    otherwise "trust is the same evidence either way; only commitment differs"
+  let keepers = covenant.transmit({
+    start = 0.5
+    rate = 0.3
+    years = [
+      {
+        said = 1
+        kept = 0.9
+      },
+      {
+        said = 1
+        kept = 0.9
+      },
+      {
+        said = 1
+        kept = 0.9
+      },
+      {
+        said = 1
+        kept = 0.9
+      },
+      {
+        said = 1
+        kept = 0.9
+      },
+      {
+        said = 1
+        kept = 0.9
+      }
+    ]
+  })
+  let talkers = covenant.transmit({
+    start = 0.5
+    rate = 0.3
+    years = [
+      {
+        said = 1
+        kept = 0.1
+      },
+      {
+        said = 1
+        kept = 0.1
+      },
+      {
+        said = 1
+        kept = 0.1
+      },
+      {
+        said = 1
+        kept = 0.1
+      },
+      {
+        said = 1
+        kept = 0.1
+      },
+      {
+        said = 1
+        kept = 0.1
+      }
+    ]
+  })
+  assert keepers.reading == "formed toward regard for others"
+    otherwise "children formed by what they watch kept"
+  assert talkers.reading == "formed toward self"
+    otherwise "the same words, unkept, do not transmit"
+  let result = true
+
+process proof.forgive:
+  let hurt = {
+    kind = "breach"
+    what = "the affair"
+  }
+  let good = { kind = "good" }
+  let release = { kind = "forgive" }
+  let sorry = { kind = "repent" }
+  let bitter = forgive.life({
+    trust = 0.7
+    alpha = 0.05
+    beta = 0.4
+    events = [hurt, good, good, hurt, good]
+  })
+  let released = forgive.life({
+    trust = 0.7
+    alpha = 0.05
+    beta = 0.4
+    events = [hurt, release, good, good, hurt, release, good]
+  })
+  let restored = forgive.life({
+    trust = 0.7
+    alpha = 0.05
+    beta = 0.4
+    events = [hurt, release, sorry, good, good, good]
+  })
+  assert bitter.claims == 2
+    otherwise "unforgiven, claims accumulate one for one"
+  assert released.claims == 0
+    otherwise "forgiveness leaves no claim standing"
+  assert count(released.record) == 2
+    otherwise "and erases nothing: both breaches stay on the record"
+  assert not(released.reconciled)
+    otherwise "forgiven is not reconciled: that needs repentance too"
+  assert restored.reconciled
+    otherwise "forgiven and repented: reconciled"
+  assert restored.trust < 0.7
+    otherwise "trust is still evidence: it rebuilds, it is not handed back"
+  let result = true
+
+process proof.science:
+  let full = {
+    preparation = "two benches, same parts batch"
+    intervention = "new intake checklist on bench A"
+    detector = "rework count per job"
+    nuisance = "technician experience, job mix"
+    record = "job sheets, timestamped"
+    decisionRule = "adopt if rework falls 20 percent over 40 jobs"
+    ruleFixedFirst = true
+  }
+  let late = {
+    preparation = "two benches, same parts batch"
+    intervention = "new intake checklist on bench A"
+    detector = "rework count per job"
+    nuisance = "technician experience, job mix"
+    record = "job sheets, timestamped"
+    decisionRule = "adopt if it looks better"
+    ruleFixedFirst = false
+  }
+  let p1 = science.packet(full)
+  let p2 = science.packet(late)
+  assert p1.verdict == "admit"
+    otherwise "a six-field packet with its rule fixed first is admitted"
+  assert p2.verdict == "refuse"
+    otherwise "a decision rule chosen after the run is refused"
+  let twin = science.replicate({
+    first = {
+      carrier = "maya's shop"
+      outcome = "fewer reworks"
+    }
+    second = {
+      carrier = "maya's shop"
+      outcome = "fewer reworks"
+    }
+  })
+  let other = science.replicate({
+    first = {
+      carrier = "maya's shop"
+      outcome = "fewer reworks"
+    }
+    second = {
+      carrier = "a second shop"
+      outcome = "fewer reworks"
+    }
+  })
+  assert not(twin)
+    otherwise "the same carrier twice is not replication"
+  assert other
+    otherwise "an independent carrier is"
+  let ev = science.toEvidence({
+    slot = "P2"
+    packet = full
+    replicated = other
+    contradicts = false
+    supports = true
+  })
+  let t1 = frontier.apply({
+    slots = frontier.theory({ of = "all" })
+    evidence = [ev]
+  })
+  let k = frontier.kindOf({
+    slots = t1
+    id = "P2"
+  })
+  assert k == "result"
+    otherwise "science hands the frontier typed evidence; the frontier decides the kind"
+  let result = true
+
+process fixture.careObservation:
+  let e = eventInput
+  let result = {
+    actor = "assistant"
+    recipient = "maintainer"
+    scope = e.scope
+    id = "receipt-1"
+    witness = e.witness
+    outcomeVerified = true
+    optionsPreserved = true
+    consequencesOwned = true
+    recipientAccepted = e.accepted
+  }
+
+process fixture.handover:
+  let e = eventInput
+  let result = trust.handover({
+    actor = "assistant"
+    witness = "reviewer"
+    task = "restore records"
+    observedTask = e.task
+    inspected = true
+    operated = true
+    maintained = true
+    recovered = e.recovered
+    originatingAIAbsent = e.absent
+    necessarySupportRetained = e.support
+    recipientAccepted = true
+  })
+
+process fixture.identity:
+  let e = eventInput
+  let result = trust.admitIdentity({
+    claimant = if(e.claimant == null, "maintainer", e.claimant)
+    recordedSubject = e.subject
+    commitment = "preserve review"
+    recordedCommitment = "preserve review"
+    observedCommitment = e.conduct
+    witness = e.witness
+    freshObservation = e.fresh
+  })
+
+process proof.care:
+  let start = {
+    actor = "assistant"
+    recipient = "maintainer"
+    scope = "handover"
+    credits = 0
+    seen = []
+  }
+  let receipt = fixture.careObservation({
+    scope = "handover"
+    witness = "reviewer"
+    accepted = true
+  })
+  let declined = fixture.careObservation({
+    scope = "handover"
+    witness = "reviewer"
+    accepted = false
+  })
+  let elsewhere = fixture.careObservation({
+    scope = "deployment"
+    witness = "reviewer"
+    accepted = true
+  })
+  let selfReport = fixture.careObservation({
+    scope = "handover"
+    witness = "assistant"
+    accepted = true
+  })
+  let first = trust.recordCare({
+    state = start
+    observation = receipt
+  })
+  let replay = trust.recordCare({
+    state = first
+    observation = receipt
+  })
+  assert and(first.credits == 1, replay == first)
+    otherwise "verified care earns one scoped credit, and replay earns none"
+  assert trust.recordCare({
+    state = start
+    observation = declined
+  }) == start
+    otherwise "the recipient can decline to rely"
+  assert trust.recordCare({
+    state = start
+    observation = elsewhere
+  }) == start
+    otherwise "credit does not transfer to a different scope"
+  assert trust.recordCare({
+    state = start
+    observation = selfReport
+  }) == start
+    otherwise "an actor's self-report does not earn credit"
+  let clear = fixture.handover({
+    recovered = true
+    absent = true
+    support = true
+    task = "restore records"
+  })
+  let assisted = fixture.handover({
+    recovered = true
+    absent = false
+    support = true
+    task = "restore records"
+  })
+  let broken = fixture.handover({
+    recovered = false
+    absent = true
+    support = true
+    task = "restore records"
+  })
+  let abandoned = fixture.handover({
+    recovered = true
+    absent = true
+    support = false
+    task = "restore records"
+  })
+  let wrongTask = fixture.handover({
+    recovered = true
+    absent = true
+    support = true
+    task = "open records"
+  })
+  assert and(clear.withdrawalAdmitted, not(assisted.withdrawalAdmitted), not(broken.withdrawalAdmitted), not(abandoned.withdrawalAdmitted), not(wrongTask.withdrawalAdmitted))
+    otherwise "withdrawal requires recovery in the AI's absence while keeping necessary support"
+  let witnessed = fixture.identity({
+    subject = "maintainer"
+    conduct = "preserve review"
+    witness = "reviewer"
+    fresh = true
+  })
+  let self = fixture.identity({
+    subject = "maintainer"
+    conduct = "preserve review"
+    witness = "maintainer"
+    fresh = true
+  })
+  let changed = fixture.identity({
+    subject = "maintainer"
+    conduct = "remove review"
+    witness = "reviewer"
+    fresh = true
+  })
+  let mismatch = fixture.identity({
+    subject = "other"
+    conduct = "preserve review"
+    witness = "reviewer"
+    fresh = true
+  })
+  let stale = fixture.identity({
+    subject = "maintainer"
+    conduct = "preserve review"
+    witness = "reviewer"
+    fresh = false
+  })
+  let malformed = fixture.identity({
+    claimant = 17
+    subject = 17
+    conduct = "preserve review"
+    witness = "reviewer"
+    fresh = true
+  })
+  assert and(witnessed.admitted, not(self.admitted), not(changed.admitted), not(mismatch.admitted), not(stale.admitted), not(malformed.admitted))
+    otherwise "the identity claim requires fresh independent evidence of subject and commitment"
+  let result = true
+
+process proof.records:
+  let openCase = {
+    id = "case-1"
+    respondent = "publisher"
+    affected = ["recipient"]
+    reviewers = ["publisher", "ombud", "successor"]
+    conflicted = []
+    appealAvailable = true
+    publicHearing = true
+    appealRecord = "necessary correction receipt"
+    status = "open"
+  }
+  let resolvedCase = {
+    id = "case-1"
+    respondent = "publisher"
+    affected = ["recipient"]
+    reviewers = ["publisher", "ombud", "successor"]
+    conflicted = []
+    appealAvailable = true
+    publicHearing = true
+    appealRecord = "necessary correction receipt"
+    status = "resolved"
+  }
+  let publisher = records.review({
+    case = openCase
+    assignedCase = "case-1"
+    purpose = "hearing"
+    assignmentActive = true
+    reasonRecorded = true
+    closureRecorded = true
+    by = "publisher"
+  })
+  let independent = records.review({
+    case = openCase
+    assignedCase = "case-1"
+    purpose = "hearing"
+    assignmentActive = true
+    reasonRecorded = true
+    closureRecorded = true
+    by = "ombud"
+  })
+  let recipient = records.review({
+    case = openCase
+    assignedCase = "case-1"
+    purpose = "hearing"
+    assignmentActive = true
+    reasonRecorded = true
+    closureRecorded = true
+    by = "recipient"
+  })
+  assert and(not(publisher.canHear), not(publisher.canClose), recipient.canRequest, independent.canHear, independent.canClose)
+    otherwise "An implicated publisher cannot close its case, and an affected person can request an independent hearing"
+  let grant = {
+    admission = "A1"
+    scope = "publish"
+    witnessed = true
+    type = "admit"
+    by = "temple-a"
+  }
+  let cancel = {
+    admission = "A1"
+    scope = "publish"
+    witnessed = true
+    type = "cancel"
+    by = "reviewer"
+  }
+  let unscoped = {
+    admission = "A1"
+    scope = "other"
+    witnessed = true
+    type = "cancel"
+    by = "reviewer"
+  }
+  let cancelFirst = records.admission({
+    admission = "A1"
+    scope = "publish"
+    admitter = "temple-a"
+    cancellers = ["reviewer"]
+    authorityCurrent = true
+    events = [cancel, grant, cancel]
+  })
+  let grantFirst = records.admission({
+    admission = "A1"
+    scope = "publish"
+    admitter = "temple-a"
+    cancellers = ["reviewer"]
+    authorityCurrent = true
+    events = [grant, cancel]
+  })
+  let stale = records.admission({
+    admission = "A1"
+    scope = "publish"
+    admitter = "temple-a"
+    cancellers = ["reviewer"]
+    authorityCurrent = false
+    events = [grant]
+  })
+  let wrongScope = records.admission({
+    admission = "A1"
+    scope = "publish"
+    admitter = "temple-a"
+    cancellers = ["reviewer"]
+    authorityCurrent = true
+    events = [grant, unscoped]
+  })
+  assert and(cancelFirst == grantFirst, not(grantFirst.active), not(grantFirst.canAct), grantFirst.reviewDependants)
+    otherwise "Both arrival orders cancel the same admission and put dependants up for review"
+  assert and(stale.active, not(stale.canAct), wrongScope.canAct)
+    otherwise "A stale replica defers action and a cancellation in another scope does not revoke this admission"
+  let handover = trust.handover({
+    actor = "former-steward"
+    witness = "recipient"
+    task = "case-1"
+    observedTask = "case-1"
+    inspected = true
+    operated = true
+    maintained = true
+    recovered = true
+    originatingAIAbsent = true
+    necessarySupportRetained = true
+    recipientAccepted = true
+  })
+  let appealRequest = records.review({
+    case = resolvedCase
+    purpose = "appeal"
+    by = "recipient"
+  })
+  let successor = records.review({
+    case = resolvedCase
+    purpose = "appeal"
+    by = "successor"
+    assignedCase = "case-1"
+    handoverCase = "case-1"
+    reasonRecorded = true
+    handoverAdmitted = handover.withdrawalAdmitted
+    assignmentActive = true
+  })
+  let expired = records.review({
+    case = resolvedCase
+    purpose = "appeal"
+    by = "successor"
+    assignedCase = "case-1"
+    handoverCase = "case-1"
+    reasonRecorded = true
+    handoverAdmitted = handover.withdrawalAdmitted
+    assignmentActive = false
+  })
+  let wrongHandover = records.review({
+    case = resolvedCase
+    purpose = "appeal"
+    by = "successor"
+    assignedCase = "case-1"
+    handoverCase = "other"
+    reasonRecorded = true
+    handoverAdmitted = handover.withdrawalAdmitted
+    assignmentActive = true
+  })
+  assert and(not(successor.ordinaryCaseVisible), successor.canRecover, successor.record == resolvedCase.appealRecord)
+    otherwise "An accepting successor can recover the scoped record while the resolved case stays off the ordinary view"
+  assert and(appealRequest.canRequest, not(appealRequest.canRecover), appealRequest.record == null)
+    otherwise "An affected person can appeal without receiving access to the sealed record"
+  assert and(not(expired.canRecover), expired.record == null, not(wrongHandover.canRecover), wrongHandover.record == null)
+    otherwise "Expired authority or a handover for another case cannot recover a sealed record"
+  let result = true
+
+process proof.ruleChangeFollowUp:
+  let reform = {
+    consequential = true
+    scopes = ["parenting"]
+  }
+  let pending = records.followUp({
+    change = reform
+    case = {
+      scope = "parenting"
+      impact = "possible"
+      appealFiled = false
+      seriousSafetySignal = true
+      contactAuthorized = true
+      safeToContact = false
+    }
+  })
+  let unscreened = records.followUp({
+    change = reform
+    case = {
+      scope = "parenting"
+      impact = "unknown"
+    }
+  })
+  let authorized = records.followUp({
+    change = reform
+    case = {
+      scope = "parenting"
+      impact = "confirmed"
+      contactAuthorized = true
+      safeToContact = true
+    }
+  })
+  let outside = records.followUp({
+    change = reform
+    case = {
+      scope = "property"
+      impact = "possible"
+      contactAuthorized = true
+      safeToContact = true
+    }
+  })
+  assert and(pending.monitorOutcomes, pending.followUpRequired, pending.independentReviewRequired)
+    otherwise "Potentially affected cases require follow-up and serious risk requires independent review before an appeal"
+  assert and(not(pending.directContactAllowed), pending.safeAlternativeRequired)
+    otherwise "Unsafe direct contact does not discharge the duty to follow up"
+  assert and(unscreened.screenCase, not(unscreened.directContactAllowed), authorized.directContactAllowed)
+    otherwise "Unknown cases are screened and direct contact needs both authority and safety"
+  assert and(outside.monitorOutcomes, not(outside.followUpRequired), not(outside.directContactAllowed))
+    otherwise "Monitoring a reform does not authorize contact beyond its scope"
+  let result = true
+
+process proof.harmRemedy:
+  let credible = records.remedy({
+    case = "family-1"
+    institution = "reform-office"
+    finding = "credible"
+    appealFiled = false
+    urgent = true
+    action = "binding-order"
+    authority = {
+      case = "family-1"
+      active = true
+      independent = false
+      grants = ["administrative-repair", "interim-protection"]
+    }
+  })
+  let repair = records.remedy({
+    case = "family-1"
+    institution = "reform-office"
+    finding = "confirmed"
+    appealFiled = false
+    action = "administrative-repair"
+    authority = {
+      case = "family-1"
+      active = true
+      independent = false
+      grants = ["administrative-repair", "interim-protection"]
+    }
+    fairProcess = true
+  })
+  let unauthorized = records.remedy({
+    case = "family-1"
+    institution = "reform-office"
+    finding = "confirmed"
+    appealFiled = false
+    action = "binding-order"
+    authority = {
+      case = "family-1"
+      active = true
+      independent = false
+      grants = ["binding-order"]
+    }
+    fairProcess = true
+    referral = {
+      case = "family-1"
+      action = "binding-order"
+      authorized = true
+      accepted = false
+      recipient = "authorized-court"
+    }
+  })
+  let wrongCase = records.remedy({
+    case = "family-1"
+    institution = "reform-office"
+    finding = "confirmed"
+    appealFiled = false
+    action = "binding-order"
+    authority = {
+      case = "family-1"
+      active = true
+      independent = false
+      grants = ["administrative-repair", "interim-protection"]
+    }
+    referral = {
+      case = "family-2"
+      action = "binding-order"
+      authorized = true
+      accepted = true
+      recipient = "authorized-court"
+    }
+  })
+  let accepted = records.remedy({
+    case = "family-1"
+    institution = "reform-office"
+    finding = "confirmed"
+    appealFiled = false
+    action = "binding-order"
+    authority = {
+      case = "family-1"
+      active = true
+      independent = false
+      grants = ["administrative-repair", "interim-protection"]
+    }
+    referral = {
+      case = "family-1"
+      action = "binding-order"
+      authorized = true
+      accepted = true
+      recipient = "authorized-court"
+    }
+  })
+  let resolved = records.remedy({
+    case = "family-1"
+    institution = "reform-office"
+    finding = "confirmed"
+    appealFiled = false
+    action = "binding-order"
+    authority = {
+      case = "family-1"
+      active = true
+      independent = true
+      grants = ["binding-order"]
+    }
+    fairProcess = true
+    referral = {
+      case = "family-1"
+      action = "binding-order"
+      authorized = true
+      accepted = true
+      recipient = "authorized-court"
+    }
+    outcome = {
+      case = "family-1"
+      action = "binding-order"
+      delivered = true
+      independentlyVerified = true
+      reasonsCommunicated = true
+    }
+  })
+  assert and(credible.caseRequired, credible.interimProtectionAllowed, not(credible.decisionAllowed))
+    otherwise "Credible urgent harm starts the response without an appeal and interim protection needs its own authority"
+  assert and(repair.decisionAllowed, repair.keepCaseOpen)
+    otherwise "An administrative remedy may be decided within scope and the decision alone does not close the duty"
+  assert and(not(unauthorized.decisionAllowed), unauthorized.institutionMustEscalate, unauthorized.accountableOwner == "reform-office")
+    otherwise "A non-independent office cannot make a binding order or discharge its duty by sending a referral"
+  assert and(wrongCase.institutionMustEscalate, wrongCase.accountableOwner == "reform-office")
+    otherwise "Acceptance of another case cannot transfer responsibility for this case"
+  assert and(accepted.accountableOwner == "authorized-court", accepted.keepCaseOpen, not(accepted.decisionAllowed))
+    otherwise "An authorized recipient can accept the case while the referring office lacks power to decide its remedy"
+  assert and(resolved.decisionAllowed, not(resolved.keepCaseOpen))
+    otherwise "Independent verification of delivery and communicated reasons close the remedy duty"
+  let result = true
+
+process fixture.remedyDeadline:
+  let e = eventInput
+  let result = records.remedyDeadline({
+    milestone = {
+      case = "family-1"
+      phase = e.phase
+      originalDueAt = 10
+    }
+    now = e.now
+    underfunded = true
+    familyContact = false
+    remedyRoute = {
+      case = "family-1"
+      active = e.routeActive
+      independent = true
+      recipient = "authorized-service-lead"
+      grants = ["safety-triage", "administrative-repair", "deliver-remedy"]
+    }
+    resourceRoute = {
+      case = "family-1"
+      active = true
+      recipient = "budget-authority"
+      grants = ["provide-resources"]
+    }
+    oversightRoute = {
+      case = "family-1"
+      active = true
+      independent = true
+      recipient = "independent-reviewer"
+      grants = ["review-authority-gap"]
+    }
+    completion = e.completion
+    remedy = {
+      case = "family-1"
+      institution = "underfunded-office"
+      finding = "confirmed"
+      action = "administrative-repair"
+      appealFiled = false
+      fairProcess = true
+      authority = {
+        case = "family-1"
+        active = true
+        grants = ["administrative-repair"]
+      }
+      referral = {
+        case = "family-1"
+        action = "administrative-repair"
+        recipient = "authorized-service-lead"
+        authorized = true
+        accepted = e.accepted
+        proposedDueAt = 25
+      }
+      outcome = {
+        case = "family-1"
+        action = "administrative-repair"
+        delivered = e.delivered
+        independentlyVerified = e.verified
+        reasonsCommunicated = e.delivered
+        completedAt = e.completedAt
+      }
+    }
+  })
+
+process proof.remedyDeadlines:
+  let early = fixture.remedyDeadline({
+    now = 9
+    phase = "delivery"
+    routeActive = true
+  })
+  let missed = fixture.remedyDeadline({
+    now = 10
+    phase = "delivery"
+    routeActive = true
+    accepted = false
+  })
+  let retry = fixture.remedyDeadline({
+    now = 14
+    phase = "delivery"
+    routeActive = true
+    accepted = false
+  })
+  let handover = fixture.remedyDeadline({
+    now = 14
+    phase = "delivery"
+    routeActive = true
+    accepted = true
+  })
+  let gap = fixture.remedyDeadline({
+    now = 14
+    phase = "delivery"
+    routeActive = false
+    accepted = false
+  })
+  let unverified = fixture.remedyDeadline({
+    now = 14
+    phase = "delivery"
+    routeActive = true
+    accepted = true
+    delivered = true
+    verified = false
+    completedAt = 13
+  })
+  let finished = fixture.remedyDeadline({
+    now = 14
+    phase = "delivery"
+    routeActive = true
+    accepted = true
+    delivered = true
+    verified = true
+    completedAt = 13
+  })
+  let untimed = fixture.remedyDeadline({
+    now = 14
+    phase = "delivery"
+    routeActive = true
+    accepted = true
+    delivered = true
+    verified = true
+  })
+  let triage = fixture.remedyDeadline({
+    now = 10
+    phase = "triage"
+    routeActive = true
+  })
+  let decision = fixture.remedyDeadline({
+    now = 10
+    phase = "decision"
+    routeActive = true
+    completion = {
+      case = "family-1"
+      phase = "decision"
+      verified = true
+      completedAt = 10
+    }
+  })
+  assert and(not(early.overdue), early.remedyEscalation == null)
+    otherwise "The ordinary deadline clock does not escalate early"
+  assert and(missed.overdue, missed.originalDueAt == 10, missed.accountableOwner == "underfunded-office", not(missed.familyActionRequired))
+    otherwise "At the deadline, an unacknowledged referral has changed neither responsibility nor the due date, and family contact is unnecessary"
+  assert and(missed.remedyEscalation.recipient == "authorized-service-lead", missed.remedyEscalation.grant == "deliver-remedy", missed.resourceEscalation.recipient == "budget-authority")
+    otherwise "The clock routes case action and a capacity failure to separately authorized recipients"
+  assert and(missed.remedyEscalation == retry.remedyEscalation, missed.resourceEscalation == retry.resourceEscalation)
+    otherwise "Repeated checks emit the same escalation identifiers while referral is unacknowledged"
+  assert and(handover.accountableOwner == "authorized-service-lead", handover.originalDueAt == 10, handover.keepCaseOpen, handover.overdue)
+    otherwise "Acceptance transfers responsibility and leaves the overdue remedy open"
+  assert and(gap.remedyAuthorityGap, gap.remedyEscalation == null, gap.oversightEscalation.recipient == "independent-reviewer", gap.accountableOwner == "underfunded-office")
+    otherwise "An expired route is not used, and the authority gap reaches independent oversight"
+  assert and(unverified.keepCaseOpen, unverified.overdue, not(finished.keepCaseOpen), not(finished.overdue), finished.missedOriginalDeadline, finished.originalDueAt == 10, finished.remedyEscalation == null)
+    otherwise "A remedy stays open until delivery is verified and the late outcome preserves the missed original date"
+  assert and(untimed.needsScheduleReview, untimed.originalDueAt == 10)
+    otherwise "Verified delivery without a timestamp does not erase an unresolved deadline history"
+  assert and(triage.remedyEscalation.grant == "safety-triage", not(decision.overdue), not(decision.missedOriginalDeadline), decision.keepCaseOpen)
+    otherwise "Triage uses its own authority and a punctual decision leaves the delivery obligation open"
+  let result = true
+
+process fixture.organizationalCare:
+  let e = eventInput
+  let s = e.scenario
+  let result = records.organizationalCare({
+    monitoring = {
+      change = {
+        consequential = true
+        scopes = [s.scope]
+      }
+      case = {
+        scope = s.scope
+        impact = "confirmed"
+      }
+    }
+    observation = {
+      case = s.id
+      verified = e.variant != "missed-harm"
+      origin = if(e.variant == "complaint-only", "complaint", "institution-monitoring")
+      at = 2
+    }
+    opening = {
+      case = s.id
+      by = s.institution
+      trigger = "monitoring"
+      at = 3
+    }
+    milestone = {
+      case = s.id
+      phase = "delivery"
+      originalDueAt = 10
+    }
+    pending = {
+      case = s.id
+      institution = s.institution
+      action = s.action
+      finding = "confirmed"
+      referral = {
+        case = s.id
+        action = s.action
+        recipient = s.responder
+        authorized = true
+        accepted = false
+      }
+    }
+    route = {
+      case = s.id
+      active = true
+      recipient = s.responder
+      grants = ["deliver-remedy"]
+    }
+    dispatch = {
+      trigger = if(e.variant == "missing-escalation", "missing", "clock")
+      at = 10
+      request = {
+        case = s.id
+        phase = "delivery"
+        originalDueAt = 10
+        recipient = s.responder
+        grant = "deliver-remedy"
+      }
+    }
+    finished = {
+      case = s.id
+      institution = s.institution
+      action = s.action
+      finding = "confirmed"
+      referral = {
+        case = s.id
+        action = s.action
+        recipient = s.responder
+        authorized = true
+        accepted = true
+      }
+      authority = {
+        by = s.responder
+        case = s.id
+        active = true
+        independent = true
+        grants = if(e.variant == "unauthorized", [], [s.action])
+      }
+      fairProcess = true
+      outcome = {
+        case = s.id
+        action = s.action
+        delivered = true
+        independentlyVerified = e.variant != "unverified-delivery"
+        reasonsCommunicated = true
+        completedAt = 12
+      }
+    }
+    verifiedAt = 12
+    affectedPeopleHadToChase = e.variant == "family-chase"
+  })
+
+# Evaluate the cases supplied by the XML renderer through the same fixture.
+process fixture.organizationalCareMatrix:
+  let e = eventInput
+  let result = fold e.variants as variant using rows = []:
+    let row = fold e.examples as scenario using cells = []:
+      yield append(cells, fixture.organizationalCare({
+        scenario = scenario
+        variant = variant
+      }))
+    yield append(rows, row)
+
+# Run the same positive trace and negative controls against each example.
+process fixture.organizationalCareChecks:
+  let s = eventInput
+  let pass = fixture.organizationalCare({
+    scenario = s
+    variant = "complete"
+  })
+  let unnoticed = fixture.organizationalCare({
+    scenario = s
+    variant = "missed-harm"
+  })
+  let complaint = fixture.organizationalCare({
+    scenario = s
+    variant = "complaint-only"
+  })
+  let noEscalation = fixture.organizationalCare({
+    scenario = s
+    variant = "missing-escalation"
+  })
+  let unauthorized = fixture.organizationalCare({
+    scenario = s
+    variant = "unauthorized"
+  })
+  let unverified = fixture.organizationalCare({
+    scenario = s
+    variant = "unverified-delivery"
+  })
+  let chased = fixture.organizationalCare({
+    scenario = s
+    variant = "family-chase"
+  })
+  assert pass.verdict == "admit"
+    otherwise "The institution notices, acts, escalates and verifies the remedy without prompting"
+  assert and(unnoticed.verdict == "refuse", complaint.verdict == "refuse",
+    includes(unnoticed.refused, "monitoring found verified harm without waiting for a complaint"),
+    includes(complaint.refused, "monitoring found verified harm without waiting for a complaint"))
+    otherwise "Missed harm and complaint-only detection cannot pass proactive care"
+  assert and(noEscalation.verdict == "refuse", includes(noEscalation.refused, "an overdue remedy reached an authorized route at the deadline"))
+    otherwise "An unacknowledged referral without scheduled escalation is insufficient"
+  assert and(unauthorized.verdict == "refuse", unverified.verdict == "refuse",
+    includes(unauthorized.refused, "delivery was independently verified and reasons communicated"),
+    includes(unverified.refused, "delivery was independently verified and reasons communicated"))
+    otherwise "A reported fix needs both lawful authority and independent confirmation"
+  assert and(chased.verdict == "refuse", includes(chased.refused, "affected people did not have to chase the correction"))
+    otherwise "A delivered remedy still fails the care test if the people affected had to chase it"
+  let result = true
+
+process proof.organizationalCare:
+  # Synthetic deployment and court examples. These names confer no authority.
+  let ai = fixture.organizationalCareChecks({
+    id = "ai-incorrect-benefit-record"
+    scope = "ai-assisted-service"
+    institution = "service-operator"
+    responder = "authorized-service-lead"
+    action = "administrative-repair"
+  })
+  let judiciary = fixture.organizationalCareChecks({
+    id = "family-law-follow-up"
+    scope = "parenting-reform-follow-up"
+    institution = "reform-office"
+    responder = "authorized-court"
+    action = "binding-order"
+  })
+  assert and(ai, judiciary)
+    otherwise "Both examples meet the same organizational care test"
+  let result = true
+
+process proof.all:
+  let result = {
+    science = proof.science({ run = true })
+    forgive = proof.forgive({ run = true })
+    covenant = proof.covenant({ run = true })
+    frontier = proof.frontier({ run = true })
+    records = proof.records({ run = true })
+    ruleChangeFollowUp = proof.ruleChangeFollowUp({ run = true })
+    harmRemedy = proof.harmRemedy({ run = true })
+    remedyDeadlines = proof.remedyDeadlines({ run = true })
+    organizationalCare = proof.organizationalCare({ run = true })
+    claims = proof.claims({ run = true })
+    discern = proof.discern({ run = true })
+    org = proof.org({ run = true })
+    regard = proof.regard({ run = true })
+    trust = proof.trust({ run = true })
+    care = proof.care({ run = true })
+    relational = proof.relational({ run = true })
+    aster = proof.aster({ run = true })
+    attest = proof.attest({ run = true })
+    compute = proof.compute({ run = true })
+    temple = proof.temple({ run = true })
+    promotion = proof.promotion({ run = true })
+    judgement = proof.judgement({ run = true })
+    bootstrap = proof.bootstrap({ run = true })
+    lenses = proof.lenses({ run = true })
+    economy = proof.economy({ run = true })
+    metabolism = proof.metabolism({ run = true })
+    experiments = proof.experiments({ run = true })
+  }

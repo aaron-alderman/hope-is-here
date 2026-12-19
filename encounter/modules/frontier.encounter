@@ -1,0 +1,236 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ typed frontier
+# The theory's interface to evidence. Each slot is a claim with a kind; evidence is typed
+# by what it can do. Rules:
+#   proof          conjecture -> established       (mathematical claims only)
+#   replication    conjecture -> result            (independent carriers only)
+#   observation    support up or down one step      (no change of kind)
+#   counterexample conjecture, result or conditional -> obstruction
+#   premise        a failed premise sends every conditional resting on it to indeterminate
+#   review         a norm's owners can reclassify it to a kind other than established
+# An analogy is never promoted by anything.
+
+# ---------------------------------------------------------------- claim kinds (M2, level 1)
+# Every statement in the model says what kind of claim it is.
+# An identity needs a source; a hypothesis needs a test; a norm needs owners with a stake.
+process frontier.claim:
+  let e = eventInput
+  let kinds = [
+    "identity",
+    "hypothesis",
+    "assumption",
+    "norm"
+  ]
+  let result = core.guard({
+    checks = [
+      {
+        name = "declares its kind"
+        ok = includes(kinds, e.kind)
+        kind = "blocking"
+      },
+      {
+        name = "an identity names its source"
+        ok = or(e.kind != "identity", e.source != null)
+        kind = "blocking"
+      },
+      {
+        name = "a hypothesis names its test"
+        ok = or(e.kind != "hypothesis", e.test != null)
+        kind = "blocking"
+      },
+      {
+        name = "a norm names its owners"
+        ok = or(e.kind != "norm", count(or(e.owners, [])) > 0)
+        kind = "blocking"
+      },
+      {
+        name = "an assumption is marked for review"
+        ok = or(e.kind != "assumption", or(e.review, false))
+        kind = "residual"
+      }
+    ]
+  })
+
+process frontier.slot:
+  let e = eventInput
+  let result = {
+    id = e.id
+    claim = e.claim
+    kind = e.kind
+    domain = or(e.domain, "empirical")
+    support = if(e.support == null, 0, e.support)
+    deps = or(e.deps, [])
+    owners = or(e.owners, [])
+    test = or(e.test, null)
+    kill = or(e.kill, null)
+  }
+
+process frontier.with:
+  let s = eventInput.slot
+  let result = frontier.slot({
+    id = s.id
+    claim = s.claim
+    kind = eventInput.kind
+    domain = s.domain
+    support = eventInput.support
+    deps = s.deps
+    owners = s.owners
+    test = s.test
+    kill = s.kill
+  })
+
+# What one piece of evidence does to one slot.
+process frontier.update:
+  let s = eventInput.slot
+  let ev = eventInput.evidence
+  let mine = ev.slot == s.id
+  let k = s.kind
+  let open = includes([
+    "conjecture",
+    "result",
+    "conditional"
+  ], k)
+  let toProof = and(mine, ev.type == "proof", k == "conjecture", s.domain == "mathematical")
+  let toResult = and(mine, ev.type == "replication", k == "conjecture", or(ev.independent, false))
+  let observed = and(mine, ev.type == "observation", open)
+  let broken = and(mine, ev.type == "counterexample", open)
+  let lostPremise = and(ev.type == "premise", k == "conditional", includes(s.deps, ev.slot))
+  let reviewedKind = or(ev.newKind, "norm")
+  let reviewed = and(mine, ev.type == "review", k == "norm", includes(s.owners, or(ev.by, "nobody")), reviewedKind != "established")
+  let result = if(toProof, frontier.with({
+    slot = s
+    kind = "established"
+    support = s.support
+  }), if(toResult, frontier.with({
+    slot = s
+    kind = "result"
+    support = s.support
+  }), if(broken, frontier.with({
+    slot = s
+    kind = "obstruction"
+    support = s.support
+  }), if(lostPremise, frontier.with({
+    slot = s
+    kind = "indeterminate"
+    support = s.support
+  }), if(observed, frontier.with({
+    slot = s
+    kind = s.kind
+    support = s.support + ev.sign
+  }), if(reviewed, frontier.with({
+    slot = s
+    kind = reviewedKind
+    support = s.support
+  }), s))))))
+
+# Apply a stream of evidence to the whole frontier.
+process frontier.apply:
+  let e = eventInput
+  let out = fold e.evidence as ev using slots = e.slots:
+    let next = fold slots as s using acc = []:
+      yield append(acc, frontier.update({
+        slot = s
+        evidence = ev
+      }))
+    yield next
+  let result = out
+
+process frontier.kindOf:
+  let e = eventInput
+  let found = fold e.slots as s using acc = null:
+    yield if(s.id == e.id, s.kind, acc)
+  let result = found
+
+process frontier.supportOf:
+  let e = eventInput
+  let found = fold e.slots as s using acc = null:
+    yield if(s.id == e.id, s.support, acc)
+  let result = found
+
+# ---------------------------------------------------------------- the theory, as slots
+process frontier.theory:
+  let result = [
+    frontier.slot({
+      id = "M1"
+      claim = "admission before motion"
+      kind = "norm"
+      owners = ["aaron"]
+    }),
+    frontier.slot({
+      id = "M4"
+      claim = "a system checking itself against its own outputs cannot tell faithful from corrupt"
+      kind = "obstruction"
+      domain = "mathematical"
+    }),
+    frontier.slot({
+      id = "M5"
+      claim = "erasing a bit costs at least kT ln 2"
+      kind = "established"
+    }),
+    frontier.slot({
+      id = "M9"
+      claim = "judgement stays with those who bear the consequence"
+      kind = "norm"
+      owners = ["aaron"]
+    }),
+    frontier.slot({
+      id = "C"
+      claim = "what persists is a maintained admission"
+      kind = "conjecture"
+      test = "find each scale's admission, maintenance and record"
+      kill = "a domain where something persists that is not admitted, maintained and recorded"
+    }),
+    frontier.slot({
+      id = "P1"
+      claim = "hidden depletion: low oversight lets trust lag reliability"
+      kind = "conjecture"
+      test = "incident and audit histories across oversight changes"
+      kill = "no lag at any oversight level"
+    }),
+    frontier.slot({
+      id = "P2"
+      claim = "proxies ossify without encounter"
+      kind = "conjecture"
+      test = "longitudinal contact studies measuring plasticity"
+      kill = "late contact moves attitudes as much as early contact"
+    }),
+    frontier.slot({
+      id = "P3"
+      claim = "leader-exchange symmetry predicts lower abuse"
+      kind = "conjecture"
+      test = "succession events joined to misconduct records"
+      kill = "no relation"
+    }),
+    frontier.slot({
+      id = "P5"
+      claim = "a conserved quantity in the rules keeps institutions from inflating"
+      kind = "conjecture"
+      test = "comparative governance study"
+      kill = "no difference"
+    }),
+    frontier.slot({
+      id = "O"
+      claim = "Ostrom's design principles match the formation norms"
+      kind = "analogy"
+    }),
+    frontier.slot({
+      id = "H"
+      claim = "trust erodes faster than it forms (beta > alpha)"
+      kind = "conjecture"
+      test = "fit alpha and beta to reorder histories"
+      kill = "beta <= alpha"
+    }),
+    frontier.slot({
+      id = "B"
+      claim = "one betrayal undoes k good events"
+      kind = "conditional"
+      deps = ["H"]
+    }),
+    frontier.slot({
+      id = "T"
+      claim = "every chain reaches a fixed point"
+      kind = "conjecture"
+      domain = "mathematical"
+    })
+  ]

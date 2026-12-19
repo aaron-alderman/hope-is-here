@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documents>
+  <document id="license" title="Licensing">
+    <p><em>Hope is here · Admission: a meta-theory, and a first candidate</em><t value=" uses separate licenses for research and software. Aaron Alderman has confirmed authority to license the written theory and application. These grants cover the rights he can grant. "/><a href="evidence.html#provenance">Third-party and provenance notices</a><t value=" identify the sources and exceptions."/></p>
+    <heading>Research and documentation</heading>
+    <p><t value="Project-owned prose, mathematical exposition, diagrams, research notes, structured research data and documentation are licensed under the "/><strong>Creative Commons Attribution-ShareAlike 4.0 International License</strong><t value=" ("/><code>CC-BY-SA-4.0</code><t value="), except where a file or notice states otherwise."/></p>
+    <p><t value="Sharing and adapting the licensed material, including commercially, requires appropriate attribution, indication of modifications and licensing adaptations under the same or a compatible license. See the "/><a href="source.html#source-legal%2Fthird-party%2FCC-BY-SA-4.0.txt">included legal code</a><t value=" and the "/><a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">canonical legal code</a><t value="."/></p>
+    <p><t value="Suggested attribution:"/></p>
+    <quote><em>Hope is here · Admission: a meta-theory, and a first candidate</em><t value=", Aaron Alderman and contributors, licensed under CC BY-SA 4.0. Indicate any modifications."/></quote>
+    <p><t value="Aaron Alderman directs the ongoing collaboration. The publication credits Claude, ChatGPT (OpenAI), Grok, and the wider panel of AI agents and language models that contributed to the work. Preserve the attribution supplied with the material being shared."/></p>
+    <heading>Software</heading>
+    <p><t value="Project-owned executable source, including the Encounter application, the maintained Encounter proof runtime and verification tooling, is licensed under the "/><strong>GNU General Public License, version 3 or any later version</strong><t value=" ("/><code>GPL-3.0-or-later</code><t value="), except where a file or notice states otherwise. See the "/><a href="source.html#source-legal%2Fthird-party%2FGPL-3.0-or-later.txt">included version 3 license text</a><t value=" and the "/><a href="https://www.gnu.org/licenses/gpl-3.0.txt">official license text</a><t value="."/></p>
+    <p><t value="The software is distributed in the hope that it will be useful, without warranty, including any implied warranty of merchantability or fitness for a particular purpose. The license text governs the grant."/></p>
+    <heading>Generated artwork and third-party material</heading>
+    <p><t value="The content grant applies to the replacement artwork to the extent the publisher can grant rights in the generated material. The December 9 artwork remains with its original rights holder. Original terms apply to third-party works and referenced material. Preserve file-specific notices and attribution. See the "/><a href="evidence.html#provenance">third-party and provenance notices</a><t value=" for the proof runtime and artwork sources."/></p>
+    <heading>Stewardship and publication</heading>
+    <p><t value="The "/><a href="evidence.html#christian-stewardship-covenant">Christian Stewardship Covenant</a><t value=" is a voluntary statement of purpose and conduct, reproduced from the "/><a href="https://github.com/aaron-alderman/spin23-relational-geometry/blob/main/CHRISTIAN_STEWARDSHIP_COVENANT.md">Spin(2,3) Relational Geometry project</a><t value=". The application checks the maintainer's own publication inputs, including the presence of source and notices. The covenant adds no condition to access, use, modification or redistribution under the licenses above."/></p>
+  </document>
+  <document id="christian-stewardship-covenant" title="Christian Stewardship Covenant">
+    <heading>Purpose</heading>
+    <p><t value="This work is offered in a spirit of truth-seeking, humility, service and shared stewardship."/></p>
+    <p><t value="We ask those who study, reuse or extend it to:"/></p>
+    <ul>
+      <li><t value="seek truth rather than prestige, certainty or rhetorical advantage;"/></li>
+      <li><t value="distinguish established results, model-local calculations, conditional constructions, conjectures, analogies and failed tests;"/></li>
+      <li><t value="credit sources and contributors faithfully;"/></li>
+      <li><t value="disclose modifications and material disagreements clearly;"/></li>
+      <li><t value="correct errors openly and preserve an auditable history of those corrections;"/></li>
+      <li><t value="treat collaborators, critics and affected communities with dignity;"/></li>
+      <li><t value="resist deception, exploitation, dehumanization and claims that outrun the evidence;"/></li>
+      <li><t value="share useful improvements with generosity;"/></li>
+      <li><t value="remain conscious that scientific insight confers responsibility rather than ownership over other people."/></li>
+    </ul>
+    <p><t value="The covenant is inspired by Christian commitments to love of God and neighbour, truthful witness, care for the common good, humility about human knowledge and faithful stewardship of gifts."/></p>
+    <heading>Legal status</heading>
+    <p><t value="This covenant is a voluntary statement of purpose and conduct. It is "/><strong>not a license condition</strong><t value=", an acceptable-use restriction or an additional legal term. The permissions and obligations governing reuse are stated in "/><a href="evidence.html#license">LICENSE.md</a><t value=". No one loses those permissions merely by declining or failing to follow this covenant."/></p>
+    <p><t value="Keeping the covenant nonbinding is deliberate: conscience cannot be manufactured by a copyright clause, and an ambiguous religious or moral restriction would undermine the clarity and equal availability of the open licenses."/></p>
+  </document>
+  <document id="provenance" title="Third-party and provenance notices">
+    <p><t value="This list records the source evidence available for the publication candidate. File-specific terms and the original terms of imported works apply independently of "/><a href="evidence.html#license">the project's license grants</a><t value="."/></p>
+    <p><t value="Aaron Alderman owns the Encounter Studio source and has confirmed authority to license the written theory and application."/></p>
+    <table>
+      <row><th><t value="Material"/></th><th><t value="Source and status"/></th></row>
+      <row><td><code>encounter/enc.mjs</code></td><td><strong>First-party Encounter proof runtime.</strong><t value=" This maintained rewrite derives from Aaron Alderman's Encounter Studio "/><code>/2</code><t value=" frontend. The predecessor was extracted from "/><code>index.html</code><t value=" in "/><code>Encounter Studio.zip</code><t value=" (SHA-256 "/><code>836325707b40e15f025efaf4317e93903b31f13c096b46486d0972c223f3e23f</code><t value="). The maintained runtime and its Studio-derived source are licensed under the project's "/><code>GPL-3.0-or-later</code><t value=" grant."/></td></row>
+      <row><td><code>docs/hero.jpg</code><t value=", "/><code>docs/social.jpg</code></td><td><a href="#artwork-generated-for-this-candidate">Artwork generated for this candidate</a><t value="."/></td></row>
+      <row><td><t value="Key 1, quoted in "/><code>theory/theory.xml</code><t value=" and reproduced in derived outputs"/></td><td><em>The Relational Field Theory of Human Flourishing</em><t value=", credited to Aaron Alderman and published by "/><a href="https://x.com/TanksAaron/status/2132807804734062768">@TanksAaron on December 15, 2026</a><t value=". The original post was verified. Preserve its credit and source when reusing the quotation."/></td></row>
+      <row><td><code>theory/links.rel</code></td><td><t value="An index of external URLs generated from "/><a href="https://github.com/aaron-alderman/spin23-relational-geometry/tree/c5e57aad331550b701ec7169f695d9a52f68efee">Spin(2,3) Relational Geometry at `c5e57aa`</a><t value=". Its "/><a href="https://github.com/aaron-alderman/spin23-relational-geometry/blob/main/LICENSE.md">repository licensing notice</a><t value=" governs reused corpus material. The index records citations. Linked publications, images, data and repository contents retain their own terms."/></td></row>
+      <row><td><code>CHRISTIAN_STEWARDSHIP_COVENANT.md</code></td><td><t value="An unchanged copy of the "/><a href="https://github.com/aaron-alderman/spin23-relational-geometry/blob/main/CHRISTIAN_STEWARDSHIP_COVENANT.md">Christian Stewardship Covenant</a><t value=" from Aaron Alderman's Spin(2,3) Relational Geometry repository. The original continues to govern its own permissions."/></td></row>
+      <row><td><code>legal/third-party/</code></td><td><t value="Full copies of the "/><a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">CC BY-SA 4.0 legal code</a><t value=" and "/><a href="https://www.gnu.org/licenses/gpl-3.0.txt">GNU GPL version 3</a><t value=", kept with the project for source distributions."/></td></row>
+      <row><td><code>docs/fonts/</code></td><td><t value="The title overlay uses "/><a href="https://github.com/google/fonts/tree/main/ofl/allura">Allura</a><t value=" and "/><a href="https://github.com/google/fonts/tree/main/ofl/cinzel">Cinzel</a><t value=". Both font files are distributed under their SIL Open Font License 1.1 terms. Their original notices accompany the deployed fonts."/></td></row>
+    </table>
+    <p><t value="The full native Encounter compiler is under separate review. If a later distribution includes it, record the exact upstream revision, covered source and original license. Carry the license and attribution of each bundled dependency actually included in that distribution, including any xterm assets or "/><code>parse5</code><t value=" and "/><code>entities</code><t value=" packages taken from existing Encounter source trees."/></p>
+    <heading id="artwork-generated-for-this-candidate">Artwork generated for this candidate</heading>
+    <p><t value="The hero and social images were generated with OpenAI ImageGen from a text prompt and cropped to 1600 × 900 and 1200 × 630 for publication. No source image was supplied to the generator. The illustration takes the general idea of a star over a lit town from the "/><a href="https://x.com/TanksAaron/status/2130670658652934360">December 9, 2026 X post</a><t value=". The posted artwork remains with its original rights holder."/></p>
+    <p><t value="Publication of the generated files uses the output rights available under the "/><a href="https://openai.com/policies/terms-of-use/#content">OpenAI terms</a><t value=". The project content license applies to rights the publisher can grant."/></p>
+    <quote><t value="Create an original landscape editorial illustration for the Hope Is Here research site and its social preview. A quiet hillside town at blue hour, seen from an elevated angle across terraced stone roofs, with amber light in a few windows and a slender footpath leading into the valley. One clear, brilliant star sits above the town in a deep indigo sky. Distinct asymmetrical composition with the star on the upper-left third and most of the town in the lower-right half. Subtle painterly realism, restrained warm light, layered dark mountains, and the calm of early dawn. Frame the key details safely inside a wide central crop for both 16:9 and 1200×630. No lettering, captions, logos, or watermarks."/></quote>
+  </document>
+</documents>

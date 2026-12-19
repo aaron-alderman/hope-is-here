@@ -1,0 +1,49 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ compute
+# Ordinary people offer disk, RAM, CPU and a local model. Every unit is metered
+# against policy in real time, so nobody gets a surprise bill.
+
+# ---------------------------------------------------------------- offer
+# The node owner is a person with a real stake: it is their machine.
+process compute.offer:
+  let e = eventInput
+  let result = {
+    owner = e.owner
+    model = or(e.model, "none")
+    cpu = e.cpu
+    ram = e.ram
+    disk = e.disk
+    price = e.price
+    maxShare = or(e.maxShare, 0.5)
+    withdrawable = true
+  }
+
+# ---------------------------------------------------------------- meter
+# Checked before every unit of work, not after the bill.
+# go: inside budget. ask: past the alert line, a person with the stake decides.
+# stop: the next unit would cross the cap, so it never starts.
+process compute.meter:
+  let e = eventInput
+  let after = e.spent + e.nextCost
+  let alertAt = e.budget * or(e.alert, 0.8)
+  let result = if(after > e.budget, "stop", if(after > alertAt, "ask", "go"))
+
+# ---------------------------------------------------------------- run on two nodes
+# Paid only when two independent nodes attest the same digest.
+# Disagreement opens a dispute instead of a payment.
+process compute.settle:
+  let e = eventInput
+  let a = attest.verify({
+    image = e.job
+    vmA = e.nodeA
+    vmB = e.nodeB
+    published = attest.publish({ image = e.job })
+  })
+  let paid = a.verdict == "admit"
+  let result = {
+    paid = paid
+    perNode = if(paid, e.price / 2, 0)
+    outcome = if(paid, "settled", "dispute")
+    refused = a.refused
+  }

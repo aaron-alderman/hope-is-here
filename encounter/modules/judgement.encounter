@@ -1,0 +1,38 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ judgement
+# Humans stay in the loop. Judgement stays with those with real stakes.
+# Policy is judgement made in advance; agents apply it.
+
+process judgement.kinds:
+  let result = [
+    "telos",
+    "tradeoff",
+    "kill",
+    "accept-residual",
+    "policy-change",
+    "dispute",
+    "irreversible"
+  ]
+
+# Route a decision: to a person with a stake, or to policy applied by an agent.
+process judgement.route:
+  let e = eventInput
+  let human = or(includes(judgement.kinds({ of = "all" }), e.kind), e.outsidePolicy, e.overThreshold)
+  let result = if(human, "human with a real stake", "policy, applied by an agent")
+
+# The judgement break of core.stake: only a human can hold one here,
+# and a reward is an incentive, not a stake.
+process judgement.eligible:
+  let a = eventInput.actor
+  let real = core.stake({
+    bears = a.bears
+    current = a.current
+    conflicted = or(a.paidByOutcome, false)
+  })
+  let result = and(a.kind == "human", real)
+
+# Friction scales with the stakes.
+process judgement.friction:
+  let e = eventInput
+  let result = if(e.irreversible, "slow: options, rehearsal, who is affected, sign", if(e.cost > e.threshold, "review", "batched and quiet"))

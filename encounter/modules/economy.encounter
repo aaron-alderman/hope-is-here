@@ -1,0 +1,80 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ economy
+# HarborBoard prices and the clearinghouse.
+
+# ---------------------------------------------------------------- true cost
+# Gas, tokens and human review time. Review time is priced: attention is the scarce input.
+process economy.cost:
+  let e = eventInput
+  let review = e.reviewHours * e.reviewRate
+  let result = add(e.gas, e.tokens, review)
+
+process economy.estimateGap:
+  let e = eventInput
+  let result = core.delta({
+    expected = economy.cost(e.estimate)
+    actual = economy.cost(e.actual)
+  })
+
+# ---------------------------------------------------------------- payout taper
+# Share of a delta paid to contributors in a given year:
+# 1 for N years, then linear to 0 over M years, then the commons.
+process economy.share:
+  let e = eventInput
+  let past = e.year - e.full
+  let result = if(e.year <= e.full, 1, if(past >= e.taper, 0, 1 - (past / e.taper)))
+
+process economy.payout:
+  let e = eventInput
+  let years = range(e.full + e.taper)
+  let paid = fold years as y using acc = 0:
+    let s = economy.share({
+      year = y
+      full = e.full
+      taper = e.taper
+    })
+    yield acc + (s * e.delta)
+  let result = paid
+
+# ---------------------------------------------------------------- kill saving
+# Avoided spend minus the rehearsed value given up.
+process economy.killSaving:
+  let e = eventInput
+  let result = e.avoidedSpend - e.forgoneValue
+
+# ---------------------------------------------------------------- claim admission
+# A break of core.guard: the clearinghouse rules.
+process economy.claim:
+  let e = eventInput
+  let total = fold e.splits as s using acc = 0:
+    yield acc + s.share
+  let result = core.guard({
+    checks = [
+      {
+        name = "conservation: shares at most 1"
+        ok = total <= 1
+        kind = "blocking"
+      },
+      {
+        name = "baseline frozen before the change"
+        ok = e.baselineAt < e.changeAt
+        kind = "blocking"
+      },
+      {
+        name = "measured at pool level"
+        ok = e.scope == "pool"
+        kind = "blocking"
+      },
+      {
+        name = "baseline steward has no share"
+        ok = not(includes(e.contributors, e.steward))
+        kind = "blocking"
+      },
+      {
+        name = "quality held"
+        ok = e.qualityHeld
+        kind = "residual"
+      }
+    ]
+  })

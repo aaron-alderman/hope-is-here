@@ -1,0 +1,60 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ experiments
+# The organisation of the future, as instances (level 5): three business models run at once,
+# each climbing the science profile's fidelity ladder (science.step) with a kill criterion written first.
+
+process experiment.engagement:
+  let e = eventInput
+  let result = {
+    model = e.model
+    proposes = or(e.proposes, "agents")
+    judges = "stakeholders"
+    clearing = or(e.clearing, "neutral")
+    paid = or(e.paid, "verified delta")
+    unknown = or(e.unknown, "open")
+  }
+
+process experiment.consultancy:
+  let result = experiment.engagement({
+    model = "consultancies use the rails"
+    proposes = "consultancy agents and staff"
+    clearing = "neutral or client"
+    paid = "fees, partly outcome-based"
+    unknown = "will firms adopt rails that undercut hourly billing?"
+  })
+
+process experiment.selfserve:
+  let result = experiment.engagement({
+    model = "organisations run the rails themselves"
+    proposes = "own agents and staff"
+    clearing = "internal"
+    paid = "internal shared savings"
+    unknown = "can they run it without outside help?"
+  })
+
+process experiment.railsfirm:
+  let result = experiment.engagement({
+    model = "a firm paid only through the clearinghouse"
+    clearing = "must be neutral"
+    paid = "verified delta only"
+    unknown = "will clients trust baselines when the payee is near them?"
+  })
+
+# Maya's repair shop, run three ways at the toy rung.
+process experiment.maya:
+  let models = [
+    experiment.consultancy({ at = "toy" }),
+    experiment.selfserve({ at = "toy" }),
+    experiment.railsfirm({ at = "toy" })
+  ]
+  let result = {
+    models = models
+    measures = [
+      "verified delta",
+      "true cost",
+      "human attention spent",
+      "disputes",
+      "trust in baseline"
+    ]
+  }

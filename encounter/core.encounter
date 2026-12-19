@@ -1,0 +1,160 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ semantic core
+# Symmetric: no stage, no lens, no seat, no price is chosen here.
+# Every module is a symmetry break over these processes.
+
+# ---------------------------------------------------------------- rungs
+# The commitment ladder. A ladder is data, so a module can break it with its own.
+process core.ladder:
+  let result = [
+    "aspired",
+    "situated",
+    "possible",
+    "claimed",
+    "designed",
+    "sufficient",
+    "intended",
+    "nominal",
+    "actual"
+  ]
+
+# Zero-based position of a rung in a ladder, or -1.
+process core.rank:
+  let e = eventInput
+  let ladder = or(e.ladder, core.ladder({ of = "default" }))
+  let r = fold range(count(ladder)) as k using acc = -1:
+    yield if(at(ladder, k - 1) == e.rung, k - 1, acc)
+  let result = r
+
+# ---------------------------------------------------------------- sources
+# Where a value comes from, independent of its rung.
+process core.sources:
+  let result = [
+    "assumed",
+    "rehearsed",
+    "observed"
+  ]
+
+# ---------------------------------------------------------------- lists
+process core.join:
+  let e = eventInput
+  let out = fold e.b as x using acc = e.a:
+    yield append(acc, x)
+  let result = out
+
+# ---------------------------------------------------------------- fact
+process core.fact:
+  let e = eventInput
+  let result = {
+    subject = e.subject
+    claim = e.claim
+    rung = or(e.rung, "possible")
+    source = or(e.source, "assumed")
+    evidence = or(e.evidence, [])
+    residuals = or(e.residuals, [])
+    by = or(e.by, "unknown")
+  }
+
+# ---------------------------------------------------------------- guard
+# Three verdicts, not two: admit, refuse, admit-with-residual.
+# A check is { name, ok, kind } with kind "blocking" or "residual".
+process core.guard:
+  let checks = eventInput.checks
+  let blocked = fold checks as c using acc = []:
+    yield if(and(not(c.ok), c.kind == "blocking"), append(acc, c.name), acc)
+  let carried = fold checks as c using acc = []:
+    yield if(and(not(c.ok), c.kind == "residual"), append(acc, c.name), acc)
+  let verdict = if(count(blocked) > 0, "refuse", if(count(carried) > 0, "admit-with-residual", "admit"))
+  let result = {
+    verdict = verdict
+    refused = blocked
+    residuals = carried
+  }
+
+# ---------------------------------------------------------------- promotion
+# The one transition. A fact moves exactly one rung, through the guard,
+# and with judgement when the caller says judgement is required.
+# Core does not decide who may judge; a module breaks that.
+process core.promote:
+  let e = eventInput
+  let f = e.fact
+  let ladder = or(e.ladder, core.ladder({ of = "default" }))
+  let from = core.rank({
+    ladder = ladder
+    rung = f.rung
+  })
+  let to = core.rank({
+    ladder = ladder
+    rung = e.to
+  })
+  let oneStep = to == (from + 1)
+  let g = core.guard({ checks = or(e.checks, []) })
+  let needJudge = or(e.judgementRequired, false)
+  let judged = or(e.judged, false)
+  let judgeOk = or(not(needJudge), judged)
+  let admitted = and(oneStep, g.verdict != "refuse", judgeOk)
+  let reason = if(not(oneStep), "rungs move one at a time", if(g.verdict == "refuse", concat("refused: ", g.refused), if(not(judgeOk), "needs judgement from someone with a real stake", "promoted")))
+  let next = core.fact({
+    subject = f.subject
+    claim = f.claim
+    rung = if(admitted, e.to, f.rung)
+    source = f.source
+    evidence = append(f.evidence, or(e.evidence, "none"))
+    residuals = if(admitted, core.join({
+      a = f.residuals
+      b = g.residuals
+    }), f.residuals)
+    by = f.by
+  })
+  let result = {
+    ok = admitted
+    verdict = if(admitted, g.verdict, "refuse")
+    reason = reason
+    fact = next
+  }
+
+# ---------------------------------------------------------------- lens
+# The symmetric lens. Every view is this with some axes fixed.
+process core.lens:
+  let e = eventInput
+  let result = {
+    subject = or(e.subject, "facts")
+    arrange = or(e.arrange, "list")
+    group = or(e.group, "none")
+    relate = or(e.relate, "none")
+    layers = or(e.layers, core.sources({ of = "all" }))
+    horizon = or(e.horizon, "now")
+    question = or(e.question, "what is here?")
+    authority = or(e.authority, "read")
+  }
+
+# ---------------------------------------------------------------- seat
+process core.seat:
+  let e = eventInput
+  let result = {
+    role = e.role
+    actor = or(e.actor, "human")
+    question = or(e.question, "what is here?")
+    authority = or(e.authority, "read")
+    horizon = or(e.horizon, "now")
+    lens = or(e.lens, core.lens({ subject = "facts" }))
+  }
+
+# ---------------------------------------------------------------- stake
+# A stake is a consequence you bear, now, without a conflict.
+# An incentive is not a stake.
+process core.stake:
+  let e = eventInput
+  let result = and(or(e.bears, false), or(e.current, false), not(or(e.conflicted, false)))
+
+# ---------------------------------------------------------------- delta
+# The gap every lens is really about: expected against observed.
+process core.delta:
+  let e = eventInput
+  let gap = e.actual - e.expected
+  let result = {
+    gap = gap
+    over = gap > 0
+    ratio = if(e.expected == 0, 0, gap / e.expected)
+  }

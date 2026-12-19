@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hope is here: the admission theory. This file is canonical: structure and prose. The thesis is quoted as Aaron wrote it.
+     tools/flatten.mjs turns it into positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
+     Proofs: lean/ (the language of proof). Executable model: encounter/. Site: docs/ (generated). Seal: seal.rel. -->
+<theory id="admission" version="0.4" date="2026-12-19" authors="Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok" direction="An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review." title="Admission: a meta-theory, and a first candidate">
+
+  <section id="s-preface" title="What this is">
+    <p>Admission is not a theory of everything. It is a theory of how any theory, including itself, earns the right to say something.</p>
+    <p>Every claim carries a kind, and the kind decides how the claim may move. Proofs are in Lean. The executable model is in Encounter. Facts are REL triples. The whole is sealed with SHA-256.</p>
+    <p>Sources are cited from memory and should be checked before they are relied on.</p>
+  </section>
+
+  <!-- ============================================================ kinds of claim -->
+  <section id="s-kinds" title="Kinds of claim">
+    <p>The kinds follow the Spin23 corpus, plus norm and assumption.</p>
+  </section>
+  <kind id="established" alias="identity" moves="stays unless an error is found">Proved, or textbook science with a source.</kind>
+  <kind id="result" moves="widens only by replication on an independent carrier">Model-local: holds in a stated model, checked.</kind>
+  <kind id="conditional" moves="inherits its weakest premise">Holds if named premises hold.</kind>
+  <kind id="conjecture" alias="hypothesis" moves="up by evidence, out by counterexample">A hypothesis with a stated test and kill criterion.</kind>
+  <kind id="analogy" moves="never promotes">A structural resemblance; may suggest a conjecture.</kind>
+  <kind id="obstruction" moves="closes a region of the frontier">A proved or observed no-go.</kind>
+  <kind id="indeterminate" moves="waits for evidence">An input nobody knows yet.</kind>
+  <kind id="assumption" moves="reviewed; changing it changes the model">A choice made on purpose, such as a parameter or a reading of a text.</kind>
+  <kind id="norm" moves="changes only through review by its owners">A rule adopted on purpose, with owners.</kind>
+
+  <!-- ============================================================ part I -->
+  <section id="s-meta" title="Part I: the meta-theory">
+    <p>Its object is the loop: distinctions, admission, relations, motion, histories, detection, records, revised bounds, and back to distinctions. The Spin23 corpus states this loop for physics; the formation map states it for organisations. The meta-theory claims only that the same loop, with the same failure modes, governs every domain in which something is known.</p>
+  </section>
+
+  <primitive id="distinction">A difference that could make a difference.</primitive>
+  <primitive id="admission-rule">The rule deciding which distinctions may coexist and compose.</primitive>
+  <primitive id="relation-p">An admitted, directed connection through which something can pass.</primitive>
+  <primitive id="motion">Change of relations under admitted rules.</primitive>
+  <primitive id="record">A distinction that survives a detection and cannot be silently undone.</primitive>
+  <primitive id="judgement">A decision made by someone who bears its consequence.</primitive>
+  <primitive id="ground">What the whole rests on and cannot certify from inside.</primitive>
+
+  <principle id="M1" kind="norm" owners="aaron" title="Admission before motion">A domain is first a rule for what can coexist; dynamics is motion inside that rule. In quantum theory the state space is fixed before the Hamiltonian acts; in the Spin23 corpus Jordan structure admits and Lie structure moves; in software a capability grant admits and a process moves.</principle>
+  <principle id="M2" kind="norm" owners="aaron" title="Every claim has a kind">The kind sets how a claim may move. Analogies never promote. Conditionals inherit their weakest premise. Obstructions close regions.<proof ref="lean:Frontier.analogy_never_promoted"/><proof ref="lean:Frontier.premise_drags"/></principle>
+  <principle id="M3" kind="norm" owners="aaron" title="One rung at a time">No claim moves more than one rung per admitted piece of evidence.<proof ref="lean:Formation.promote_one_step"/></principle>
+  <principle id="M4" kind="obstruction" title="No self-certification" source="Goedel 1931; Loeb 1955; Thompson 1984">A system that checks itself only against its own outputs cannot distinguish faithful from corrupt. Truth enters through anchors the system does not control: independent replication, observation, judgement by those affected, and the ground. The seal of this repository is subject to the same rule: its root digest must be attested outside it.<proof ref="lean:Formation.fixedPoint_without_faithfulness"/><proof ref="lean:Formation.diverse_build_detects"/></principle>
+  <principle id="M5" kind="established" title="Records cost something and point time" source="Landauer 1961; Bennett 1982">Erasing one bit dissipates at least kT ln 2 of heat. Making records is how a system acquires a past.</principle>
+  <principle id="M6" kind="established" title="Conservation under admission" source="Noether 1918">Symmetries of the admission rule give conserved quantities. In the formation map, a child's budget comes out of its parent's, so budget is conserved.<proof ref="lean:Formation.run_conserves"/><proof ref="lean:Formation.run_budget_never_grows"/></principle>
+  <principle id="M7" kind="established" title="Selection transforms distributions" source="Bayes' rule">Whoever reaches a position is not a sample of the population they came from. Repeated selection compounds the transformation.</principle>
+  <principle id="M8" kind="norm" owners="aaron" title="Remainders are kept, not hidden">Every admission may carry residuals: named, owned, ageing conditions. A theory without remainders has hidden them.</principle>
+  <principle id="M9" kind="norm" owners="aaron" title="Judgement stays with those who bear the consequence">Agents propose, rehearse, verify and execute. People with real stakes judge. Policy is judgement made in advance. An incentive is not a stake.<proof ref="module:judgement.eligible"/></principle>
+  <principle id="M10" kind="norm" owners="aaron" title="The ground is named, not proved">The theory rests on a commitment it cannot derive: that truth, and the good of those affected, are worth seeking. Aaron names that ground Jesus. The theory leaves the slot open and does not claim to fill it.</principle>
+  <principle id="M11" kind="norm" owners="aaron" title="Covenant: binding oneself over time">A covenant is a self-binding, made by the party bound, freely, disclosed, witnessed and recorded. It is the one legitimate way to remove options, and only one's own. It separates two variables a contract fuses: trust is evidence about the other party; commitment is held by the binder and does not depend on trust. That is why a covenant can survive a betrayal while trust re-forms.<proof ref="lean:Covenant.cannot_bind_another"/><proof ref="lean:Covenant.covenant_commitment_independent"/><proof ref="lean:Covenant.contract_ends_below_floor"/><proof ref="lean:Covenant.unconditional_stands"/><proof ref="lean:Covenant.disciplined_never_dissolves"/></principle>
+  <principle id="M12" kind="norm" owners="aaron" title="Forgiveness: releasing a claim without erasing the record">Every other principle handles a breach by recording, pricing, refusing or carrying it. Forgiveness restores without lying about what happened. It releases every claim and renews commitment; it needs only the giver and can always be given again. Without it claims accumulate one for one: bitterness is a count. In the Christian reading this is the centre of the New covenant, the unlock Jesus is understood to provide; that is Aaron's framing, a theological claim outside the theory's verdict.<proof ref="lean:Forgiveness.forgive_releases"/><proof ref="lean:Forgiveness.forgive_renews_commitment"/><proof ref="lean:Forgiveness.forgive_idem"/><proof ref="lean:Forgiveness.unforgiven_accumulates"/><proof ref="lean:Forgiveness.forgiven_and_repented_reconciles"/></principle>
+
+  <distinction id="d-forget" of="M12" from="forgetting">The record stays.<proof ref="lean:Forgiveness.rounds_keep_every_record"/></distinction>
+  <distinction id="d-trust" of="M12" from="restored trust">Trust is still evidence and rebuilds only through what follows.<proof ref="lean:Forgiveness.forgiveness_does_not_buy_trust"/></distinction>
+  <distinction id="d-reconcile" of="M12" from="reconciliation">Reconciliation needs repentance as well.<proof ref="lean:Forgiveness.no_reconciliation_without_repentance"/><proof ref="lean:Forgiveness.no_reconciliation_while_claims_held"/></distinction>
+  <distinction id="d-influence" of="M11" from="second-order influence">Influence may never remove another person's options; a covenant removes only one's own.<proof ref="module:regard.influence"/></distinction>
+  <distinction id="d-remember" of="M12" from="the New covenant text" kind="assumption">Jeremiah 31:34 says God will remember sin no more, while M12 keeps the record. On the usual reading, remember in covenant language means to act upon, not to recall, so the two agree. That reading is a textual assumption.</distinction>
+
+  <!-- ============================================================ bridges -->
+  <section id="s-bridges" title="The missing middles, filled where the literature allows">
+    <p>The Ostrom match is the strongest bridge: empirical evidence that the formation norms are not arbitrary. It is still entered as an analogy, close enough to test.</p>
+  </section>
+  <bridge id="B1" from="physics" to="information" kind="established" source="Landauer 1961; Shannon 1948">Records cost energy; information is the reduction of possible distinctions.</bridge>
+  <bridge id="B2" from="information" to="life" kind="analogy" source="Schroedinger 1944">A cell is a membrane, metabolism and heredity: admission, motion and records.</bridge>
+  <bridge id="B3" from="life" to="mind" kind="conjecture" source="Friston 2010" test="free-energy predictions of behaviour" kill="behaviour not predicted beyond rival models">Organisms act to keep their sensory states predictable. Contested.</bridge>
+  <bridge id="B4" from="mind" to="society" kind="result" source="Allport 1954; Pettigrew and Tropp 2006">Proxies form from microinteractions and harden without encounter.</bridge>
+  <bridge id="B5" from="society" to="governance" kind="result" source="Ostrom 1990">Eight design principles of long-lived commons, from field studies.</bridge>
+  <bridge id="B6" from="governance" to="formation norms" kind="analogy" source="Ostrom 1990">Ostrom's principles line up with the formation norms.</bridge>
+  <correspondence id="o1" principle="clearly defined boundaries" norm="grants; temple channels"/>
+  <correspondence id="o2" principle="rules fit local conditions" norm="subsidiarity (rel.scope)"/>
+  <correspondence id="o3" principle="those affected take part in changing the rules" norm="rel.route; day-zero review"/>
+  <correspondence id="o4" principle="monitoring, accountable to members" norm="the independent oversight floor"/>
+  <correspondence id="o5" principle="graduated sanctions" norm="residuals before refusal"/>
+  <correspondence id="o6" principle="cheap, local conflict resolution" norm="the ombuds route"/>
+  <correspondence id="o7" principle="the right to organise is recognised" norm="a bounded different way (discern.differentWay)"/>
+  <correspondence id="o8" principle="nested enterprises" norm="federation when no unit holds everyone affected"/>
+
+  <!-- ============================================================ part II -->
+  <section id="s-candidate" title="Part II: the first lightning strike">
+    <p>The candidate is one sentence, and it is a conjecture: what persists is what has been admitted, is kept in relation against loss, and is recorded. Everything that exists at any scale is a maintained admission.</p>
+  </section>
+  <claim id="C" kind="conjecture" title="What persists is a maintained admission" test="find each scale's admission, maintenance and record" kill="a domain where something persists that is not admitted, maintained and recorded"/>
+  <scale id="sc-physics" name="physics" admission="which states coexist (Jordan admission, in Spin23)" maintenance="dynamics that conserve (Noether)" record="detection, decoherence"/>
+  <scale id="sc-computation" name="computation" admission="types and capability grants" maintenance="metering; conservation of budget" record="logs, digests, attestation"/>
+  <scale id="sc-life" name="life" admission="membranes, receptors" maintenance="metabolism" record="genome, immune memory"/>
+  <scale id="sc-mind" name="mind" admission="attention" maintenance="encounter, which keeps proxies open" record="memory, habit"/>
+  <scale id="sc-society" name="society" admission="rules of membership and power" maintenance="care, which regenerates trust; covenant, which holds commitment across time" record="institutions, law, reputation, covenant signs"/>
+  <scale id="sc-meaning" name="meaning" admission="orientation" maintenance="practice, discernment" record="tradition, scripture, story"/>
+
+  <prediction id="P1" kind="conjecture" title="Hidden depletion" test="incident and audit histories across oversight changes" kill="trust and reliability track each other without lag at every oversight level">Where independent oversight falls below a threshold, measured trust lags actual reliability, and failures arrive in delayed clusters.</prediction>
+  <prediction id="P2" kind="conjecture" title="Ossification without encounter" test="longitudinal contact studies measuring plasticity" kill="late contact moves attitudes as much as early contact">Proxy judgements harden in proportion to time without contact, and late contact moves them less than early contact.</prediction>
+  <prediction id="P3" kind="conjecture" title="Leader-exchange symmetry predicts lower abuse" test="succession events joined to misconduct records" kill="no relation">Organisations whose outcomes survive a change of leader also show lower rates of abuse.</prediction>
+  <prediction id="P4" kind="conjecture" title="Admission before motion, in physics" test="the Spin23 detector bundles" kill="the distinction cannot be restored without changing the admitted state space">Where rival mechanisms give the same record, a detector that preserves the erased distinction separates them.</prediction>
+  <prediction id="P5" kind="conjecture" title="Conservation keeps institutions honest" test="comparative governance study" kill="no difference">Institutions with a conserved quantity in their rules inflate less.</prediction>
+  <prediction id="P6" kind="conjecture" title="Children are formed by what they watch kept" test="longitudinal family studies measuring observed keeping apart from stated values" kill="stated values predict orientation as well as observed keeping">The same stated values produce opposite formation depending on whether the parents keep their covenant.</prediction>
+
+  <section id="s-frontier" title="The typed frontier">
+    <p>The frontier is the theory's interface to evidence. Each slot is typed by the evidence that can move it. An analogy is never promoted by anything, and a slot that loses a premise drags its dependants with it. The theory is in its own frontier: M1–M3 and M8–M12 are norms, M4 is an obstruction, M5–M7 are established, and the candidate is a conjecture.</p>
+  </section>
+  <evidence id="e-proof" does="conjecture to established, for mathematical claims only"><proof ref="lean:Frontier.established_only_by_proof"/></evidence>
+  <evidence id="e-replication" does="conjecture to result, on independent carriers only"><proof ref="module:science.replicate"/></evidence>
+  <evidence id="e-observation" does="support up or down one step, never a change of kind"/>
+  <evidence id="e-counterexample" does="closes the slot as an obstruction"><proof ref="lean:Frontier.counterexample_closes"/></evidence>
+  <evidence id="e-premise" does="every conditional resting on a failed premise falls to indeterminate"><proof ref="lean:Frontier.premise_drags"/></evidence>
+  <evidence id="e-review" does="an owner may reclassify a norm to a kind other than established"><proof ref="lean:Frontier.norm_changes_only_by_owner"/></evidence>
+  <section id="s-l1-correction" title="L1 correction · 19 December 2026">
+    <p>The previous rule allowed a norm’s owner to mark it established by review. The published evidence table reserved establishment for proof, but the Lean theorem admitted the review exception and Encounter allowed the transition.</p>
+    <p>The corrected rule gives the owner authority to reclassify a norm, including as a conjecture. A request to mark it established leaves the slot in its prior state. A separate proof, addressed to a mathematical conjecture, can establish it. The Lean theorem now states that rule and the Encounter test exercises both paths.</p>
+  </section>
+
+  <section id="s-remainder" title="The remainder">
+    <p>What the candidate does not explain, by its own count.</p>
+  </section>
+  <remainder id="r-why">Why there is an admission rule at all, rather than nothing: the ground (M10).</remainder>
+  <remainder id="r-constants">The values of the physical constants: indeterminate inputs.</remainder>
+  <remainder id="r-consciousness">Consciousness: the decomposition describes attention, not experience.</remainder>
+  <remainder id="r-unity">Whether maintained admission is one thing across scales or a family resemblance. It is a conjecture and could be demoted to an analogy.</remainder>
+
+  <!-- ============================================================ levels -->
+  <section id="s-levels" title="Levels">
+    <p>Nine levels, named after the nine choirs. A process may call only processes at its own level or below; the Encounter host refuses any other call.</p>
+  </section>
+  <naming id="choirs" kind="analogy" source="Pseudo-Dionysius, The Celestial Hierarchy, c. 500">The naming is an anchor of meaning, not a claim about angels.</naming>
+  <level id="L0" n="0" choir="seraphim" name="ground">What everything rests on; named, not proved.</level>
+  <level id="L1" n="1" choir="cherubim" name="admission">The meta-theory: kinds, guards, promotion, the frontier, judgement, the limits of self-proof. The cherubim keep the gate (Genesis 3:24).</level>
+  <level id="L2" n="2" choir="thrones" name="substrate">SourceryOS: every capability a grant; attestation; metered compute; temple channels; aster.</level>
+  <level id="L3" n="3" choir="dominions" name="programme algebra">The compositional grammar every programme shares: lifecycles, rule change, lenses, incentive clearing.</level>
+  <level id="L4" n="4" choir="virtues" name="profiles">Symmetry breaks of the programme algebra: science, Claimipedia, relational, org, superCRM.</level>
+  <level id="L5" n="5" choir="powers" name="engagements">Profiles applied under enforcement to a particular question.</level>
+  <level id="L6" n="6" choir="principalities" name="institutions">A particular organisation or community. Declared; no module yet.</level>
+  <level id="L7" n="7" choir="archangels" name="messages">Published claims and records carried between temples. Declared; no module yet.</level>
+  <level id="L8" n="8" choir="angels" name="persons">One person or agent: their seat, their covenant, their turn. Declared; no module yet.</level>
+
+  <relation id="implements">A higher level realises a lower level's norms in structure.</relation>
+  <relation id="profileOf">A symmetry break: fixes some axes of the programme algebra.</relation>
+  <relation id="instanceOf">A particular use of one or more profiles.</relation>
+  <relation id="analogyTo">A structural resemblance; never promotes.</relation>
+  <relation id="feeds">A directed handoff of typed evidence.</relation>
+
+  <face id="f-L1" level="L1" update="promotion, one rung at a time" composition="claims with kinds; checks into guards" observation="verdicts; the frontier's kinds" integrity="no self-certification; analogies never promote"/>
+  <face id="f-L2" level="L2" update="metered steps; spawning" composition="grants; channels hop by hop" observation="attestation digests" integrity="conservation of budget; nothing runs ungranted"/>
+  <face id="f-L3" level="L3" update="stage transitions; the standard lifecycle" composition="parallel streams and dependencies" observation="lenses: Gantt, calendar, dashboard" integrity="conservation of shares in the clearinghouse"/>
+  <face id="f-science" level="L4" update="a run climbs the fidelity ladder" composition="the six-field packet" observation="the evidence source each rung yields" integrity="replication only across independent carriers; decision rule fixed first"/>
+  <face id="f-claimipedia" level="L4" update="claims admitted and revised" composition="claim, source, citation digest" observation="the published register" integrity="an identity names its source; a hypothesis names its test"/>
+  <face id="f-relational" level="L4" update="trust and regard updates" composition="directed edges" observation="power, calibration, affectedness" integrity="covenant commitment independent of trust; forgiveness keeps the record"/>
+  <face id="f-org" level="L4" update="promotions of decisions" composition="units nested for subsidiarity" observation="health signs" integrity="leader-exchange symmetry; power serves"/>
+  <face id="f-L5" level="L5" update="business models step through the ladder" composition="engagements built from profiles" observation="verified delta, cost, attention, disputes, trust in baseline" integrity="each model's kill criterion, written first"/>
+
+  <profile id="science" level="L4" of="L3" title="The formalisation of experimentation"><carried module="modules/science.encounter"/></profile>
+  <profile id="claimipedia" level="L4" of="L3" title="Claims and publication"><carried module="modules/claims.encounter"/></profile>
+  <profile id="relational" level="L4" of="L3" title="Relational dynamics"><carried module="modules/relational.encounter"/><carried module="modules/trust.encounter"/><carried module="modules/regard.encounter"/><carried module="modules/covenant.encounter"/><carried module="modules/forgive.encounter"/></profile>
+  <profile id="org" level="L4" of="L3" title="Governance of an organisation"><carried module="modules/org.encounter"/><carried module="modules/discern.encounter"/></profile>
+  <profile id="supercrm" level="L4" of="L3" kind="indeterminate" title="SuperCRM, worked through Alyv">Alyv supplies a concrete service-delivery context. The proposed coverage of every reducible CRM remains open.</profile>
+  <instance id="org-of-the-future" level="L5" of="org" uses="science relational" title="Three business models run at once"><carried module="modules/experiment.encounter"/></instance>
+  <instance id="maya" level="L6" of="org" uses="science relational" title="Maya's repair shop"/>
+
+  <system id="sys-temple" level="L1" relation="the fact space and its admissibility guards">Temple</system>
+  <system id="sys-sourcery" level="L2" relation="implements admission as grants">SourceryOS</system>
+  <system id="sys-encounter" level="L1" relation="the language every level is written in">Encounter</system>
+  <system id="sys-worldwright" level="L3" relation="the lens algebra">Worldwright</system>
+  <system id="sys-rehearsal" level="L3" relation="where programmes are simulated before they act">Rehearsal Computer</system>
+  <system id="sys-church" level="L1" relation="the making-of record; the anti-cheat audit">Church on the Air</system>
+  <system id="sys-harborboard" level="L3" relation="the job market for agents, cleared on L3">HarborBoard</system>
+  <system id="sys-aster" level="L2" relation="LLM access, metered">aster</system>
+  <system id="sys-groundzero" level="L6" relation="an instance that hosts the others">Ground Zero</system>
+  <system id="sys-maya" level="L6" relation="the kitchen-sink instance">Maya's repair shop</system>
+  <system id="sys-warehouse" level="L2" relation="asset admission">Sim Warehouse</system>
+
+  <promotion id="pr-e8" of="programme-lattice" requires="a typed map from profiles and their compositions to roots and root sums, in which composition matches root addition, and a test that an arbitrary relabelling would fail">Until then the E8 relation stays an analogy. The standard is one object with several proved readings, not matching numbers.</promotion>
+
+  <!-- ============================================================ modules -->
+  <module file="core.encounter" level="L1"/>
+  <module file="bootstrap.encounter" level="L1"/>
+  <module file="modules/frontier.encounter" level="L1"/>
+  <module file="modules/judgement.encounter" level="L1"/>
+  <module file="modules/attest.encounter" level="L2"/>
+  <module file="modules/compute.encounter" level="L2"/>
+  <module file="modules/temple.encounter" level="L2"/>
+  <module file="modules/aster.encounter" level="L2"/>
+  <module file="modules/lens.encounter" level="L3"/>
+  <module file="modules/formation.encounter" level="L3"/>
+  <module file="modules/metabolism.encounter" level="L3"/>
+  <module file="modules/economy.encounter" level="L3"/>
+  <module file="modules/science.encounter" level="L4"/>
+  <module file="modules/claims.encounter" level="L4"/>
+  <module file="modules/relational.encounter" level="L4"/>
+  <module file="modules/trust.encounter" level="L4"/>
+  <module file="modules/regard.encounter" level="L4"/>
+  <module file="modules/covenant.encounter" level="L4"/>
+  <module file="modules/forgive.encounter" level="L4"/>
+  <module file="modules/org.encounter" level="L4"/>
+  <module file="modules/discern.encounter" level="L4"/>
+  <module file="modules/experiment.encounter" level="L5"/>
+  <module file="test/proof.encounter" level="outside"/>
+
+  <!-- ============================================================ covenants, by instancing -->
+  <section id="s-kingdom" title="Kingdom, The Field, and who may exercise power">
+    <p>In 1 Samuel 8, the elders seek a king after Samuel’s sons take bribes and distort justice. Before the people entrust a king with power, Samuel names what that power can take: their children’s service, land, crops, and flocks. They persist and the request is granted. Aaron reads this as a design question for the suite: who gains authority, who bears its costs, and what can the people affected still refuse or review?</p>
+    <p>Kingdom explores those questions at the scale of a Christian commons. Its design distinguishes the King, the Way and the Kingdom and keeps human authority bounded. The Field puts a different context in view: requests, consent, workload, rupture and repair within a household. Its synthetic models make changes in order, orientation and feedback inspectable. The two pieces share questions about power and relationship while retaining their own scales and purposes.</p>
+    <p>The Field offers a bounded check of what can survive a change in context. The adaptive model reproduces all twenty earlier material trajectories when feedback is disabled and requests receive respectful responses with full implementation. A separate 100-case symmetry audit found 28 order-sensitive trajectories even though the local arithmetic is exchange-symmetric. Both results are about authored, synthetic cases.</p>
+    <p>The same question travels through Ground Zero, Factory Zero, Alyv (SuperCRM), Church on the Air, One World and Worldwright. Each gives people a way to act or coordinate, and each must say which authority it gives to whom. FKC and AI Care apply that question directly to agent action and the people it affects.</p>
+  </section>
+
+  <section id="s-covenants" title="Covenants">
+    <p>Each biblical covenant is a typed reading (assumption, reviewed; rival readings exist), instanced from one of three shapes. Marriage is a norm whose exceptions are owned by each tradition: some name none, some name infidelity, some also name abandonment. Reconciliation is always open; release needs a named exception and a choice; the exception permits release and never forces it.</p>
+  </section>
+  <pattern id="unconditional" terms="unconditional" breach="the promise stands"/>
+  <pattern id="disciplined" terms="disciplined" breach="correction, never dissolution"/>
+  <pattern id="conditional-covenant" terms="conditional" breach="the stated consequences"/>
+  <covenant id="noahic" like="unconditional" kind="assumption" binder="God" sign="the bow in the cloud" text="Genesis 9:8-17"/>
+  <covenant id="abrahamic" like="unconditional" kind="assumption" binder="God" sign="circumcision" text="Genesis 12; 15; 17"/>
+  <covenant id="sinai" like="conditional-covenant" kind="assumption" binder="God and Israel" sign="the sabbath" text="Exodus 19-24; Deuteronomy 28"/>
+  <covenant id="davidic" like="disciplined" kind="assumption" binder="God" sign="the throne established for ever" text="2 Samuel 7; Psalm 89"/>
+  <covenant id="new" like="unconditional" kind="assumption" binder="God" sign="the bread and the cup" text="Jeremiah 31:31-34; Luke 22:20; Hebrews 8"/>
+  <covenant id="marriage" like="disciplined" kind="norm" owners="each tradition" binder="husband and wife" sign="the vows and the ring" exceptions="sexual infidelity" text="Matthew 19:9"><proof ref="lean:Covenant.reconciliation_always_open"/><proof ref="lean:Covenant.release_needs_exception_and_choice"/><proof ref="lean:Covenant.exception_never_forces"/></covenant>
+
+  <!-- ============================================================ typed relations as positive facts -->
+  <link s="L3" p="implements" o="L1"/>
+  <link s="L2" p="implements" o="L1"/>
+  <link s="science" p="feeds" o="M2"/>
+  <link s="org-of-the-future" p="instanceOf" o="org"/>
+  <link s="maya" p="instanceOf" o="org"/>
+  <link s="covenant-corpus" p="analogyTo" o="spin23:claim-1204"/>
+  <link s="programme-lattice" p="analogyTo" o="E8"/>
+
+  <!-- ============================================================ thesis, image and references -->
+  <thesis id="key1" kind="conjecture" title="The Relational Field Theory of Human Flourishing" author="Aaron Alderman" date="2026-12-15" url="https://x.com/TanksAaron/status/2132807804734062768" test="the predictions P1 to P6 and the scales of the candidate C" kill="any of C's kill criteria">
+    <p>Reality operates at every scale through the same recursive structure. The individual, the marriage, the family, the community, the civilization: identical dynamics, different magnitudes.</p>
+    <p>The central mechanism: sacrifice is always present and only moves. It is either absorbed voluntarily or passed to others. Voluntary absorption generates the relational field, the emergent space between people operating with honesty and love. Burden passing destroys it. Hell and Eden are simply the aggregate outputs of these choices made repeatedly at every scale.</p>
+    <p>The primary obstacle is proxy substitution. The brain necessarily models people and reality rather than perceiving them directly. We relate to our models (aka idols) rather than to actual persons. Rupture in the relational field is almost always proxy collision rather than genuine encounter. The work is perpetual proxy dissolution: returning to the actual person in front of you.</p>
+    <p>Language is the mechanism of field entry. You have to speak. Silence passes the burden.</p>
+    <p>Scale is the enemy of the field. It can only be built locally and transmitted fractally outward. Top down implementation always fails because voluntary sacrifice cannot be coerced.</p>
+    <p>The male/female covenant oriented toward the next generation is the primary load bearing institution. Different but equal, complementary image-bearers, each indispensable.</p>
+    <p>The two games: tame reality enough to survive, maintain the relational field enough to thrive. Both必须 be played. Neither alone is sufficient.</p>
+    <p>Jesus as functional model, not theological proposition, is the most complete existing demonstration of how this operates embodied in a human life.</p>
+    <p>Proxies down. Speak. Absorb. Repeat.</p>
+  </thesis>
+    <image id="social" file="docs/social.jpg" alt="A bright star over a hillside town with amber-lit windows at dawn" source="legal/publication.xml"/>
+    <image id="hero" file="docs/hero.jpg" alt="A bright star over a hillside town with amber-lit windows at dawn" source="legal/publication.xml"/>
+
+  <reference id="ref-meaning" group="direct" url="https://ablemanmosaic.github.io/" title="Ableman Mosaic" author="Adam Ableman">The meaning vector (Aaron's description). Research and working software for constitutional computing: bounded AI, inspectable governance kernels and verification tools.</reference>
+  <reference id="ref-technique" group="direct" url="https://atechnique.github.io/" title="uh-oh! TECHNIQUE" author="Christopher Duguay">Likely reached many of these conclusions first (Aaron's description). Browser-based statistical auditing, Bayesian psychometrics and open verification, publishing raw data with SHA-256 checksums.</reference>
+  <reference id="ref-monster" group="direct" url="https://github.com/h4ck3rm1k3" title="h4ck3rm1k3" author="introsp3ctor">The Monster and moonshine connection (Aaron's description). His Monster and Lean experiments are cited by the Spin23 corpus.</reference>
+  <reference id="ref-monster-repo" group="direct" url="https://github.com/meta-introspector/monster" title="meta-introspector/monster">Monster and Lean experiments, including Hecke-operator work, cited in Spin23 frontier wave 7.</reference>
+  <reference id="ref-introsp3ctor" group="direct" url="https://x.com/introsp3ctor" title="introsp3ctor on X"/>
+  <reference id="ref-1-samuel-8" group="direct" url="https://www.biblegateway.com/passage/?search=1+Samuel+8&amp;version=NRSVUE" title="1 Samuel 8">The passage behind the discussion of delegation and what a king may take.</reference>
+  <reference id="ref-lightning" group="direct" url="https://github.com/aaron-alderman/spin23-relational-geometry/blob/main/integrations/claimipedia/research-method/D02-LIGHTNING-STRIKE.md" title="The Lightning Strike method">The research method begins with a bounded terminal claim and tests the links it needs.</reference>
+  <reference id="ref-field-v2" group="direct" url="https://github.com/aaron-alderman/spin23-relational-geometry/blob/main/applications/the-field-household/corpus/programmes/the-field/household-dynamics-v2.md" title="Household willingness shaped by experience">The Field’s published adaptive model, comparator conditions and symmetry audit.</reference>
+
+  <reference id="ref-key1" group="self" url="https://x.com/TanksAaron/status/2132807804734062768" title="Main thesis (Key 1)">The Relational Field Theory of Human Flourishing, 15 December 2026.</reference>
+    <reference id="ref-key2" group="self" url="https://x.com/TanksAaron/status/2130670658652934360" title="Hope is here (Key 2)">The 9 December 2026 post that inspired the new site artwork.</reference>
+  <reference id="ref-x" group="self" url="https://x.com/TanksAaron" title="Aaron on X">Dad, Dev, Sim, Crypto, Physics, AI. Love + Boundaries + Power serves.</reference>
+  <reference id="ref-site" group="self" url="https://aaronalderman.com" title="aaronalderman.com">Inside the mind of a modern-day sourcerer.</reference>
+  <reference id="ref-github" group="self" url="https://github.com/aaron-alderman" title="Aaron on GitHub"/>
+  <reference id="ref-spin23" group="self" url="https://github.com/aaron-alderman/spin23-relational-geometry" title="Spin23: the admissibility frontier">The physics programme this theory's admission loop comes from; its corpus links are harvested into theory/links.rel.</reference>
+    <reference id="ref-temple3" group="self" url="https://github.com/aaron-alderman/temple3" title="Temple3">The Rust library and CLI for witnessed state transitions.</reference>
+  <reference id="ref-spin23-pages" group="self" url="https://aaron-alderman.github.io/spin23-relational-geometry/" title="Relational Geometry Programme (site)"/>
+  <reference id="ref-monster-hunt" group="self" url="https://aaron-alderman.github.io/halloween-monster-hunt/" title="Halloween Monster Hunt">The open research map: take one carrier, theorem or experiment; prove it, build it, reproduce it or kill it.</reference>
+    <reference id="ref-monster-hunt-x" group="self" url="https://x.com/TanksAaron/status/2114944176295116977" title="Come Join the Monster Hunt">Aaron's public invitation, 27 October 2026.</reference>
+  <reference id="ref-linkedin" group="self" url="https://www.linkedin.com/in/aaron-alderman/" title="Aaron on LinkedIn"/>
+  <reference id="ref-worldwright" group="self" url="https://worldwright.io/" title="Worldwright"/>
+  <reference id="ref-sourcery" group="self" url="https://github.com/sourcerytech" title="sourcerytech on GitHub">SourceryOS, Claimipedia and the programme algebra repositories cited by the corpus.</reference>
+
+  <!-- ============================================================ how to check it -->
+  <section id="s-check" title="How to check it">
+    <p>node tools/verify.mjs checks the XML, REL, Encounter proofs and layering, source catalog, and file seal. It compares the recorded Lean audit when Lean is installed. Release verification requires Lean and runs the application's stewardship gate before publication.</p>
+    <p>The seal cannot attest itself (M4). Record the verified root digest in the commit and release notes, where others can compare it.</p>
+  </section>
+</theory>

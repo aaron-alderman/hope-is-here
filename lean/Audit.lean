@@ -1,0 +1,55 @@
+import Formation
+import Frontier
+import Covenant
+import Forgiveness
+import Care
+
+#print axioms Formation.guard_refuse_iff
+#print axioms Formation.guard_admit_all_ok
+#print axioms Formation.promote_one_step
+#print axioms Formation.promote_needs_judge
+#print axioms Formation.run_conserves
+#print axioms Formation.run_budget_never_grows
+#print axioms Formation.fixedPoint_always
+#print axioms Formation.fixedPoint_without_faithfulness
+#print axioms Formation.diverse_build_detects
+#print axioms Formation.keeps_sound
+#print axioms Formation.betrayal_undoes
+#print axioms Frontier.analogy_fixed
+#print axioms Frontier.analogy_never_promoted
+#print axioms Frontier.established_fixed
+#print axioms Frontier.obstruction_fixed
+#print axioms Frontier.counterexample_closes
+#print axioms Frontier.established_only_by_proof
+#print axioms Frontier.norm_changes_only_by_owner
+#print axioms Frontier.premise_drags
+#print axioms Covenant.unconditional_stands
+#print axioms Covenant.disciplined_never_dissolves
+#print axioms Covenant.cannot_bind_another
+#print axioms Covenant.reconciliation_always_open
+#print axioms Covenant.release_needs_exception_and_choice
+#print axioms Covenant.exception_never_forces
+#print axioms Covenant.covenant_commitment_independent
+#print axioms Covenant.contract_ends_below_floor
+#print axioms Forgiveness.forgive_keeps_record
+#print axioms Forgiveness.forgive_keeps_trust
+#print axioms Forgiveness.forgive_releases
+#print axioms Forgiveness.forgive_renews_commitment
+#print axioms Forgiveness.forgive_idem
+#print axioms Forgiveness.no_reconciliation_without_repentance
+#print axioms Forgiveness.no_reconciliation_while_claims_held
+#print axioms Forgiveness.forgiven_and_repented_reconciles
+#print axioms Forgiveness.rounds_release_all
+#print axioms Forgiveness.rounds_keep_every_record
+#print axioms Forgiveness.unforgiven_accumulates
+#print axioms Forgiveness.forgiveness_does_not_buy_trust
+#print axioms Care.admitted_care_earns_one
+#print axioms Care.outside_scope_earns_nothing
+#print axioms Care.no_credit_without_acceptance
+#print axioms Care.self_witness_earns_nothing
+#print axioms Care.replay_earns_nothing
+#print axioms Care.same_receipt_twice
+#print axioms Care.withdrawal_requires_demonstration
+#print axioms Care.withdrawal_requires_same_task
+#print axioms Care.identity_refuses_self_attestation
+#print axioms Care.identity_requires_continuity

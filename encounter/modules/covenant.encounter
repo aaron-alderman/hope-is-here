@@ -1,0 +1,204 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ covenant
+# Binding oneself over time. Critical infrastructure: it is what lets commitment hold
+# while trust re-forms, and what carries values to the next generation.
+#
+# Kinds, kept honest:
+#   the mechanics here (self-binding, breach, release, transmission)  norm
+#   the reading of each biblical covenant                             textual reading, rivals exist
+#   "covenant joins order and orientation" (Spin23 claim 1204)        analogy, not a derivation
+
+# ---------------------------------------------------------------- self-binding
+# Second-order influence may never remove another person's options (regard.influence).
+# A covenant may remove one's own: by the party bound, consented, disclosed, witnessed.
+process covenant.selfBind:
+  let e = eventInput
+  let result = core.guard({
+    checks = [
+      {
+        name = "the one bound is the one binding"
+        ok = e.binder == e.bound
+        kind = "blocking"
+      },
+      {
+        name = "freely consented"
+        ok = e.consent
+        kind = "blocking"
+      },
+      {
+        name = "disclosed"
+        ok = e.disclosed
+        kind = "blocking"
+      },
+      {
+        name = "witnessed and recorded"
+        ok = count(or(e.witnesses, [])) > 0
+        kind = "residual"
+      }
+    ]
+  })
+
+# ---------------------------------------------------------------- stewardship of this publication
+process covenant.stewardshipPackage:
+  let e = eventInput
+  let result = core.guard({
+    checks = [
+      {
+        name = "corresponding source is available in the application"
+        ok = e.sourceAvailable == true
+        kind = "blocking"
+      },
+      {
+        name = "license texts, covenant and notices are carried in the application"
+        ok = e.termsAvailable == true
+        kind = "blocking"
+      }
+    ]
+  })
+
+process covenant.stewardshipRelease:
+  let e = eventInput
+  let bundle = covenant.stewardshipPackage(e)
+  let result = core.guard({
+    checks = [
+      {
+        name = "the publication carries its source and terms"
+        ok = bundle.verdict == "admit"
+        kind = "blocking"
+      },
+      {
+        name = "Encounter runtime distribution has recorded provenance and terms"
+        ok = e.runtimeRights == true
+        kind = "blocking"
+      },
+      {
+        name = "artwork distribution has recorded provenance and terms"
+        ok = e.artworkRights == true
+        kind = "blocking"
+      }
+    ]
+  })
+
+# ---------------------------------------------------------------- shape
+# A covenant: who binds, how conditional, how long, its sign (a record), who inherits it.
+process covenant.make:
+  let e = eventInput
+  let result = {
+    name = e.name
+    binders = e.binders
+    parties = e.parties
+    terms = or(e.terms, "conditional")
+    span = or(e.span, "life")
+    sign = or(e.sign, "none")
+    heirs = or(e.heirs, [])
+    exceptions = or(e.exceptions, [])
+  }
+
+# ---------------------------------------------------------------- breach
+#   unconditional  the promise stands whatever the other party does
+#   disciplined    the promise stands; breach brings correction, not dissolution
+#   conditional    breach triggers the stated consequences
+process covenant.onBreach:
+  let c = eventInput.covenant
+  let t = c.terms
+  let result = if(t == "unconditional", "in force", if(t == "disciplined", "in force, with discipline", "breached: consequences as stated"))
+
+# Marriage, as covenant: reconciliation is always open. Release is permitted only for a
+# breach the tradition names as an exception, and it is never required.
+# Which breaches count is a norm owned by each tradition, not settled here.
+process covenant.marriageBreach:
+  let e = eventInput
+  let permitted = includes(e.covenant.exceptions, e.breach)
+  let result = {
+    reconcile = "open"
+    release = if(permitted, "permitted, not required", "not permitted")
+    status = if(and(permitted, or(e.chooseRelease, false)), "released", "married")
+  }
+
+# ---------------------------------------------------------------- commitment and trust
+# Two different variables. Trust is evidence about the other; commitment is held by the binder.
+# Under covenant, commitment stays while trust re-forms. Under contract, commitment follows trust.
+process covenant.relationship:
+  let e = eventInput
+  let trustAfter = trust.history({
+    start = e.trust
+    alpha = e.alpha
+    beta = e.beta
+    events = e.events
+  })
+  let held = if(e.form == "covenant", e.commitment, if(trustAfter >= e.contractFloor, e.commitment, 0))
+  let result = {
+    trust = trustAfter
+    commitment = held
+    together = held > 0
+  }
+
+# ---------------------------------------------------------------- transmission
+# Children learn by fruit, not words: their orientation moves toward what they watch
+# their parents keep, year by year. Stated values without keeping do not transmit.
+process covenant.transmit:
+  let e = eventInput
+  let out = fold e.years as y using o = e.start:
+    yield o + (e.rate * (y.kept - o))
+  let result = {
+    orientation = out
+    reading = if(out >= 0.7, "formed toward regard for others", if(out <= 0.3, "formed toward self", "mixed"))
+  }
+
+# ---------------------------------------------------------------- the biblical covenants, as typed readings
+process covenant.biblical:
+  let result = [
+    {
+      name = "Noahic"
+      binders = ["God"]
+      terms = "unconditional"
+      scope = "every living creature"
+      sign = "the bow in the cloud"
+      text = "Genesis 9:8-17"
+    },
+    {
+      name = "Abrahamic"
+      binders = ["God"]
+      terms = "unconditional"
+      scope = "Abraham's seed, so that all families are blessed"
+      sign = "circumcision"
+      text = "Genesis 12:1-3; 15; 17"
+    },
+    {
+      name = "Sinai"
+      binders = [
+        "God",
+        "Israel"
+      ]
+      terms = "conditional"
+      scope = "Israel, a kingdom of priests"
+      sign = "the sabbath"
+      text = "Exodus 19-24; Deuteronomy 28"
+    },
+    {
+      name = "Davidic"
+      binders = ["God"]
+      terms = "disciplined"
+      scope = "David's house and throne"
+      sign = "the throne established for ever"
+      text = "2 Samuel 7:12-16; Psalm 89"
+    },
+    {
+      name = "New"
+      binders = ["God"]
+      terms = "unconditional"
+      scope = "the law written on the heart"
+      sign = "the bread and the cup"
+      text = "Jeremiah 31:31-34; Luke 22:20; Hebrews 8"
+    }
+  ]
+
+# Kind check (level 1, frontier.claim): every reading enters as a claim with its kind and its rivals named.
+process covenant.reading:
+  let c = eventInput
+  let result = frontier.claim({
+    kind = "assumption"
+    review = true
+    statement = concat(c.name, " covenant read as ", c.terms)
+  })

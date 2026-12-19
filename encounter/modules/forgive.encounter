@@ -1,0 +1,49 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ forgiveness (M12)
+# Releasing a claim without erasing the record. Not forgetting, not restored trust,
+# not excusing, not reconciliation. Forgiveness needs one; reconciliation needs both.
+
+process forgive.start:
+  let e = eventInput
+  let result = {
+    record = []
+    claims = 0
+    trust = e.trust
+    committed = true
+    reconciled = false
+  }
+
+# One event: a breach, forgiveness, repentance (with the evidence that follows), or plain good evidence.
+process forgive.step:
+  let r = eventInput.rel
+  let ev = eventInput.event
+  let k = ev.kind
+  let isBreach = k == "breach"
+  let isForgive = k == "forgive"
+  let isRepent = k == "repent"
+  let trusted = trust.step({
+    trust = r.trust
+    alpha = eventInput.alpha
+    beta = eventInput.beta
+    good = if(or(k == "good", isRepent), 1, 0)
+    bad = if(isBreach, 1, 0)
+  })
+  let result = {
+    record = if(isBreach, append(r.record, ev.what), r.record)
+    claims = if(isBreach, r.claims + 1, if(isForgive, 0, r.claims))
+    trust = trusted
+    committed = if(isForgive, true, r.committed)
+    reconciled = if(isBreach, false, if(and(isRepent, r.claims == 0), true, r.reconciled))
+  }
+
+process forgive.life:
+  let e = eventInput
+  let out = fold e.events as ev using r = forgive.start({ trust = e.trust }):
+    yield forgive.step({
+      rel = r
+      event = ev
+      alpha = e.alpha
+      beta = e.beta
+    })
+  let result = out

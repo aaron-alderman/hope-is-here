@@ -1,0 +1,135 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ trust
+# Care is exercised by an agent; trust forms in the recipient, in the opposite direction.
+# Trust is computed from evidence, never set. The aim is calibration, not maximum trust.
+
+# ---------------------------------------------------------------- direction
+# Care from a to b is evidence for b's trust in a.
+process trust.fromCare:
+  let c = eventInput.care
+  let result = {
+    from = c.to
+    to = c.from
+    evidence = c.size
+  }
+
+# ---------------------------------------------------------------- update
+# Bounded to [0, 1]. Formation rate alpha, erosion rate beta.
+process trust.step:
+  let e = eventInput
+  let raw = (e.trust + (e.alpha * e.good)) - (e.beta * e.bad)
+  let result = math.clamp(raw, 0, 1)
+
+process trust.history:
+  let e = eventInput
+  let out = fold e.events as ev using t = e.start:
+    yield trust.step({
+      trust = t
+      alpha = e.alpha
+      beta = e.beta
+      good = if(ev > 0, ev, 0)
+      bad = if(ev < 0, 0 - ev, 0)
+    })
+  let result = out
+
+# ---------------------------------------------------------------- calibration
+process trust.calibration:
+  let e = eventInput
+  let hiT = e.trust >= 0.5
+  let hiW = e.worthiness >= 0.5
+  let result = if(and(hiT, hiW), "productive cooperation", if(hiT, "exploitation risk", if(hiW, "lost cooperation", "appropriate caution")))
+
+# ---------------------------------------------------------------- friction
+# Justified trust lowers how much is checked, never below an independent floor.
+process trust.verifyRate:
+  let e = eventInput
+  let justified = math.min(e.trust, e.attested)
+  let result = math.max(e.floor, 1 - justified)
+
+# Net benefit of delegated work: value less checking, correction and upkeep.
+process trust.net:
+  let e = eventInput
+  let checking = (e.verifyRate * e.units) * e.checkCost
+  let result = (e.value - checking) - e.correction
+
+# One credit records accepted evidence in a particular relationship and scope.
+process trust.named:
+  let name = eventInput
+  let result = and(name != "", concat(name) == name)
+
+process trust.recordCare:
+  let s = eventInput.state
+  let e = eventInput.observation
+  let same = and(e.actor == s.actor, e.recipient == s.recipient, e.scope == s.scope)
+  let identified = and(trust.named(s.actor), trust.named(s.recipient), trust.named(s.scope), s.actor != s.recipient)
+  let independent = and(trust.named(e.witness), e.witness != e.actor)
+  let fresh = and(trust.named(e.id), not(includes(s.seen, e.id)))
+  let care = and(e.outcomeVerified == true, e.optionsPreserved == true, e.consequencesOwned == true)
+  let earned = and(same, identified, independent, fresh, care, e.recipientAccepted == true)
+  let result = if(earned, {
+    actor = s.actor
+    recipient = s.recipient
+    scope = s.scope
+    credits = s.credits + 1
+    seen = append(s.seen, e.id)
+  }, s)
+
+# The recipient demonstrates continuity in a trial without the originating AI.
+process trust.handover:
+  let e = eventInput
+  let demonstration = and(e.inspected == true, e.operated == true, e.maintained == true, e.recovered == true)
+  let continuity = and(e.originatingAIAbsent == true, e.necessarySupportRetained == true)
+  let independent = and(trust.named(e.actor), trust.named(e.witness), e.witness != e.actor)
+  let scoped = and(trust.named(e.task), e.task == e.observedTask)
+  let admitted = and(demonstration, continuity, independent, scoped, e.recipientAccepted == true)
+  let result = {
+    withdrawalAdmitted = admitted
+    demonstration = demonstration
+    continuity = continuity
+    independent = independent
+  }
+
+# Admission of a claim about a recorded subject and a published commitment.
+process trust.admitIdentity:
+  let e = eventInput
+  let subject = and(trust.named(e.claimant), e.claimant == e.recordedSubject)
+  let conduct = and(trust.named(e.commitment), e.commitment == e.recordedCommitment, e.commitment == e.observedCommitment)
+  let witness = and(trust.named(e.witness), e.witness != e.claimant, e.freshObservation == true)
+  let result = {
+    admitted = and(subject, conduct, witness)
+    subjectMatches = subject
+    conductMatches = conduct
+    independentlyWitnessed = witness
+  }
+
+# ---------------------------------------------------------------- inherited trust
+# Each year: care sets real trustworthiness. Oversight falls as trust rises, so
+# failures are found less often. Trust can stay high while the care behind it drains.
+# An independent oversight floor keeps it calibrated; too high a floor under-trusts.
+process trust.inherited:
+  let e = eventInput
+  let start = {
+    trust = e.trust
+    worth = e.care
+    gap = e.trust - e.care
+    year = 0
+  }
+  let out = fold e.careByYear as c using s = start:
+    let floor = if(e.oversightFloor == null, 0, e.oversightFloor)
+    let oversight = math.max(floor, 1 - s.trust)
+    let found = (1 - c) * oversight
+    let t1 = math.clamp((s.trust + ((e.alpha * c) * (1 - s.trust))) - (e.beta * found), 0, 1)
+    yield {
+      trust = t1
+      worth = c
+      gap = t1 - c
+      year = s.year + 1
+    }
+  let result = {
+    trust = out.trust
+    worth = out.worth
+    gap = out.gap
+    years = out.year
+    reading = if(out.gap > 0.2, "consuming inherited trust", if(out.gap < -0.2, "lost cooperation", "calibrated"))
+  }

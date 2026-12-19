@@ -1,0 +1,103 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ science profile (level 4)
+# The rules of experimentation: a profile of the programme algebra, separate from any
+# organisation that uses it. It feeds the meta-level frontier; it does not decide kinds itself.
+#   update        science.step         a run advances one rung or is killed
+#   composition   science.packet       an experiment is six fields that must all be present
+#   observation   science.source       what kind of evidence each rung can produce
+#   integrity     science.replicate    replication counts only across independent carriers
+#   handoff       science.toEvidence   a finished run becomes typed frontier evidence
+
+process science.ladder:
+  let result = [
+    "thought",
+    "mock",
+    "stub",
+    "simulation",
+    "toy",
+    "canary"
+  ]
+
+# Each rung has the source of evidence it can produce.
+process science.source:
+  let r = eventInput.rung
+  let result = if(includes([
+    "thought",
+    "mock"
+  ], r), "assumed", if(includes([
+    "stub",
+    "simulation"
+  ], r), "rehearsed", "observed"))
+
+# Advance one rung, or stop on the kill criterion written before the run.
+process science.step:
+  let e = eventInput
+  let ladder = science.ladder({ of = "default" })
+  let k = core.rank({
+    ladder = ladder
+    rung = e.rung
+  })
+  let killed = e.score < e.killBelow
+  let last = k == (count(ladder) - 1)
+  let result = {
+    model = e.model
+    next = if(killed, "killed", if(last, "done", at(ladder, k + 1)))
+    evidence = science.source({ rung = e.rung })
+  }
+
+# The six-field empirical packet (Spin23 programme algebra, depth 6):
+# preparation, intervention, detector, nuisance model, record, decision rule.
+process science.packet:
+  let p = eventInput
+  let result = core.guard({
+    checks = [
+      {
+        name = "preparation"
+        ok = p.preparation != null
+        kind = "blocking"
+      },
+      {
+        name = "intervention"
+        ok = p.intervention != null
+        kind = "blocking"
+      },
+      {
+        name = "detector"
+        ok = p.detector != null
+        kind = "blocking"
+      },
+      {
+        name = "nuisance model"
+        ok = p.nuisance != null
+        kind = "blocking"
+      },
+      {
+        name = "record"
+        ok = p.record != null
+        kind = "blocking"
+      },
+      {
+        name = "decision rule, fixed before the run"
+        ok = and(p.decisionRule != null, or(p.ruleFixedFirst, false))
+        kind = "blocking"
+      }
+    ]
+  })
+
+# Replication counts only when the carriers differ (independent apparatus, team or substrate).
+process science.replicate:
+  let e = eventInput
+  let result = and(e.first.carrier != e.second.carrier, e.first.outcome == e.second.outcome)
+
+# Hand a finished run to the frontier as typed evidence.
+process science.toEvidence:
+  let e = eventInput
+  let admitted = science.packet(e.packet)
+  let kind = if(admitted.verdict == "refuse", "none", if(e.contradicts, "counterexample", if(or(e.replicated, false), "replication", "observation")))
+  let result = {
+    slot = e.slot
+    type = kind
+    independent = or(e.replicated, false)
+    sign = if(e.supports, 1, -1)
+  }

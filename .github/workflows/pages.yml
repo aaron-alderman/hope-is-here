@@ -1,0 +1,48 @@
+name: Publish Hope Is Here
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Prepare Lean 4.21.0
+        run: |
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.21.0"
+          archive="$RUNNER_TEMP/lean-4.21.0-linux.tar.zst"
+          curl --fail --silent --show-error --location https://github.com/leanprover/lean4/releases/download/v4.21.0/lean-4.21.0-linux.tar.zst --output "$archive"
+          printf '%s  %s\n' '455c6df09d5bd54d2a51b137939c47e2dda816d512ac789c4b3642c9bf98bde8' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.21.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify the sealed application and admit the release
+        run: node tools/verify.mjs --release
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

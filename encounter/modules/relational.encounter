@@ -1,0 +1,142 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ relational
+# Organisation modelling as breaks over the core (relational profile, level 4).
+# The claim-kind guard now lives at level 1: frontier.claim.
+#   entity -> fact subject     state -> fact          relationship -> rel.edge
+#   constraint -> guard        agency -> grants       process -> process
+#   orientation -> telos/lens  outcome -> delta
+# Decentralisation: a decision goes to the smallest unit holding everyone it affects,
+# and is judged by the affected people who hold a real stake.
+
+# ---------------------------------------------------------------- relationships
+# Directed: an edge from i to j is not the edge from j to i.
+process rel.edge:
+  let e = eventInput
+  let result = {
+    from = e.from
+    to = e.to
+    strength = or(e.strength, 0.5)
+    trust = or(e.trust, 0.5)
+    dependency = if(e.dependency == null, 0, e.dependency)
+    cost = if(e.cost == null, 0, e.cost)
+    quality = or(e.quality, 0.5)
+    exit = or(e.exit, 0.5)
+  }
+
+# Power of i over j from broken reciprocity: j depends on i more than i on j,
+# and i can leave more easily than j.
+process rel.power:
+  let e = eventInput
+  let dep = e.ji.dependency - e.ij.dependency
+  let leave = e.ij.exit - e.ji.exit
+  let result = dep + leave
+
+# ---------------------------------------------------------------- three freedoms
+# Formal: the grant. Material: the budget. Cognitive: the option is seen.
+process rel.can:
+  let e = eventInput
+  let formal = includes(e.grants, e.action)
+  let material = e.budget >= e.cost
+  let cognitive = includes(e.perceived, e.action)
+  let result = {
+    able = and(formal, material, cognitive)
+    missing = if(not(formal), "formal", if(not(material), "material", if(not(cognitive), "cognitive", "none")))
+  }
+
+# ---------------------------------------------------------------- affectedness
+# Direct impact, plus one hop of transmission along dependency edges.
+process rel.impactOn:
+  let e = eventInput
+  let direct = fold e.direct as d using acc = 0:
+    yield if(d.who == e.who, acc + d.size, acc)
+  let passed = fold e.edges as r using acc = 0:
+    let src = fold e.direct as d using a2 = 0:
+      yield if(d.who == r.from, a2 + d.size, a2)
+    yield if(r.to == e.who, acc + (src * r.dependency), acc)
+  let result = direct + passed
+
+process rel.affected:
+  let e = eventInput
+  let out = fold e.people as p using acc = []:
+    let size = rel.impactOn({
+      who = p
+      direct = e.direct
+      edges = e.edges
+    })
+    yield if(size >= e.threshold, append(acc, p), acc)
+  let result = out
+
+# Subsidiarity: the first (smallest) unit whose members include everyone affected.
+process rel.scope:
+  let e = eventInput
+  let found = fold e.units as u using acc = null:
+    let holds = fold e.affected as a using h = true:
+      yield and(h, includes(u.members, a))
+    yield if(and(acc == null, holds), u.name, acc)
+  let result = or(found, "no unit holds them all: federate")
+
+# Route a decision: where it lives, and who judges it.
+process rel.route:
+  let e = eventInput
+  let who = rel.affected({
+    people = e.people
+    direct = e.direct
+    edges = e.edges
+    threshold = e.threshold
+  })
+  let judges = fold e.actors as a using acc = []:
+    let ok = judgement.eligible({ actor = a })
+    yield if(and(ok, includes(who, a.name)), append(acc, a.name), acc)
+  let result = {
+    affected = who
+    unit = rel.scope({
+      affected = who
+      units = e.units
+    })
+    judges = judges
+  }
+
+# ---------------------------------------------------------------- selection
+# p(x | selected) = P(selected | x) p(x) / P(selected), over discrete bins.
+# Returns the mean before and after selection.
+process rel.select:
+  let e = eventInput
+  let z = fold e.bins as b using acc = 0:
+    yield acc + (b.p * b.pass)
+  let before = fold e.bins as b using acc = 0:
+    yield acc + (b.x * b.p)
+  let after = fold e.bins as b using acc = 0:
+    yield acc + (b.x * ((b.p * b.pass) / z))
+  let result = {
+    passRate = z
+    meanBefore = before
+    meanAfter = after
+  }
+
+# ---------------------------------------------------------------- outcomes
+# Constructive and destructive totals kept apart; net alone hides them.
+process rel.flows:
+  let e = eventInput
+  let plus = fold e.changes as c using acc = 0:
+    yield acc + math.max(c, 0)
+  let minus = fold e.changes as c using acc = 0:
+    yield acc + math.max(0 - c, 0)
+  let result = {
+    constructive = plus
+    destructive = minus
+    net = plus - minus
+  }
+
+# ---------------------------------------------------------------- viability
+# A break of core.guard: every critical stock above its floor.
+# Critical stocks are not substitutable: abundance elsewhere does not compensate.
+process rel.viable:
+  let e = eventInput
+  let checks = fold e.stocks as s using acc = []:
+    yield append(acc, {
+      name = s.name
+      ok = s.level >= s.floor
+      kind = if(s.critical, "blocking", "residual")
+    })
+  let result = core.guard({ checks = checks })

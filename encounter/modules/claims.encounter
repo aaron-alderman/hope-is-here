@@ -1,0 +1,64 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ claims register (Claimipedia profile, level 4)
+# The moonshine tower and the overlay on it, each sorted by kind of claim.
+# Theorems enter as identities with a source. The Peirce-to-Golay reading enters
+# as a hypothesis only with an explicit construction or a falsifiable prediction.
+
+process claims.moonshine:
+  let result = [
+    {
+      statement = "Golay code G24 is [24,12,8]; Aut(G24) = M24"
+      kind = "identity"
+      source = "Conway and Sloane, SPLAG"
+    },
+    {
+      statement = "Leech lattice is built from G24; Aut(Leech) = Co0"
+      kind = "identity"
+      source = "Leech 1967; Conway 1969"
+    },
+    {
+      statement = "V-natural is a Z2-orbifold of the Leech lattice VOA; Aut = Monster; graded dimension j - 744"
+      kind = "identity"
+      source = "Frenkel, Lepowsky and Meurman 1988; Borcherds 1992"
+    },
+    {
+      statement = "the K3 elliptic genus decomposes into M24 representations (Mathieu moonshine)"
+      kind = "identity"
+      source = "Eguchi, Ooguri and Tachikawa 2010; Gannon 2016"
+    },
+    {
+      statement = "2A involution pairs in the Monster match nodes of extended E8"
+      kind = "identity"
+      source = "McKay; Glauberman and Norton; Lam, Yamada and Yamauchi"
+    },
+    {
+      statement = "concerns that overlap behave like Golay codewords: any 5 concerns share exactly one octad"
+      kind = "hypothesis"
+      test = "map a real concern set to 24 points; check the Steiner S(5,8,24) property and the weight counts 1, 759, 2576, 759, 1"
+    },
+    {
+      statement = "a triadic Peirce operator whose fixed data recovers Golay codewords"
+      kind = "hypothesis"
+      test = "write the operator; compute its fixed data; compare with G24"
+    },
+    {
+      statement = "the Monster acts on meaning"
+      kind = "hypothesis"
+      test = null
+    }
+  ]
+
+process claims.sort:
+  let all = claims.moonshine({ of = "all" })
+  let empty = {
+    admitted = []
+    refused = []
+  }
+  let out = fold all as c using acc = empty:
+    let g = frontier.claim(c)
+    yield {
+      admitted = if(g.verdict != "refuse", append(acc.admitted, c.statement), acc.admitted)
+      refused = if(g.verdict == "refuse", append(acc.refused, c.statement), acc.refused)
+    }
+  let result = out

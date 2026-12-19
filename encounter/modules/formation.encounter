@@ -1,0 +1,86 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ formation loops
+# Three loops at three speeds over one fact space. Each is a ladder (data)
+# and a promotion (a break of core.promote).
+
+process formation.stages:
+  let result = [
+    {
+      stage = "telos"
+      rung = "aspired"
+    },
+    {
+      stage = "orientation"
+      rung = "situated"
+    },
+    {
+      stage = "idea landscape"
+      rung = "possible"
+    },
+    {
+      stage = "harborboard"
+      rung = "claimed"
+    },
+    {
+      stage = "architecture"
+      rung = "designed"
+    },
+    {
+      stage = "research"
+      rung = "sufficient"
+    },
+    {
+      stage = "project plan"
+      rung = "intended"
+    },
+    {
+      stage = "execution plan"
+      rung = "nominal"
+    },
+    {
+      stage = "execute"
+      rung = "actual"
+    }
+  ]
+
+process formation.intake:
+  let result = [
+    "new idea",
+    "triage",
+    "idea landscape",
+    "priority and attention",
+    "harborboard price and incentive"
+  ]
+
+# Judgement is required where the rung commits people, money or purpose.
+process formation.needsJudgement:
+  let r = eventInput.to
+  let result = includes([
+    "aspired",
+    "claimed",
+    "sufficient",
+    "intended",
+    "actual"
+  ], r)
+
+# The formation break of core.promote: default ladder, judgement by rung.
+process formation.promote:
+  let e = eventInput
+  let result = core.promote({
+    fact = e.fact
+    to = e.to
+    checks = e.checks
+    evidence = e.evidence
+    judgementRequired = formation.needsJudgement({ to = e.to })
+    judged = e.judged
+  })
+
+# Return edges: what flows back up the loop.
+process formation.returns:
+  let e = eventInput
+  let result = {
+    toOrientation = e.residuals
+    toTelos = if(e.purposeInDoubt, "review telos", "none")
+    makingOf = "church on the air"
+  }

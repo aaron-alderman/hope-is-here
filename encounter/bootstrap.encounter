@@ -1,0 +1,104 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ bootstrap
+# The factory that builds the factory.
+# System A (an LLM) writes factory source. It never sits in the trusted base:
+# the proof is reproducibility, a fixed point, and agreement with a diverse build.
+
+# ---------------------------------------------------------------- seed
+# Small enough for a person to read in full. Faithful by inspection, not by trust.
+process boot.seed:
+  let result = {
+    name = "seed"
+    digest = 1
+    faithful = true
+    taint = 0
+    readBy = "human"
+  }
+
+# ---------------------------------------------------------------- build
+# A compiler turns source into a binary. A faithful compiler's output depends on the
+# source alone. An unfaithful one adds its taint, and passes it to any compiler it builds
+# (the trusting-trust case).
+process boot.build:
+  let e = eventInput
+  let c = e.compiler
+  let mark = if(c.faithful, 0, c.taint)
+  let result = {
+    name = e.name
+    digest = math.hash(e.source + mark)
+    faithful = c.faithful
+    taint = mark
+    readBy = "nobody"
+  }
+
+# Stage n builds the factory source with stage n-1.
+process boot.stages:
+  let e = eventInput
+  let s1 = boot.build({
+    name = "stage1"
+    source = e.source
+    compiler = e.first
+  })
+  let s2 = boot.build({
+    name = "stage2"
+    source = e.source
+    compiler = s1
+  })
+  let s3 = boot.build({
+    name = "stage3"
+    source = e.source
+    compiler = s2
+  })
+  let result = [s1, s2, s3]
+
+# ---------------------------------------------------------------- proof
+# Fixed point proves consistency. Only the diverse build speaks to correctness.
+process boot.verify:
+  let e = eventInput
+  let st = boot.stages({
+    source = e.source
+    first = e.first
+  })
+  let again = boot.stages({
+    source = e.source
+    first = e.first
+  })
+  let s2 = at(st, 1)
+  let s3 = at(st, 2)
+  let r3 = at(again, 2)
+  let other = boot.build({
+    name = "diverse"
+    source = e.source
+    compiler = e.independent
+  })
+  let g = core.guard({
+    checks = [
+      {
+        name = "reproducible"
+        ok = r3.digest == s3.digest
+        kind = "blocking"
+      },
+      {
+        name = "fixed point"
+        ok = s2.digest == s3.digest
+        kind = "blocking"
+      },
+      {
+        name = "diverse build agrees"
+        ok = other.digest == s3.digest
+        kind = "blocking"
+      },
+      {
+        name = "LLM outside trusted base"
+        ok = not(or(e.llmTrusted, false))
+        kind = "blocking"
+      }
+    ]
+  })
+  let result = {
+    verdict = g.verdict
+    refused = g.refused
+    fixedPoint = s2.digest == s3.digest
+    diverseAgrees = other.digest == s3.digest
+  }

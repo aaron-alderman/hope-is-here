@@ -1,0 +1,91 @@
+process-module "temple/surface-process-module/2"
+
+# ================================================================ discernment
+# Practices that keep a community from systemic abuse, as guards:
+#   seasons      no one holds a role forever
+#   mixing       no pair works together long enough to collude
+#   fruit        judge by attested outcomes, not words
+#   a different way   a minority may try another way, inside constraints
+#   good faith   discernment comes from conversation that meets its conditions
+# Unconditional regard widens the channel: more is said, less is defended.
+# What grounds orientation sits outside the model; the model only leaves room for it.
+
+# ---------------------------------------------------------------- seasons
+process discern.season:
+  let e = eventInput
+  let result = if(e.tenure >= e.term, "rotate", "serve")
+
+# ---------------------------------------------------------------- mixing
+# Every working pair's time together stays under the cap.
+process discern.mix:
+  let e = eventInput
+  let longest = fold e.pairs as p using acc = 0:
+    yield math.max(acc, p.years)
+  let result = {
+    longest = longest
+    ok = longest <= e.cap
+  }
+
+# ---------------------------------------------------------------- fruit
+# Words carry no weight; attested outcomes carry all of it.
+process discern.fruit:
+  let e = eventInput
+  let fruit = fold e.outcomes as o using acc = 0:
+    yield if(o.attested, acc + o.value, acc)
+  let words = e.claimed
+  let result = {
+    fruit = fruit
+    claimed = words
+    reading = if(words > (fruit * 1.5), "words exceed fruit", "fruit bears out the words")
+  }
+
+# ---------------------------------------------------------------- a different way
+# A minority may run its own way without majority consent if it is bounded,
+# reversible, disclosed, and harms no one who did not consent. A break of core.guard.
+process discern.differentWay:
+  let e = eventInput
+  let result = core.guard({
+    checks = [
+      {
+        name = "inside its budget"
+        ok = e.cost <= e.cap
+        kind = "blocking"
+      },
+      {
+        name = "reversible"
+        ok = e.reversible
+        kind = "blocking"
+      },
+      {
+        name = "disclosed"
+        ok = e.disclosed
+        kind = "blocking"
+      },
+      {
+        name = "no harm to anyone who did not consent"
+        ok = e.harmToNonConsenting == 0
+        kind = "blocking"
+      },
+      {
+        name = "fruit will be looked for"
+        ok = e.review != null
+        kind = "residual"
+      }
+    ]
+  })
+
+# ---------------------------------------------------------------- good faith
+# A conversation counts toward discernment when each side can state the other's view
+# to the other's satisfaction, declares its orientation, and hides no stake.
+process discern.conversation:
+  let e = eventInput
+  let parties = fold e.parties as p using acc = true:
+    yield and(acc, p.statedOtherFairly, p.orientationDeclared, not(p.hiddenStake))
+  let result = if(parties, "discernment", "not yet: good faith conditions unmet")
+
+# ---------------------------------------------------------------- bandwidth
+# Regard runs from 0 (guarded) to 1 (unconditional). Defensiveness eats the channel.
+process discern.bandwidth:
+  let e = eventInput
+  let defensive = 1 - e.regard
+  let result = e.channel * (1 - (0.8 * defensive))
