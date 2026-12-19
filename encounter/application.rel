@@ -3,6 +3,7 @@
 # axes of a core process and passes the rest through.
 
 ("application", "stateProfile", "temple/formation/v0")
+("application", "grant", "text.trim")
 ("application", "module", "core.encounter")
 ("application", "module", "bootstrap.encounter")
 ("application", "module", "modules/lens.encounter")

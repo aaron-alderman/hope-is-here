@@ -53,7 +53,8 @@ process trust.net:
   let checking = (e.verifyRate * e.units) * e.checkCost
   let result = (e.value - checking) - e.correction
 
-# One credit records accepted evidence in a particular relationship and scope.
+# A credit records acceptance in the supplied model. Distinct witness names do
+# not authenticate a witness or establish independence.
 process trust.named:
   let name = eventInput
   let result = and(name != "", concat(name) == name)
@@ -63,10 +64,10 @@ process trust.recordCare:
   let e = eventInput.observation
   let same = and(e.actor == s.actor, e.recipient == s.recipient, e.scope == s.scope)
   let identified = and(trust.named(s.actor), trust.named(s.recipient), trust.named(s.scope), s.actor != s.recipient)
-  let independent = and(trust.named(e.witness), e.witness != e.actor)
+  let distinctWitness = and(trust.named(e.witness), e.witness != e.actor)
   let fresh = and(trust.named(e.id), not(includes(s.seen, e.id)))
   let care = and(e.outcomeVerified == true, e.optionsPreserved == true, e.consequencesOwned == true)
-  let earned = and(same, identified, independent, fresh, care, e.recipientAccepted == true)
+  let earned = and(same, identified, distinctWitness, fresh, care, e.recipientAccepted == true)
   let result = if(earned, {
     actor = s.actor
     recipient = s.recipient
@@ -80,14 +81,15 @@ process trust.handover:
   let e = eventInput
   let demonstration = and(e.inspected == true, e.operated == true, e.maintained == true, e.recovered == true)
   let continuity = and(e.originatingAIAbsent == true, e.necessarySupportRetained == true)
-  let independent = and(trust.named(e.actor), trust.named(e.witness), e.witness != e.actor)
+  let distinctWitness = and(trust.named(e.actor), trust.named(e.witness), e.witness != e.actor)
   let scoped = and(trust.named(e.task), e.task == e.observedTask)
-  let admitted = and(demonstration, continuity, independent, scoped, e.recipientAccepted == true)
+  let admitted = and(demonstration, continuity, distinctWitness, scoped, e.recipientAccepted == true)
   let result = {
     withdrawalAdmitted = admitted
     demonstration = demonstration
     continuity = continuity
-    independent = independent
+    distinctWitness = distinctWitness
+    independence = "unverified"
   }
 
 # Admission of a claim about a recorded subject and a published commitment.
@@ -100,7 +102,8 @@ process trust.admitIdentity:
     admitted = and(subject, conduct, witness)
     subjectMatches = subject
     conductMatches = conduct
-    independentlyWitnessed = witness
+    distinctWitness = witness
+    independence = "unverified"
   }
 
 # ---------------------------------------------------------------- inherited trust

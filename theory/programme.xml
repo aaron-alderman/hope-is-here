@@ -36,10 +36,10 @@
     <proof ref="lean:Covenant.cannot_bind_another"/>
   </claim>
   <claim id="programme-correction" kind="conditional" title="6. The frontier can correct the theory that carries it"
-      test="Introduce a valid counterexample to an open claim and a failed premise to a declared conditional. Check their recorded revisions and inspect where dependent claims still need review."
-      kill="A relevant challenge that cannot be registered, or a declared dependency that survives its failed premise without review, defeats the corresponding correction claim.">
-    In the current model, a targeted counterexample closes an open slot, and a failed premise makes a directly dependent conditional indeterminate. A wider correction process would repeat this across recorded dependencies until every affected claim had been reconsidered. That promise depends on evidence reaching the system and on dependencies being declared. Agreement through repeated runs can coexist with error. The ambition is an open frontier where competing claims, proofs, observations, disagreements and unknowns can all be held and revised as knowledge grows.
-    <proof ref="lean:Frontier.counterexample_closes"/><proof ref="lean:Frontier.premise_drags"/><proof ref="lean:Formation.fixedPoint_without_faithfulness"/>
+      test="Submit a documented challenge to a classified claim and to a premise of a conditional. Check that both appear in the intake record. Then require an attributable reviewer to resolve the challenge and trace the effect across the declared dependencies."
+      kill="A relevant challenge that cannot be registered or a verified invalidation that fails to reach a declared dependant defeats the corresponding correction claim.">
+    The executable intake records relevant challenges for review while preserving classifications. A complete correction process needs authenticated decisions and a durable dependency history. Repeated runs can agree while an underlying premise or attribution is wrong. The tests cover the intake boundary, and the downstream correction claim remains open.
+    <proof ref="lean:Frontier.documented_established_challenge_is_queued"/><proof ref="lean:Frontier.stream_preserves_kind"/><proof ref="lean:Formation.fixedPoint_without_faithfulness"/>
   </claim>
   <claim id="programme-hope" kind="norm" owners="aaron" title="7. Hope is that enough of us care and act together">
     The hope is that enough people care about the future to act together, bear a cost freely, tell the truth about what happens, and repair the harm they cause. Aaron names this a work of the Holy Spirit. He calls the question of whether we can do it together the Great Filter. Participation remains a free act. All are welcome to contribute, question, test, and correct this work. The invitation is open to people of any belief or none. Authority to act for others comes through the people affected and the applicable grants.

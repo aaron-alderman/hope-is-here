@@ -134,9 +134,11 @@ const pages = [
   <div class="src">${esc(thesis.attrs.author)} · <a href="${esc(thesis.attrs.url)}">${esc(thesis.attrs.date)}, on X</a> ${badge(thesis.attrs.kind)}</div>
   ${paras(thesis)}
 </section>
+<p class="src2">The text above preserves the original conjecture. Read the current <a href="model.html#s-burden-accounting">burden-accounting qualification</a> and <a href="model.html#s-falsification">test of a shared mechanism</a>.</p>
 
 ${section('s-preface')}
 <p class="walkthrough-link"><a href="walkthrough.html">Explore how the applications fit together →</a></p>
+<p class="src2"><a href="evidence.html#s-intake-checks">What v0.4.2 verifies and what still needs independent verification</a></p>
 ` },
   { file: 'theory.html', title: 'Theory', body: `
 ${section('s-programme')}
@@ -172,6 +174,8 @@ ${pageMenu('Continue reading', [['model.html', 'Model, predictions and levels'],
 ` },
   { file: 'model.html', title: 'Model and Predictions', body: `
 ${section('s-candidate')}
+${section('s-burden-accounting')}
+${section('s-falsification')}
 ${table(['Scale', 'Admission', 'Maintenance against loss', 'Record'], all('scale').map((s) => [esc(s.attrs.name), esc(s.attrs.admission), esc(s.attrs.maintenance), esc(s.attrs.record)]))}
 <div class="grid">
 ${all('prediction').map((p) => `<div class="card" id="${esc(p.attrs.id)}"><div class="id">${esc(p.attrs.id)}${badge(p.attrs.kind)}</div><h3>${esc(p.attrs.title)}</h3><p>${text(p)}</p><div class="src2"><b>Test:</b> ${esc(p.attrs.test)}<br><b>Kill:</b> ${esc(p.attrs.kill)}</div></div>`).join('\n')}
@@ -282,6 +286,9 @@ ${section('s-public-evidence')}
 <div class="hosts">${[...hostCount].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 30).map(([h, n]) => `<div><span>${esc(h)}</span> ${n}</div>`).join('')}</div>
 ` },
   { file: 'evidence.html', title: 'Proofs and Verification', body: `
+${section('s-intake-checks')}
+${section('s-independent-verification')}
+<p class="src2"><a href="frontier.html#s-frontier">Inspect the frontier rules</a> · <a href="model.html#s-falsification">Read the proposed test of a shared mechanism</a></p>
 ${section('s-proofs')}
 <div class="grid">${all('proofClaim').map((claim) => `<article class="card proof-claim" id="${esc(claim.attrs.id)}">
 <h3>${esc(claim.attrs.title)}</h3><p class="src2 scope">${esc(claim.attrs.scope)}</p>

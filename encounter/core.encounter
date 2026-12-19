@@ -56,6 +56,13 @@ process core.fact:
     by = or(e.by, "unknown")
   }
 
+# A text field can name an artifact or test. This validates its shape only.
+process core.named:
+  let value = eventInput
+  let supplied = if(value == concat(value), value, "")
+  let trimmed = port text.trim { value = supplied }
+  let result = trimmed != ""
+
 # ---------------------------------------------------------------- guard
 # Three verdicts, not two: admit, refuse, admit-with-residual.
 # A check is { name, ok, kind } with kind "blocking" or "residual".

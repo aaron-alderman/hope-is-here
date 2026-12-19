@@ -1,15 +1,8 @@
 process-module "temple/surface-process-module/2"
 
 # ================================================================ typed frontier
-# The theory's interface to evidence. Each slot is a claim with a kind; evidence is typed
-# by what it can do. Rules:
-#   proof          conjecture -> established       (mathematical claims only)
-#   replication    conjecture -> result            (independent carriers only)
-#   observation    support up or down one step      (no change of kind)
-#   counterexample conjecture, result or conditional -> obstruction
-#   premise        a failed premise sends every conditional resting on it to indeterminate
-#   review         a norm's owners can reclassify it to a kind other than established
-# An analogy is never promoted by anything.
+# Caller-supplied evidence is an intake record. There is no trusted artifact verifier
+# connected to this module, so intake cannot promote, close or reclassify a slot.
 
 # ---------------------------------------------------------------- claim kinds (M2, level 1)
 # Every statement in the model says what kind of claim it is.
@@ -22,6 +15,9 @@ process frontier.claim:
     "assumption",
     "norm"
   ]
+  let owners = if(isArray(e.owners), e.owners, [])
+  let invalidOwners = fold owners as owner using total = 0:
+    yield if(core.named(owner), total, total + 1)
   let result = core.guard({
     checks = [
       {
@@ -31,22 +27,22 @@ process frontier.claim:
       },
       {
         name = "an identity names its source"
-        ok = or(e.kind != "identity", e.source != null)
+        ok = or(e.kind != "identity", core.named(e.source))
         kind = "blocking"
       },
       {
         name = "a hypothesis names its test"
-        ok = or(e.kind != "hypothesis", e.test != null)
+        ok = or(e.kind != "hypothesis", core.named(e.test))
         kind = "blocking"
       },
       {
         name = "a norm names its owners"
-        ok = or(e.kind != "norm", count(or(e.owners, [])) > 0)
+        ok = or(e.kind != "norm", and(isArray(e.owners), count(e.owners) > 0, invalidOwners == 0))
         kind = "blocking"
       },
       {
         name = "an assumption is marked for review"
-        ok = or(e.kind != "assumption", or(e.review, false))
+        ok = or(e.kind != "assumption", e.review == true)
         kind = "residual"
       }
     ]
@@ -66,75 +62,78 @@ process frontier.slot:
     kill = or(e.kill, null)
   }
 
-process frontier.with:
+# Report the decision alongside the submitted evidence. A challenge to an existing
+# proof or result may enter review, including a challenge about its attribution.
+process frontier.assess:
   let s = eventInput.slot
-  let result = frontier.slot({
+  let ev = eventInput.evidence
+  let mine = and(core.named(ev.slot), ev.slot == s.id)
+  let deps = if(isArray(s.deps), s.deps, [])
+  let premise = and(core.named(ev.slot), ev.type == "premise", s.kind == "conditional", includes(deps, ev.slot))
+  let relevant = or(mine, premise)
+  let open = includes(["conjecture", "result", "conditional"], s.kind)
+  let documented = core.named(ev.record)
+  let unit = includes([-1, 1], ev.sign)
+  let note = and(mine, open, ev.type == "observation", documented, unit)
+  let queued = and(relevant, documented, includes(["proof", "replication", "counterexample", "premise", "review", "invalidation", "candidate"], ev.type))
+  let support = if(s.support == null, 0, s.support)
+  let next = if(note, frontier.slot({
     id = s.id
     claim = s.claim
-    kind = eventInput.kind
+    kind = s.kind
     domain = s.domain
-    support = eventInput.support
-    deps = s.deps
+    support = support + ev.sign
+    deps = deps
     owners = s.owners
     test = s.test
     kill = s.kill
-  })
+  }), s)
+  let result = {
+    slot = next
+    disposition = if(note, "recorded-observation", if(queued, "pending-verification", if(relevant, "refused", "unrelated")))
+    submission = ev
+  }
 
-# What one piece of evidence does to one slot.
 process frontier.update:
-  let s = eventInput.slot
-  let ev = eventInput.evidence
-  let mine = ev.slot == s.id
-  let k = s.kind
-  let open = includes([
-    "conjecture",
-    "result",
-    "conditional"
-  ], k)
-  let toProof = and(mine, ev.type == "proof", k == "conjecture", s.domain == "mathematical")
-  let toResult = and(mine, ev.type == "replication", k == "conjecture", or(ev.independent, false))
-  let observed = and(mine, ev.type == "observation", open)
-  let broken = and(mine, ev.type == "counterexample", open)
-  let lostPremise = and(ev.type == "premise", k == "conditional", includes(s.deps, ev.slot))
-  let reviewedKind = or(ev.newKind, "norm")
-  let reviewed = and(mine, ev.type == "review", k == "norm", includes(s.owners, or(ev.by, "nobody")), reviewedKind != "established")
-  let result = if(toProof, frontier.with({
-    slot = s
-    kind = "established"
-    support = s.support
-  }), if(toResult, frontier.with({
-    slot = s
-    kind = "result"
-    support = s.support
-  }), if(broken, frontier.with({
-    slot = s
-    kind = "obstruction"
-    support = s.support
-  }), if(lostPremise, frontier.with({
-    slot = s
-    kind = "indeterminate"
-    support = s.support
-  }), if(observed, frontier.with({
-    slot = s
-    kind = s.kind
-    support = s.support + ev.sign
-  }), if(reviewed, frontier.with({
-    slot = s
-    kind = reviewedKind
-    support = s.support
-  }), s))))))
+  let decision = frontier.assess(eventInput)
+  let result = decision.slot
 
-# Apply a stream of evidence to the whole frontier.
-process frontier.apply:
+# Return the audit alongside the derived snapshot. Callers may retain both. The
+# initial slots are supplied data; this API does not certify a caller's snapshot.
+process frontier.audit:
   let e = eventInput
-  let out = fold e.evidence as ev using slots = e.slots:
-    let next = fold slots as s using acc = []:
-      yield append(acc, frontier.update({
+  let initial = {
+    slots = e.slots
+    decisions = []
+  }
+  let out = fold e.evidence as ev using state = initial:
+    let initialStep = {
+      slots = []
+      decisions = state.decisions
+    }
+    let next = fold state.slots as s using step = initialStep:
+      let decision = frontier.assess({
         slot = s
         evidence = ev
-      }))
-    yield next
+      })
+      yield {
+        slots = append(step.slots, decision.slot)
+        decisions = if(decision.disposition == "unrelated", step.decisions, append(step.decisions, decision))
+      }
+    let unmatched = {
+      slot = null
+      disposition = "unrelated"
+      submission = ev
+    }
+    yield {
+      slots = next.slots
+      decisions = if(count(state.decisions) == count(next.decisions), append(next.decisions, unmatched), next.decisions)
+    }
   let result = out
+
+process frontier.apply:
+  let checked = frontier.audit(eventInput)
+  let result = checked.slots
 
 process frontier.kindOf:
   let e = eventInput

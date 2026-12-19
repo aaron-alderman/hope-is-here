@@ -6,8 +6,8 @@ process-module "temple/surface-process-module/2"
 #   update        science.step         a run advances one rung or is killed
 #   composition   science.packet       an experiment is six fields that must all be present
 #   observation   science.source       what kind of evidence each rung can produce
-#   integrity     science.replicate    replication counts only across independent carriers
-#   handoff       science.toEvidence   a finished run becomes typed frontier evidence
+#   integrity     science.replicate    compare declared dependencies, leaving independence unverified
+#   handoff       science.toEvidence   a packet can be proposed for verification
 
 process science.ladder:
   let result = [
@@ -28,7 +28,7 @@ process science.source:
   ], r), "assumed", if(includes([
     "stub",
     "simulation"
-  ], r), "rehearsed", "observed"))
+  ], r), "rehearsed", if(includes(["toy", "canary"], r), "observed", "unknown")))
 
 # Advance one rung, or stop on the kill criterion written before the run.
 process science.step:
@@ -42,7 +42,7 @@ process science.step:
   let last = k == (count(ladder) - 1)
   let result = {
     model = e.model
-    next = if(killed, "killed", if(last, "done", at(ladder, k + 1)))
+    next = if(k < 0, "refused", if(killed, "killed", if(last, "done", at(ladder, k + 1))))
     evidence = science.source({ rung = e.rung })
   }
 
@@ -54,50 +54,67 @@ process science.packet:
     checks = [
       {
         name = "preparation"
-        ok = p.preparation != null
+        ok = core.named(p.preparation)
         kind = "blocking"
       },
       {
         name = "intervention"
-        ok = p.intervention != null
+        ok = core.named(p.intervention)
         kind = "blocking"
       },
       {
         name = "detector"
-        ok = p.detector != null
+        ok = core.named(p.detector)
         kind = "blocking"
       },
       {
         name = "nuisance model"
-        ok = p.nuisance != null
+        ok = core.named(p.nuisance)
         kind = "blocking"
       },
       {
         name = "record"
-        ok = p.record != null
+        ok = core.named(p.record)
         kind = "blocking"
       },
       {
-        name = "decision rule, fixed before the run"
-        ok = and(p.decisionRule != null, or(p.ruleFixedFirst, false))
+        name = "decision rule and a prior-rule declaration"
+        ok = and(core.named(p.decisionRule), p.ruleFixedFirst == true)
         kind = "blocking"
       }
     ]
   })
 
-# Replication counts only when the carriers differ (independent apparatus, team or substrate).
+# Different labels and disjoint declared dependencies are leads for review.
+# Actual dependency closure, records and timelines require external checks.
 process science.replicate:
   let e = eventInput
-  let result = and(e.first.carrier != e.second.carrier, e.first.outcome == e.second.outcome)
+  let first = e.first
+  let second = e.second
+  let firstDeps = if(isArray(first.dependencies), first.dependencies, [])
+  let secondDeps = if(isArray(second.dependencies), second.dependencies, [])
+  let shared = fold firstDeps as item using out = []:
+    yield if(includes(secondDeps, item), append(out, item), out)
+  let result = {
+    differentCarriers = and(core.named(first.carrier), core.named(second.carrier), first.carrier != second.carrier)
+    sameOutcome = and(core.named(first.outcome), first.outcome == second.outcome)
+    sharedDeclaredDependencies = shared
+    independence = "unverified"
+  }
 
-# Hand a finished run to the frontier as typed evidence.
 process science.toEvidence:
   let e = eventInput
-  let admitted = science.packet(e.packet)
-  let kind = if(admitted.verdict == "refuse", "none", if(e.contradicts, "counterexample", if(or(e.replicated, false), "replication", "observation")))
+  let packet = science.packet(e.packet)
+  let source = science.source({ rung = e.rung })
+  let candidate = and(packet.verdict == "admit", source == "observed", core.named(e.slot), includes([true, false], e.supports), includes([true, false], e.contradicts))
   let result = {
     slot = e.slot
-    type = kind
-    independent = or(e.replicated, false)
-    sign = if(e.supports, 1, -1)
+    type = if(candidate, "candidate", "none")
+    disposition = if(candidate, "pending-verification", "refused")
+    rung = e.rung
+    packet = e.packet
+    record = e.packet.record
+    comparison = if(candidate, e.comparison, null)
+    contradicts = if(candidate, e.contradicts, null)
+    sign = if(candidate, if(e.supports == true, 1, -1), 0)
   }

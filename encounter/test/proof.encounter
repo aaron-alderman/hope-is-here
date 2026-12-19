@@ -1150,160 +1150,117 @@ process proof.claims:
   let result = true
 
 process proof.frontier:
+  let falseClaim = frontier.slot({
+    id = "arithmetic"
+    claim = "2 + 2 = 5"
+    kind = "conjecture"
+    domain = "mathematical"
+  })
+  let audited = frontier.audit({
+    slots = [falseClaim]
+    evidence = [
+      {
+        slot = "arithmetic"
+        type = "proof"
+      },
+      {
+        slot = "arithmetic"
+        type = "proof"
+        record = "submitted text"
+        verified = true
+      }
+    ]
+  })
+  assert at(audited.slots, 0) == falseClaim
+    otherwise "a label, with or without a caller verified flag, cannot establish a false conjecture"
+  let first = at(audited.decisions, 0)
+  let second = at(audited.decisions, 1)
+  assert first.disposition == "refused"
+    otherwise "an empty proof label is refused"
+  assert second.disposition == "pending-verification"
+    otherwise "a named artifact remains pending until externally verified"
   let t0 = frontier.theory({ of = "all" })
   let t1 = frontier.apply({
     slots = t0
     evidence = [
       {
-        slot = "T"
-        type = "proof"
+        slot = "M1"
+        type = "review"
+        by = "aaron"
+        newKind = "result"
+        record = "owner review submission"
+      },
+      {
+        slot = "M1"
+        type = "review"
+        by = "aaron"
+        newKind = "established"
+        record = "owner review submission"
+      },
+      {
+        slot = "P2"
+        type = "replication"
+        independent = "false"
+        record = "asserted independence"
       },
       {
         slot = "P2"
         type = "replication"
         independent = true
+        record = "still only asserted"
       },
       {
-        slot = "P3"
-        type = "replication"
-        independent = false
+        slot = "P1"
+        type = "observation"
+        sign = 1000
+        record = "oversized input"
       },
       {
         slot = "P1"
         type = "observation"
         sign = 1
-      },
-      {
-        slot = "P5"
-        type = "counterexample"
-      },
-      {
-        slot = "O"
-        type = "replication"
-        independent = true
-      },
-      {
-        slot = "O"
-        type = "proof"
-      },
-      {
-        slot = "C"
-        type = "proof"
-      },
-      {
-        slot = "M9"
-        type = "observation"
-        sign = -1
-      },
-      {
-        slot = "M1"
-        type = "review"
-        by = "stranger"
-        newKind = "conjecture"
-      },
-      {
-        slot = "H"
-        type = "premise"
+        record = "scoped note"
       }
     ]
   })
-  let kT = frontier.kindOf({
-    slots = t1
-    id = "T"
-  })
-  let k2 = frontier.kindOf({
-    slots = t1
-    id = "P2"
-  })
-  let k3 = frontier.kindOf({
-    slots = t1
-    id = "P3"
-  })
-  let s1 = frontier.supportOf({
+  let changed = frontier.supportOf({
     slots = t1
     id = "P1"
   })
-  let k5 = frontier.kindOf({
-    slots = t1
-    id = "P5"
-  })
-  let kO = frontier.kindOf({
-    slots = t1
-    id = "O"
-  })
-  let kC = frontier.kindOf({
-    slots = t1
-    id = "C"
-  })
-  let k9 = frontier.kindOf({
-    slots = t1
-    id = "M9"
-  })
-  let k1 = frontier.kindOf({
+  let norm = frontier.kindOf({
     slots = t1
     id = "M1"
   })
-  let kB = frontier.kindOf({
+  let conjecture = frontier.kindOf({
     slots = t1
-    id = "B"
+    id = "P2"
   })
-  assert kT == "established"
-    otherwise "a proof establishes a mathematical conjecture"
-  assert kC == "conjecture"
-    otherwise "a proof cannot establish an empirical claim"
-  assert k2 == "result"
-    otherwise "independent replication makes a result"
-  assert k3 == "conjecture"
-    otherwise "replication on the same carrier does not count"
-  assert s1 == 1
-    otherwise "an observation moves support one step, not the kind"
-  assert k5 == "obstruction"
-    otherwise "a counterexample closes the slot"
-  assert kO == "analogy"
-    otherwise "an analogy is never promoted, by any evidence"
-  assert k9 == "norm"
-    otherwise "observations do not overturn a norm"
-  assert k1 == "norm"
-    otherwise "only a norm's owners can change it"
-  assert kB == "indeterminate"
-    otherwise "a lost premise drags its conditional down"
-  let norm = frontier.slot({
-    id = "proof-policy"
-    kind = "norm"
-    domain = "mathematical"
-    owners = ["aaron"]
-  })
-  let blocked = frontier.update({
-    slot = norm
+  assert and(changed == 1, norm == "norm", conjecture == "conjecture")
+    otherwise "review and unsupported replication preserve kind; only the unit observation counts"
+  let closed = {
+    id = "imported"
+    kind = "established"
+  }
+  let challenge = frontier.assess({
+    slot = closed
     evidence = {
-      slot = "proof-policy"
-      type = "review"
-      by = "aaron"
-      newKind = "established"
+      slot = "imported"
+      type = "invalidation"
+      record = "artifact linked to the wrong proposition"
     }
   })
-  let revised = frontier.update({
-    slot = norm
-    evidence = {
-      slot = "proof-policy"
-      type = "review"
-      by = "aaron"
-      newKind = "conjecture"
-    }
+  assert and(challenge.slot == closed, challenge.disposition == "pending-verification")
+    otherwise "a possible attribution error remains visible without silently rewriting the record"
+  let hypothesis = frontier.claim({
+    kind = "hypothesis"
+    test = ""
   })
-  let proved = frontier.update({
-    slot = revised
-    evidence = {
-      slot = "proof-policy"
-      type = "proof"
-    }
+  let identity = frontier.claim({
+    kind = "identity"
+    source = "   "
   })
-  assert blocked == norm
-    otherwise "owner review cannot establish a claim or change the slot on refusal"
-  assert revised.kind == "conjecture"
-    otherwise "owner review can reclassify a norm as a conjecture"
-  assert proved.kind == "established"
-    otherwise "a separate proof can establish the mathematical conjecture"
+  assert and(hypothesis.verdict == "refuse", identity.verdict == "refuse")
+    otherwise "blank test and source are refused"
   let result = true
 
 process proof.covenant:
@@ -1547,62 +1504,79 @@ process proof.science:
     decisionRule = "adopt if rework falls 20 percent over 40 jobs"
     ruleFixedFirst = true
   }
-  let late = {
-    preparation = "two benches, same parts batch"
-    intervention = "new intake checklist on bench A"
-    detector = "rework count per job"
-    nuisance = "technician experience, job mix"
-    record = "job sheets, timestamped"
-    decisionRule = "adopt if it looks better"
-    ruleFixedFirst = false
+  let empty = {
+    preparation = ""
+    intervention = ""
+    detector = ""
+    nuisance = ""
+    record = ""
+    decisionRule = ""
+    ruleFixedFirst = true
   }
-  let p1 = science.packet(full)
-  let p2 = science.packet(late)
-  assert p1.verdict == "admit"
-    otherwise "a six-field packet with its rule fixed first is admitted"
-  assert p2.verdict == "refuse"
-    otherwise "a decision rule chosen after the run is refused"
-  let twin = science.replicate({
+  let admitted = science.packet(full)
+  assert admitted.verdict == "admit"
+    otherwise "a populated packet passes the shape check"
+  let unknown = science.step({
+    rung = "invented"
+    score = 1
+    killBelow = 0
+  })
+  assert and(unknown.evidence == "unknown", unknown.next == "refused")
+    otherwise "an unknown run stage produces no observational classification"
+  let comparison = science.replicate({
     first = {
-      carrier = "maya's shop"
-      outcome = "fewer reworks"
+      carrier = "first lab"
+      outcome = "same"
+      dependencies = ["dataset"]
     }
     second = {
-      carrier = "maya's shop"
-      outcome = "fewer reworks"
+      carrier = "second lab"
+      outcome = "same"
+      dependencies = ["dataset"]
     }
   })
-  let other = science.replicate({
-    first = {
-      carrier = "maya's shop"
-      outcome = "fewer reworks"
-    }
-    second = {
-      carrier = "a second shop"
-      outcome = "fewer reworks"
-    }
-  })
-  assert not(twin)
-    otherwise "the same carrier twice is not replication"
-  assert other
-    otherwise "an independent carrier is"
-  let ev = science.toEvidence({
+  assert and(comparison.differentCarriers, comparison.sameOutcome, comparison.sharedDeclaredDependencies == ["dataset"], comparison.independence == "unverified")
+    otherwise "different carrier labels do not erase shared dependencies"
+  let refused = science.toEvidence({
     slot = "P2"
-    packet = full
-    replicated = other
+    rung = "canary"
+    packet = empty
+    replicated = true
     contradicts = false
     supports = true
   })
-  let t1 = frontier.apply({
+  let proposed = science.toEvidence({
+    slot = "P2"
+    rung = "canary"
+    packet = full
+    comparison = comparison
+    replicated = true
+    contradicts = false
+    supports = true
+  })
+  assert and(refused.type == "none", refused.disposition == "refused")
+    otherwise "empty experimental records cannot produce evidence"
+  assert and(proposed.type == "candidate", proposed.disposition == "pending-verification")
+    otherwise "a populated record and declared replication do not certify an experiment"
+  let checked = frontier.audit({
     slots = frontier.theory({ of = "all" })
-    evidence = [ev]
+    evidence = [proposed, refused]
   })
   let k = frontier.kindOf({
-    slots = t1
+    slots = checked.slots
     id = "P2"
   })
-  assert k == "result"
-    otherwise "science hands the frontier typed evidence; the frontier decides the kind"
+  let receipt = at(checked.decisions, 0)
+  assert and(k == "conjecture", receipt.disposition == "pending-verification")
+    otherwise "the complete pipeline retains the candidate without promotion"
+  let zero = rel.edge({
+    from = "a"
+    to = "b"
+    trust = 0
+    exit = 0
+  })
+  assert and(zero.trust == 0, zero.exit == 0)
+    otherwise "zero trust and exit capacity are not missing values"
   let result = true
 
 process fixture.careObservation:

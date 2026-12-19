@@ -3415,10 +3415,10 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
     &lt;proof ref=&quot;lean:Covenant.cannot_bind_another&quot;/&gt;
   &lt;/claim&gt;
   &lt;claim id=&quot;programme-correction&quot; kind=&quot;conditional&quot; title=&quot;6. The frontier can correct the theory that carries it&quot;
-      test=&quot;Introduce a valid counterexample to an open claim and a failed premise to a declared conditional. Check their recorded revisions and inspect where dependent claims still need review.&quot;
-      kill=&quot;A relevant challenge that cannot be registered, or a declared dependency that survives its failed premise without review, defeats the corresponding correction claim.&quot;&gt;
-    In the current model, a targeted counterexample closes an open slot, and a failed premise makes a directly dependent conditional indeterminate. A wider correction process would repeat this across recorded dependencies until every affected claim had been reconsidered. That promise depends on evidence reaching the system and on dependencies being declared. Agreement through repeated runs can coexist with error. The ambition is an open frontier where competing claims, proofs, observations, disagreements and unknowns can all be held and revised as knowledge grows.
-    &lt;proof ref=&quot;lean:Frontier.counterexample_closes&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.premise_drags&quot;/&gt;&lt;proof ref=&quot;lean:Formation.fixedPoint_without_faithfulness&quot;/&gt;
+      test=&quot;Submit a documented challenge to a classified claim and to a premise of a conditional. Check that both appear in the intake record. Then require an attributable reviewer to resolve the challenge and trace the effect across the declared dependencies.&quot;
+      kill=&quot;A relevant challenge that cannot be registered or a verified invalidation that fails to reach a declared dependant defeats the corresponding correction claim.&quot;&gt;
+    The executable intake records relevant challenges for review while preserving classifications. A complete correction process needs authenticated decisions and a durable dependency history. Repeated runs can agree while an underlying premise or attribution is wrong. The tests cover the intake boundary, and the downstream correction claim remains open.
+    &lt;proof ref=&quot;lean:Frontier.documented_established_challenge_is_queued&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.stream_preserves_kind&quot;/&gt;&lt;proof ref=&quot;lean:Formation.fixedPoint_without_faithfulness&quot;/&gt;
   &lt;/claim&gt;
   &lt;claim id=&quot;programme-hope&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;7. Hope is that enough of us care and act together&quot;&gt;
     The hope is that enough people care about the future to act together, bear a cost freely, tell the truth about what happens, and repair the harm they cause. Aaron names this a work of the Holy Spirit. He calls the question of whether we can do it together the Great Filter. Participation remains a free act. All are welcome to contribute, question, test, and correct this work. The invitation is open to people of any belief or none. Authority to act for others comes through the people affected and the applicable grants.
@@ -3437,11 +3437,19 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 <summary><code>theory/proofs.xml</code></summary>
 <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;supplement&gt;
+  &lt;section id=&quot;s-intake-checks&quot; title=&quot;What v0.4.2 verifies&quot;&gt;
+    &lt;p&gt;Lean proves that frontier intake preserves a claim’s classification for every evidence event and every finite stream in the model. It also proves that a recorded observation carries a signed unit and that a documented counterexample addressed to an established slot is queued for verification.&lt;/p&gt;
+    &lt;p&gt;Encounter regression tests check that a proof label and caller-supplied verification flag cannot establish a false conjecture, owner review cannot manufacture a result, and an empty experimental packet cannot generate evidence. The tests also cover blank sources and tests, unknown stages, oversized observation scores, shared declared dependencies, and explicit zero values for trust and exit capacity. The parity check compares Lean and Encounter across 1,536 cases, recording agreement on the disposition, classification, and support total for each case.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;s-independent-verification&quot; title=&quot;What still needs independent verification&quot;&gt;
+    &lt;p&gt;To establish a mathematical claim, a verifier must check the proof artifact against the exact proposition, assumptions, checker version and environment. To establish an empirical result, reviewers need attributable observations, a decision rule recorded before observation, and scrutiny of shared dependencies across datasets, apparatus and teams. Witness identity and authority likewise require verification beyond submitted labels.&lt;/p&gt;
+    &lt;p&gt;The current application returns a review record to the caller. Resolving it and correcting dependent claims requires authenticated decisions and durable provenance. The relational predictions and the proposed cross-setting mechanism require independent, preregistered studies against plausible alternatives. The care and handover fixtures exercise their stated rules. Evidence of real-world care or a successful handover must come from the people and work involved.&lt;/p&gt;
+  &lt;/section&gt;
   &lt;section id=&quot;s-proofs&quot; title=&quot;What the proofs establish&quot;&gt;
-    &lt;p&gt;Each Lean theorem applies to a defined model. Lean 4.21.0 reports no axiom dependencies for the original 39 theorems in Formation, Frontier, Covenant and Forgiveness. The constructive rewrites preserve their stated premises. The audit records dependencies for each theorem. The Encounter assertions exercise the staged application. Empirical, institutional and theological claims still require evidence appropriate to each claim.&lt;/p&gt;
+    &lt;p&gt;The audit records which axioms each theorem uses. A theorem about an update can establish a definitional consequence or an engineering invariant, such as retaining the breach record. Encounter fixtures exercise the software, and the frontier parity test compares two implementations on a finite set of inputs. Which laws describe the world remains an empirical question. Ethical commitments and theology have their own grounds.&lt;/p&gt;
   &lt;/section&gt;
   &lt;proofClaim id=&quot;proof-care-credit&quot; title=&quot;Care earns one credit in the relationship where it was observed&quot; scope=&quot;Lean theorem and Encounter fixture · scoped evidence ledger&quot;&gt;
-    The recipient can accept a witnessed outcome as one credit toward reliance on a particular actor in a particular context. The receipt records a verified outcome, preserved options and ownership of consequences. Self-report, evidence from another scope and a receipt the recipient declines leave the ledger unchanged. Processing the same receipt twice has the same effect as processing it once. The credit counts accepted evidence. It grants no new permission.
+    The recipient can accept a witnessed outcome as one credit toward reliance on a particular actor in a particular context. The receipt records a verified outcome, preserved options and ownership of consequences. Self-report, evidence from another scope and a receipt the recipient declines leave the ledger unchanged. Processing the same receipt twice has the same effect as processing it once. The credit counts accepted evidence within the submitted model. Witness labels are checked for distinctness from the actor. Real identity, independence and reliance need evidence beyond the fixture.
     &lt;proof ref=&quot;lean:Care.admitted_care_earns_one&quot;/&gt;&lt;proof ref=&quot;lean:Care.outside_scope_earns_nothing&quot;/&gt;&lt;proof ref=&quot;lean:Care.no_credit_without_acceptance&quot;/&gt;&lt;proof ref=&quot;lean:Care.self_witness_earns_nothing&quot;/&gt;&lt;proof ref=&quot;lean:Care.same_receipt_twice&quot;/&gt;
   &lt;/proofClaim&gt;
   &lt;proofClaim id=&quot;proof-kenotic-handover&quot; title=&quot;Withdrawal requires a demonstration without the originating AI&quot; scope=&quot;Lean theorem and Encounter fixture · one declared task&quot;&gt;
@@ -3464,9 +3472,9 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
     The compiler model contains an unfaithful builder whose repeated builds agree. Comparison against a faithful seed exposes a nonzero modeled taint when the comparison function is injective. This makes the case for an independent witness and states the assumptions that give that witness force in the model.
     &lt;proof ref=&quot;lean:Formation.fixedPoint_without_faithfulness&quot;/&gt;&lt;proof ref=&quot;lean:Formation.diverse_build_detects&quot;/&gt;
   &lt;/proofClaim&gt;
-  &lt;proofClaim id=&quot;proof-frontier&quot; title=&quot;A claim changes according to the evidence it receives&quot; scope=&quot;Lean theorem · typed frontier&quot;&gt;
-    No finite sequence of modeled evidence promotes an analogy. A targeted counterexample closes an open slot. A premise event makes a conditional that lists that premise indeterminate. Only a named owner can reclassify a norm. Establishment requires proof addressed to a mathematical conjecture.
-    &lt;proof ref=&quot;lean:Frontier.analogy_never_promoted&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.counterexample_closes&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.premise_drags&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.norm_changes_only_by_owner&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.established_only_by_proof&quot;/&gt;
+  &lt;proofClaim id=&quot;proof-frontier&quot; title=&quot;Submitted evidence cannot decide a claim’s classification&quot; scope=&quot;Lean invariants, Encounter regressions and cross-runtime checks&quot;&gt;
+    The modeled intake preserves every kind. A documented challenge to an established slot is queued for review. An observation that can change the bookkeeping total must carry a signed unit. The executable tests cover empty and unsupported evidence, and the verification pipeline compares the two implementations over a finite input matrix.
+    &lt;proof ref=&quot;lean:Frontier.intake_preserves_kind&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.stream_preserves_kind&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.recorded_observation_is_unit&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.documented_established_challenge_is_queued&quot;/&gt;&lt;proof ref=&quot;module:proof.frontier&quot;/&gt;&lt;proof ref=&quot;module:proof.science&quot;/&gt;
   &lt;/proofClaim&gt;
   &lt;proofClaim id=&quot;proof-agency&quot; title=&quot;Options, self-binding and trust have separate rules&quot; scope=&quot;Lean theorem · covenant and option-list models&quot;&gt;
     If the option check passes, every listed prior option is still present. The covenant predicate refuses when the party binding and the party bound differ, regardless of the submitted consent or disclosure values. Holding a covenant commitment in the model is independent of the current trust value.
@@ -3620,7 +3628,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 <details id="source-theory/theory.rel">
 <summary><code>theory/theory.rel</code></summary>
 <pre><code># Generated from theory/theory.xml, theory/authoring.xml, theory/applications.xml, theory/proofs.xml, theory/programme.xml, theory/records.xml, theory/provenance.xml, theory/walkthrough.xml, theory/evidence.xml by tools/flatten.mjs. Do not edit; edit the XML.
-(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.1&quot;)
+(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.2&quot;)
 (&quot;admission&quot;, &quot;date&quot;, &quot;2026-12-19&quot;)
 (&quot;admission&quot;, &quot;authors&quot;, &quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot;)
 (&quot;admission&quot;, &quot;direction&quot;, &quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot;)
@@ -3688,9 +3696,8 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;M2&quot;, &quot;kind&quot;, &quot;norm&quot;)
 (&quot;M2&quot;, &quot;owners&quot;, &quot;aaron&quot;)
 (&quot;M2&quot;, &quot;title&quot;, &quot;Every claim has a kind&quot;)
-(&quot;M2&quot;, &quot;text&quot;, &quot;The kind sets how a claim may move. Analogies never promote. Conditionals inherit their weakest premise. Obstructions close regions.&quot;)
+(&quot;M2&quot;, &quot;text&quot;, &quot;The kind determines the verification a change would require. An analogy can suggest a fresh hypothesis. A disputed premise gives a reviewer a reason to inspect its declared dependants.&quot;)
 (&quot;M2&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.analogy_never_promoted&quot;)
-(&quot;M2&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.premise_drags&quot;)
 (&quot;M3&quot;, &quot;a&quot;, &quot;principle&quot;)
 (&quot;M3&quot;, &quot;kind&quot;, &quot;norm&quot;)
 (&quot;M3&quot;, &quot;owners&quot;, &quot;aaron&quot;)
@@ -3711,9 +3718,9 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;M5&quot;, &quot;text&quot;, &quot;Erasing one bit dissipates at least kT ln 2 of heat. Making records is how a system acquires a past.&quot;)
 (&quot;M6&quot;, &quot;a&quot;, &quot;principle&quot;)
 (&quot;M6&quot;, &quot;kind&quot;, &quot;established&quot;)
-(&quot;M6&quot;, &quot;title&quot;, &quot;Conservation under admission&quot;)
-(&quot;M6&quot;, &quot;source&quot;, &quot;Noether 1918&quot;)
-(&quot;M6&quot;, &quot;text&quot;, &quot;Symmetries of the admission rule give conserved quantities. In the formation map, a child&#39;s budget comes out of its parent&#39;s, so budget is conserved.&quot;)
+(&quot;M6&quot;, &quot;title&quot;, &quot;Conservation in the formation ledger&quot;)
+(&quot;M6&quot;, &quot;source&quot;, &quot;Formation.run_conserves; Noether 1918 is background&quot;)
+(&quot;M6&quot;, &quot;text&quot;, &quot;In the modeled lineage, the sum of the unspent and spent portions of the initial budget is conserved by the defined accounting update.&quot;)
 (&quot;M6&quot;, &quot;provedBy&quot;, &quot;lean:Formation.run_conserves&quot;)
 (&quot;M6&quot;, &quot;provedBy&quot;, &quot;lean:Formation.run_budget_never_grows&quot;)
 (&quot;M7&quot;, &quot;a&quot;, &quot;principle&quot;)
@@ -3850,12 +3857,22 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;o8&quot;, &quot;norm&quot;, &quot;federation when no unit holds everyone affected&quot;)
 (&quot;s-candidate&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-candidate&quot;, &quot;title&quot;, &quot;Part II: the first lightning strike&quot;)
-(&quot;s-candidate&quot;, &quot;p1&quot;, &quot;The candidate is one sentence, and it is a conjecture: what persists is what has been admitted, is kept in relation against loss, and is recorded. Everything that exists at any scale is a maintained admission.&quot;)
+(&quot;s-candidate&quot;, &quot;p1&quot;, &quot;The maintained-admission conjecture associates persistence with admission, maintenance against loss and a record. The scales below supply proposed mappings, with a test needed to tell whether the mappings share a mechanism.&quot;)
 (&quot;C&quot;, &quot;a&quot;, &quot;claim&quot;)
 (&quot;C&quot;, &quot;kind&quot;, &quot;conjecture&quot;)
 (&quot;C&quot;, &quot;title&quot;, &quot;What persists is a maintained admission&quot;)
-(&quot;C&quot;, &quot;test&quot;, &quot;find each scale&#39;s admission, maintenance and record&quot;)
-(&quot;C&quot;, &quot;kill&quot;, &quot;a domain where something persists that is not admitted, maintained and recorded&quot;)
+(&quot;C&quot;, &quot;test&quot;, &quot;Fix operational definitions and a persistence horizon in advance, then compare held-out predictions with a persistence baseline under interventions&quot;)
+(&quot;C&quot;, &quot;kill&quot;, &quot;A predesignated eligible system persists through the horizon while a specified necessary condition is absent, with the absence independently checked&quot;)
+(&quot;s-burden-accounting&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-burden-accounting&quot;, &quot;title&quot;, &quot;Burden accounting and its limits&quot;)
+(&quot;s-burden-accounting&quot;, &quot;p1&quot;, &quot;The original thesis proposes that sacrifice only moves. Treat that as an open claim. A ledger can track a transfer where the unit and the system boundary are fixed. In a service queue, for example, staff minutes moved from one task to another can be counted in the same unit and time window. The formation budget theorem applies to its own defined ledger.&quot;)
+(&quot;s-burden-accounting&quot;, &quot;p2&quot;, &quot;For a chosen burden and interval, B(t+1) = B(t) + created − removed + imported − exported. Internal transfers cancel in a closed total with comparable units. Cooperation may remove work, escalation may create work, and prevention changes the burden relative to a stated counterfactual. Time, risk and experienced distress need separate measures unless a published conversion rule can be defended. The publication supplies no validated scale for total sacrifice across people.&quot;)
+(&quot;s-burden-accounting&quot;, &quot;p3&quot;, &quot;Voluntary cost-bearing is an ethical commitment with conditions. A meaningful refusal needs viable alternatives and freedom from retaliation. Silence can protect safety or confidentiality. Direct encounter can help, harm or leave judgement unchanged. Forgiveness can coexist with separation. Local care and enforceable institutional protections can each help preserve the ability to refuse.&quot;)
+(&quot;s-falsification&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-falsification&quot;, &quot;title&quot;, &quot;A test that could rule out a shared mechanism&quot;)
+(&quot;s-falsification&quot;, &quot;p1&quot;, &quot;Before collecting outcomes, fix the eligible classes of system, the persistence horizon, and what measurements constitute admission, maintenance and a record. Specify which conditions are necessary, what would count as their absence, and which interventions can vary a condition independently. Have a reviewer check the coding without access to the outcomes. Hold out an entire setting when fitting or choosing the rules.&quot;)
+(&quot;s-falsification&quot;, &quot;p2&quot;, &quot;Compare a single cross-setting rule with ordinary persistence baselines and models fitted separately to each setting. The necessity claim fails if a predesignated eligible case persists through the fixed horizon after a stipulated necessary condition is independently shown absent. This judgement uses the original definitions. If the common rule adds no preregistered out-of-setting predictive value against the alternatives, report that the study supports a shared vocabulary at most.&quot;)
+(&quot;s-falsification&quot;, &quot;p3&quot;, &quot;A local prediction can fail while this necessity claim remains open. For P2, compare elapsed time against alternatives based on exposure quality, prior history and opportunities for reflection. Define accuracy against observed outcomes and measure harmful, helpful and neutral contact separately. The simulation implements its starting assumptions. An empirical test would need independent design, preregistration and observations collected with consent.&quot;)
 (&quot;sc-physics&quot;, &quot;a&quot;, &quot;scale&quot;)
 (&quot;sc-physics&quot;, &quot;name&quot;, &quot;physics&quot;)
 (&quot;sc-physics&quot;, &quot;admission&quot;, &quot;which states coexist (Jordan admission, in Spin23)&quot;)
@@ -3889,21 +3906,21 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;P1&quot;, &quot;a&quot;, &quot;prediction&quot;)
 (&quot;P1&quot;, &quot;kind&quot;, &quot;conjecture&quot;)
 (&quot;P1&quot;, &quot;title&quot;, &quot;Hidden depletion&quot;)
-(&quot;P1&quot;, &quot;test&quot;, &quot;incident and audit histories across oversight changes&quot;)
-(&quot;P1&quot;, &quot;kill&quot;, &quot;trust and reliability track each other without lag at every oversight level&quot;)
-(&quot;P1&quot;, &quot;text&quot;, &quot;Where independent oversight falls below a threshold, measured trust lags actual reliability, and failures arrive in delayed clusters.&quot;)
+(&quot;P1&quot;, &quot;test&quot;, &quot;Preregister oversight strata, a minimum lag and effect size, and compare reliance to reliability scored by an external audit&quot;)
+(&quot;P1&quot;, &quot;kill&quot;, &quot;No preregistered excess lag relative to a reporting-delay baseline&quot;)
+(&quot;P1&quot;, &quot;text&quot;, &quot;Lower oversight may let measured reliance lag independently assessed reliability. Ordinary delays in the discovery or reporting of failures could produce the same pattern.&quot;)
 (&quot;P2&quot;, &quot;a&quot;, &quot;prediction&quot;)
 (&quot;P2&quot;, &quot;kind&quot;, &quot;conjecture&quot;)
 (&quot;P2&quot;, &quot;title&quot;, &quot;Ossification without encounter&quot;)
-(&quot;P2&quot;, &quot;test&quot;, &quot;longitudinal contact studies measuring plasticity&quot;)
-(&quot;P2&quot;, &quot;kill&quot;, &quot;late contact moves attitudes as much as early contact&quot;)
-(&quot;P2&quot;, &quot;text&quot;, &quot;Proxy judgements harden in proportion to time without contact, and late contact moves them less than early contact.&quot;)
+(&quot;P2&quot;, &quot;test&quot;, &quot;Compare held-out judgement accuracy and revision after consensual contact against elapsed-time, exposure-quality and prior-history alternatives&quot;)
+(&quot;P2&quot;, &quot;kill&quot;, &quot;The admission model adds no preregistered predictive gain, or later contact revises judgement as readily as earlier contact under matched conditions&quot;)
+(&quot;P2&quot;, &quot;text&quot;, &quot;Longer absence may make some proxy judgements harder to revise. Contact quality, reflection during absence and the quality of earlier records are competing explanations.&quot;)
 (&quot;P3&quot;, &quot;a&quot;, &quot;prediction&quot;)
 (&quot;P3&quot;, &quot;kind&quot;, &quot;conjecture&quot;)
 (&quot;P3&quot;, &quot;title&quot;, &quot;Leader-exchange symmetry predicts lower abuse&quot;)
-(&quot;P3&quot;, &quot;test&quot;, &quot;succession events joined to misconduct records&quot;)
-(&quot;P3&quot;, &quot;kill&quot;, &quot;no relation&quot;)
-(&quot;P3&quot;, &quot;text&quot;, &quot;Organisations whose outcomes survive a change of leader also show lower rates of abuse.&quot;)
+(&quot;P3&quot;, &quot;test&quot;, &quot;Measure continuity before succession and compare misconduct outcomes against a baseline accounting for sector, prior incidents and detection coverage&quot;)
+(&quot;P3&quot;, &quot;kill&quot;, &quot;Continuity adds no preregistered predictive value after accounting for those factors&quot;)
+(&quot;P3&quot;, &quot;text&quot;, &quot;Continuity across a change of leader may predict reduced misconduct. A correlation would leave direction of causation and differences in reporting open.&quot;)
 (&quot;P4&quot;, &quot;a&quot;, &quot;prediction&quot;)
 (&quot;P4&quot;, &quot;kind&quot;, &quot;conjecture&quot;)
 (&quot;P4&quot;, &quot;title&quot;, &quot;Admission before motion, in physics&quot;)
@@ -3912,40 +3929,41 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;P4&quot;, &quot;text&quot;, &quot;Where rival mechanisms give the same record, a detector that preserves the erased distinction separates them.&quot;)
 (&quot;P5&quot;, &quot;a&quot;, &quot;prediction&quot;)
 (&quot;P5&quot;, &quot;kind&quot;, &quot;conjecture&quot;)
-(&quot;P5&quot;, &quot;title&quot;, &quot;Conservation keeps institutions honest&quot;)
-(&quot;P5&quot;, &quot;test&quot;, &quot;comparative governance study&quot;)
-(&quot;P5&quot;, &quot;kill&quot;, &quot;no difference&quot;)
-(&quot;P5&quot;, &quot;text&quot;, &quot;Institutions with a conserved quantity in their rules inflate less.&quot;)
+(&quot;P5&quot;, &quot;title&quot;, &quot;Bounded institutional ledgers&quot;)
+(&quot;P5&quot;, &quot;test&quot;, &quot;Compare matched programmes with a fixed accounting unit and budget boundary, measuring the rate of commitments beyond authorized capacity&quot;)
+(&quot;P5&quot;, &quot;kill&quot;, &quot;The ledger rule gives no preregistered reduction relative to the comparison programmes&quot;)
+(&quot;P5&quot;, &quot;text&quot;, &quot;A rule that reconciles committed and remaining capacity may limit overcommitment in a bounded programme. This prediction concerns an accountable quantity inside a specified ledger.&quot;)
 (&quot;P6&quot;, &quot;a&quot;, &quot;prediction&quot;)
 (&quot;P6&quot;, &quot;kind&quot;, &quot;conjecture&quot;)
-(&quot;P6&quot;, &quot;title&quot;, &quot;Children are formed by what they watch kept&quot;)
-(&quot;P6&quot;, &quot;test&quot;, &quot;longitudinal family studies measuring observed keeping apart from stated values&quot;)
-(&quot;P6&quot;, &quot;kill&quot;, &quot;stated values predict orientation as well as observed keeping&quot;)
-(&quot;P6&quot;, &quot;text&quot;, &quot;The same stated values produce opposite formation depending on whether the parents keep their covenant.&quot;)
+(&quot;P6&quot;, &quot;title&quot;, &quot;Observed commitments and formation&quot;)
+(&quot;P6&quot;, &quot;test&quot;, &quot;In an independently designed longitudinal study, compare predictive value of observed commitments against stated values and a baseline that includes family context&quot;)
+(&quot;P6&quot;, &quot;kill&quot;, &quot;Observed commitments add no preregistered predictive value to the baseline&quot;)
+(&quot;P6&quot;, &quot;text&quot;, &quot;Observed conduct may help predict how children come to approach commitments. Prior context, selection and measurement can also explain an association.&quot;)
 (&quot;s-frontier&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-frontier&quot;, &quot;title&quot;, &quot;The typed frontier&quot;)
-(&quot;s-frontier&quot;, &quot;p1&quot;, &quot;The frontier is the theory&#39;s interface to evidence. Each slot is typed by the evidence that can move it. An analogy is never promoted by anything, and a slot that loses a premise drags its dependants with it. The theory is in its own frontier: M1–M3 and M8–M12 are norms, M4 is an obstruction, M5–M7 are established, and the candidate is a conjecture.&quot;)
+(&quot;s-frontier&quot;, &quot;p1&quot;, &quot;The executable frontier is an intake boundary. It returns a disposition alongside each relevant submission. Documented proof, replication, review, counterexample, invalidation and failed-premise submissions enter pending verification. Caller-supplied slots are snapshots and audit records are returned to the caller for retention.&quot;)
 (&quot;e-proof&quot;, &quot;a&quot;, &quot;evidence&quot;)
-(&quot;e-proof&quot;, &quot;does&quot;, &quot;conjecture to established, for mathematical claims only&quot;)
-(&quot;e-proof&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.established_only_by_proof&quot;)
+(&quot;e-proof&quot;, &quot;does&quot;, &quot;A referenced proof is queued. Establishment requires an actual checker bound to the proposition and its assumptions.&quot;)
+(&quot;e-proof&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.intake_preserves_kind&quot;)
 (&quot;e-replication&quot;, &quot;a&quot;, &quot;evidence&quot;)
-(&quot;e-replication&quot;, &quot;does&quot;, &quot;conjecture to result, on independent carriers only&quot;)
+(&quot;e-replication&quot;, &quot;does&quot;, &quot;A populated experiment can be queued. Labels and declared dependencies describe the submission and leave independence open.&quot;)
 (&quot;e-replication&quot;, &quot;provedBy&quot;, &quot;module:science.replicate&quot;)
 (&quot;e-observation&quot;, &quot;a&quot;, &quot;evidence&quot;)
-(&quot;e-observation&quot;, &quot;does&quot;, &quot;support up or down one step, never a change of kind&quot;)
+(&quot;e-observation&quot;, &quot;does&quot;, &quot;A documented observation adds or subtracts one bookkeeping unit in an open slot while keeping its kind.&quot;)
+(&quot;e-observation&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.recorded_observation_is_unit&quot;)
 (&quot;e-counterexample&quot;, &quot;a&quot;, &quot;evidence&quot;)
-(&quot;e-counterexample&quot;, &quot;does&quot;, &quot;closes the slot as an obstruction&quot;)
-(&quot;e-counterexample&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.counterexample_closes&quot;)
+(&quot;e-counterexample&quot;, &quot;does&quot;, &quot;A documented counterexample is visible for review, including a challenge to an established slot.&quot;)
+(&quot;e-counterexample&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.documented_established_challenge_is_queued&quot;)
 (&quot;e-premise&quot;, &quot;a&quot;, &quot;evidence&quot;)
-(&quot;e-premise&quot;, &quot;does&quot;, &quot;every conditional resting on a failed premise falls to indeterminate&quot;)
-(&quot;e-premise&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.premise_drags&quot;)
+(&quot;e-premise&quot;, &quot;does&quot;, &quot;A documented premise challenge is queued against a conditional that declares the dependency.&quot;)
 (&quot;e-review&quot;, &quot;a&quot;, &quot;evidence&quot;)
-(&quot;e-review&quot;, &quot;does&quot;, &quot;an owner may reclassify a norm to a kind other than established&quot;)
-(&quot;e-review&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.norm_changes_only_by_owner&quot;)
+(&quot;e-review&quot;, &quot;does&quot;, &quot;A review is a request. A related empirical proposition needs a separate slot and its own verification.&quot;)
+(&quot;e-review&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.stream_preserves_kind&quot;)
 (&quot;s-l1-correction&quot;, &quot;a&quot;, &quot;section&quot;)
-(&quot;s-l1-correction&quot;, &quot;title&quot;, &quot;L1 correction · 19 December 2026&quot;)
-(&quot;s-l1-correction&quot;, &quot;p1&quot;, &quot;The previous rule allowed a norm’s owner to mark it established by review. The published evidence table reserved establishment for proof, but the Lean theorem admitted the review exception and Encounter allowed the transition.&quot;)
-(&quot;s-l1-correction&quot;, &quot;p2&quot;, &quot;The corrected rule gives the owner authority to reclassify a norm, including as a conjecture. A request to mark it established leaves the slot in its prior state. A separate proof, addressed to a mathematical conjecture, can establish it. The Lean theorem now states that rule and the Encounter test exercises both paths.&quot;)
+(&quot;s-l1-correction&quot;, &quot;title&quot;, &quot;Why the frontier now queues evidence&quot;)
+(&quot;s-l1-correction&quot;, &quot;p1&quot;, &quot;Earlier versions accepted a proof label, a replication assertion or an owner label as authority to change a classification. Empty experimental fields could generate a replication event. The current intake refuses blank evidence references and holds candidate artifacts for external verification. An unrecognized experimental rung yields an unknown evidence source.&quot;)
+(&quot;s-l1-correction&quot;, &quot;p2&quot;, &quot;A future checked transition needs a record binding the precise proposition and assumptions to the artifact, checker and environment. The empirical path additionally needs an attributable observation record, a decision rule evidenced before observation, and checked dependency closure across datasets, apparatus and teams. Different identifiers or agreement between AI models leave independence open.&quot;)
+(&quot;s-l1-correction&quot;, &quot;p3&quot;, &quot;A checked correction would preserve the original linked receipt, record its superseding decision, and reopen dependent classifications. The current audit surfaces submitted disputes, including a proof linked to the wrong proposition. The tool has no connected checker, authority registry or durable correction store.&quot;)
 (&quot;s-remainder&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-remainder&quot;, &quot;title&quot;, &quot;The remainder&quot;)
 (&quot;s-remainder&quot;, &quot;p1&quot;, &quot;What the candidate does not explain, by its own count.&quot;)
@@ -4042,7 +4060,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;f-science&quot;, &quot;update&quot;, &quot;a run climbs the fidelity ladder&quot;)
 (&quot;f-science&quot;, &quot;composition&quot;, &quot;the six-field packet&quot;)
 (&quot;f-science&quot;, &quot;observation&quot;, &quot;the evidence source each rung yields&quot;)
-(&quot;f-science&quot;, &quot;integrity&quot;, &quot;replication only across independent carriers; decision rule fixed first&quot;)
+(&quot;f-science&quot;, &quot;integrity&quot;, &quot;record a prior-rule declaration and declared dependencies for external verification&quot;)
 (&quot;f-claimipedia&quot;, &quot;a&quot;, &quot;face&quot;)
 (&quot;f-claimipedia&quot;, &quot;level&quot;, &quot;L4&quot;)
 (&quot;f-claimipedia&quot;, &quot;update&quot;, &quot;claims admitted and revised&quot;)
@@ -5009,13 +5027,21 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;app-x-connector&quot;, &quot;related&quot;, &quot;app-ask-aster&quot;)
 (&quot;app-x-connector&quot;, &quot;related&quot;, &quot;app-environments&quot;)
 (&quot;app-x-connector&quot;, &quot;text&quot;, &quot;Separate received mentions from connection and delivery controls, giving the external communication channel an explicit boundary.&quot;)
+(&quot;s-intake-checks&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-intake-checks&quot;, &quot;title&quot;, &quot;What v0.4.2 verifies&quot;)
+(&quot;s-intake-checks&quot;, &quot;p1&quot;, &quot;Lean proves that frontier intake preserves a claim’s classification for every evidence event and every finite stream in the model. It also proves that a recorded observation carries a signed unit and that a documented counterexample addressed to an established slot is queued for verification.&quot;)
+(&quot;s-intake-checks&quot;, &quot;p2&quot;, &quot;Encounter regression tests check that a proof label and caller-supplied verification flag cannot establish a false conjecture, owner review cannot manufacture a result, and an empty experimental packet cannot generate evidence. The tests also cover blank sources and tests, unknown stages, oversized observation scores, shared declared dependencies, and explicit zero values for trust and exit capacity. The parity check compares Lean and Encounter across 1,536 cases, recording agreement on the disposition, classification, and support total for each case.&quot;)
+(&quot;s-independent-verification&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-independent-verification&quot;, &quot;title&quot;, &quot;What still needs independent verification&quot;)
+(&quot;s-independent-verification&quot;, &quot;p1&quot;, &quot;To establish a mathematical claim, a verifier must check the proof artifact against the exact proposition, assumptions, checker version and environment. To establish an empirical result, reviewers need attributable observations, a decision rule recorded before observation, and scrutiny of shared dependencies across datasets, apparatus and teams. Witness identity and authority likewise require verification beyond submitted labels.&quot;)
+(&quot;s-independent-verification&quot;, &quot;p2&quot;, &quot;The current application returns a review record to the caller. Resolving it and correcting dependent claims requires authenticated decisions and durable provenance. The relational predictions and the proposed cross-setting mechanism require independent, preregistered studies against plausible alternatives. The care and handover fixtures exercise their stated rules. Evidence of real-world care or a successful handover must come from the people and work involved.&quot;)
 (&quot;s-proofs&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-proofs&quot;, &quot;title&quot;, &quot;What the proofs establish&quot;)
-(&quot;s-proofs&quot;, &quot;p1&quot;, &quot;Each Lean theorem applies to a defined model. Lean 4.21.0 reports no axiom dependencies for the original 39 theorems in Formation, Frontier, Covenant and Forgiveness. The constructive rewrites preserve their stated premises. The audit records dependencies for each theorem. The Encounter assertions exercise the staged application. Empirical, institutional and theological claims still require evidence appropriate to each claim.&quot;)
+(&quot;s-proofs&quot;, &quot;p1&quot;, &quot;The audit records which axioms each theorem uses. A theorem about an update can establish a definitional consequence or an engineering invariant, such as retaining the breach record. Encounter fixtures exercise the software, and the frontier parity test compares two implementations on a finite set of inputs. Which laws describe the world remains an empirical question. Ethical commitments and theology have their own grounds.&quot;)
 (&quot;proof-care-credit&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
 (&quot;proof-care-credit&quot;, &quot;title&quot;, &quot;Care earns one credit in the relationship where it was observed&quot;)
 (&quot;proof-care-credit&quot;, &quot;scope&quot;, &quot;Lean theorem and Encounter fixture · scoped evidence ledger&quot;)
-(&quot;proof-care-credit&quot;, &quot;text&quot;, &quot;The recipient can accept a witnessed outcome as one credit toward reliance on a particular actor in a particular context. The receipt records a verified outcome, preserved options and ownership of consequences. Self-report, evidence from another scope and a receipt the recipient declines leave the ledger unchanged. Processing the same receipt twice has the same effect as processing it once. The credit counts accepted evidence. It grants no new permission.&quot;)
+(&quot;proof-care-credit&quot;, &quot;text&quot;, &quot;The recipient can accept a witnessed outcome as one credit toward reliance on a particular actor in a particular context. The receipt records a verified outcome, preserved options and ownership of consequences. Self-report, evidence from another scope and a receipt the recipient declines leave the ledger unchanged. Processing the same receipt twice has the same effect as processing it once. The credit counts accepted evidence within the submitted model. Witness labels are checked for distinctness from the actor. Real identity, independence and reliance need evidence beyond the fixture.&quot;)
 (&quot;proof-care-credit&quot;, &quot;provedBy&quot;, &quot;lean:Care.admitted_care_earns_one&quot;)
 (&quot;proof-care-credit&quot;, &quot;provedBy&quot;, &quot;lean:Care.outside_scope_earns_nothing&quot;)
 (&quot;proof-care-credit&quot;, &quot;provedBy&quot;, &quot;lean:Care.no_credit_without_acceptance&quot;)
@@ -5055,14 +5081,15 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;proof-rebuild&quot;, &quot;provedBy&quot;, &quot;lean:Formation.fixedPoint_without_faithfulness&quot;)
 (&quot;proof-rebuild&quot;, &quot;provedBy&quot;, &quot;lean:Formation.diverse_build_detects&quot;)
 (&quot;proof-frontier&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
-(&quot;proof-frontier&quot;, &quot;title&quot;, &quot;A claim changes according to the evidence it receives&quot;)
-(&quot;proof-frontier&quot;, &quot;scope&quot;, &quot;Lean theorem · typed frontier&quot;)
-(&quot;proof-frontier&quot;, &quot;text&quot;, &quot;No finite sequence of modeled evidence promotes an analogy. A targeted counterexample closes an open slot. A premise event makes a conditional that lists that premise indeterminate. Only a named owner can reclassify a norm. Establishment requires proof addressed to a mathematical conjecture.&quot;)
-(&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.analogy_never_promoted&quot;)
-(&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.counterexample_closes&quot;)
-(&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.premise_drags&quot;)
-(&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.norm_changes_only_by_owner&quot;)
-(&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.established_only_by_proof&quot;)
+(&quot;proof-frontier&quot;, &quot;title&quot;, &quot;Submitted evidence cannot decide a claim’s classification&quot;)
+(&quot;proof-frontier&quot;, &quot;scope&quot;, &quot;Lean invariants, Encounter regressions and cross-runtime checks&quot;)
+(&quot;proof-frontier&quot;, &quot;text&quot;, &quot;The modeled intake preserves every kind. A documented challenge to an established slot is queued for review. An observation that can change the bookkeeping total must carry a signed unit. The executable tests cover empty and unsupported evidence, and the verification pipeline compares the two implementations over a finite input matrix.&quot;)
+(&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.intake_preserves_kind&quot;)
+(&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.stream_preserves_kind&quot;)
+(&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.recorded_observation_is_unit&quot;)
+(&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.documented_established_challenge_is_queued&quot;)
+(&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;module:proof.frontier&quot;)
+(&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;module:proof.science&quot;)
 (&quot;proof-agency&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
 (&quot;proof-agency&quot;, &quot;title&quot;, &quot;Options, self-binding and trust have separate rules&quot;)
 (&quot;proof-agency&quot;, &quot;scope&quot;, &quot;Lean theorem · covenant and option-list models&quot;)
@@ -5217,11 +5244,11 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;programme-correction&quot;, &quot;a&quot;, &quot;claim&quot;)
 (&quot;programme-correction&quot;, &quot;kind&quot;, &quot;conditional&quot;)
 (&quot;programme-correction&quot;, &quot;title&quot;, &quot;6. The frontier can correct the theory that carries it&quot;)
-(&quot;programme-correction&quot;, &quot;test&quot;, &quot;Introduce a valid counterexample to an open claim and a failed premise to a declared conditional. Check their recorded revisions and inspect where dependent claims still need review.&quot;)
-(&quot;programme-correction&quot;, &quot;kill&quot;, &quot;A relevant challenge that cannot be registered, or a declared dependency that survives its failed premise without review, defeats the corresponding correction claim.&quot;)
-(&quot;programme-correction&quot;, &quot;text&quot;, &quot;In the current model, a targeted counterexample closes an open slot, and a failed premise makes a directly dependent conditional indeterminate. A wider correction process would repeat this across recorded dependencies until every affected claim had been reconsidered. That promise depends on evidence reaching the system and on dependencies being declared. Agreement through repeated runs can coexist with error. The ambition is an open frontier where competing claims, proofs, observations, disagreements and unknowns can all be held and revised as knowledge grows.&quot;)
-(&quot;programme-correction&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.counterexample_closes&quot;)
-(&quot;programme-correction&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.premise_drags&quot;)
+(&quot;programme-correction&quot;, &quot;test&quot;, &quot;Submit a documented challenge to a classified claim and to a premise of a conditional. Check that both appear in the intake record. Then require an attributable reviewer to resolve the challenge and trace the effect across the declared dependencies.&quot;)
+(&quot;programme-correction&quot;, &quot;kill&quot;, &quot;A relevant challenge that cannot be registered or a verified invalidation that fails to reach a declared dependant defeats the corresponding correction claim.&quot;)
+(&quot;programme-correction&quot;, &quot;text&quot;, &quot;The executable intake records relevant challenges for review while preserving classifications. A complete correction process needs authenticated decisions and a durable dependency history. Repeated runs can agree while an underlying premise or attribution is wrong. The tests cover the intake boundary, and the downstream correction claim remains open.&quot;)
+(&quot;programme-correction&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.documented_established_challenge_is_queued&quot;)
+(&quot;programme-correction&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.stream_preserves_kind&quot;)
 (&quot;programme-correction&quot;, &quot;provedBy&quot;, &quot;lean:Formation.fixedPoint_without_faithfulness&quot;)
 (&quot;programme-hope&quot;, &quot;a&quot;, &quot;claim&quot;)
 (&quot;programme-hope&quot;, &quot;kind&quot;, &quot;norm&quot;)
@@ -5456,7 +5483,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 &lt;!-- Hope is here: the admission theory. This file is canonical: structure and prose. The thesis is quoted as Aaron wrote it.
      tools/flatten.mjs turns it into positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
      Proofs: lean/ (the language of proof). Executable model: encounter/. Site: docs/ (generated). Seal: seal.rel. --&gt;
-&lt;theory id=&quot;admission&quot; version=&quot;0.4.1&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
+&lt;theory id=&quot;admission&quot; version=&quot;0.4.2&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
 
   &lt;section id=&quot;s-preface&quot; title=&quot;What this is&quot;&gt;
     &lt;p&gt;Admission is not a theory of everything. It is a theory of how any theory, including itself, earns the right to say something.&lt;/p&gt;
@@ -5492,11 +5519,11 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;primitive id=&quot;ground&quot;&gt;What the whole rests on and cannot certify from inside.&lt;/primitive&gt;
 
   &lt;principle id=&quot;M1&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;Admission before motion&quot;&gt;A domain is first a rule for what can coexist; dynamics is motion inside that rule. In quantum theory the state space is fixed before the Hamiltonian acts; in the Spin23 corpus Jordan structure admits and Lie structure moves; in software a capability grant admits and a process moves.&lt;/principle&gt;
-  &lt;principle id=&quot;M2&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;Every claim has a kind&quot;&gt;The kind sets how a claim may move. Analogies never promote. Conditionals inherit their weakest premise. Obstructions close regions.&lt;proof ref=&quot;lean:Frontier.analogy_never_promoted&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.premise_drags&quot;/&gt;&lt;/principle&gt;
+  &lt;principle id=&quot;M2&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;Every claim has a kind&quot;&gt;The kind determines the verification a change would require. An analogy can suggest a fresh hypothesis. A disputed premise gives a reviewer a reason to inspect its declared dependants.&lt;proof ref=&quot;lean:Frontier.analogy_never_promoted&quot;/&gt;&lt;/principle&gt;
   &lt;principle id=&quot;M3&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;One rung at a time&quot;&gt;No claim moves more than one rung per admitted piece of evidence.&lt;proof ref=&quot;lean:Formation.promote_one_step&quot;/&gt;&lt;/principle&gt;
   &lt;principle id=&quot;M4&quot; kind=&quot;obstruction&quot; title=&quot;No self-certification&quot; source=&quot;Goedel 1931; Loeb 1955; Thompson 1984&quot;&gt;A system that checks itself only against its own outputs cannot distinguish faithful from corrupt. Truth enters through anchors the system does not control: independent replication, observation, judgement by those affected, and the ground. The seal of this repository is subject to the same rule: its root digest must be attested outside it.&lt;proof ref=&quot;lean:Formation.fixedPoint_without_faithfulness&quot;/&gt;&lt;proof ref=&quot;lean:Formation.diverse_build_detects&quot;/&gt;&lt;/principle&gt;
   &lt;principle id=&quot;M5&quot; kind=&quot;established&quot; title=&quot;Records cost something and point time&quot; source=&quot;Landauer 1961; Bennett 1982&quot;&gt;Erasing one bit dissipates at least kT ln 2 of heat. Making records is how a system acquires a past.&lt;/principle&gt;
-  &lt;principle id=&quot;M6&quot; kind=&quot;established&quot; title=&quot;Conservation under admission&quot; source=&quot;Noether 1918&quot;&gt;Symmetries of the admission rule give conserved quantities. In the formation map, a child&#39;s budget comes out of its parent&#39;s, so budget is conserved.&lt;proof ref=&quot;lean:Formation.run_conserves&quot;/&gt;&lt;proof ref=&quot;lean:Formation.run_budget_never_grows&quot;/&gt;&lt;/principle&gt;
+  &lt;principle id=&quot;M6&quot; kind=&quot;established&quot; title=&quot;Conservation in the formation ledger&quot; source=&quot;Formation.run_conserves; Noether 1918 is background&quot;&gt;In the modeled lineage, the sum of the unspent and spent portions of the initial budget is conserved by the defined accounting update.&lt;proof ref=&quot;lean:Formation.run_conserves&quot;/&gt;&lt;proof ref=&quot;lean:Formation.run_budget_never_grows&quot;/&gt;&lt;/principle&gt;
   &lt;principle id=&quot;M7&quot; kind=&quot;established&quot; title=&quot;Selection transforms distributions&quot; source=&quot;Bayes&#39; rule&quot;&gt;Whoever reaches a position is not a sample of the population they came from. Repeated selection compounds the transformation.&lt;/principle&gt;
   &lt;principle id=&quot;M8&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;Remainders are kept, not hidden&quot;&gt;Every admission may carry residuals: named, owned, ageing conditions. A theory without remainders has hidden them.&lt;/principle&gt;
   &lt;principle id=&quot;M9&quot; kind=&quot;norm&quot; owners=&quot;aaron&quot; title=&quot;Judgement stays with those who bear the consequence&quot;&gt;Agents propose, rehearse, verify and execute. People with real stakes judge. Policy is judgement made in advance. An incentive is not a stake.&lt;proof ref=&quot;module:judgement.eligible&quot;/&gt;&lt;/principle&gt;
@@ -5531,9 +5558,19 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 
   &lt;!-- ============================================================ part II --&gt;
   &lt;section id=&quot;s-candidate&quot; title=&quot;Part II: the first lightning strike&quot;&gt;
-    &lt;p&gt;The candidate is one sentence, and it is a conjecture: what persists is what has been admitted, is kept in relation against loss, and is recorded. Everything that exists at any scale is a maintained admission.&lt;/p&gt;
+    &lt;p&gt;The maintained-admission conjecture associates persistence with admission, maintenance against loss and a record. The scales below supply proposed mappings, with a test needed to tell whether the mappings share a mechanism.&lt;/p&gt;
   &lt;/section&gt;
-  &lt;claim id=&quot;C&quot; kind=&quot;conjecture&quot; title=&quot;What persists is a maintained admission&quot; test=&quot;find each scale&#39;s admission, maintenance and record&quot; kill=&quot;a domain where something persists that is not admitted, maintained and recorded&quot;/&gt;
+  &lt;claim id=&quot;C&quot; kind=&quot;conjecture&quot; title=&quot;What persists is a maintained admission&quot; test=&quot;Fix operational definitions and a persistence horizon in advance, then compare held-out predictions with a persistence baseline under interventions&quot; kill=&quot;A predesignated eligible system persists through the horizon while a specified necessary condition is absent, with the absence independently checked&quot;/&gt;
+  &lt;section id=&quot;s-burden-accounting&quot; title=&quot;Burden accounting and its limits&quot;&gt;
+    &lt;p&gt;The original thesis proposes that sacrifice only moves. Treat that as an open claim. A ledger can track a transfer where the unit and the system boundary are fixed. In a service queue, for example, staff minutes moved from one task to another can be counted in the same unit and time window. The formation budget theorem applies to its own defined ledger.&lt;/p&gt;
+    &lt;p&gt;For a chosen burden and interval, B(t+1) = B(t) + created − removed + imported − exported. Internal transfers cancel in a closed total with comparable units. Cooperation may remove work, escalation may create work, and prevention changes the burden relative to a stated counterfactual. Time, risk and experienced distress need separate measures unless a published conversion rule can be defended. The publication supplies no validated scale for total sacrifice across people.&lt;/p&gt;
+    &lt;p&gt;Voluntary cost-bearing is an ethical commitment with conditions. A meaningful refusal needs viable alternatives and freedom from retaliation. Silence can protect safety or confidentiality. Direct encounter can help, harm or leave judgement unchanged. Forgiveness can coexist with separation. Local care and enforceable institutional protections can each help preserve the ability to refuse.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;s-falsification&quot; title=&quot;A test that could rule out a shared mechanism&quot;&gt;
+    &lt;p&gt;Before collecting outcomes, fix the eligible classes of system, the persistence horizon, and what measurements constitute admission, maintenance and a record. Specify which conditions are necessary, what would count as their absence, and which interventions can vary a condition independently. Have a reviewer check the coding without access to the outcomes. Hold out an entire setting when fitting or choosing the rules.&lt;/p&gt;
+    &lt;p&gt;Compare a single cross-setting rule with ordinary persistence baselines and models fitted separately to each setting. The necessity claim fails if a predesignated eligible case persists through the fixed horizon after a stipulated necessary condition is independently shown absent. This judgement uses the original definitions. If the common rule adds no preregistered out-of-setting predictive value against the alternatives, report that the study supports a shared vocabulary at most.&lt;/p&gt;
+    &lt;p&gt;A local prediction can fail while this necessity claim remains open. For P2, compare elapsed time against alternatives based on exposure quality, prior history and opportunities for reflection. Define accuracy against observed outcomes and measure harmful, helpful and neutral contact separately. The simulation implements its starting assumptions. An empirical test would need independent design, preregistration and observations collected with consent.&lt;/p&gt;
+  &lt;/section&gt;
   &lt;scale id=&quot;sc-physics&quot; name=&quot;physics&quot; admission=&quot;which states coexist (Jordan admission, in Spin23)&quot; maintenance=&quot;dynamics that conserve (Noether)&quot; record=&quot;detection, decoherence&quot;/&gt;
   &lt;scale id=&quot;sc-computation&quot; name=&quot;computation&quot; admission=&quot;types and capability grants&quot; maintenance=&quot;metering; conservation of budget&quot; record=&quot;logs, digests, attestation&quot;/&gt;
   &lt;scale id=&quot;sc-life&quot; name=&quot;life&quot; admission=&quot;membranes, receptors&quot; maintenance=&quot;metabolism&quot; record=&quot;genome, immune memory&quot;/&gt;
@@ -5541,27 +5578,27 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;scale id=&quot;sc-society&quot; name=&quot;society&quot; admission=&quot;rules of membership and power&quot; maintenance=&quot;care, which regenerates trust; covenant, which holds commitment across time&quot; record=&quot;institutions, law, reputation, covenant signs&quot;/&gt;
   &lt;scale id=&quot;sc-meaning&quot; name=&quot;meaning&quot; admission=&quot;orientation&quot; maintenance=&quot;practice, discernment&quot; record=&quot;tradition, scripture, story&quot;/&gt;
 
-  &lt;prediction id=&quot;P1&quot; kind=&quot;conjecture&quot; title=&quot;Hidden depletion&quot; test=&quot;incident and audit histories across oversight changes&quot; kill=&quot;trust and reliability track each other without lag at every oversight level&quot;&gt;Where independent oversight falls below a threshold, measured trust lags actual reliability, and failures arrive in delayed clusters.&lt;/prediction&gt;
-  &lt;prediction id=&quot;P2&quot; kind=&quot;conjecture&quot; title=&quot;Ossification without encounter&quot; test=&quot;longitudinal contact studies measuring plasticity&quot; kill=&quot;late contact moves attitudes as much as early contact&quot;&gt;Proxy judgements harden in proportion to time without contact, and late contact moves them less than early contact.&lt;/prediction&gt;
-  &lt;prediction id=&quot;P3&quot; kind=&quot;conjecture&quot; title=&quot;Leader-exchange symmetry predicts lower abuse&quot; test=&quot;succession events joined to misconduct records&quot; kill=&quot;no relation&quot;&gt;Organisations whose outcomes survive a change of leader also show lower rates of abuse.&lt;/prediction&gt;
+  &lt;prediction id=&quot;P1&quot; kind=&quot;conjecture&quot; title=&quot;Hidden depletion&quot; test=&quot;Preregister oversight strata, a minimum lag and effect size, and compare reliance to reliability scored by an external audit&quot; kill=&quot;No preregistered excess lag relative to a reporting-delay baseline&quot;&gt;Lower oversight may let measured reliance lag independently assessed reliability. Ordinary delays in the discovery or reporting of failures could produce the same pattern.&lt;/prediction&gt;
+  &lt;prediction id=&quot;P2&quot; kind=&quot;conjecture&quot; title=&quot;Ossification without encounter&quot; test=&quot;Compare held-out judgement accuracy and revision after consensual contact against elapsed-time, exposure-quality and prior-history alternatives&quot; kill=&quot;The admission model adds no preregistered predictive gain, or later contact revises judgement as readily as earlier contact under matched conditions&quot;&gt;Longer absence may make some proxy judgements harder to revise. Contact quality, reflection during absence and the quality of earlier records are competing explanations.&lt;/prediction&gt;
+  &lt;prediction id=&quot;P3&quot; kind=&quot;conjecture&quot; title=&quot;Leader-exchange symmetry predicts lower abuse&quot; test=&quot;Measure continuity before succession and compare misconduct outcomes against a baseline accounting for sector, prior incidents and detection coverage&quot; kill=&quot;Continuity adds no preregistered predictive value after accounting for those factors&quot;&gt;Continuity across a change of leader may predict reduced misconduct. A correlation would leave direction of causation and differences in reporting open.&lt;/prediction&gt;
   &lt;prediction id=&quot;P4&quot; kind=&quot;conjecture&quot; title=&quot;Admission before motion, in physics&quot; test=&quot;the Spin23 detector bundles&quot; kill=&quot;the distinction cannot be restored without changing the admitted state space&quot;&gt;Where rival mechanisms give the same record, a detector that preserves the erased distinction separates them.&lt;/prediction&gt;
-  &lt;prediction id=&quot;P5&quot; kind=&quot;conjecture&quot; title=&quot;Conservation keeps institutions honest&quot; test=&quot;comparative governance study&quot; kill=&quot;no difference&quot;&gt;Institutions with a conserved quantity in their rules inflate less.&lt;/prediction&gt;
-  &lt;prediction id=&quot;P6&quot; kind=&quot;conjecture&quot; title=&quot;Children are formed by what they watch kept&quot; test=&quot;longitudinal family studies measuring observed keeping apart from stated values&quot; kill=&quot;stated values predict orientation as well as observed keeping&quot;&gt;The same stated values produce opposite formation depending on whether the parents keep their covenant.&lt;/prediction&gt;
+  &lt;prediction id=&quot;P5&quot; kind=&quot;conjecture&quot; title=&quot;Bounded institutional ledgers&quot; test=&quot;Compare matched programmes with a fixed accounting unit and budget boundary, measuring the rate of commitments beyond authorized capacity&quot; kill=&quot;The ledger rule gives no preregistered reduction relative to the comparison programmes&quot;&gt;A rule that reconciles committed and remaining capacity may limit overcommitment in a bounded programme. This prediction concerns an accountable quantity inside a specified ledger.&lt;/prediction&gt;
+  &lt;prediction id=&quot;P6&quot; kind=&quot;conjecture&quot; title=&quot;Observed commitments and formation&quot; test=&quot;In an independently designed longitudinal study, compare predictive value of observed commitments against stated values and a baseline that includes family context&quot; kill=&quot;Observed commitments add no preregistered predictive value to the baseline&quot;&gt;Observed conduct may help predict how children come to approach commitments. Prior context, selection and measurement can also explain an association.&lt;/prediction&gt;
 
   &lt;section id=&quot;s-frontier&quot; title=&quot;The typed frontier&quot;&gt;
-    &lt;p&gt;The frontier is the theory&#39;s interface to evidence. Each slot is typed by the evidence that can move it. An analogy is never promoted by anything, and a slot that loses a premise drags its dependants with it. The theory is in its own frontier: M1–M3 and M8–M12 are norms, M4 is an obstruction, M5–M7 are established, and the candidate is a conjecture.&lt;/p&gt;
+    &lt;p&gt;The executable frontier is an intake boundary. It returns a disposition alongside each relevant submission. Documented proof, replication, review, counterexample, invalidation and failed-premise submissions enter pending verification. Caller-supplied slots are snapshots and audit records are returned to the caller for retention.&lt;/p&gt;
   &lt;/section&gt;
-  &lt;evidence id=&quot;e-proof&quot; does=&quot;conjecture to established, for mathematical claims only&quot;&gt;&lt;proof ref=&quot;lean:Frontier.established_only_by_proof&quot;/&gt;&lt;/evidence&gt;
-  &lt;evidence id=&quot;e-replication&quot; does=&quot;conjecture to result, on independent carriers only&quot;&gt;&lt;proof ref=&quot;module:science.replicate&quot;/&gt;&lt;/evidence&gt;
-  &lt;evidence id=&quot;e-observation&quot; does=&quot;support up or down one step, never a change of kind&quot;/&gt;
-  &lt;evidence id=&quot;e-counterexample&quot; does=&quot;closes the slot as an obstruction&quot;&gt;&lt;proof ref=&quot;lean:Frontier.counterexample_closes&quot;/&gt;&lt;/evidence&gt;
-  &lt;evidence id=&quot;e-premise&quot; does=&quot;every conditional resting on a failed premise falls to indeterminate&quot;&gt;&lt;proof ref=&quot;lean:Frontier.premise_drags&quot;/&gt;&lt;/evidence&gt;
-  &lt;evidence id=&quot;e-review&quot; does=&quot;an owner may reclassify a norm to a kind other than established&quot;&gt;&lt;proof ref=&quot;lean:Frontier.norm_changes_only_by_owner&quot;/&gt;&lt;/evidence&gt;
-  &lt;section id=&quot;s-l1-correction&quot; title=&quot;L1 correction · 19 December 2026&quot;&gt;
-    &lt;p&gt;The previous rule allowed a norm’s owner to mark it established by review. The published evidence table reserved establishment for proof, but the Lean theorem admitted the review exception and Encounter allowed the transition.&lt;/p&gt;
-    &lt;p&gt;The corrected rule gives the owner authority to reclassify a norm, including as a conjecture. A request to mark it established leaves the slot in its prior state. A separate proof, addressed to a mathematical conjecture, can establish it. The Lean theorem now states that rule and the Encounter test exercises both paths.&lt;/p&gt;
+  &lt;evidence id=&quot;e-proof&quot; does=&quot;A referenced proof is queued. Establishment requires an actual checker bound to the proposition and its assumptions.&quot;&gt;&lt;proof ref=&quot;lean:Frontier.intake_preserves_kind&quot;/&gt;&lt;/evidence&gt;
+  &lt;evidence id=&quot;e-replication&quot; does=&quot;A populated experiment can be queued. Labels and declared dependencies describe the submission and leave independence open.&quot;&gt;&lt;proof ref=&quot;module:science.replicate&quot;/&gt;&lt;/evidence&gt;
+  &lt;evidence id=&quot;e-observation&quot; does=&quot;A documented observation adds or subtracts one bookkeeping unit in an open slot while keeping its kind.&quot;&gt;&lt;proof ref=&quot;lean:Frontier.recorded_observation_is_unit&quot;/&gt;&lt;/evidence&gt;
+  &lt;evidence id=&quot;e-counterexample&quot; does=&quot;A documented counterexample is visible for review, including a challenge to an established slot.&quot;&gt;&lt;proof ref=&quot;lean:Frontier.documented_established_challenge_is_queued&quot;/&gt;&lt;/evidence&gt;
+  &lt;evidence id=&quot;e-premise&quot; does=&quot;A documented premise challenge is queued against a conditional that declares the dependency.&quot;/&gt;
+  &lt;evidence id=&quot;e-review&quot; does=&quot;A review is a request. A related empirical proposition needs a separate slot and its own verification.&quot;&gt;&lt;proof ref=&quot;lean:Frontier.stream_preserves_kind&quot;/&gt;&lt;/evidence&gt;
+  &lt;section id=&quot;s-l1-correction&quot; title=&quot;Why the frontier now queues evidence&quot;&gt;
+    &lt;p&gt;Earlier versions accepted a proof label, a replication assertion or an owner label as authority to change a classification. Empty experimental fields could generate a replication event. The current intake refuses blank evidence references and holds candidate artifacts for external verification. An unrecognized experimental rung yields an unknown evidence source.&lt;/p&gt;
+    &lt;p&gt;A future checked transition needs a record binding the precise proposition and assumptions to the artifact, checker and environment. The empirical path additionally needs an attributable observation record, a decision rule evidenced before observation, and checked dependency closure across datasets, apparatus and teams. Different identifiers or agreement between AI models leave independence open.&lt;/p&gt;
+    &lt;p&gt;A checked correction would preserve the original linked receipt, record its superseding decision, and reopen dependent classifications. The current audit surfaces submitted disputes, including a proof linked to the wrong proposition. The tool has no connected checker, authority registry or durable correction store.&lt;/p&gt;
   &lt;/section&gt;
-
   &lt;section id=&quot;s-remainder&quot; title=&quot;The remainder&quot;&gt;
     &lt;p&gt;What the candidate does not explain, by its own count.&lt;/p&gt;
   &lt;/section&gt;
@@ -5594,7 +5631,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;face id=&quot;f-L1&quot; level=&quot;L1&quot; update=&quot;promotion, one rung at a time&quot; composition=&quot;claims with kinds; checks into guards&quot; observation=&quot;verdicts; the frontier&#39;s kinds&quot; integrity=&quot;no self-certification; analogies never promote&quot;/&gt;
   &lt;face id=&quot;f-L2&quot; level=&quot;L2&quot; update=&quot;metered steps; spawning&quot; composition=&quot;grants; channels hop by hop&quot; observation=&quot;attestation digests&quot; integrity=&quot;conservation of budget; nothing runs ungranted&quot;/&gt;
   &lt;face id=&quot;f-L3&quot; level=&quot;L3&quot; update=&quot;stage transitions; the standard lifecycle&quot; composition=&quot;parallel streams and dependencies&quot; observation=&quot;lenses: Gantt, calendar, dashboard&quot; integrity=&quot;conservation of shares in the clearinghouse&quot;/&gt;
-  &lt;face id=&quot;f-science&quot; level=&quot;L4&quot; update=&quot;a run climbs the fidelity ladder&quot; composition=&quot;the six-field packet&quot; observation=&quot;the evidence source each rung yields&quot; integrity=&quot;replication only across independent carriers; decision rule fixed first&quot;/&gt;
+  &lt;face id=&quot;f-science&quot; level=&quot;L4&quot; update=&quot;a run climbs the fidelity ladder&quot; composition=&quot;the six-field packet&quot; observation=&quot;the evidence source each rung yields&quot; integrity=&quot;record a prior-rule declaration and declared dependencies for external verification&quot;/&gt;
   &lt;face id=&quot;f-claimipedia&quot; level=&quot;L4&quot; update=&quot;claims admitted and revised&quot; composition=&quot;claim, source, citation digest&quot; observation=&quot;the published register&quot; integrity=&quot;an identity names its source; a hypothesis names its test&quot;/&gt;
   &lt;face id=&quot;f-relational&quot; level=&quot;L4&quot; update=&quot;trust and regard updates&quot; composition=&quot;directed edges&quot; observation=&quot;power, calibration, affectedness&quot; integrity=&quot;covenant commitment independent of trust; forgiveness keeps the record&quot;/&gt;
   &lt;face id=&quot;f-org&quot; level=&quot;L4&quot; update=&quot;promotions of decisions&quot; composition=&quot;units nested for subsidiarity&quot; observation=&quot;health signs&quot; integrity=&quot;leader-exchange symmetry; power serves&quot;/&gt;
@@ -5749,6 +5786,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 # axes of a core process and passes the rest through.
 
 (&quot;application&quot;, &quot;stateProfile&quot;, &quot;temple/formation/v0&quot;)
+(&quot;application&quot;, &quot;grant&quot;, &quot;text.trim&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;core.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;bootstrap.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/lens.encounter&quot;)
@@ -6011,6 +6049,13 @@ process core.fact:
     residuals = or(e.residuals, [])
     by = or(e.by, &quot;unknown&quot;)
   }
+
+# A text field can name an artifact or test. This validates its shape only.
+process core.named:
+  let value = eventInput
+  let supplied = if(value == concat(value), value, &quot;&quot;)
+  let trimmed = port text.trim { value = supplied }
+  let result = trimmed != &quot;&quot;
 
 # ---------------------------------------------------------------- guard
 # Three verdicts, not two: admit, refuse, admit-with-residual.
@@ -7806,15 +7851,8 @@ process formation.returns:
 <pre><code>process-module &quot;temple/surface-process-module/2&quot;
 
 # ================================================================ typed frontier
-# The theory&#39;s interface to evidence. Each slot is a claim with a kind; evidence is typed
-# by what it can do. Rules:
-#   proof          conjecture -&gt; established       (mathematical claims only)
-#   replication    conjecture -&gt; result            (independent carriers only)
-#   observation    support up or down one step      (no change of kind)
-#   counterexample conjecture, result or conditional -&gt; obstruction
-#   premise        a failed premise sends every conditional resting on it to indeterminate
-#   review         a norm&#39;s owners can reclassify it to a kind other than established
-# An analogy is never promoted by anything.
+# Caller-supplied evidence is an intake record. There is no trusted artifact verifier
+# connected to this module, so intake cannot promote, close or reclassify a slot.
 
 # ---------------------------------------------------------------- claim kinds (M2, level 1)
 # Every statement in the model says what kind of claim it is.
@@ -7827,6 +7865,9 @@ process frontier.claim:
     &quot;assumption&quot;,
     &quot;norm&quot;
   ]
+  let owners = if(isArray(e.owners), e.owners, [])
+  let invalidOwners = fold owners as owner using total = 0:
+    yield if(core.named(owner), total, total + 1)
   let result = core.guard({
     checks = [
       {
@@ -7836,22 +7877,22 @@ process frontier.claim:
       },
       {
         name = &quot;an identity names its source&quot;
-        ok = or(e.kind != &quot;identity&quot;, e.source != null)
+        ok = or(e.kind != &quot;identity&quot;, core.named(e.source))
         kind = &quot;blocking&quot;
       },
       {
         name = &quot;a hypothesis names its test&quot;
-        ok = or(e.kind != &quot;hypothesis&quot;, e.test != null)
+        ok = or(e.kind != &quot;hypothesis&quot;, core.named(e.test))
         kind = &quot;blocking&quot;
       },
       {
         name = &quot;a norm names its owners&quot;
-        ok = or(e.kind != &quot;norm&quot;, count(or(e.owners, [])) &gt; 0)
+        ok = or(e.kind != &quot;norm&quot;, and(isArray(e.owners), count(e.owners) &gt; 0, invalidOwners == 0))
         kind = &quot;blocking&quot;
       },
       {
         name = &quot;an assumption is marked for review&quot;
-        ok = or(e.kind != &quot;assumption&quot;, or(e.review, false))
+        ok = or(e.kind != &quot;assumption&quot;, e.review == true)
         kind = &quot;residual&quot;
       }
     ]
@@ -7871,75 +7912,78 @@ process frontier.slot:
     kill = or(e.kill, null)
   }
 
-process frontier.with:
+# Report the decision alongside the submitted evidence. A challenge to an existing
+# proof or result may enter review, including a challenge about its attribution.
+process frontier.assess:
   let s = eventInput.slot
-  let result = frontier.slot({
+  let ev = eventInput.evidence
+  let mine = and(core.named(ev.slot), ev.slot == s.id)
+  let deps = if(isArray(s.deps), s.deps, [])
+  let premise = and(core.named(ev.slot), ev.type == &quot;premise&quot;, s.kind == &quot;conditional&quot;, includes(deps, ev.slot))
+  let relevant = or(mine, premise)
+  let open = includes([&quot;conjecture&quot;, &quot;result&quot;, &quot;conditional&quot;], s.kind)
+  let documented = core.named(ev.record)
+  let unit = includes([-1, 1], ev.sign)
+  let note = and(mine, open, ev.type == &quot;observation&quot;, documented, unit)
+  let queued = and(relevant, documented, includes([&quot;proof&quot;, &quot;replication&quot;, &quot;counterexample&quot;, &quot;premise&quot;, &quot;review&quot;, &quot;invalidation&quot;, &quot;candidate&quot;], ev.type))
+  let support = if(s.support == null, 0, s.support)
+  let next = if(note, frontier.slot({
     id = s.id
     claim = s.claim
-    kind = eventInput.kind
+    kind = s.kind
     domain = s.domain
-    support = eventInput.support
-    deps = s.deps
+    support = support + ev.sign
+    deps = deps
     owners = s.owners
     test = s.test
     kill = s.kill
-  })
+  }), s)
+  let result = {
+    slot = next
+    disposition = if(note, &quot;recorded-observation&quot;, if(queued, &quot;pending-verification&quot;, if(relevant, &quot;refused&quot;, &quot;unrelated&quot;)))
+    submission = ev
+  }
 
-# What one piece of evidence does to one slot.
 process frontier.update:
-  let s = eventInput.slot
-  let ev = eventInput.evidence
-  let mine = ev.slot == s.id
-  let k = s.kind
-  let open = includes([
-    &quot;conjecture&quot;,
-    &quot;result&quot;,
-    &quot;conditional&quot;
-  ], k)
-  let toProof = and(mine, ev.type == &quot;proof&quot;, k == &quot;conjecture&quot;, s.domain == &quot;mathematical&quot;)
-  let toResult = and(mine, ev.type == &quot;replication&quot;, k == &quot;conjecture&quot;, or(ev.independent, false))
-  let observed = and(mine, ev.type == &quot;observation&quot;, open)
-  let broken = and(mine, ev.type == &quot;counterexample&quot;, open)
-  let lostPremise = and(ev.type == &quot;premise&quot;, k == &quot;conditional&quot;, includes(s.deps, ev.slot))
-  let reviewedKind = or(ev.newKind, &quot;norm&quot;)
-  let reviewed = and(mine, ev.type == &quot;review&quot;, k == &quot;norm&quot;, includes(s.owners, or(ev.by, &quot;nobody&quot;)), reviewedKind != &quot;established&quot;)
-  let result = if(toProof, frontier.with({
-    slot = s
-    kind = &quot;established&quot;
-    support = s.support
-  }), if(toResult, frontier.with({
-    slot = s
-    kind = &quot;result&quot;
-    support = s.support
-  }), if(broken, frontier.with({
-    slot = s
-    kind = &quot;obstruction&quot;
-    support = s.support
-  }), if(lostPremise, frontier.with({
-    slot = s
-    kind = &quot;indeterminate&quot;
-    support = s.support
-  }), if(observed, frontier.with({
-    slot = s
-    kind = s.kind
-    support = s.support + ev.sign
-  }), if(reviewed, frontier.with({
-    slot = s
-    kind = reviewedKind
-    support = s.support
-  }), s))))))
+  let decision = frontier.assess(eventInput)
+  let result = decision.slot
 
-# Apply a stream of evidence to the whole frontier.
-process frontier.apply:
+# Return the audit alongside the derived snapshot. Callers may retain both. The
+# initial slots are supplied data; this API does not certify a caller&#39;s snapshot.
+process frontier.audit:
   let e = eventInput
-  let out = fold e.evidence as ev using slots = e.slots:
-    let next = fold slots as s using acc = []:
-      yield append(acc, frontier.update({
+  let initial = {
+    slots = e.slots
+    decisions = []
+  }
+  let out = fold e.evidence as ev using state = initial:
+    let initialStep = {
+      slots = []
+      decisions = state.decisions
+    }
+    let next = fold state.slots as s using step = initialStep:
+      let decision = frontier.assess({
         slot = s
         evidence = ev
-      }))
-    yield next
+      })
+      yield {
+        slots = append(step.slots, decision.slot)
+        decisions = if(decision.disposition == &quot;unrelated&quot;, step.decisions, append(step.decisions, decision))
+      }
+    let unmatched = {
+      slot = null
+      disposition = &quot;unrelated&quot;
+      submission = ev
+    }
+    yield {
+      slots = next.slots
+      decisions = if(count(state.decisions) == count(next.decisions), append(next.decisions, unmatched), next.decisions)
+    }
   let result = out
+
+process frontier.apply:
+  let checked = frontier.audit(eventInput)
+  let result = checked.slots
 
 process frontier.kindOf:
   let e = eventInput
@@ -8728,12 +8772,12 @@ process rel.edge:
   let result = {
     from = e.from
     to = e.to
-    strength = or(e.strength, 0.5)
-    trust = or(e.trust, 0.5)
+    strength = if(e.strength == null, 0.5, e.strength)
+    trust = if(e.trust == null, 0.5, e.trust)
     dependency = if(e.dependency == null, 0, e.dependency)
     cost = if(e.cost == null, 0, e.cost)
-    quality = or(e.quality, 0.5)
-    exit = or(e.exit, 0.5)
+    quality = if(e.quality == null, 0.5, e.quality)
+    exit = if(e.exit == null, 0.5, e.exit)
   }
 
 # Power of i over j from broken reciprocity: j depends on i more than i on j,
@@ -8865,8 +8909,8 @@ process rel.viable:
 #   update        science.step         a run advances one rung or is killed
 #   composition   science.packet       an experiment is six fields that must all be present
 #   observation   science.source       what kind of evidence each rung can produce
-#   integrity     science.replicate    replication counts only across independent carriers
-#   handoff       science.toEvidence   a finished run becomes typed frontier evidence
+#   integrity     science.replicate    compare declared dependencies, leaving independence unverified
+#   handoff       science.toEvidence   a packet can be proposed for verification
 
 process science.ladder:
   let result = [
@@ -8887,7 +8931,7 @@ process science.source:
   ], r), &quot;assumed&quot;, if(includes([
     &quot;stub&quot;,
     &quot;simulation&quot;
-  ], r), &quot;rehearsed&quot;, &quot;observed&quot;))
+  ], r), &quot;rehearsed&quot;, if(includes([&quot;toy&quot;, &quot;canary&quot;], r), &quot;observed&quot;, &quot;unknown&quot;)))
 
 # Advance one rung, or stop on the kill criterion written before the run.
 process science.step:
@@ -8901,7 +8945,7 @@ process science.step:
   let last = k == (count(ladder) - 1)
   let result = {
     model = e.model
-    next = if(killed, &quot;killed&quot;, if(last, &quot;done&quot;, at(ladder, k + 1)))
+    next = if(k &lt; 0, &quot;refused&quot;, if(killed, &quot;killed&quot;, if(last, &quot;done&quot;, at(ladder, k + 1))))
     evidence = science.source({ rung = e.rung })
   }
 
@@ -8913,52 +8957,69 @@ process science.packet:
     checks = [
       {
         name = &quot;preparation&quot;
-        ok = p.preparation != null
+        ok = core.named(p.preparation)
         kind = &quot;blocking&quot;
       },
       {
         name = &quot;intervention&quot;
-        ok = p.intervention != null
+        ok = core.named(p.intervention)
         kind = &quot;blocking&quot;
       },
       {
         name = &quot;detector&quot;
-        ok = p.detector != null
+        ok = core.named(p.detector)
         kind = &quot;blocking&quot;
       },
       {
         name = &quot;nuisance model&quot;
-        ok = p.nuisance != null
+        ok = core.named(p.nuisance)
         kind = &quot;blocking&quot;
       },
       {
         name = &quot;record&quot;
-        ok = p.record != null
+        ok = core.named(p.record)
         kind = &quot;blocking&quot;
       },
       {
-        name = &quot;decision rule, fixed before the run&quot;
-        ok = and(p.decisionRule != null, or(p.ruleFixedFirst, false))
+        name = &quot;decision rule and a prior-rule declaration&quot;
+        ok = and(core.named(p.decisionRule), p.ruleFixedFirst == true)
         kind = &quot;blocking&quot;
       }
     ]
   })
 
-# Replication counts only when the carriers differ (independent apparatus, team or substrate).
+# Different labels and disjoint declared dependencies are leads for review.
+# Actual dependency closure, records and timelines require external checks.
 process science.replicate:
   let e = eventInput
-  let result = and(e.first.carrier != e.second.carrier, e.first.outcome == e.second.outcome)
+  let first = e.first
+  let second = e.second
+  let firstDeps = if(isArray(first.dependencies), first.dependencies, [])
+  let secondDeps = if(isArray(second.dependencies), second.dependencies, [])
+  let shared = fold firstDeps as item using out = []:
+    yield if(includes(secondDeps, item), append(out, item), out)
+  let result = {
+    differentCarriers = and(core.named(first.carrier), core.named(second.carrier), first.carrier != second.carrier)
+    sameOutcome = and(core.named(first.outcome), first.outcome == second.outcome)
+    sharedDeclaredDependencies = shared
+    independence = &quot;unverified&quot;
+  }
 
-# Hand a finished run to the frontier as typed evidence.
 process science.toEvidence:
   let e = eventInput
-  let admitted = science.packet(e.packet)
-  let kind = if(admitted.verdict == &quot;refuse&quot;, &quot;none&quot;, if(e.contradicts, &quot;counterexample&quot;, if(or(e.replicated, false), &quot;replication&quot;, &quot;observation&quot;)))
+  let packet = science.packet(e.packet)
+  let source = science.source({ rung = e.rung })
+  let candidate = and(packet.verdict == &quot;admit&quot;, source == &quot;observed&quot;, core.named(e.slot), includes([true, false], e.supports), includes([true, false], e.contradicts))
   let result = {
     slot = e.slot
-    type = kind
-    independent = or(e.replicated, false)
-    sign = if(e.supports, 1, -1)
+    type = if(candidate, &quot;candidate&quot;, &quot;none&quot;)
+    disposition = if(candidate, &quot;pending-verification&quot;, &quot;refused&quot;)
+    rung = e.rung
+    packet = e.packet
+    record = e.packet.record
+    comparison = if(candidate, e.comparison, null)
+    contradicts = if(candidate, e.contradicts, null)
+    sign = if(candidate, if(e.supports == true, 1, -1), 0)
   }
 </code></pre>
 </details>
@@ -9082,7 +9143,8 @@ process trust.net:
   let checking = (e.verifyRate * e.units) * e.checkCost
   let result = (e.value - checking) - e.correction
 
-# One credit records accepted evidence in a particular relationship and scope.
+# A credit records acceptance in the supplied model. Distinct witness names do
+# not authenticate a witness or establish independence.
 process trust.named:
   let name = eventInput
   let result = and(name != &quot;&quot;, concat(name) == name)
@@ -9092,10 +9154,10 @@ process trust.recordCare:
   let e = eventInput.observation
   let same = and(e.actor == s.actor, e.recipient == s.recipient, e.scope == s.scope)
   let identified = and(trust.named(s.actor), trust.named(s.recipient), trust.named(s.scope), s.actor != s.recipient)
-  let independent = and(trust.named(e.witness), e.witness != e.actor)
+  let distinctWitness = and(trust.named(e.witness), e.witness != e.actor)
   let fresh = and(trust.named(e.id), not(includes(s.seen, e.id)))
   let care = and(e.outcomeVerified == true, e.optionsPreserved == true, e.consequencesOwned == true)
-  let earned = and(same, identified, independent, fresh, care, e.recipientAccepted == true)
+  let earned = and(same, identified, distinctWitness, fresh, care, e.recipientAccepted == true)
   let result = if(earned, {
     actor = s.actor
     recipient = s.recipient
@@ -9109,14 +9171,15 @@ process trust.handover:
   let e = eventInput
   let demonstration = and(e.inspected == true, e.operated == true, e.maintained == true, e.recovered == true)
   let continuity = and(e.originatingAIAbsent == true, e.necessarySupportRetained == true)
-  let independent = and(trust.named(e.actor), trust.named(e.witness), e.witness != e.actor)
+  let distinctWitness = and(trust.named(e.actor), trust.named(e.witness), e.witness != e.actor)
   let scoped = and(trust.named(e.task), e.task == e.observedTask)
-  let admitted = and(demonstration, continuity, independent, scoped, e.recipientAccepted == true)
+  let admitted = and(demonstration, continuity, distinctWitness, scoped, e.recipientAccepted == true)
   let result = {
     withdrawalAdmitted = admitted
     demonstration = demonstration
     continuity = continuity
-    independent = independent
+    distinctWitness = distinctWitness
+    independence = &quot;unverified&quot;
   }
 
 # Admission of a claim about a recorded subject and a published commitment.
@@ -9129,7 +9192,8 @@ process trust.admitIdentity:
     admitted = and(subject, conduct, witness)
     subjectMatches = subject
     conductMatches = conduct
-    independentlyWitnessed = witness
+    distinctWitness = witness
+    independence = &quot;unverified&quot;
   }
 
 # ---------------------------------------------------------------- inherited trust
@@ -10385,160 +10449,117 @@ process proof.claims:
   let result = true
 
 process proof.frontier:
+  let falseClaim = frontier.slot({
+    id = &quot;arithmetic&quot;
+    claim = &quot;2 + 2 = 5&quot;
+    kind = &quot;conjecture&quot;
+    domain = &quot;mathematical&quot;
+  })
+  let audited = frontier.audit({
+    slots = [falseClaim]
+    evidence = [
+      {
+        slot = &quot;arithmetic&quot;
+        type = &quot;proof&quot;
+      },
+      {
+        slot = &quot;arithmetic&quot;
+        type = &quot;proof&quot;
+        record = &quot;submitted text&quot;
+        verified = true
+      }
+    ]
+  })
+  assert at(audited.slots, 0) == falseClaim
+    otherwise &quot;a label, with or without a caller verified flag, cannot establish a false conjecture&quot;
+  let first = at(audited.decisions, 0)
+  let second = at(audited.decisions, 1)
+  assert first.disposition == &quot;refused&quot;
+    otherwise &quot;an empty proof label is refused&quot;
+  assert second.disposition == &quot;pending-verification&quot;
+    otherwise &quot;a named artifact remains pending until externally verified&quot;
   let t0 = frontier.theory({ of = &quot;all&quot; })
   let t1 = frontier.apply({
     slots = t0
     evidence = [
       {
-        slot = &quot;T&quot;
-        type = &quot;proof&quot;
+        slot = &quot;M1&quot;
+        type = &quot;review&quot;
+        by = &quot;aaron&quot;
+        newKind = &quot;result&quot;
+        record = &quot;owner review submission&quot;
+      },
+      {
+        slot = &quot;M1&quot;
+        type = &quot;review&quot;
+        by = &quot;aaron&quot;
+        newKind = &quot;established&quot;
+        record = &quot;owner review submission&quot;
+      },
+      {
+        slot = &quot;P2&quot;
+        type = &quot;replication&quot;
+        independent = &quot;false&quot;
+        record = &quot;asserted independence&quot;
       },
       {
         slot = &quot;P2&quot;
         type = &quot;replication&quot;
         independent = true
+        record = &quot;still only asserted&quot;
       },
       {
-        slot = &quot;P3&quot;
-        type = &quot;replication&quot;
-        independent = false
+        slot = &quot;P1&quot;
+        type = &quot;observation&quot;
+        sign = 1000
+        record = &quot;oversized input&quot;
       },
       {
         slot = &quot;P1&quot;
         type = &quot;observation&quot;
         sign = 1
-      },
-      {
-        slot = &quot;P5&quot;
-        type = &quot;counterexample&quot;
-      },
-      {
-        slot = &quot;O&quot;
-        type = &quot;replication&quot;
-        independent = true
-      },
-      {
-        slot = &quot;O&quot;
-        type = &quot;proof&quot;
-      },
-      {
-        slot = &quot;C&quot;
-        type = &quot;proof&quot;
-      },
-      {
-        slot = &quot;M9&quot;
-        type = &quot;observation&quot;
-        sign = -1
-      },
-      {
-        slot = &quot;M1&quot;
-        type = &quot;review&quot;
-        by = &quot;stranger&quot;
-        newKind = &quot;conjecture&quot;
-      },
-      {
-        slot = &quot;H&quot;
-        type = &quot;premise&quot;
+        record = &quot;scoped note&quot;
       }
     ]
   })
-  let kT = frontier.kindOf({
-    slots = t1
-    id = &quot;T&quot;
-  })
-  let k2 = frontier.kindOf({
-    slots = t1
-    id = &quot;P2&quot;
-  })
-  let k3 = frontier.kindOf({
-    slots = t1
-    id = &quot;P3&quot;
-  })
-  let s1 = frontier.supportOf({
+  let changed = frontier.supportOf({
     slots = t1
     id = &quot;P1&quot;
   })
-  let k5 = frontier.kindOf({
-    slots = t1
-    id = &quot;P5&quot;
-  })
-  let kO = frontier.kindOf({
-    slots = t1
-    id = &quot;O&quot;
-  })
-  let kC = frontier.kindOf({
-    slots = t1
-    id = &quot;C&quot;
-  })
-  let k9 = frontier.kindOf({
-    slots = t1
-    id = &quot;M9&quot;
-  })
-  let k1 = frontier.kindOf({
+  let norm = frontier.kindOf({
     slots = t1
     id = &quot;M1&quot;
   })
-  let kB = frontier.kindOf({
+  let conjecture = frontier.kindOf({
     slots = t1
-    id = &quot;B&quot;
+    id = &quot;P2&quot;
   })
-  assert kT == &quot;established&quot;
-    otherwise &quot;a proof establishes a mathematical conjecture&quot;
-  assert kC == &quot;conjecture&quot;
-    otherwise &quot;a proof cannot establish an empirical claim&quot;
-  assert k2 == &quot;result&quot;
-    otherwise &quot;independent replication makes a result&quot;
-  assert k3 == &quot;conjecture&quot;
-    otherwise &quot;replication on the same carrier does not count&quot;
-  assert s1 == 1
-    otherwise &quot;an observation moves support one step, not the kind&quot;
-  assert k5 == &quot;obstruction&quot;
-    otherwise &quot;a counterexample closes the slot&quot;
-  assert kO == &quot;analogy&quot;
-    otherwise &quot;an analogy is never promoted, by any evidence&quot;
-  assert k9 == &quot;norm&quot;
-    otherwise &quot;observations do not overturn a norm&quot;
-  assert k1 == &quot;norm&quot;
-    otherwise &quot;only a norm&#39;s owners can change it&quot;
-  assert kB == &quot;indeterminate&quot;
-    otherwise &quot;a lost premise drags its conditional down&quot;
-  let norm = frontier.slot({
-    id = &quot;proof-policy&quot;
-    kind = &quot;norm&quot;
-    domain = &quot;mathematical&quot;
-    owners = [&quot;aaron&quot;]
-  })
-  let blocked = frontier.update({
-    slot = norm
+  assert and(changed == 1, norm == &quot;norm&quot;, conjecture == &quot;conjecture&quot;)
+    otherwise &quot;review and unsupported replication preserve kind; only the unit observation counts&quot;
+  let closed = {
+    id = &quot;imported&quot;
+    kind = &quot;established&quot;
+  }
+  let challenge = frontier.assess({
+    slot = closed
     evidence = {
-      slot = &quot;proof-policy&quot;
-      type = &quot;review&quot;
-      by = &quot;aaron&quot;
-      newKind = &quot;established&quot;
+      slot = &quot;imported&quot;
+      type = &quot;invalidation&quot;
+      record = &quot;artifact linked to the wrong proposition&quot;
     }
   })
-  let revised = frontier.update({
-    slot = norm
-    evidence = {
-      slot = &quot;proof-policy&quot;
-      type = &quot;review&quot;
-      by = &quot;aaron&quot;
-      newKind = &quot;conjecture&quot;
-    }
+  assert and(challenge.slot == closed, challenge.disposition == &quot;pending-verification&quot;)
+    otherwise &quot;a possible attribution error remains visible without silently rewriting the record&quot;
+  let hypothesis = frontier.claim({
+    kind = &quot;hypothesis&quot;
+    test = &quot;&quot;
   })
-  let proved = frontier.update({
-    slot = revised
-    evidence = {
-      slot = &quot;proof-policy&quot;
-      type = &quot;proof&quot;
-    }
+  let identity = frontier.claim({
+    kind = &quot;identity&quot;
+    source = &quot;   &quot;
   })
-  assert blocked == norm
-    otherwise &quot;owner review cannot establish a claim or change the slot on refusal&quot;
-  assert revised.kind == &quot;conjecture&quot;
-    otherwise &quot;owner review can reclassify a norm as a conjecture&quot;
-  assert proved.kind == &quot;established&quot;
-    otherwise &quot;a separate proof can establish the mathematical conjecture&quot;
+  assert and(hypothesis.verdict == &quot;refuse&quot;, identity.verdict == &quot;refuse&quot;)
+    otherwise &quot;blank test and source are refused&quot;
   let result = true
 
 process proof.covenant:
@@ -10782,62 +10803,79 @@ process proof.science:
     decisionRule = &quot;adopt if rework falls 20 percent over 40 jobs&quot;
     ruleFixedFirst = true
   }
-  let late = {
-    preparation = &quot;two benches, same parts batch&quot;
-    intervention = &quot;new intake checklist on bench A&quot;
-    detector = &quot;rework count per job&quot;
-    nuisance = &quot;technician experience, job mix&quot;
-    record = &quot;job sheets, timestamped&quot;
-    decisionRule = &quot;adopt if it looks better&quot;
-    ruleFixedFirst = false
+  let empty = {
+    preparation = &quot;&quot;
+    intervention = &quot;&quot;
+    detector = &quot;&quot;
+    nuisance = &quot;&quot;
+    record = &quot;&quot;
+    decisionRule = &quot;&quot;
+    ruleFixedFirst = true
   }
-  let p1 = science.packet(full)
-  let p2 = science.packet(late)
-  assert p1.verdict == &quot;admit&quot;
-    otherwise &quot;a six-field packet with its rule fixed first is admitted&quot;
-  assert p2.verdict == &quot;refuse&quot;
-    otherwise &quot;a decision rule chosen after the run is refused&quot;
-  let twin = science.replicate({
+  let admitted = science.packet(full)
+  assert admitted.verdict == &quot;admit&quot;
+    otherwise &quot;a populated packet passes the shape check&quot;
+  let unknown = science.step({
+    rung = &quot;invented&quot;
+    score = 1
+    killBelow = 0
+  })
+  assert and(unknown.evidence == &quot;unknown&quot;, unknown.next == &quot;refused&quot;)
+    otherwise &quot;an unknown run stage produces no observational classification&quot;
+  let comparison = science.replicate({
     first = {
-      carrier = &quot;maya&#39;s shop&quot;
-      outcome = &quot;fewer reworks&quot;
+      carrier = &quot;first lab&quot;
+      outcome = &quot;same&quot;
+      dependencies = [&quot;dataset&quot;]
     }
     second = {
-      carrier = &quot;maya&#39;s shop&quot;
-      outcome = &quot;fewer reworks&quot;
+      carrier = &quot;second lab&quot;
+      outcome = &quot;same&quot;
+      dependencies = [&quot;dataset&quot;]
     }
   })
-  let other = science.replicate({
-    first = {
-      carrier = &quot;maya&#39;s shop&quot;
-      outcome = &quot;fewer reworks&quot;
-    }
-    second = {
-      carrier = &quot;a second shop&quot;
-      outcome = &quot;fewer reworks&quot;
-    }
-  })
-  assert not(twin)
-    otherwise &quot;the same carrier twice is not replication&quot;
-  assert other
-    otherwise &quot;an independent carrier is&quot;
-  let ev = science.toEvidence({
+  assert and(comparison.differentCarriers, comparison.sameOutcome, comparison.sharedDeclaredDependencies == [&quot;dataset&quot;], comparison.independence == &quot;unverified&quot;)
+    otherwise &quot;different carrier labels do not erase shared dependencies&quot;
+  let refused = science.toEvidence({
     slot = &quot;P2&quot;
-    packet = full
-    replicated = other
+    rung = &quot;canary&quot;
+    packet = empty
+    replicated = true
     contradicts = false
     supports = true
   })
-  let t1 = frontier.apply({
+  let proposed = science.toEvidence({
+    slot = &quot;P2&quot;
+    rung = &quot;canary&quot;
+    packet = full
+    comparison = comparison
+    replicated = true
+    contradicts = false
+    supports = true
+  })
+  assert and(refused.type == &quot;none&quot;, refused.disposition == &quot;refused&quot;)
+    otherwise &quot;empty experimental records cannot produce evidence&quot;
+  assert and(proposed.type == &quot;candidate&quot;, proposed.disposition == &quot;pending-verification&quot;)
+    otherwise &quot;a populated record and declared replication do not certify an experiment&quot;
+  let checked = frontier.audit({
     slots = frontier.theory({ of = &quot;all&quot; })
-    evidence = [ev]
+    evidence = [proposed, refused]
   })
   let k = frontier.kindOf({
-    slots = t1
+    slots = checked.slots
     id = &quot;P2&quot;
   })
-  assert k == &quot;result&quot;
-    otherwise &quot;science hands the frontier typed evidence; the frontier decides the kind&quot;
+  let receipt = at(checked.decisions, 0)
+  assert and(k == &quot;conjecture&quot;, receipt.disposition == &quot;pending-verification&quot;)
+    otherwise &quot;the complete pipeline retains the candidate without promotion&quot;
+  let zero = rel.edge({
+    from = &quot;a&quot;
+    to = &quot;b&quot;
+    trust = 0
+    exit = 0
+  })
+  assert and(zero.trust == 0, zero.exit == 0)
+    otherwise &quot;zero trust and exit capacity are not missing values&quot;
   let result = true
 
 process fixture.careObservation:
@@ -11744,14 +11782,12 @@ import Care
 #print axioms Formation.diverse_build_detects
 #print axioms Formation.keeps_sound
 #print axioms Formation.betrayal_undoes
-#print axioms Frontier.analogy_fixed
+#print axioms Frontier.intake_preserves_kind
+#print axioms Frontier.stream_preserves_kind
 #print axioms Frontier.analogy_never_promoted
-#print axioms Frontier.established_fixed
-#print axioms Frontier.obstruction_fixed
-#print axioms Frontier.counterexample_closes
-#print axioms Frontier.established_only_by_proof
-#print axioms Frontier.norm_changes_only_by_owner
-#print axioms Frontier.premise_drags
+#print axioms Frontier.undecided_intake_preserves_support
+#print axioms Frontier.recorded_observation_is_unit
+#print axioms Frontier.documented_established_challenge_is_queued
 #print axioms Covenant.unconditional_stands
 #print axioms Covenant.disciplined_never_dissolves
 #print axioms Covenant.cannot_bind_another
@@ -12495,176 +12531,128 @@ end Formation
 <details id="source-lean/Frontier.lean">
 <summary><code>lean/Frontier.lean</code></summary>
 <pre><code>/-!
-# The typed frontier
+# Frontier intake
 
-Slots carry a kind; evidence is typed by what it can do. These theorems are the frontier&#39;s
-guarantees, whatever evidence arrives and in whatever order.
+Evidence from an untrusted caller may be recorded for review. No classification
+change is implemented here. A recorded observation is a unit bookkeeping entry.
 -/
-
 namespace Frontier
 
 inductive Kind
   | established | result | conditional | conjecture | analogy | obstruction | indeterminate | norm
-  deriving DecidableEq
-
-inductive Domain
-  | mathematical | empirical
-  deriving DecidableEq
+  deriving DecidableEq, Repr
 
 inductive EvType
-  | proof | replication | observation | counterexample | premise | review
-  deriving DecidableEq
+  | proof | replication | observation | counterexample | premise | review | invalidation | candidate
+  deriving DecidableEq, Repr
+
+inductive Disposition
+  | recordedObservation | pendingVerification | refused | unrelated
+  deriving DecidableEq, Repr
 
 structure Slot where
   id : String
   kind : Kind
-  domain : Domain
   support : Int
   deps : List String
-  owners : List String
 
 structure Evidence where
   target : String
   type : EvType
-  independent : Bool := false
+  /-- Output of input validation, true for nonblank text. -/
+  documented : Bool := false
   sign : Int := 0
-  by_ : String := &quot;&quot;
-  newKind : Kind := .norm
 
 def isOpen : Kind → Bool
   | .conjecture | .result | .conditional =&gt; true
   | _ =&gt; false
 
-/-- What one piece of evidence does to one slot. -/
+def assess (s : Slot) (ev : Evidence) : Disposition :=
+  let mine := ev.target != &quot;&quot; &amp;&amp; ev.target == s.id
+  let premise := ev.target != &quot;&quot; &amp;&amp; ev.type == .premise &amp;&amp; s.kind == .conditional &amp;&amp;
+    s.deps.contains ev.target
+  if mine &amp;&amp; isOpen s.kind &amp;&amp; ev.type == .observation &amp;&amp; ev.documented &amp;&amp;
+      (ev.sign == -1 || ev.sign == 1) then .recordedObservation
+  else if (mine || premise) &amp;&amp; ev.documented &amp;&amp; ev.type != .observation then .pendingVerification
+  else if mine || premise then .refused
+  else .unrelated
+
 def update (s : Slot) (ev : Evidence) : Slot :=
-  let mine := ev.target == s.id
-  if mine &amp;&amp; ev.type == .proof &amp;&amp; s.kind == .conjecture &amp;&amp; s.domain == .mathematical then
-    { s with kind := .established }
-  else if mine &amp;&amp; ev.type == .replication &amp;&amp; s.kind == .conjecture &amp;&amp; ev.independent then
-    { s with kind := .result }
-  else if mine &amp;&amp; ev.type == .counterexample &amp;&amp; isOpen s.kind then
-    { s with kind := .obstruction }
-  else if ev.type == .premise &amp;&amp; s.kind == .conditional &amp;&amp; s.deps.contains ev.target then
-    { s with kind := .indeterminate }
-  else if mine &amp;&amp; ev.type == .observation &amp;&amp; isOpen s.kind then
-    { s with support := s.support + ev.sign }
-  else if mine &amp;&amp; ev.type == .review &amp;&amp; s.kind == .norm &amp;&amp; s.owners.contains ev.by_ &amp;&amp;
-      !(ev.newKind == .established) then
-    { s with kind := ev.newKind }
+  if assess s ev == .recordedObservation then { s with support := s.support + ev.sign }
   else s
 
-/-- A stream of evidence, applied in order. -/
 def apply (s : Slot) : List Evidence → Slot
   | [] =&gt; s
   | ev :: evs =&gt; apply (update s ev) evs
 
-/-- An analogy is never promoted, by one piece of evidence. -/
-theorem analogy_fixed (s : Slot) (ev : Evidence) (h : s.kind = .analogy) :
-    (update s ev).kind = .analogy := by
+theorem intake_preserves_kind (s : Slot) (ev : Evidence) : (update s ev).kind = s.kind := by
   unfold update
-  rw [h]
-  simp only [show (Kind.analogy == .conjecture) = false from rfl, show (Kind.analogy == .conditional) = false from rfl, show (Kind.analogy == .norm) = false from rfl, isOpen, Bool.and_false, Bool.false_and]
-  exact h
+  split &lt;;&gt; rfl
 
-/-- ... nor by any stream of evidence, in any order. -/
-theorem analogy_never_promoted (s : Slot) (evs : List Evidence) (h : s.kind = .analogy) :
-    (apply s evs).kind = .analogy := by
+theorem stream_preserves_kind (s : Slot) (evs : List Evidence) :
+    (apply s evs).kind = s.kind := by
   induction evs generalizing s with
-  | nil =&gt; exact h
-  | cons ev evs ih =&gt; exact ih _ (analogy_fixed s ev h)
+  | nil =&gt; rfl
+  | cons ev evs ih =&gt; exact (ih _).trans (intake_preserves_kind s ev)
 
-/-- An established claim is not moved by evidence of any type. -/
-theorem established_fixed (s : Slot) (ev : Evidence) (h : s.kind = .established) :
-    (update s ev).kind = .established := by
+theorem analogy_never_promoted (s : Slot) (evs : List Evidence) (h : s.kind = .analogy) :
+    (apply s evs).kind = .analogy :=
+  (stream_preserves_kind s evs).trans h
+
+theorem undecided_intake_preserves_support (s : Slot) (ev : Evidence)
+    (h : assess s ev ≠ .recordedObservation) : (update s ev).support = s.support := by
   unfold update
-  rw [h]
-  simp only [show (Kind.established == .conjecture) = false from rfl, show (Kind.established == .conditional) = false from rfl, show (Kind.established == .norm) = false from rfl, isOpen, Bool.and_false, Bool.false_and]
-  exact h
+  have h&#39; : (assess s ev == .recordedObservation) = false := by simp [h]
+  simp [h&#39;]
 
-/-- An obstruction stays closed. -/
-theorem obstruction_fixed (s : Slot) (ev : Evidence) (h : s.kind = .obstruction) :
-    (update s ev).kind = .obstruction := by
-  unfold update
-  rw [h]
-  simp only [show (Kind.obstruction == .conjecture) = false from rfl, show (Kind.obstruction == .conditional) = false from rfl, show (Kind.obstruction == .norm) = false from rfl, isOpen, Bool.and_false, Bool.false_and]
-  exact h
+theorem recorded_observation_is_unit (s : Slot) (ev : Evidence)
+    (h : assess s ev = .recordedObservation) : ev.sign = -1 ∨ ev.sign = 1 := by
+  by_cases hn₁ : ev.sign = -1
+  · exact Or.inl hn₁
+  by_cases hn₂ : ev.sign = 1
+  · exact Or.inr hn₂
+  · unfold assess at h
+    simp [hn₁, hn₂] at h
+    split at h
+    · contradiction
+    · split at h &lt;;&gt; contradiction
 
-/-- A counterexample closes any open slot it targets. -/
-theorem counterexample_closes (s : Slot) (ev : Evidence)
-    (ht : ev.target = s.id) (hty : ev.type = .counterexample) (ho : isOpen s.kind = true) :
-    (update s ev).kind = .obstruction := by
-  have mine : (ev.target == s.id) = true := by rw [ht]; exact BEq.rfl
-  unfold update
-  dsimp only
-  rw [mine, hty, ho]
-  rfl
-
-private theorem andParts {a b : Bool} (h : (a &amp;&amp; b) = true) : a = true ∧ b = true := by
-  cases a
-  · exact Bool.noConfusion h
-  · exact ⟨rfl, h⟩
-
-private theorem ifFalseTrue {α : Type} (a b : α) :
-    (if false = true then a else b) = b :=
-  if_neg (fun h =&gt; Bool.noConfusion h)
-
-/-- Only a proof directed at a mathematical conjecture can newly establish it. -/
-theorem established_only_by_proof (s : Slot) (ev : Evidence)
-    (hs : s.kind ≠ .established) (h : (update s ev).kind = .established) :
-    ev.target = s.id ∧ ev.type = .proof ∧ s.kind = .conjecture ∧ s.domain = .mathematical := by
-  unfold update at h
-  dsimp only at h
-  split at h
-  · next guard =&gt;
-      have domain := andParts guard
-      have kind := andParts domain.1
-      have addressed := andParts kind.1
-      exact ⟨eq_of_beq addressed.1, eq_of_beq addressed.2, eq_of_beq kind.2, eq_of_beq domain.2⟩
-  · split at h
-    · exact Kind.noConfusion h
-    · split at h
-      · exact Kind.noConfusion h
-      · split at h
-        · exact Kind.noConfusion h
-        · split at h
-          · exact False.elim (hs h)
-          · split at h
-            · next guard =&gt;
-                have reviewed := (andParts guard).2
-                change ev.newKind = .established at h
-                rw [h] at reviewed
-                exact Bool.noConfusion reviewed
-            · exact False.elim (hs h)
-
-/-- A norm changes kind only through review by one of its owners. -/
-theorem norm_changes_only_by_owner (s : Slot) (ev : Evidence)
-    (hn : s.kind = .norm) (h : (update s ev).kind ≠ .norm) :
-    ev.type = .review ∧ s.owners.contains ev.by_ = true := by
-  unfold update at h
-  dsimp only at h
-  rw [hn] at h
-  simp only [show (Kind.norm == .conjecture) = false from rfl,
-    show (Kind.norm == .conditional) = false from rfl, isOpen, Bool.and_false,
-    Bool.false_and, ifFalseTrue] at h
-  split at h
-  · next guard =&gt;
-      have owner := andParts (andParts guard).1
-      exact ⟨eq_of_beq (andParts (andParts owner.1).1).2, owner.2⟩
-  · exact False.elim (h hn)
-
-/-- A failed premise sends every conditional resting on it to indeterminate. -/
-theorem premise_drags (s : Slot) (ev : Evidence)
-    (hty : ev.type = .premise) (hk : s.kind = .conditional) (hd : s.deps.contains ev.target = true) :
-    (update s ev).kind = .indeterminate := by
-  unfold update
-  dsimp only
-  rw [hty, hk, hd]
-  simp only [show (EvType.premise == .proof) = false from rfl,
-    show (EvType.premise == .replication) = false from rfl,
-    show (EvType.premise == .counterexample) = false from rfl, Bool.and_false, Bool.false_and]
-  rfl
+theorem documented_established_challenge_is_queued (s : Slot) (ev : Evidence)
+    (ht : ev.target = s.id) (hid : s.id ≠ &quot;&quot;) (hkind : s.kind = .established)
+    (he : ev.type = .counterexample) (hr : ev.documented = true) :
+    assess s ev = .pendingVerification := by
+  simp [assess, ht, hid, hkind, he, hr, isOpen]
 
 end Frontier
+</code></pre>
+</details>
+
+<details id="source-lean/FrontierParity.lean">
+<summary><code>lean/FrontierParity.lean</code></summary>
+<pre><code>import Frontier
+
+open Frontier
+
+def main : IO Unit := do
+  for (kindName, kind) in [
+    (&quot;established&quot;, Kind.established), (&quot;result&quot;, .result), (&quot;conditional&quot;, .conditional),
+    (&quot;conjecture&quot;, .conjecture), (&quot;analogy&quot;, .analogy), (&quot;obstruction&quot;, .obstruction),
+    (&quot;indeterminate&quot;, .indeterminate), (&quot;norm&quot;, .norm)] do
+    for (typeName, type) in [
+      (&quot;proof&quot;, EvType.proof), (&quot;replication&quot;, .replication), (&quot;observation&quot;, .observation),
+      (&quot;counterexample&quot;, .counterexample), (&quot;premise&quot;, .premise), (&quot;review&quot;, .review),
+      (&quot;invalidation&quot;, .invalidation), (&quot;candidate&quot;, .candidate)] do
+      for target in [&quot;claim&quot;, &quot;premise&quot;, &quot;unrelated&quot;] do
+        for documented in [true, false] do
+          for sign in ([-1, 0, 1, 1000] : List Int) do
+            let slot : Slot := ⟨&quot;claim&quot;, kind, 0, [&quot;premise&quot;]⟩
+            let evidence : Evidence := ⟨target, type, documented, sign⟩
+            let disposition := match assess slot evidence with
+              | .recordedObservation =&gt; &quot;recorded-observation&quot;
+              | .pendingVerification =&gt; &quot;pending-verification&quot;
+              | .refused =&gt; &quot;refused&quot;
+              | .unrelated =&gt; &quot;unrelated&quot;
+            IO.println s!&quot;{kindName},{typeName},{target},{documented},{sign},{disposition},{(update slot evidence).support}&quot;
 </code></pre>
 </details>
 
@@ -12694,22 +12682,19 @@ end Frontier
 (&quot;lean:Formation.keeps_sound&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
 (&quot;lean:Formation.betrayal_undoes&quot;, &quot;a&quot;, &quot;theorem&quot;)
 (&quot;lean:Formation.betrayal_undoes&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
-(&quot;lean:Frontier.analogy_fixed&quot;, &quot;a&quot;, &quot;theorem&quot;)
-(&quot;lean:Frontier.analogy_fixed&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:Frontier.intake_preserves_kind&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Frontier.intake_preserves_kind&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:Frontier.stream_preserves_kind&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Frontier.stream_preserves_kind&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
 (&quot;lean:Frontier.analogy_never_promoted&quot;, &quot;a&quot;, &quot;theorem&quot;)
 (&quot;lean:Frontier.analogy_never_promoted&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
-(&quot;lean:Frontier.established_fixed&quot;, &quot;a&quot;, &quot;theorem&quot;)
-(&quot;lean:Frontier.established_fixed&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
-(&quot;lean:Frontier.obstruction_fixed&quot;, &quot;a&quot;, &quot;theorem&quot;)
-(&quot;lean:Frontier.obstruction_fixed&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
-(&quot;lean:Frontier.counterexample_closes&quot;, &quot;a&quot;, &quot;theorem&quot;)
-(&quot;lean:Frontier.counterexample_closes&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
-(&quot;lean:Frontier.established_only_by_proof&quot;, &quot;a&quot;, &quot;theorem&quot;)
-(&quot;lean:Frontier.established_only_by_proof&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
-(&quot;lean:Frontier.norm_changes_only_by_owner&quot;, &quot;a&quot;, &quot;theorem&quot;)
-(&quot;lean:Frontier.norm_changes_only_by_owner&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
-(&quot;lean:Frontier.premise_drags&quot;, &quot;a&quot;, &quot;theorem&quot;)
-(&quot;lean:Frontier.premise_drags&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:Frontier.undecided_intake_preserves_support&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Frontier.undecided_intake_preserves_support&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Frontier.recorded_observation_is_unit&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Frontier.recorded_observation_is_unit&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Frontier.recorded_observation_is_unit&quot;, &quot;restsOn&quot;, &quot;Quot.sound&quot;)
+(&quot;lean:Frontier.documented_established_challenge_is_queued&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Frontier.documented_established_challenge_is_queued&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
 (&quot;lean:Covenant.unconditional_stands&quot;, &quot;a&quot;, &quot;theorem&quot;)
 (&quot;lean:Covenant.unconditional_stands&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
 (&quot;lean:Covenant.disciplined_never_dissolves&quot;, &quot;a&quot;, &quot;theorem&quot;)
@@ -13016,6 +13001,37 @@ console.log(`theory.xml: admitted. ${ids.size} subjects, ${facts.length} facts, 
 </code></pre>
 </details>
 
+<details id="source-tools/frontier-parity.mjs">
+<summary><code>tools/frontier-parity.mjs</code></summary>
+<pre><code>import fs from &#39;node:fs&#39;;
+import path from &#39;node:path&#39;;
+import assert from &#39;node:assert/strict&#39;;
+import { parseModule, parseRel, Program } from &#39;../encounter/enc.mjs&#39;;
+
+export function checkFrontierParity(repo, leanRows) {
+  const read = (file) =&gt; fs.readFileSync(path.join(repo, &#39;encounter&#39;, file), &#39;utf8&#39;);
+  const modules = [&#39;core.encounter&#39;, &#39;modules/frontier.encounter&#39;].map((file) =&gt; parseModule(read(file), file));
+  const program = new Program(modules, parseRel(read(&#39;application.rel&#39;)));
+  assert.deepEqual(program.admit(), []);
+  const rows = leanRows.trim().split(&#39;\n&#39;);
+  assert.equal(new Set(rows).size, 1536, &#39;Lean must cover the full intake matrix&#39;);
+  assert.equal(rows.length, 1536);
+  for (const row of rows) {
+    const [kind, type, target, documented, sign, disposition, support] = row.trim().split(&#39;,&#39;);
+    const slot = program.run(&#39;frontier.slot&#39;, { id: &#39;claim&#39;, kind, deps: [&#39;premise&#39;] });
+    const evidence = { slot: target, type, record: documented === &#39;true&#39; ? &#39;artifact reference&#39; : &#39; &#39;, sign: Number(sign) };
+    const assessed = program.run(&#39;frontier.assess&#39;, { slot, evidence });
+    assert.deepEqual(
+      { kind: assessed.slot.kind, disposition: assessed.disposition, support: assessed.slot.support },
+      { kind, disposition, support: Number(support) },
+      `Frontier parity failed for ${row}`
+    );
+  }
+  return rows.length;
+}
+</code></pre>
+</details>
+
 <details id="source-tools/lean.mjs">
 <summary><code>tools/lean.mjs</code></summary>
 <pre><code>// Build the Lean proofs, run the axiom audit, and record the result as positive facts in lean/audit.rel.
@@ -13025,6 +13041,7 @@ import os from &#39;node:os&#39;;
 import path from &#39;node:path&#39;;
 import { execFileSync } from &#39;node:child_process&#39;;
 import { fileURLToPath } from &#39;node:url&#39;;
+import { checkFrontierParity } from &#39;./frontier-parity.mjs&#39;;
 
 const repo = fileURLToPath(new URL(&#39;..&#39;, import.meta.url));
 const dir = path.join(repo, &#39;lean&#39;);
@@ -13048,11 +13065,14 @@ const libdir = execFileSync(lean, [&#39;--print-libdir&#39;], { encoding: &#39;u
 const tmp = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), &#39;hope-is-here-lean-&#39;));
 const env = { ...process.env, LEAN_PATH: [tmp, libdir].join(path.delimiter) };
 let out;
+let frontierCases;
 try {
   for (const f of ORDER) {
     execFileSync(lean, [&#39;-o&#39;, path.join(tmp, `${f}.olean`), path.join(dir, `${f}.lean`)], { env });
   }
   out = execFileSync(lean, [path.join(dir, &#39;Audit.lean&#39;)], { encoding: &#39;utf8&#39;, env });
+  const rows = execFileSync(lean, [&#39;--run&#39;, path.join(dir, &#39;FrontierParity.lean&#39;)], { encoding: &#39;utf8&#39;, env });
+  frontierCases = checkFrontierParity(repo, rows);
 } finally {
   for (const f of ORDER) fs.rmSync(path.join(tmp, `${f}.olean`), { force: true });
   fs.rmdirSync(tmp);
@@ -13071,7 +13091,7 @@ const target = path.join(dir, &#39;audit.rel&#39;);
 const n = facts.filter((f) =&gt; f[1] === &#39;a&#39;).length;
 if (process.argv.includes(&#39;--check&#39;)) {
   const same = fs.existsSync(target) &amp;&amp; fs.readFileSync(target, &#39;utf8&#39;) === body;
-  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? &#39;matches&#39; : &#39;DIFFERS FROM&#39;} lean/audit.rel`);
+  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? &#39;matches&#39; : &#39;DIFFERS FROM&#39;} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases} cases`);
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(target, body);
@@ -13353,9 +13373,11 @@ const pages = [
   &lt;div class=&quot;src&quot;&gt;${esc(thesis.attrs.author)} · &lt;a href=&quot;${esc(thesis.attrs.url)}&quot;&gt;${esc(thesis.attrs.date)}, on X&lt;/a&gt; ${badge(thesis.attrs.kind)}&lt;/div&gt;
   ${paras(thesis)}
 &lt;/section&gt;
+&lt;p class=&quot;src2&quot;&gt;The text above preserves the original conjecture. Read the current &lt;a href=&quot;model.html#s-burden-accounting&quot;&gt;burden-accounting qualification&lt;/a&gt; and &lt;a href=&quot;model.html#s-falsification&quot;&gt;test of a shared mechanism&lt;/a&gt;.&lt;/p&gt;
 
 ${section(&#39;s-preface&#39;)}
 &lt;p class=&quot;walkthrough-link&quot;&gt;&lt;a href=&quot;walkthrough.html&quot;&gt;Explore how the applications fit together →&lt;/a&gt;&lt;/p&gt;
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence.html#s-intake-checks&quot;&gt;What v0.4.2 verifies and what still needs independent verification&lt;/a&gt;&lt;/p&gt;
 ` },
   { file: &#39;theory.html&#39;, title: &#39;Theory&#39;, body: `
 ${section(&#39;s-programme&#39;)}
@@ -13391,6 +13413,8 @@ ${pageMenu(&#39;Continue reading&#39;, [[&#39;model.html&#39;, &#39;Model, predi
 ` },
   { file: &#39;model.html&#39;, title: &#39;Model and Predictions&#39;, body: `
 ${section(&#39;s-candidate&#39;)}
+${section(&#39;s-burden-accounting&#39;)}
+${section(&#39;s-falsification&#39;)}
 ${table([&#39;Scale&#39;, &#39;Admission&#39;, &#39;Maintenance against loss&#39;, &#39;Record&#39;], all(&#39;scale&#39;).map((s) =&gt; [esc(s.attrs.name), esc(s.attrs.admission), esc(s.attrs.maintenance), esc(s.attrs.record)]))}
 &lt;div class=&quot;grid&quot;&gt;
 ${all(&#39;prediction&#39;).map((p) =&gt; `&lt;div class=&quot;card&quot; id=&quot;${esc(p.attrs.id)}&quot;&gt;&lt;div class=&quot;id&quot;&gt;${esc(p.attrs.id)}${badge(p.attrs.kind)}&lt;/div&gt;&lt;h3&gt;${esc(p.attrs.title)}&lt;/h3&gt;&lt;p&gt;${text(p)}&lt;/p&gt;&lt;div class=&quot;src2&quot;&gt;&lt;b&gt;Test:&lt;/b&gt; ${esc(p.attrs.test)}&lt;br&gt;&lt;b&gt;Kill:&lt;/b&gt; ${esc(p.attrs.kill)}&lt;/div&gt;&lt;/div&gt;`).join(&#39;\n&#39;)}
@@ -13501,6 +13525,9 @@ ${section(&#39;s-public-evidence&#39;)}
 &lt;div class=&quot;hosts&quot;&gt;${[...hostCount].sort((a, b) =&gt; b[1] - a[1] || (a[0] &lt; b[0] ? -1 : 1)).slice(0, 30).map(([h, n]) =&gt; `&lt;div&gt;&lt;span&gt;${esc(h)}&lt;/span&gt; ${n}&lt;/div&gt;`).join(&#39;&#39;)}&lt;/div&gt;
 ` },
   { file: &#39;evidence.html&#39;, title: &#39;Proofs and Verification&#39;, body: `
+${section(&#39;s-intake-checks&#39;)}
+${section(&#39;s-independent-verification&#39;)}
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;frontier.html#s-frontier&quot;&gt;Inspect the frontier rules&lt;/a&gt; · &lt;a href=&quot;model.html#s-falsification&quot;&gt;Read the proposed test of a shared mechanism&lt;/a&gt;&lt;/p&gt;
 ${section(&#39;s-proofs&#39;)}
 &lt;div class=&quot;grid&quot;&gt;${all(&#39;proofClaim&#39;).map((claim) =&gt; `&lt;article class=&quot;card proof-claim&quot; id=&quot;${esc(claim.attrs.id)}&quot;&gt;
 &lt;h3&gt;${esc(claim.attrs.title)}&lt;/h3&gt;&lt;p class=&quot;src2 scope&quot;&gt;${esc(claim.attrs.scope)}&lt;/p&gt;
@@ -13911,7 +13938,8 @@ const canonicalTerms = new Map([
 const requiredSources = [
   ...theorySources, ...publicationSources, &#39;theory/theory.rel&#39;, &#39;theory/links.rel&#39;,
   &#39;encounter/application.rel&#39;, &#39;encounter/enc.mjs&#39;, &#39;encounter/run.mjs&#39;, ledger,
-  &#39;lean/Audit.lean&#39;, &#39;lean/audit.rel&#39;, &#39;lean-toolchain&#39;,
+  &#39;lean/Audit.lean&#39;, &#39;lean/FrontierParity.lean&#39;, &#39;lean/audit.rel&#39;, &#39;lean-toolchain&#39;,
+  &#39;tools/frontier-parity.mjs&#39;,
   &#39;tools/site.mjs&#39;, &#39;tools/source.mjs&#39;, &#39;tools/publication.mjs&#39;, &#39;tools/stewardship.mjs&#39;, &#39;tools/theory.mjs&#39;, &#39;tools/verify.mjs&#39;,
   &#39;.github/workflows/pages.yml&#39;,
   ...application.filter(([s, p]) =&gt; s === &#39;application&#39; &amp;&amp; p === &#39;module&#39;)

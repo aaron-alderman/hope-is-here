@@ -16,12 +16,12 @@ process rel.edge:
   let result = {
     from = e.from
     to = e.to
-    strength = or(e.strength, 0.5)
-    trust = or(e.trust, 0.5)
+    strength = if(e.strength == null, 0.5, e.strength)
+    trust = if(e.trust == null, 0.5, e.trust)
     dependency = if(e.dependency == null, 0, e.dependency)
     cost = if(e.cost == null, 0, e.cost)
-    quality = or(e.quality, 0.5)
-    exit = or(e.exit, 0.5)
+    quality = if(e.quality == null, 0.5, e.quality)
+    exit = if(e.exit == null, 0.5, e.exit)
   }
 
 # Power of i over j from broken reciprocity: j depends on i more than i on j,
