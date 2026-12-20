@@ -12,14 +12,16 @@
   <readerEntry id="reader-home" page="index.html" place="place-home"
       question="How do we know when we’re helping?"
       why="The people who made the change may only hear from people who got the message. If nobody hears from the neighbour outside the door, it can look like everything went fine."
-      detail="walkthrough-technical.html" detailLabel="See how the tools work together"
+      answer="Check what changed for the people who were meant to benefit, including anyone you didn’t hear from. Ask the neighbour whether they can get in now. If they still can’t, someone needs to own the next step and check that it works."
+      detail="theory-technical.html#s-help-outcome" detailLabel="See what counts as evidence of help"
       source="theory/journeys.xml" sourceLabel="Inspect how the reading paths are defined">
     <p>A parcel goes missing, so the people who look after your building change the door code. They post the new code in the group chat and see a row of thumbs-ups. Your neighbour, who isn’t in the chat, gets home late and stands outside ringing doorbells.</p>
   </readerEntry>
   <readerEntry id="reader-hope" page="why.html"
       question="What if the people who talk about hope let you down?"
       why="If the person who was hurt has to stay quiet to keep being welcome, they carry the cost of everyone else getting back to normal. What the group does next tells them more than another promise would."
-      detail="why-technical.html#s-ancient-hope" detailLabel="Read where the hope comes from"
+      answer="You should be able to say what happened without having to earn your place in the room again. The people with power should listen, protect you from being punished for speaking, and put right what they can. Our Christian hope calls us to do that."
+      detail="why-technical.html#s-hope-accountability" detailLabel="Read how faith, accountability and evidence fit together"
       source="theory/programme.xml" sourceLabel="Read the commitments in the source">
     <p>You tell someone at church that something said about you in front of the group hurt. They say, “I’m sure they didn’t mean it. Let’s move on.” To them, it may feel like they’ve helped keep the peace. You still have to walk into the same room next week and wonder whether anyone will listen if it happens again.</p>
     <p>Hope Is Here starts with Aaron’s Christian faith. He names Jesus as the source of a hope that was here long before this project. For the people doing the work, part of living it out is facing what happened when someone says they were hurt.</p>
@@ -27,7 +29,8 @@
   <readerEntry id="reader-theory" page="theory.html" place="place-theory-start"
       question="Who gets a say when a decision affects them?"
       why="If the new hours mean you’ll have to pay someone to collect your child, that cost belongs in the decision even if it never appears on the manager’s timetable. You need a way to raise it before your only option is to turn down the work."
-      detail="theory-technical.html#s-programme" detailLabel="Read the principles about power and care"
+      answer="Anyone who will bear the cost should have a way to be heard while there’s still time to change the decision. The manager may still have to choose a shift pattern. They should explain whose needs they considered and give people a way to challenge it."
+      detail="theory-technical.html#s-affected-voice" detailLabel="See what a fair decision process needs"
       source="theory/theory.xml" sourceLabel="Inspect the principles and supporting references">
     <p>Your manager moves the last shift back half an hour so there are enough people to close. At home, half an hour is the difference between collecting your child and arriving after the doors are locked.</p>
     <p>From the manager’s desk, there’s a real staffing gap. From where you stand, a shift you could work has become one you might have to give up. There may be someone who would happily start and finish later. Nobody asked before the new timetable went out.</p>
@@ -35,7 +38,8 @@
   <readerEntry id="reader-model" page="model.html"
       question="What would make us change our minds?"
       why="If the shop only times the people who get through the tills, it can miss the customers who wait for help or leave. Before calling the change a success, decide whose time to count and what would make you reconsider."
-      detail="model-technical.html#s-falsification" detailLabel="See what would count against the theory"
+      answer="Say ahead of time what you’d expect to see if you’re right, and what would make you reconsider. If people are still waiting or leaving their shopping behind, count them too. Change the claim when the results call for it."
+      detail="model-technical.html#s-change-our-minds" detailLabel="See what would count against the theory"
       source="theory/theory.xml" sourceLabel="Inspect the predictions and conditions for rejecting them">
     <p>A supermarket adds more self-checkouts and says shopping is faster. It is for a customer with a sandwich and a drink. Another customer’s groceries keep setting off the scale. The one worker covering the tills is helping someone else, so the second customer stands there waiting.</p>
     <p>The shop manager sees more customers getting through. The second customer and the worker see time spent clearing errors. Both observations matter if the claim is that shopping got easier.</p>
@@ -43,7 +47,8 @@
   <readerEntry id="reader-frontier" page="frontier.html" place="place-frontier-start"
       question="What happens when someone finds a mistake?"
       why="A reader shouldn’t have to double-check the meaning of every label before using the site. Once we knew our label could mislead people, it was our job to change the rule and say which claims still needed checking."
-      detail="frontier-technical.html#s-l1-correction" detailLabel="See how we fixed the evidence check"
+      answer="Mistakes happen. When someone points one out, hear them out, check what happened, and tell people what changed. If someone was harmed, find out what it cost them and what could still go wrong. Put it right and offer fair compensation where it’s due."
+      detail="frontier-technical.html#s-correction-guarantee" detailLabel="See how we handle challenges and what still needs work"
       source="encounter/modules/frontier.encounter" sourceLabel="Inspect the evidence checks in the code">
     <p>When you read “proved”, you’d expect someone to have checked the proof. A reviewer tried an earlier version of our software and found it would mark an obviously wrong equation as proved if the person submitting it simply called their submission a proof.</p>
     <p>A reader would have seen the result of a check that never happened. We changed the software so a submission can wait for review without changing what the reader is told has been established.</p>
@@ -51,7 +56,8 @@
   <readerEntry id="reader-corrections" page="corrections.html"
       question="Why am I still being charged after I cancelled?"
       why="Even if you get a refund, you’ve spent time fixing a mistake you didn’t make. Anyone else affected still has to find out and ask for themselves. Once the company knows cancellation can fail this way, why should the next person have to complain before it checks their bill?"
-      detail="corrections-technical.html#s-duty-to-remedy" detailLabel="See how the repair process is meant to work"
+      answer="Your confirmation and the billing system may be working from different records. They should use the same cancellation date, and the system should block new charges for service after that date. If a payment slips through, the company should fix it and check who else was affected."
+      detail="corrections-technical.html#s-billing-guarantee" detailLabel="See how a billing system could prevent this"
       source="encounter/modules/records.encounter" sourceLabel="Inspect the rules for following up and recording repair">
     <p>You followed the company’s instructions and kept the confirmation. A month later, you’re charged again. You think you cancelled. The support worker sees an active account and may have no way to tell where the cancellation failed. The people who built the process may have left years ago.</p>
     <p>The company already has your money. You have to notice the charge, dig out the email and spend time asking for it back. If you miss it or can’t face another call, the company may never look into it. The same thing can happen to the next person.</p>
@@ -59,7 +65,8 @@
   <readerEntry id="reader-walkthrough" page="walkthrough.html"
       question="Why do I have to explain the same thing again?"
       why="A summary can make a plan easy to read by dropping the one thing everybody needed to know. Keeping “I can if…” attached to the plan lets people see what’s still up in the air before someone is left waiting."
-      detail="walkthrough-technical.html#s-walkthrough" detailLabel="See what moves between the applications"
+      answer="You shouldn’t have to explain it again because a summary dropped a condition. Pass along what was agreed, what it depends on, and what’s still open. Your sister can then see that Mum still needs a backup ride."
+      detail="walkthrough-technical.html#s-keeping-the-context" detailLabel="See what moves between the applications"
       source="theory/walkthrough.xml" sourceLabel="Inspect the application relationships in XML">
     <p>Your sister thinks you’re picking up Mum because the summary of the family chat says you agreed. You said you might be able to if you could leave work early. Your sister stopped looking for a ride. You’re still at work. Mum is waiting.</p>
     <p>Your sister thought she was passing along a plan. You thought you’d left her a question. Now you have to explain it again, at the point when you both have fewer options.</p>
@@ -67,23 +74,25 @@
   <readerEntry id="reader-method" page="method.html"
       question="How do you solve a problem before you agree what it is?"
       why="The person who bought the headphones can tick the job off while you and the people calling still have to get through a noisy conversation. Agreeing on what needs to be possible gives you both a way to tell whether the fix worked."
-      detail="method-technical.html#s-authoring" detailLabel="See how we go from a request to something testable"
+      answer="Start by asking what people need to be able to do. In this case, you and the caller both need to hear clearly at your desk. Once you agree on that, you can try a fix and check it on a real call."
+      detail="method-technical.html#s-agree-on-the-problem" detailLabel="See how we go from a request to something testable"
       source="theory/authoring.xml" sourceLabel="Inspect how the method and cases are defined">
     <p>You ask for a quieter place to work. Your manager buys you headphones, thinking you need to hear callers better. They do help you hear. The callers still can’t hear you over the noise in the office, so you use the corridor whenever the phone rings.</p>
   </readerEntry>
   <readerScene id="reader-hidden-defaults" entry="reader-method"
-      question="When did I agree that anyone could see this?"
+      question="How do I decide who can see my photos, and for how long?"
       why="A setting that saves one click can make the choice for you and for everyone in the photos. You should be able to see who can open the album before you share it, while you can still change your mind."
-      detail="method-technical.html#s-photo-album-choices" detailLabel="See what the app should do with each choice"
+      answer="Before you share, the app should tell you who can open the album, what they’re allowed to do with it and why, and when their access ends. You should be able to choose two friends or keep it private. If nobody has approved the choice, the album should stay unshared."
+      detail="method-technical.html#s-sharing-guarantee" detailLabel="See what the album check covers"
       source="encounter/modules/sharing.encounter" sourceLabel="Inspect the photo album sharing rules">
     <p>You send a link to a family photo album to two friends. You think those are the two people you’ve invited. The app is set to let anyone with the link open it, so a friend forwards it and people you’ve never met can see the photos.</p>
     <p>The app’s designers may have wanted people to open albums without getting stuck signing in. Your friend thought forwarding the link was harmless. The people in the photos are the ones who lose a say in who gets to see them.</p>
-    <p>Here’s the rule we tested. Before an album is shared, no choice or no permission means it stays unshared. If you choose two friends, permission for those friends covers just those two. If you change your mind about who can see it, the app asks for permission again. You can also choose to keep it private.</p>
   </readerScene>
   <readerEntry id="reader-applications" page="applications.html"
       question="What are these tools for?"
       why="A completed ticket can make the job look finished to one person while everyone using the stairs still feels their way in the dark. The tool that records a visit has done its job. Somebody still needs to check the light."
-      detail="applications-technical.html#s-applications" detailLabel="Browse the applications by what they do"
+      answer="The tools do different jobs. One keeps the original request, another helps someone make or review a change, and another checks the result. Together they should let you follow the job from the first report to the moment someone checks the light."
+      detail="applications-technical.html#s-tool-roles" detailLabel="See what the tools can do and where the evidence stops"
       source="theory/applications.xml" sourceLabel="Inspect the application records and relationships">
     <p>You report a broken stair light in your building. The caretaker logs it, an electrician visits, and the building manager gets a note that says “job completed”. That evening you come home and the light is still out.</p>
     <p>Each step needs something different. One tool can keep your original report, another can track what the electrician tried, and another can record whether the light works afterward. This catalogue explains what the project’s tools are for and what people have tried with them.</p>
@@ -91,7 +100,8 @@
   <readerEntry id="reader-care" page="care.html"
       question="If AI helps me make something, can I still change it myself?"
       why="Figuring out what you mean is part of writing the message. Starting with a polished answer can make it easy to skip that part. If your friend asks what you’re actually sorry for, you still have to answer."
-      detail="care-technical.html#s-church-rehearsal" detailLabel="See how we tested whether someone could take over"
+      answer="You should be able to see how the work was put together, which choices were made, and what the AI assumed. You should be able to change a choice and see what happens. We’re building Encounter so people can read and edit those instructions themselves."
+      detail="care-technical.html#s-ai-editing-guarantee" detailLabel="See what the rehearsal showed and how to test a handover"
       source="encounter/modules/care.encounter" sourceLabel="Inspect the rules for AI help and handover">
     <p>You’ve had an argument with a friend. You ask AI to help you write a text. It suggests, “I’m sorry for how things went.” Then you ask yourself: am I sorry I brought it up, or am I sorry I snapped? Those are two different messages.</p>
     <p>AI can help you find the words. Can you spot the sentence that doesn’t sound like you and say what you’d put in its place? And if a child can ask for a reply every time a conversation gets awkward, when do they get to practise working out what to say?</p>
@@ -99,7 +109,8 @@
   <readerScene id="reader-help-without-debt" entry="reader-care"
       question="Can I ask you again without feeling like I owe you?"
       why="Doing things for each other is part of being close. When the same person always has to ask, even a small favour can start to feel like a debt. If they stop asking, you might think they’ve worked it out when they’ve actually given up."
-      detail="care-technical.html#s-responsible-help" detailLabel="See how help can change as someone learns"
+      answer="You should be able to ask again without owing a favour. I can ask whether you’d like me to do it, show you, or let you try with me nearby. You can choose, say no, or ask for a different kind of help next time."
+      detail="care-technical.html#s-help-without-debt" detailLabel="See how help can change as someone learns"
       source="encounter/modules/care.encounter" sourceLabel="Read the rules for choosing how to help">
     <p>Your dad wants to send someone a photo. Last time, you sent it for him. You thought he just wanted it sent. He was grateful, but remembers how busy you looked. This time the photo stays on his phone because he doesn’t want to ask again. You might never know he wanted to send it.</p>
     <p>“Want me to show you so you can send the next one whenever you like? And if you’d rather I do it today, that’s fine.” That gives him another way to do it and leaves him free to ask for help.</p>
@@ -107,14 +118,16 @@
   <readerEntry id="reader-captures" page="captures.html"
       question="Can I see what was actually tried?"
       why="The photograph helped the owner show what they’d done. You still bore the cost of finding out whether you could get inside. A useful demo shows the route someone actually needs to take, including where they got stuck."
-      detail="walkthrough-technical.html#s-walkthrough" detailLabel="See the worked examples and what was tested"
+      answer="Yes. The worked examples say what somebody tried, what they saw, and where the test stopped. In the camera rehearsal, for instance, you can see which edit was tried and how the original was restored."
+      detail="walkthrough-technical.html#s-what-was-tried" detailLabel="See the worked examples and what was tested"
       source="theory/proofs.xml" sourceLabel="Inspect the descriptions of the tests">
     <p>A shop posts a picture of its entrance to show the step is gone. The owner took the picture from the flat landing right in front of the door. When you arrive with a pram, you find another set of steps between the pavement and that landing.</p>
   </readerEntry>
   <readerEntry id="reader-public-work" page="public-work.html"
       question="Where did this work come from?"
       why="The person who forwarded the picture thought they were helping. Anyone who relies on it risks going to the wrong place. The original, its date, and any later correction belong together so people can see what changed."
-      detail="public-work-technical.html#s-public-evidence" detailLabel="Follow the earlier writing and references"
+      answer="Part of the work began in Aaron’s public research posts. Follow the dated links from the early geometry work through the December thesis and later application and proof records. The trail gives you the earlier wording and points to the work behind it where we have it."
+      detail="public-work-technical.html#s-project-origins" detailLabel="Follow the earlier writing and references"
       source="theory/evidence.xml" sourceLabel="Inspect the records behind the links">
     <p>A friend forwards a screenshot showing where everyone is meeting. You head there, then find out the organiser posted a new address after the screenshot was taken. Your friend saw the plan they were given. You spent half an hour getting to the wrong place.</p>
     <p>Some of this project’s ideas first appeared in public posts. This trail lets you find the earlier wording and see when the work moved on.</p>
@@ -122,16 +135,98 @@
   <readerEntry id="reader-evidence" page="evidence.html"
       question="How can I tell what actually works?"
       why="A scan tells you an action was recorded. It takes something else to show a parcel reached the person who needed it. If those are treated as the same thing, the person still waiting gets stuck trying to prove what they don’t have."
-      detail="evidence-technical.html#s-proofs" detailLabel="Read what the project checked and what remains open"
+      answer="Ask what was checked and whether it answers your question. A proof tells you what follows from its rules. A rehearsal tells you what happened on that run. To know if it works in your situation, look for a test with people and conditions like yours."
+      detail="evidence-technical.html#s-what-works" detailLabel="Read what the project checked and what remains open"
       source="verification.html" sourceLabel="Inspect the checks and how to run them">
     <p>Your parcel says “delivered”, but it isn’t at your door. The support worker can see the driver’s scan. You can see an empty doorstep. A photo showing the wrong front door would help both of you understand what happened in a way another status update wouldn’t.</p>
   </readerEntry>
   <readerEntry id="reader-stewardship" page="stewardship.html"
       question="Who made this, and can I use it?"
       why="The next person shouldn’t have to guess whether they can reuse a piece of work or who to credit. The people who made it shouldn’t have to chase it around to set the record straight."
-      detail="stewardship-technical.html#license" detailLabel="Read the authorship, covenant and permissions"
+      answer="Aaron Alderman directed the work with contributions from Claude, ChatGPT, Grok and other AI assistants. You can reuse the project’s writing and software under their published terms. Credit the work and check the notice on anything you want to reuse, especially material from someone else."
+      detail="stewardship-technical.html#s-credit-and-reuse" detailLabel="Read the authorship, covenant and permissions"
       source="legal/publication.xml" sourceLabel="Read the publication and licence records">
     <p>A friend shares a handout you made with their class. Later someone wants to adapt it for another group. Your friend thought they were sharing something useful. The next person has a copy, but can’t tell who made it or what they were happy to share.</p>
     <p>Aaron Alderman directs Hope Is Here with contributions from several AI assistants. The project’s records explain who contributed and the terms on which the work is shared.</p>
   </readerEntry>
+  <readerGuarantee id="s-help-outcome" reader="reader-home" title="Check the outcome with the people affected"
+      commitment="Name the people the change is meant to serve, the outcome they need, and who will follow up. Keep unknown outcomes open and retain a safe route for feedback from people the usual channels miss."
+      verified="The Encounter follow-up fixture screens cases with unknown impact and asks for follow-up in cases flagged as potentially affected. Its urgent route is tested with a supplied safety signal."
+      pending="Test a real change with people the original announcement missed. Check whether they can get the intended outcome and whether someone follows through when they cannot."
+      artifact="proof-rule-change-follow-up"/>
+  <readerGuarantee id="s-hope-accountability" reader="reader-hope" title="A way to challenge the people with power"
+      commitment="Aaron’s Christian confession grounds the commitment to welcome and accountability. An institution should give someone it may have harmed a safe way to raise it, access to independent review, and a remedy when harm is found."
+      verified="The project records its Christian confession. A separate Encounter test lets an affected person request independent review and blocks an implicated publisher from hearing or closing its own modeled complaint."
+      pending="A real community would need to show that people can safely speak, that the reviewer is independent in practice, and that remedies reach the people affected. These are questions about conduct. Faith has its own grounds."
+      artifact="proof-kenotic-records" recordHref="why-technical.html#s-home-confession" recordLabel="Read the Christian confession"/>
+  <readerGuarantee id="s-affected-voice" reader="reader-theory" title="Make room for the people who bear the cost"
+      commitment="Before a consequential decision, record who bears its effects, how they can take part, and who owns the final decision. Record the reasons, relevant burdens and review route. Keep meaningful refusal available where people can exercise it."
+      verified="Encounter tests that a consequential rule change triggers monitoring and follow-up under declared inputs. Its records test allows an affected person to request independent review."
+      pending="Observe a real decision while options are still open. Check whether affected people can participate safely, whether their input changes what is considered, and whether a challenge can lead to a correction."
+      artifact="proof-rule-change-follow-up proof-kenotic-records"/>
+  <readerGuarantee id="s-change-our-minds" reader="reader-model" title="Say in advance what could overturn a claim"
+      commitment="Define the outcome, eligible cases, time window, rival explanations, and criteria for changing the claim before collecting results. Keep cases that leave the process visible, and hold out a setting to test whether a shared rule adds predictive value."
+      verified="The project specifies a test that could rule out the proposed shared mechanism. Separately, Lean proves that frontier intake preserves claim classification and sends a documented counterexample to an established claim for review."
+      pending="Preregister and run the proposed study independently. Check the measurements and alternatives in the held-out setting. Report results even if they count against the shared mechanism."
+      artifact="proof-frontier" recordHref="model-technical.html#s-falsification" recordLabel="Read the proposed test of the theory"/>
+  <readerGuarantee id="s-keeping-the-context" reader="reader-walkthrough" title="Carry the conditions into the next tool"
+      commitment="A handoff preserves the source and revision, the proposal or decision, its conditions, unresolved questions, and who can accept it in the receiving context. A summary should keep the difference between a possible plan and an accepted one visible."
+      verified="The bounded Usewords Lightning implementation checks a suggestion against its brief and source revision before it can enter review. The walkthrough maps other proposed handoffs and the evidence available for each."
+      pending="Test the same conditional request across two deployed tools. Change the source midway and check that the receiver sees the new revision and unresolved condition before acting."
+      recordHref="method-technical.html#case-usewords" recordLabel="Inspect the Usewords Lightning example"/>
+  <readerGuarantee id="s-agree-on-the-problem" reader="reader-method" title="Turn a request into an observable outcome"
+      commitment="Record the agreed outcome, people affected, context, assumptions and cases that should fail. Tie the proposed implementation and acceptance checks back to that record, with a way to reopen it when evidence changes."
+      verified="Encounter’s photo album examples turn one stated outcome into executable choices, including absent permission and a changed audience. Lean proves that an allowed share has an explicit choice and permission for that audience and album revision."
+      pending="Have the people who asked for a real change examine and revise the proposed outcome, then try the result in their own setting. The album checks establish the modeled rules. Agreement on the real problem needs that conversation and trial."
+      artifact="proof-photo-album-defaults" recordHref="method-technical.html#s-authoring" recordLabel="Read the authoring method"/>
+  <readerGuarantee id="s-tool-roles" reader="reader-applications" title="Give each tool a job and check the handoffs"
+      commitment="Name each application’s responsibility, what it passes forward, and where responsibility for the outcome sits. Distinguish a recorded action from a checked result, and state the scope of the evidence for each application."
+      verified="The catalogue records roles and evidence by application. For example, the Sim Warehouse pilot rendered a pinned frame on Windows and matched the earlier Encounter export. That record covers the bounded rendering path."
+      pending="Verify interactive operation for that target and test real end-to-end journeys across applications, including failure, recovery and whether the intended outcome was reached."
+      recordHref="method-technical.html#case-sim-warehouse" recordLabel="Inspect the Sim Warehouse case"/>
+  <readerGuarantee id="s-help-without-debt" reader="reader-help-without-debt" title="Offer help with a real choice"
+      commitment="Let the recipient accept, decline or ask for a different form of help without incurring an obligation to the helper. Choose among doing the task, working together and leaving room for the person to try, based on the person’s capacity for that task."
+      verified="In the parent–child model, Lean and Encounter allow both working together and letting the learner lead with backup under the stated conditions. The checks block responses that override protected refusal or take away agency."
+      pending="Ask recipients whether they actually feel free to say no, ask again, or choose someone else. Check for pressure or dependence over time, including among people who stopped asking."
+      artifact="proof-responsible-help" recordHref="care-technical.html#s-responsible-help" recordLabel="See the parent–child examples"/>
+  <readerGuarantee id="s-what-was-tried" reader="reader-captures" title="Show the route taken and where the try stopped"
+      commitment="A walkthrough records the starting state, action, expected result, observed outcome, and where it stopped. Label a rehearsal, a synthetic case, and an independently witnessed trial according to the evidence each supplies."
+      verified="The Church on the Air rehearsal records replaying the pinned shot, editing a copy, and restoring the original movement. It also records that the evidence did not meet the handover check."
+      pending="Have an operator repeat the route with an independent witness and without the originating AI. Retain enough of the run for someone else to see the steps, any failure, and the recovery."
+      recordHref="care-technical.html#s-church-rehearsal" recordLabel="Read the camera rehearsal"/>
+  <readerGuarantee id="s-project-origins" reader="reader-public-work" title="Trace where the work came from"
+      commitment="Keep dated source links, distinguish early wording from later revisions, credit contributors, and link to inspectable artifacts where they exist. Label an announcement as an announcement."
+      verified="The published source trail identifies dated geometry, Monster Hunt and December posts. It links the December thesis to the theory and the Lean announcement to a specific care-credit result readers can inspect."
+      pending="Fill the gaps where contributing work or revisions lack a public artifact, and preserve a trace when earlier links or source records change."
+      recordHref="public-work-technical.html#s-public-evidence" recordLabel="Browse the dated source trail"/>
+  <readerGuarantee id="s-what-works" reader="reader-evidence" title="Match the claim to the check"
+      commitment="Publish the inputs, assumptions, method and scope needed to check a result. Keep model theorems, tested executions and observations separate, and say what an independent check would need."
+      verified="Readers can rerun the Lean audit and Encounter tests. The photo album result includes a Lean theorem about an explicit choice and matching approval, plus a comparison of both implementations on 256 cases."
+      pending="Repeat the relevant checks independently and test the claimed outcome in the intended setting. For the album, that means checking real permission and who can open the photos in the deployed service."
+      artifact="proof-photo-album-defaults" recordHref="verification.html" recordLabel="Run the project’s verification checks"/>
+  <readerGuarantee id="s-credit-and-reuse" reader="reader-stewardship" title="Keep credit and reuse terms with the work"
+      commitment="Publish authorship, applicable terms and third-party notices with the release. Include the source needed to inspect or rebuild the work. The Christian Stewardship Covenant describes voluntary commitments. The published licenses govern reuse."
+      verified="The publication record names the contributors and sets separate terms for project-owned writing and software. The release check verifies the declared source and notice files and checks the sealed file contents."
+      pending="Check provenance and applicable permissions for new or replaced material before another release. Where a file has its own terms, carry its notice forward with the file."
+      recordHref="stewardship-technical.html#license" recordLabel="Read the credits and published terms"/>
+  <readerGuarantee id="s-sharing-guarantee" reader="reader-hidden-defaults" title="Sharing permissions people can verify"
+      commitment="An explicit grant names who can act, the action and resource it covers, the purpose, and when it expires. The interface shows those terms before approval, and enforcement uses the same authoritative record. An omitted setting cannot silently authorize an action."
+      verified="For a proposed share of an unpublished album, Lean proves that sharing requires an explicit choice and matching approval for the current album revision, and that the decision returns that audience. Encounter exercises missing permission, changed viewers and other cases. It agreed with Lean on the decision and audience in 256 cases."
+      pending="The album model still needs purpose and expiry enforcement, verification of who issued permission, and a read-time check using the same record the interface showed. A live service also needs to test changes or withdrawal after a share goes out."
+      artifact="proof-photo-album-defaults"/>
+  <readerGuarantee id="s-billing-guarantee" reader="reader-corrections" title="One cancellation state for confirmation and billing"
+      commitment="Represent the cancellation and its effective time in one authoritative subscription state. At compile time, check that recurring billing paths require evidence of a billable subscription and service period. At runtime, recheck that condition against current state when authorizing each charge. Keep the confirmation tied to that state."
+      verified="The Encounter records fixture demonstrates a related rule for a cancelled admission. Either delivery order leaves the admission inactive after both events are validated, and a stale replica is blocked from authorizing fresh action in the fixture. A separate remedy fixture checks that a finding can open a case without an appeal."
+      pending="Implement and verify these compile-time and runtime checks in a billing system. Test simultaneous cancellation and billing, retries, delayed updates, and payments already in flight. Check that a wrongly collected payment is refunded and that the same fault is investigated for other customers."
+      artifact="proof-kenotic-records proof-duty-to-remedy"/>
+  <readerGuarantee id="s-ai-editing-guarantee" reader="reader-care" title="From an AI suggestion to work a person can edit"
+      commitment="Encounter /2 is designed as a human-authorable language for expressing work across domains. An authored option should show its decomposition, the assumptions and context attached to each part, and the checks that govern what happens when it changes. A person should be able to inspect the source, edit it and rerun it."
+      verified="In the Church on the Air camera workbench, an AI-assisted rehearsal replayed the pinned shot, edited a copy, and restored the original movement. Lean proves that the modeled handover requires an accepted trial on the same task with the originating AI absent. Encounter refused handover on the rehearsal record alone."
+      pending="Have an independently witnessed operator trace a choice to its assumptions, explain it, edit and rerun the draft, and recover the original without the originating AI. Repeat on other kinds of work to test the broader language and authoring claim."
+      artifact="proof-church-ai-help"/>
+  <readerGuarantee id="s-correction-guarantee" reader="reader-frontier" title="Correction, remedy and fair compensation"
+      commitment="Give affected people a way to challenge a decision. Preserve the original record, explain the reason for a verified correction while protecting private details, and reopen decisions that depended on it. Assess actual loss and value at risk, meaning what people still stand to lose. Use that assessment to set urgency and guide a reviewable remedy, including compensation where warranted."
+      verified="Lean proves that receiving evidence cannot by itself change a claim’s classification and that a documented counterexample to an established claim is queued. Encounter tests that a finding of harm can open a remedy case without an appeal and that missed deadlines can trigger escalation under the supplied facts."
+      pending="Connect authenticated review and a durable correction record so decisions can be corrected and dependent claims reopened. Test how actual losses and risks are assessed, how compensation is reviewed with affected people, and whether remedies reach them."
+      artifact="proof-frontier proof-duty-to-remedy proof-remedy-deadlines"/>
 </supplement>

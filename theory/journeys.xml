@@ -1,9 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <supplement>
+  <section id="s-home-purpose" title="We can make human life flourish together"
+      mentions="term-radical-kenosis term-theory-of-everything">
+    <p>Imagine using AI and coming away more skilled and more in charge of your work. Imagine a community that becomes better at putting things right every time someone is able to speak up. We may already have, between us, what we need to build that kind of world.</p>
+    <p>Aaron Alderman calls the idea behind this work radical kenosis. In Jesus, he sees a God who gives of himself and makes room for others to act and grow. The hope is that this same principle helps explain how real change becomes possible together. We’re exploring that possibility in a physics programme, a proposed “theory of everything”, and software people can inspect and build on. Everyone is welcome to take part.</p>
+  </section>
+
+  <homePath id="path-theory" title="How could a “theory of everything” work?"
+      mentions="term-theory-of-everything term-spin23"
+      href="theory.html" linkLabel="Explore the theory"
+      nextHref="model-technical.html#s-falsification" nextLabel="What could change our minds">A new kind of “theory of everything” could give us a way to connect what we know and to revise it as we learn. In physics, Spin23 takes a research bet that going to higher energies alone is unlikely to answer its foundational questions. The wider proposal sets out tests that could show where its shared principles break down.</homePath>
+  <homePath id="path-built" title="What did we actually build?"
+      mentions="term-sourcery-os term-encounter term-simulations term-supercrm"
+      href="applications-technical.html#s-applications" linkLabel="Browse the application suite"
+      nextHref="walkthrough-technical.html#suite-authoring" nextLabel="Follow an idea into working software">We built Sourcery OS, the Encounter authoring language, and simulations. The suite also includes SuperCRM, a general-purpose tool for managing relationships and service requests. The workspace and rendering demonstrations show parts of the work running. The larger aim is to lower the barrier to making software so that more people can understand it, take responsibility for it, and extend it.</homePath>
+  <homePath id="path-ai" title="Can AI help me become more capable?"
+      mentions="term-fkc term-ai-care"
+      href="care.html#reader-care" linkLabel="Could I change the work myself?"
+      nextHref="care-technical.html#s-ai-care" nextLabel="See the AI design and checks">AI can do useful work and help people gain skill and ownership. FKC and AI Care put limits on what AI is allowed to do, keep a record of what it did within those limits, and make room for people to check and change the result. We’ve tested specific permission and handover rules. Safety and alignment in live use still need evidence from those settings.</homePath>
+  <homePath id="path-together" title="What does this change about how we live together?"
+      mentions="term-the-field term-kingdom"
+      href="care.html#reader-help-without-debt" linkLabel="When help starts to feel like a debt"
+      nextHref="care-technical.html#s-kingdom" nextLabel="Explore The Field and Kingdom">A household or community can become more capable together while each person gains room to act. The Field explores those choices in model households. Kingdom proposes a way for communities to try them. The people living it are the ones who can tell us whether they have more say, more freedom, and better help.</homePath>
+
+  <section id="s-me-and-we" title="Me or me-and-we?">
+    <p>If the principle we see in Christ is at work here too, we aren’t alone in making change. A tool can leave someone more able to act. A theory can give someone the means to correct it. A community can make room for someone to disagree and still belong. What we build together can go further than any of us could take it alone.</p>
+    <p>The choice gets hard when keeping control would be easier. Can I give you the means to carry on and trust you to take the work somewhere I didn’t plan? Can we take responsibility for something together while each of us stays free to say no? The hope is that enough of us care about the future to choose to try.</p>
+  </section>
+
+  <glossaryEntry id="term-ai-care" title="AI Care" href="care-technical.html#s-ai-care" linkLabel="Read the design and checks">An approach to AI help that asks what the person wants, gives them a real choice, and checks whether they are better able to carry on. The handover rules have been tested in bounded cases.</glossaryEntry>
+  <glossaryEntry id="term-encounter" title="Encounter" href="method-technical.html#s-authoring" linkLabel="See how Encounter authoring works">A language people can use to describe work, name its assumptions and permissions, and turn that description into something executable and editable.</glossaryEntry>
+  <glossaryEntry id="term-fkc" title="FKC" href="applications-technical.html#app-fkc" linkLabel="Open the FKC entry">An AI safety design that gives an agent a defined task and limits what it can do. It keeps a record of actions within that boundary so someone else can inspect them.</glossaryEntry>
+  <glossaryEntry id="term-formation" title="Formation" href="theory-foundations-technical.html#M6" linkLabel="Read the scoped formation model">The process of becoming more capable through doing meaningful work, gaining skill, taking responsibility and learning to extend what others built. The project’s accounting model covers one defined part of that process.</glossaryEntry>
+  <glossaryEntry id="term-kingdom" title="Kingdom" href="applications-technical.html#app-kingdom" linkLabel="Open the Kingdom entry">A proposed way for households, churches and local groups to share responsibility while making room for disagreement and protecting each person’s ability to refuse.</glossaryEntry>
+  <glossaryEntry id="term-me-and-we" title="Me-and-we" href="index.html#s-me-and-we" linkLabel="Read the question on the front page">A choice to take responsibility together while each person keeps a say in what they do, what they give, and what they can decline.</glossaryEntry>
+  <glossaryEntry id="term-radical-kenosis" title="Radical kenosis" definitionFirst="true" href="theory-claims-technical.html#programme-kenosis" linkLabel="Read the theological claim and its connection to the work">Aaron’s Christian interpretation of God’s self-giving in Jesus. Power serves by helping others act and grow. In this project that shows up in choices such as making work editable and giving people the means to carry on without its maker.</glossaryEntry>
+  <glossaryEntry id="term-simulations" title="Simulations" href="applications-technical.html#family-worlds" linkLabel="Browse simulation and world-building projects">Models people can run to see what follows from stated assumptions. A result describes what happened within the model and can point to questions worth testing outside it.</glossaryEntry>
+  <glossaryEntry id="term-sourcery-os" title="Sourcery OS" href="applications-technical.html#app-sourcery-os" linkLabel="Open the Sourcery OS entry">The operating system and workspace programme. Its native demonstrations exercise particular ways to find and use tools from within the workspace.</glossaryEntry>
+  <glossaryEntry id="term-spin23" title="Spin23" reference="ref-spin23-pages" linkLabel="Open the physics programme">The relational geometry research programme behind the project’s physics questions. It explores what kinds of states can coexist and which observations could tell competing explanations apart.</glossaryEntry>
+  <glossaryEntry id="term-supercrm" title="SuperCRM" href="applications-technical.html#app-super-crm" linkLabel="Open the SuperCRM entry">The general-purpose CRM solution for tracking relationships, requests, responsibilities and next actions. Each use supplies its own service rules.</glossaryEntry>
+  <glossaryEntry id="term-the-field" title="The Field" href="applications-technical.html#app-the-field" linkLabel="Open The Field entry">A household simulation for exploring how choices about help, resources and commitments change when circumstances or assumptions change.</glossaryEntry>
+  <glossaryEntry id="term-theory-of-everything" title="Theory of everything" definitionFirst="true" href="theory-foundations-technical.html#s-meta" linkLabel="Read what the theory proposes">Here, a proposal about how explanations in different areas of knowledge could fit together and how each could be corrected. The project sets out what could count against its proposal.</glossaryEntry>
+
   <section id="s-shared-ground" title="A place to begin">
     <p>What we do can help or hurt other people, sometimes without us knowing.</p>
     <p>What would help us notice the difference and put things right?</p>
   </section>
+
+  <theoryTopic id="topic-foundations" title="Foundations and physics" href="theory-foundations-technical.html">What a “theory of everything” could mean here, the ideas it starts with, and how it draws on the Spin23 physics programme.</theoryTopic>
+  <theoryTopic id="topic-claims" title="Claims and commitments" href="theory-claims-technical.html">The seven claims about AI, flourishing, faith, and correction. See the status of each claim and what would count against it.</theoryTopic>
+  <theoryTopic id="topic-connections" title="Connections across fields" href="theory-connections-technical.html">Where the theory draws parallels between physics, life, and governance, and where those parallels still need testing.</theoryTopic>
+  <theoryTopic id="topic-models" title="Models and predictions" href="model-technical.html">What the current model predicts, what it leaves open, and what a study would need to show to rule out a shared mechanism.</theoryTopic>
+  <theoryTopic id="topic-correction" title="Challenges and corrections" href="frontier-technical.html">How new evidence challenges a claim, how changes are recorded, and who is responsible for putting harm right.</theoryTopic>
 
   <readingPlace id="place-home" page="index.html" anchor="s-shared-ground"/>
   <readingPlace id="place-care-start" page="care.html" anchor="reader-care"/>
@@ -26,10 +74,10 @@
   <readingPassage id="passage-home-church" fromPlace="place-home" toPlace="place-care-start" title="If AI helps me make something, can I still change it myself?"/>
   <readingPassage id="passage-home-frontier" fromPlace="place-home" toPlace="place-frontier-start" title="What happens when someone finds a mistake?"/>
   <readingPassage id="passage-home-applications" fromPlace="place-home" toPlace="place-applications-start" title="Why do I have to explain the same thing again?"/>
-  <readingPassage id="passage-home-defaults" fromPlace="place-home" toPlace="place-defaults-start" title="When did I agree that anyone could see this?"/>
+  <readingPassage id="passage-home-defaults" fromPlace="place-home" toPlace="place-defaults-start" title="How do I decide who can see my photos, and for how long?"/>
   <readingPassage id="passage-home-hope" fromPlace="place-home" toPlace="place-hope-start" title="What if the people who talk about hope let you down?"/>
   <readingPassage id="passage-frontier-repair" fromPlace="place-frontier-start" toPlace="place-repair-start" title="Why should you have to complain before someone fixes it?"/>
-  <readingPassage id="passage-theory-defaults" fromPlace="place-theory-start" toPlace="place-defaults-start" title="When did I agree that anyone could see this?"/>
+  <readingPassage id="passage-theory-defaults" fromPlace="place-theory-start" toPlace="place-defaults-start" title="How do I decide who can see my photos, and for how long?"/>
 
   <readingPassage id="passage-church-proof" fromPlace="place-church" toPlace="place-proof" title="What can the handover rules actually prove?"/>
   <readingPassage id="passage-church-parent" fromPlace="place-church" toPlace="place-parent" title="How does help change as someone learns?"/>

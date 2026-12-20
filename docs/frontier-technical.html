@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research Frontier · Hope is here</title>
-<meta name="description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<title>Challenges and corrections · Hope is here</title>
+<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hope is here">
-<meta property="og:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
 <meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/frontier-technical.html">
 <meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta name="twitter:site" content="@TanksAaron">
 <meta name="twitter:creator" content="@TanksAaron">
 <meta name="twitter:title" content="Hope is here">
-<meta name="twitter:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
 <meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
 <link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/frontier-technical.html">
 <style>
@@ -54,6 +54,26 @@ nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 8px}
 .home-reading{border-top:1px solid var(--line);margin-top:10px}
 .home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
 .home-credit{margin:16px 0 12px}
+.home-opening{max-width:66ch;margin:25px 0 20px}
+.home-opening h2,.home-paths h2,.home-connection h2{border:0;margin:0 0 12px;padding:0;font-size:clamp(24px,4vw,34px);line-height:1.2;text-wrap:balance}
+.home-opening h2{color:var(--gold)}
+.home-paths{margin:26px 0}
+.home-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.home-path-grid article{border-top:1px solid var(--line);padding-top:12px}
+.home-path-grid h3{margin:0 0 6px;color:var(--ink);font-size:21px;line-height:1.25}
+.home-path-grid p{margin-bottom:10px}
+.home-path-grid .page-menu ul{margin:0}
+.home-connection{max-width:66ch;margin:26px 0 32px;padding-inline-start:16px;border-inline-start:2px solid var(--line)}
+.glossary{max-width:66ch;margin:8px 0}
+.glossary>div{border-top:1px solid var(--line);padding:14px 0}
+.glossary dt{font-size:20px;font-weight:600;color:var(--ink)}
+.glossary dd{margin:3px 0 0}
+.glossary p{margin:0 0 4px}
+.theory-overview ul{list-style:none;padding:0;margin:0;max-width:68ch}
+.theory-overview li{border-top:1px solid var(--line);padding:11px 0}
+.theory-overview a{font-size:20px;text-underline-offset:3px}
+.theory-overview p{margin:2px 0 0}
+.theory-overview+.reader-intro{border-top:1px solid var(--line);padding-top:12px}
 .question-index h2{border:0;margin:12px 0 13px;padding:0;font-size:clamp(24px,4vw,34px)}
 .question-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 38px}
 .question-groups section{border-top:1px solid var(--line);padding-top:12px}
@@ -124,17 +144,28 @@ tr:last-child td{border-bottom:0}
 .moved-anchor:not(:target){display:none}
 nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
-@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <nav class="toc" aria-label="Main navigation"><ul>
-<li><a href="index.html#questions">Questions</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
+<li><a href="index.html#questions">Questions</a></li><li><a href="theory.html" aria-current="page">Theory</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
-<header class="lead"><h1 class="paper-title">Research Frontier</h1></header>
+<header class="lead"><h1 class="paper-title">Challenges and corrections</h1></header>
 <main>
 <nav class="page-menu" aria-label="Reading depth"><ul><li><a href="frontier.html">Back to the plain-language overview</a></li><li><a href="source.html#source-encounter%2Fmodules%2Ffrontier.encounter">Inspect the evidence checks in the code</a></li></ul></nav>
+<section aria-labelledby="s-correction-guarantee">
+<h2 id="s-correction-guarantee">Correction, remedy and fair compensation</h2>
+<h3>Commitment</h3>
+<p>Give affected people a way to challenge a decision. Preserve the original record, explain the reason for a verified correction while protecting private details, and reopen decisions that depended on it. Assess actual loss and value at risk, meaning what people still stand to lose. Use that assessment to set urgency and guide a reviewable remedy, including compensation where warranted.</p>
+<h3>What we can show today</h3>
+<p>Lean proves that receiving evidence cannot by itself change a claim’s classification and that a documented counterexample to an established claim is queued. Encounter tests that a finding of harm can open a remedy case without an appeal and that missed deadlines can trigger escalation under the supplied facts.</p>
+<ul><li><a href="evidence-technical.html#proof-frontier">Submitted evidence cannot decide a claim’s classification</a></li><li><a href="evidence-technical.html#proof-duty-to-remedy">A harm finding starts a remedy without an appeal</a></li><li><a href="evidence-technical.html#proof-remedy-deadlines">Missed deadlines trigger escalation without family contact</a></li></ul>
+<h3>What still needs work</h3>
+<p>Connect authenticated review and a durable correction record so decisions can be corrected and dependent claims reopened. Test how actual losses and risks are assessed, how compensation is reviewed with affected people, and whether remedies reach them.</p>
+</section>
+<nav class="page-menu" aria-label="Theory sections"><ul><li><a href="theory.html">Theory overview</a></li><li><a href="theory-foundations-technical.html">Foundations and physics</a></li><li><a href="theory-claims-technical.html">Claims and commitments</a></li><li><a href="theory-connections-technical.html">Connections across fields</a></li><li><a href="model-technical.html">Models and predictions</a></li></ul></nav>
 <h2 id="s-frontier">The typed frontier</h2><p>The executable frontier is an intake boundary. It returns a disposition alongside each relevant submission. Documented proof, replication, review, counterexample, invalidation and failed-premise submissions enter pending verification. Caller-supplied slots are snapshots and audit records are returned to the caller for retention.</p>
 <div class="table"><table><thead><tr><th>Evidence</th><th>What it can do</th><th>Proved by</th></tr></thead><tbody><tr><td>proof</td><td>A referenced proof is queued. Establishment requires an actual checker bound to the proposition and its assumptions.</td><td><div class="proofs"><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.intake_preserves_kind">Lean · intake_preserves_kind</a></div></td></tr><tr><td>replication</td><td>A populated experiment can be queued. Labels and declared dependencies describe the submission and leave independence open.</td><td><div class="proofs"><a class="proof" href="source.html#source-encounter%2Fmodules%2Fscience.encounter" title="module:science.replicate">Encounter · replicate</a></div></td></tr><tr><td>observation</td><td>A documented observation adds or subtracts one bookkeeping unit in an open slot while keeping its kind.</td><td><div class="proofs"><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.recorded_observation_is_unit">Lean · recorded_observation_is_unit</a></div></td></tr><tr><td>counterexample</td><td>A documented counterexample is visible for review, including a challenge to an established slot.</td><td><div class="proofs"><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.documented_established_challenge_is_queued">Lean · documented_established_challenge_is_queued</a></div></td></tr><tr><td>premise</td><td>A documented premise challenge is queued against a conditional that declares the dependency.</td><td></td></tr><tr><td>review</td><td>A review is a request. A related empirical proposition needs a separate slot and its own verification.</td><td><div class="proofs"><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.stream_preserves_kind">Lean · stream_preserves_kind</a></div></td></tr></tbody></table></div>
 <h2 id="s-l1-correction">Why the frontier now queues evidence</h2><p>Earlier versions accepted a proof label, a replication assertion or an owner label as authority to change a classification. Empty experimental fields could generate a replication event. The current intake refuses blank evidence references and holds candidate artifacts for external verification. An unrecognized experimental rung yields an unknown evidence source.</p><p>A future checked transition needs a record binding the precise proposition and assumptions to the artifact, checker and environment. The empirical path additionally needs an attributable observation record, a decision rule evidenced before observation, and checked dependency closure across datasets, apparatus and teams. Different identifiers or agreement between AI models leave independence open.</p><p>A checked correction would preserve the original linked receipt, record its superseding decision, and reopen dependent classifications. The current audit surfaces submitted disputes, including a proof linked to the wrong proposition. The tool has no connected checker, authority registry or durable correction store.</p>
@@ -147,7 +178,7 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 
 
 </main>
-<footer>Hope is here · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
 function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));

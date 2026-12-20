@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claims and commitments · Hope is here</title>
+<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hope is here">
+<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/theory-claims-technical.html">
+<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TanksAaron">
+<meta name="twitter:creator" content="@TanksAaron">
+<meta name="twitter:title" content="Hope is here">
+<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/theory-claims-technical.html">
+<style>
+@font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Cinzel;src:url("fonts/Cinzel-Variable.ttf") format("truetype");font-weight:400 900;font-display:swap}
+:root{--night:#070d22;--deep:#0d1838;--ink:#e9ecf5;--dim:#a9b3cf;--gold:#e7c46b;--gold2:#b8913a;--line:rgba(231,196,107,.22);--card:rgba(255,255,255,.035)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}a:hover{color:#fff}
+.hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
+.hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
+.hero-wordmark{margin:0;padding:26px 16px 12px;display:grid;text-align:center;color:#ffe9ae;text-shadow:0 3px 18px #050c21,0 1px 2px #050c21}
+.hero-wordmark .script{font:400 clamp(88px,12vw,157px)/.78 Allura,"Segoe Script",cursive}
+.hero-wordmark .roman{font:650 clamp(27px,4.5vw,58px)/1.1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.17em;padding-left:.17em}
+header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
+header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
+nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
+nav.toc>ul{list-style:none;margin:0 auto;padding:2px 12px;display:flex;flex-wrap:wrap;gap:0 clamp(0px,2vw,18px);justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
+nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 8px}
+.page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
+.home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
+.home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
+.reading-links ul{margin:16px 0 21px;padding:0;list-style:none}
+.reading-links li{margin:6px 0}
+.reading-links a{display:inline-block;padding:4px 0;text-underline-offset:3px}
+.reader-intro{max-width:64ch;margin:28px 0 22px}
+.reader-intro h2{margin:20px 0 6px;border:0;padding:0;font-size:21px}
+.reader-scene{border-top:1px solid var(--line);padding-top:8px}
+.reader-scene h3{margin:16px 0 4px;color:var(--ink);font-size:17px}
+.home-principles h2,.home-reading h2{margin:18px 0 3px;padding:0;border:0;font-size:18px}
+.home-principles p{max-width:65ch;margin:0 0 12px}
+.home-reading{border-top:1px solid var(--line);margin-top:10px}
+.home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
+.home-credit{margin:16px 0 12px}
+.home-opening{max-width:66ch;margin:25px 0 20px}
+.home-opening h2,.home-paths h2,.home-connection h2{border:0;margin:0 0 12px;padding:0;font-size:clamp(24px,4vw,34px);line-height:1.2;text-wrap:balance}
+.home-opening h2{color:var(--gold)}
+.home-paths{margin:26px 0}
+.home-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.home-path-grid article{border-top:1px solid var(--line);padding-top:12px}
+.home-path-grid h3{margin:0 0 6px;color:var(--ink);font-size:21px;line-height:1.25}
+.home-path-grid p{margin-bottom:10px}
+.home-path-grid .page-menu ul{margin:0}
+.home-connection{max-width:66ch;margin:26px 0 32px;padding-inline-start:16px;border-inline-start:2px solid var(--line)}
+.glossary{max-width:66ch;margin:8px 0}
+.glossary>div{border-top:1px solid var(--line);padding:14px 0}
+.glossary dt{font-size:20px;font-weight:600;color:var(--ink)}
+.glossary dd{margin:3px 0 0}
+.glossary p{margin:0 0 4px}
+.theory-overview ul{list-style:none;padding:0;margin:0;max-width:68ch}
+.theory-overview li{border-top:1px solid var(--line);padding:11px 0}
+.theory-overview a{font-size:20px;text-underline-offset:3px}
+.theory-overview p{margin:2px 0 0}
+.theory-overview+.reader-intro{border-top:1px solid var(--line);padding-top:12px}
+.question-index h2{border:0;margin:12px 0 13px;padding:0;font-size:clamp(24px,4vw,34px)}
+.question-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 38px}
+.question-groups section{border-top:1px solid var(--line);padding-top:12px}
+.question-groups h3{margin:0 0 5px;color:var(--dim);font:600 14px/1.5 system-ui,sans-serif}
+.question-groups ul{list-style:none;margin:0;padding:0}
+.question-groups a{display:block;padding:5px 0;line-height:1.45;text-underline-offset:3px}
+#s-shared-ground{border-top:1px solid var(--line);margin-top:28px}
+nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
+h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
+h3{font-size:19px;margin:26px 0 6px;color:var(--gold)}
+p{margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:17px;color:#fff}
+.card .id{font:600 12px/1 system-ui,sans-serif;color:var(--gold);letter-spacing:.08em}
+.card p{font-size:15.5px;color:#d4d9e8;margin:8px 0 0}
+.kind{display:inline-block;font:600 10.5px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+.k-norm{color:#8fb8ff}.k-established{color:#7fe0a8}.k-result{color:#7fd6e0}.k-conjecture{color:var(--gold)}.k-analogy{color:#d7a6ff}.k-obstruction{color:#ff9a8a}.k-assumption{color:#c8c8c8}.k-indeterminate{color:#9aa3bd}.k-conditional{color:#ffd28a}
+.src2{font:500 12.5px/1.4 system-ui,sans-serif;color:var(--dim);margin-top:8px}
+.proofs{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.proof{font:500 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(127,224,168,.1);color:#9be8bb;text-decoration:none;border:1px solid rgba(127,224,168,.25)}
+.proof:hover{color:#fff}
+.table{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
+th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
+tr:last-child td{border-bottom:0}
+.care-comparison{table-layout:fixed}
+.care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
+.care-comparison th,.care-comparison td{overflow-wrap:anywhere}
+.care-comparison tbody th{background:none}
+.care-note{display:block;margin-top:5px;font:400 12px/1.45 system-ui,sans-serif;color:var(--dim)}
+.care-refusals{margin:7px 0 0;padding-left:16px;font:400 12px/1.45 system-ui,sans-serif}
+.care-comparison .kind{margin-left:0}
+.loop{font:500 14px/1.7 system-ui,sans-serif;color:var(--gold);text-align:center;padding:14px;border:1px dashed var(--line);border-radius:10px;margin:14px 0}
+.choir{font-style:italic;color:var(--gold)}
+.refs{list-style:none;padding:0;margin:10px 0}
+.refs li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.refs li b{font-weight:600}
+.refs .u{font:500 12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);word-break:break-all}
+.hosts{columns:3 180px;font:500 13.5px/1.7 system-ui,sans-serif;color:var(--dim);margin:8px 0 0}
+.hosts span{color:var(--ink)}
+.facts{font:500 14px/1.8 ui-monospace,Menlo,Consolas,monospace;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;white-space:pre}
+.method-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0;padding:0;list-style-position:inside}
+.method-steps li{padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.method-steps li::marker{color:var(--gold);font-weight:600}
+.method-steps strong{color:var(--gold);margin-left:.35em}
+.method-steps p{margin:6px 0 0;font-size:15px}
+.app-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start;gap:8px 12px}
+.app{border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.app:target{border-color:var(--gold)}
+.app summary{padding:10px 13px;cursor:pointer}
+.app summary span{margin-left:.45em;color:var(--dim);font:500 12px/1.4 system-ui,sans-serif}
+.app-body{padding:0 13px 8px}
+.app-body p{margin-bottom:8px}
+.walkthrough-link a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:8px}
+.case-study{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.case-study h3{margin-top:0}
+.case-study dl{display:grid;grid-template-columns:minmax(94px,auto) 1fr;gap:6px 14px;margin:10px 0}
+.case-study dt{font-weight:600;color:var(--gold)}
+.case-study dd{margin:0}
+.proof-claim .scope{margin-top:0;color:var(--dim)}
+.stewardship{margin-top:54px;padding:22px 25px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.stewardship h2{border:0;margin-top:0;padding-top:0}
+.stewardship li{margin-bottom:5px}
+[id]{scroll-margin-top:64px}
+.moved-anchor:not(:target){display:none}
+nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
+footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Main navigation"><ul>
+<li><a href="index.html#questions">Questions</a></li><li><a href="theory.html" aria-current="page">Theory</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
+</ul></nav>
+<header class="lead"><h1 class="paper-title">Claims and commitments</h1></header>
+<main>
+
+<nav class="page-menu" aria-label="Theory sections"><ul><li><a href="theory.html">Theory overview</a></li><li><a href="theory-foundations-technical.html">Foundations and physics</a></li><li><a href="theory-connections-technical.html">Connections across fields</a></li><li><a href="model-technical.html">Models and predictions</a></li><li><a href="frontier-technical.html">Challenges and corrections</a></li></ul></nav>
+<h2 id="s-programme">Seven commitments and claims</h2><p>This programme begins with a question about power. Who bears the effects of an action, who can refuse it, and who can correct it when it goes wrong? We give each claim a scope, say what would count as evidence, and keep open the possibility that the architecture itself needs correction.</p><p>Care means attending to what people say they need, preserving meaningful choices and refusal wherever people can exercise it, assigning responsibility for consequences, and following through on repair. Where lawful authority can compel a person, the duty to give reasons, to hear those affected and to provide independent review grows stronger.</p>
+<nav class="page-menu" aria-label="On this page"><ul><li><a href="#s-kinds">How the claims are classified</a></li><li><a href="#s-organizational-care">Organizational care and correction</a></li></ul></nav>
+<article class="case-study" id="programme-ai"><h3>1. Power without care is dangerous <span class="kind k-conditional">conditional</span></h3>
+<p>A person, organisation or automated system can exercise authority and still cause harm that its checks fail to capture. If every condition supplied to a modeled guard passes, the guard admits the action. The wider concern is what happens to people when an institution fails to notice or repair the effects of its decisions.</p>
+
+<dl><dt>Test</dt><dd>For a specified exercise of power, identify who bears its effects, what safeguards apply, and who can investigate and repair harm when those safeguards fail.</dd><dt>Refusal</dt><dd>Narrow or withdraw a claimed gap when independent evidence shows the safeguards operate and an effective remedy reaches those affected.</dd></dl>
+<div class="proofs"><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.guard_refuse_iff">Lean · guard_refuse_iff</a></div></article><article class="case-study" id="programme-safety"><h3>2. Bounded authority and accountable care improve correction <span class="kind k-conjecture">conjecture</span></h3>
+<p>Name the authority before the action, preserve independent evidence of its effects, and give someone responsibility and sufficient authority to pursue correction. In the guarded software model, execution implies authorization when every in-scope effect crosses the guard and missing authorization fails a blocking check. FKC and AI Care are one application of the wider design. Whether the design improves outcomes in a deployment or institution needs evidence from that setting.</p>
+
+<dl><dt>Test</dt><dd>Trace comparable failures from authorization through independent review to a verified remedy. Compare unauthorized effects, harmful delay, and how much work the people affected have to do to get a correction.</dd><dt>Refusal</dt><dd>An unauthorized effect within the claimed boundary, a review path that cannot reach anyone empowered to act, or failure to improve the declared outcomes defeats the corresponding claim.</dd></dl>
+<div class="proofs"><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.guard_refuse_iff">Lean · guard_refuse_iff</a><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.keeps_sound">Lean · keeps_sound</a></div></article><article class="case-study" id="programme-civilization"><h3>3. A full architecture for civilization <span class="kind k-conjecture">conjecture</span></h3>
+<p>Completeness has a scope. For every essential function in a declared inventory, the architecture must name a context, responsible roles, capacities, permitted effects, failure cases and a path for remedy. The application suite supplies witnesses for particular functions and handoffs. The full civilization claim is a coverage hypothesis, with new domains and dependencies recorded as the inventory grows.</p>
+
+<dl><dt>Test</dt><dd>Declare a domain inventory and walk whole journeys across households, work, learning, governance, justice, physical infrastructure, and ecological limits. Identify responsible authorities and check each critical handoff.</dd><dt>Refusal</dt><dd>A necessary human function or cross-domain journey without an accountable composition leaves the stated inventory incomplete.</dd></dl>
+</article><article class="case-study" id="programme-flourishing"><h3>4. A working definition of human flourishing <span class="kind k-norm">norm</span></h3>
+<p>People flourish where they have the material capacity and freedom to live, can participate in truthful and caring relationships, can undertake meaningful work and service, and can correct or repair what goes wrong. Evaluate a proposed change across those dimensions with the people affected. Preserve protected options and boundaries, disclose who gains and who bears the cost, and record whose outcome is unknown or disputed. Gains on one dimension carry no automatic authority to override protected choices on another.</p>
+
+
+<div class="proofs"><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.keeps_sound">Lean · keeps_sound</a><a class="proof" href="source.html#source-lean%2FCovenant.lean" title="lean:Covenant.cannot_bind_another">Lean · cannot_bind_another</a></div></article><article class="case-study" id="programme-kenosis"><h3>5. The ground is a kenotic God <span class="kind k-assumption">assumption</span></h3>
+<p>Aaron confesses that God’s self-giving in Christ grounds this work. Power is received for service. Love can bear a cost freely, and a person cannot volunteer another person’s sacrifice. The theology gives the design its orientation. The covenant model gives the last rule a precise local form.</p>
+<p class="src2">Philippians 2:5–11</p>
+
+<div class="proofs"><a class="proof" href="source.html#source-lean%2FCovenant.lean" title="lean:Covenant.cannot_bind_another">Lean · cannot_bind_another</a></div></article><article class="case-study" id="programme-correction"><h3>6. The frontier can correct the theory that carries it <span class="kind k-conditional">conditional</span></h3>
+<p>The executable intake records relevant challenges for review while preserving classifications. A complete correction process needs authenticated decisions and a durable dependency history. Repeated runs can agree while an underlying premise or attribution is wrong. The tests cover the intake boundary, and the downstream correction claim remains open.</p>
+
+<dl><dt>Test</dt><dd>Submit a documented challenge to a classified claim and to a premise of a conditional. Check that both appear in the intake record. Then require an attributable reviewer to resolve the challenge and trace the effect across the declared dependencies.</dd><dt>Refusal</dt><dd>A relevant challenge that cannot be registered or a verified invalidation that fails to reach a declared dependant defeats the corresponding correction claim.</dd></dl>
+<div class="proofs"><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.documented_established_challenge_is_queued">Lean · documented_established_challenge_is_queued</a><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.stream_preserves_kind">Lean · stream_preserves_kind</a><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.fixedPoint_without_faithfulness">Lean · fixedPoint_without_faithfulness</a></div></article><article class="case-study" id="programme-hope"><h3>7. Hope is that enough of us care and act together <span class="kind k-norm">norm</span></h3>
+<p>The hope is that enough people care about the future to act together, bear a cost freely, tell the truth about what happens, and repair the harm they cause. Aaron names this a work of the Holy Spirit. He calls the question of whether we can do it together the Great Filter. Participation remains a free act. All are welcome to contribute, question, test, and correct this work. The invitation is open to people of any belief or none. Authority to act for others comes through the people affected and the applicable grants.</p>
+
+
+</article>
+
+<h2 id="s-organizational-care">Organizational care and correction</h2><p>Before acting, an organisation names who has authority and what limits apply. After acting, it looks for effects that its original checks could have missed. People affected can be heard through an independent route. When harm is found, a named office owns the response, escalates missed deadlines, and checks whether the remedy reached the people affected. The institution carries the work of correction even if nobody has the time, safety or resources to complain.</p><p>For AI, FKC addresses bounded capabilities, attributable authority and independent verification. AI Care addresses the effects on people and who can refuse, review or repair an action. Useful tests include whether a harmful effect is detected without a user complaint and whether an accountable human can investigate it, contain it and verify the repair.</p><p>Australian family law is a different application of the same principle. The 2024 parenting reforms provide a setting for asking whether the institutions responsible for implementation can identify affected families, hear children safely, and pursue an authorized remedy without relying on families to prompt each step. A court or other legally empowered body retains its own authority over binding decisions. The follow-up, remedy and escalation rules here are proposed standards for organizational care.</p><p>The two synthetic cases share one test. Monitoring must find the harm, the responsible institution must open the case, and a missed deadline must trigger a dispatch to someone authorized to act. A verified remedy and communicated reasons complete the trace. If affected people had to chase the correction, the trace fails even when a remedy eventually arrived.</p>
+<p class="src2"><a href="evidence-technical.html#proof-organizational-care">Shared Encounter test</a> · <a href="care-technical.html#s-ai-care">AI example and evidence</a> · <a href="corrections-technical.html#s-duty-after-change">Australian family law example and proposed duties</a></p>
+
+<h2 id="s-kinds">Kinds of claim</h2><p>The kinds follow the Spin23 corpus, plus norm and assumption.</p>
+<div class="table"><table><thead><tr><th>Kind</th><th>Meaning</th><th>How it moves</th></tr></thead><tbody><tr><td><span class="kind k-established">established</span> <span class="src2">also: identity</span></td><td>Proved, or textbook science with a source.</td><td>stays unless an error is found</td></tr><tr><td><span class="kind k-result">result</span></td><td>Model-local: holds in a stated model, checked.</td><td>widens only by replication on an independent carrier</td></tr><tr><td><span class="kind k-conditional">conditional</span></td><td>Holds if named premises hold.</td><td>inherits its weakest premise</td></tr><tr><td><span class="kind k-conjecture">conjecture</span> <span class="src2">also: hypothesis</span></td><td>A hypothesis with a stated test and kill criterion.</td><td>up by evidence, out by counterexample</td></tr><tr><td><span class="kind k-analogy">analogy</span></td><td>A structural resemblance; may suggest a conjecture.</td><td>never promotes</td></tr><tr><td><span class="kind k-obstruction">obstruction</span></td><td>A proved or observed no-go.</td><td>closes a region of the frontier</td></tr><tr><td><span class="kind k-indeterminate">indeterminate</span></td><td>An input nobody knows yet.</td><td>waits for evidence</td></tr><tr><td><span class="kind k-assumption">assumption</span></td><td>A choice made on purpose, such as a parameter or a reading of a text.</td><td>reviewed; changing it changes the model</td></tr><tr><td><span class="kind k-norm">norm</span></td><td>A rule adopted on purpose, with owners.</td><td>changes only through review by its owners</td></tr></tbody></table></div>
+
+
+</main>
+<footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<script>
+function openLinkedSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.classList.contains('moved-anchor')) {
+    location.replace(target.querySelector('a').href);
+    return;
+  }
+  const disclosure = target?.closest('details.app, details.home-reading');
+  if (disclosure && !disclosure.open) {
+    disclosure.open = true;
+    if (disclosure !== target) target.scrollIntoView();
+  }
+}
+openLinkedSection();
+window.addEventListener('hashchange', openLinkedSection);
+</script>
+</body>
+</html>

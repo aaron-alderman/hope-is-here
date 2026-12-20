@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Application Catalogue · Hope is here</title>
-<meta name="description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hope is here">
-<meta property="og:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
 <meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/applications-technical.html">
 <meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta name="twitter:site" content="@TanksAaron">
 <meta name="twitter:creator" content="@TanksAaron">
 <meta name="twitter:title" content="Hope is here">
-<meta name="twitter:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
 <meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
 <link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/applications-technical.html">
 <style>
@@ -54,6 +54,26 @@ nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 8px}
 .home-reading{border-top:1px solid var(--line);margin-top:10px}
 .home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
 .home-credit{margin:16px 0 12px}
+.home-opening{max-width:66ch;margin:25px 0 20px}
+.home-opening h2,.home-paths h2,.home-connection h2{border:0;margin:0 0 12px;padding:0;font-size:clamp(24px,4vw,34px);line-height:1.2;text-wrap:balance}
+.home-opening h2{color:var(--gold)}
+.home-paths{margin:26px 0}
+.home-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.home-path-grid article{border-top:1px solid var(--line);padding-top:12px}
+.home-path-grid h3{margin:0 0 6px;color:var(--ink);font-size:21px;line-height:1.25}
+.home-path-grid p{margin-bottom:10px}
+.home-path-grid .page-menu ul{margin:0}
+.home-connection{max-width:66ch;margin:26px 0 32px;padding-inline-start:16px;border-inline-start:2px solid var(--line)}
+.glossary{max-width:66ch;margin:8px 0}
+.glossary>div{border-top:1px solid var(--line);padding:14px 0}
+.glossary dt{font-size:20px;font-weight:600;color:var(--ink)}
+.glossary dd{margin:3px 0 0}
+.glossary p{margin:0 0 4px}
+.theory-overview ul{list-style:none;padding:0;margin:0;max-width:68ch}
+.theory-overview li{border-top:1px solid var(--line);padding:11px 0}
+.theory-overview a{font-size:20px;text-underline-offset:3px}
+.theory-overview p{margin:2px 0 0}
+.theory-overview+.reader-intro{border-top:1px solid var(--line);padding-top:12px}
 .question-index h2{border:0;margin:12px 0 13px;padding:0;font-size:clamp(24px,4vw,34px)}
 .question-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 38px}
 .question-groups section{border-top:1px solid var(--line);padding-top:12px}
@@ -124,17 +144,27 @@ tr:last-child td{border-bottom:0}
 .moved-anchor:not(:target){display:none}
 nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
-@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <nav class="toc" aria-label="Main navigation"><ul>
-<li><a href="index.html#questions">Questions</a></li><li><a href="applications.html" aria-current="page">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
+<li><a href="index.html#questions">Questions</a></li><li><a href="theory.html">Theory</a></li><li><a href="applications.html" aria-current="page">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Application Catalogue</h1></header>
 <main>
 <nav class="page-menu" aria-label="Reading depth"><ul><li><a href="applications.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Fapplications.xml">Inspect the application records and relationships</a></li></ul></nav>
+<section aria-labelledby="s-tool-roles">
+<h2 id="s-tool-roles">Give each tool a job and check the handoffs</h2>
+<h3>Commitment</h3>
+<p>Name each application’s responsibility, what it passes forward, and where responsibility for the outcome sits. Distinguish a recorded action from a checked result, and state the scope of the evidence for each application.</p>
+<h3>What we can show today</h3>
+<p>The catalogue records roles and evidence by application. For example, the Sim Warehouse pilot rendered a pinned frame on Windows and matched the earlier Encounter export. That record covers the bounded rendering path.</p>
+<ul><li><a href="method-technical.html#case-sim-warehouse">Inspect the Sim Warehouse case</a></li></ul>
+<h3>What still needs work</h3>
+<p>Verify interactive operation for that target and test real end-to-end journeys across applications, including failure, recovery and whether the intended outcome was reached.</p>
+</section>
 
 <h2 id="s-applications">How the applications fit</h2><p>Each application starts with a context: who is acting, what they are trying to accomplish, which relationships matter, and who can authorize a change. The suite compares how those contexts use common capabilities. The relationships shown here are comparisons, dependencies and handoffs between named applications. They leave each application's meaning and authority in its own context.</p><p>The tour combines the captured Workworld and AppDev application catalogues with separately evidenced examples. It includes every named entry of the captured catalogues, grouping multiple surfaces when they expose the same application. The source labels distinguish design, implementation, captured declarations and retained demonstrations. A catalogue declaration establishes that a surface was named and described in that source.</p>
 <nav class="page-menu" aria-label="Application families"><ul><li><a href="#family-foundation">Meaning, authoring and execution</a></li><li><a href="#family-work">Work, coordination and stewardship</a></li><li><a href="#family-worlds">Worlds, simulation and assets</a></li><li><a href="#family-research">Claims, evidence and publication</a></li><li><a href="#family-community">Relationship, community and creative work</a></li><li><a href="#family-care">AI assistance, care and boundaries</a></li></ul></nav>
@@ -174,13 +204,13 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <div class="app-body"><p>Plan, open and complete work items in a task-oriented surface.</p><p class="src2">Evidence · Workworld application catalogue</p>
 <p class="src2">Related · <a href="#app-harborboard">Harborboard</a> · <a href="#app-north-river">North River</a></p></div></details><details class="app" id="app-north-river"><summary><strong>North River</strong><span>AppDev pilot</span></summary>
 <div class="app-body"><p>Apply proposal and approval to timesheets in a particular organizational context.</p><p class="src2">Evidence · North River source and Workworld AppDev catalogue</p>
-<p class="src2">Related · <a href="#app-timesheet">Timesheet</a> · <a href="#app-steward-handover">Steward handover</a></p></div></details><details class="app" id="app-super-crm"><summary><strong>Alyv (SuperCRM)</strong><span>Authored workflows and retained rehearsal</span></summary>
-<div class="app-body"><p>Alyv is the concrete application of SuperCRM. Its service-delivery context connects referrals, relationships, responsibilities and next actions with the evidence behind them. The rehearsal shows how the same work can be traced from a handbook source through triage, review and a shareable status view. An unresolved routing decision remains visible for a person with authority to answer.</p><p class="src2">Evidence · Alyv service-delivery guide, SuperCRM onboarding and the SuperCRM comes alyv Mission Control replay</p>
+<p class="src2">Related · <a href="#app-timesheet">Timesheet</a> · <a href="#app-steward-handover">Steward handover</a></p></div></details><details class="app" id="app-super-crm"><summary><strong>SuperCRM</strong><span>Generic CRM design</span></summary>
+<div class="app-body"><p>A general-purpose CRM solution for tracking relationships, requests, responsibilities and next actions. Each implementation supplies its own service policy and decides who has authority to act.</p><p class="src2">Evidence · SuperCRM description and proposed service workflow</p>
 <p class="src2">Related · <a href="#app-harborboard">Harborboard</a> · <a href="#app-encounter">Encounter Authoring</a> · <a href="#app-tradie">Tradie</a> · <a href="#app-outcome-value">Outcome Value Navigator</a></p></div></details><details class="app" id="app-timesheet"><summary><strong>Timesheet</strong><span>Declared portfolio application</span></summary>
 <div class="app-body"><p>Record and review work hours as an accounting input to situated approval.</p><p class="src2">Evidence · Workworld Front Gate catalogue</p>
 <p class="src2">Related · <a href="#app-north-river">North River</a> · <a href="#app-workgarden">Workgarden</a></p></div></details><details class="app" id="app-tradie"><summary><strong>Tradie</strong><span>Declared portfolio application</span></summary>
 <div class="app-body"><p>Coordinate trade and job activity around requests, people and commitments.</p><p class="src2">Evidence · Workworld Front Gate catalogue</p>
-<p class="src2">Related · <a href="#app-super-crm">Alyv (SuperCRM)</a> · <a href="#app-workgarden">Workgarden</a></p></div></details><details class="app" id="app-outcome-value"><summary><strong>Outcome Value Navigator</strong><span>Declared portfolio application</span></summary>
+<p class="src2">Related · <a href="#app-super-crm">SuperCRM</a> · <a href="#app-workgarden">Workgarden</a></p></div></details><details class="app" id="app-outcome-value"><summary><strong>Outcome Value Navigator</strong><span>Declared portfolio application</span></summary>
 <div class="app-body"><p>Trace an outcome's value through constraints, evidence and reversible trials.</p><p class="src2">Evidence · Workworld Front Gate catalogue</p>
 <p class="src2">Related · <a href="#app-usewords-lightning">Usewords · First Lightning</a> · <a href="#app-industrial-optimizer">Industrial Systems Optimizer</a></p></div></details><details class="app" id="app-steward-handover"><summary><strong>Steward handover</strong><span>Declared AppDev demonstration</span></summary>
 <div class="app-body"><p>Offer or review transfer of an office, making a change of stewardship an explicit process.</p><p class="src2">Evidence · Workworld AppDev catalogue</p>
@@ -262,7 +292,7 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 
 
 </main>
-<footer>Hope is here · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
 function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));

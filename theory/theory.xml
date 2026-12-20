@@ -2,10 +2,10 @@
 <!-- Hope is here: the admission theory. This file is canonical: structure and prose. The thesis is quoted as Aaron wrote it.
      tools/flatten.mjs turns it into positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
      Proofs: lean/ (the language of proof). Executable model: encounter/. Site: docs/ (generated). Seal: seal.rel. -->
-<theory id="admission" version="0.4.5" date="2026-12-19" authors="Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok" direction="An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review." title="Admission: a meta-theory, and a first candidate">
+<theory id="admission" version="0.4.7" date="2026-12-19" authors="Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok" direction="An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review." title="Admission: a meta-theory, and a first candidate">
 
   <section id="s-preface" title="What this is">
-    <p>Admission is not a theory of everything. It is a theory of how any theory, including itself, earns the right to say something.</p>
+    <p>Admission is not a “theory of everything.” It is a theory of how any theory, including itself, earns the right to say something.</p>
     <p>Every claim carries a kind, and the kind decides how the claim may move. Proofs are in Lean. The executable model is in Encounter. Facts are REL triples. The whole is sealed with SHA-256.</p>
     <p>Sources are cited from memory and should be checked before they are relied on.</p>
   </section>
@@ -25,7 +25,7 @@
   <kind id="norm" moves="changes only through review by its owners">A rule adopted on purpose, with owners.</kind>
 
   <!-- ============================================================ part I -->
-  <section id="s-meta" title="Part I: the meta-theory">
+  <section id="s-meta" title="What the theory proposes">
     <p>Its object is the loop: distinctions, admission, relations, motion, histories, detection, records, revised bounds, and back to distinctions. The Spin23 corpus states this loop for physics; the formation map states it for organisations. The meta-theory claims only that the same loop, with the same failure modes, governs every domain in which something is known.</p>
   </section>
 
@@ -160,7 +160,7 @@
   <profile id="claimipedia" level="L4" of="L3" title="Claims and publication"><carried module="modules/claims.encounter"/></profile>
   <profile id="relational" level="L4" of="L3" title="Relational dynamics"><carried module="modules/relational.encounter"/><carried module="modules/trust.encounter"/><carried module="modules/regard.encounter"/><carried module="modules/covenant.encounter"/><carried module="modules/forgive.encounter"/></profile>
   <profile id="org" level="L4" of="L3" title="Governance of an organisation"><carried module="modules/org.encounter"/><carried module="modules/discern.encounter"/></profile>
-  <profile id="supercrm" level="L4" of="L3" kind="indeterminate" title="SuperCRM, worked through Alyv">Alyv supplies a concrete service-delivery context. The proposed coverage of every reducible CRM remains open.</profile>
+  <profile id="supercrm" level="L4" of="L3" kind="indeterminate" title="SuperCRM, a general-purpose CRM">SuperCRM models relationships, requests and accountable decisions. How well the generic model covers different service settings remains open.</profile>
   <instance id="org-of-the-future" level="L5" of="org" uses="science relational" title="Three business models run at once"><carried module="modules/experiment.encounter"/></instance>
   <instance id="maya" level="L6" of="org" uses="science relational" title="Maya's repair shop"/>
 
@@ -210,7 +210,7 @@
     <p>In 1 Samuel 8, the elders seek a king after Samuel’s sons take bribes and distort justice. Before the people entrust a king with power, Samuel names what that power can take: their children’s service, land, crops, and flocks. They persist and the request is granted. Aaron reads this as a design question for the suite: who gains authority, who bears its costs, and what can the people affected still refuse or review?</p>
     <p>Kingdom explores those questions at the scale of a Christian commons. Its design distinguishes the King, the Way and the Kingdom and keeps human authority bounded. The Field puts a different context in view: requests, consent, workload, rupture and repair within a household. Its synthetic models make changes in order, orientation and feedback inspectable. The two pieces share questions about power and relationship while retaining their own scales and purposes.</p>
     <p>The Field offers a bounded check of what can survive a change in context. The adaptive model reproduces all twenty earlier material trajectories when feedback is disabled and requests receive respectful responses with full implementation. A separate 100-case symmetry audit found 28 order-sensitive trajectories even though the local arithmetic is exchange-symmetric. Both results are about authored, synthetic cases.</p>
-    <p>The same question travels through Ground Zero, Factory Zero, Alyv (SuperCRM), Church on the Air, One World and Worldwright. Each gives people a way to act or coordinate, and each must say which authority it gives to whom. FKC and AI Care apply that question directly to agent action and the people it affects.</p>
+    <p>The same question travels through Ground Zero, Factory Zero, SuperCRM, Church on the Air, One World and Worldwright. Each gives people a way to act or coordinate, and each must say which authority it gives to whom. FKC and AI Care apply that question directly to agent action and the people it affects.</p>
   </section>
 
   <section id="s-covenants" title="Covenants">

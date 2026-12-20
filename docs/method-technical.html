@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Encounter and the Lightning Method · Hope is here</title>
-<meta name="description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hope is here">
-<meta property="og:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
 <meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/method-technical.html">
 <meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta name="twitter:site" content="@TanksAaron">
 <meta name="twitter:creator" content="@TanksAaron">
 <meta name="twitter:title" content="Hope is here">
-<meta name="twitter:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
 <meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
 <link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/method-technical.html">
 <style>
@@ -54,6 +54,26 @@ nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 8px}
 .home-reading{border-top:1px solid var(--line);margin-top:10px}
 .home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
 .home-credit{margin:16px 0 12px}
+.home-opening{max-width:66ch;margin:25px 0 20px}
+.home-opening h2,.home-paths h2,.home-connection h2{border:0;margin:0 0 12px;padding:0;font-size:clamp(24px,4vw,34px);line-height:1.2;text-wrap:balance}
+.home-opening h2{color:var(--gold)}
+.home-paths{margin:26px 0}
+.home-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.home-path-grid article{border-top:1px solid var(--line);padding-top:12px}
+.home-path-grid h3{margin:0 0 6px;color:var(--ink);font-size:21px;line-height:1.25}
+.home-path-grid p{margin-bottom:10px}
+.home-path-grid .page-menu ul{margin:0}
+.home-connection{max-width:66ch;margin:26px 0 32px;padding-inline-start:16px;border-inline-start:2px solid var(--line)}
+.glossary{max-width:66ch;margin:8px 0}
+.glossary>div{border-top:1px solid var(--line);padding:14px 0}
+.glossary dt{font-size:20px;font-weight:600;color:var(--ink)}
+.glossary dd{margin:3px 0 0}
+.glossary p{margin:0 0 4px}
+.theory-overview ul{list-style:none;padding:0;margin:0;max-width:68ch}
+.theory-overview li{border-top:1px solid var(--line);padding:11px 0}
+.theory-overview a{font-size:20px;text-underline-offset:3px}
+.theory-overview p{margin:2px 0 0}
+.theory-overview+.reader-intro{border-top:1px solid var(--line);padding-top:12px}
 .question-index h2{border:0;margin:12px 0 13px;padding:0;font-size:clamp(24px,4vw,34px)}
 .question-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 38px}
 .question-groups section{border-top:1px solid var(--line);padding-top:12px}
@@ -124,17 +144,37 @@ tr:last-child td{border-bottom:0}
 .moved-anchor:not(:target){display:none}
 nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
-@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <nav class="toc" aria-label="Main navigation"><ul>
-<li><a href="index.html#questions">Questions</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
+<li><a href="index.html#questions">Questions</a></li><li><a href="theory.html">Theory</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Encounter and the Lightning Method</h1></header>
 <main>
 <nav class="page-menu" aria-label="Reading depth"><ul><li><a href="method.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Fauthoring.xml">Inspect how the method and cases are defined</a></li></ul></nav>
+<section aria-labelledby="s-agree-on-the-problem">
+<h2 id="s-agree-on-the-problem">Turn a request into an observable outcome</h2>
+<h3>Commitment</h3>
+<p>Record the agreed outcome, people affected, context, assumptions and cases that should fail. Tie the proposed implementation and acceptance checks back to that record, with a way to reopen it when evidence changes.</p>
+<h3>What we can show today</h3>
+<p>Encounter’s photo album examples turn one stated outcome into executable choices, including absent permission and a changed audience. Lean proves that an allowed share has an explicit choice and permission for that audience and album revision.</p>
+<ul><li><a href="evidence-technical.html#proof-photo-album-defaults">An absent or changed sharing choice cannot inherit permission</a></li><li><a href="method-technical.html#s-authoring">Read the authoring method</a></li></ul>
+<h3>What still needs work</h3>
+<p>Have the people who asked for a real change examine and revise the proposed outcome, then try the result in their own setting. The album checks establish the modeled rules. Agreement on the real problem needs that conversation and trial.</p>
+</section>
+<section aria-labelledby="s-sharing-guarantee">
+<h2 id="s-sharing-guarantee">Sharing permissions people can verify</h2>
+<h3>Commitment</h3>
+<p>An explicit grant names who can act, the action and resource it covers, the purpose, and when it expires. The interface shows those terms before approval, and enforcement uses the same authoritative record. An omitted setting cannot silently authorize an action.</p>
+<h3>What we can show today</h3>
+<p>For a proposed share of an unpublished album, Lean proves that sharing requires an explicit choice and matching approval for the current album revision, and that the decision returns that audience. Encounter exercises missing permission, changed viewers and other cases. It agreed with Lean on the decision and audience in 256 cases.</p>
+<ul><li><a href="evidence-technical.html#proof-photo-album-defaults">An absent or changed sharing choice cannot inherit permission</a></li></ul>
+<h3>What still needs work</h3>
+<p>The album model still needs purpose and expiry enforcement, verification of who issued permission, and a read-time check using the same record the interface showed. A live service also needs to test changes or withdrawal after a share goes out.</p>
+</section>
 
 <h2 id="s-authoring">Encounter authoring and the Lightning method</h2><p>Encounter authoring is Aaron’s template for approaching a problem and developing an application. Begin with the outcome someone needs in a particular situation. Map the people and things involved, the relationships among them, the decisions each role is entitled to make, and the evidence that an outcome occurred. The application’s source carries that meaning. A screen, an agent action, and a compiled target can each present or execute part of it through an explicit relationship.</p><p>The Lightning method works backward from a bounded promise and asks what must be true at every link. Use MECE analysis to make cases mutually exclusive and collectively exhaustive for one declared question and scope. Record gaps, refusals, and unknowns. A person, action, or event can still participate in several contexts. Preserve those relationships when mapping another question. Test a symmetry by changing what ought to be interchangeable. Where the outcome changes, name the distinction, the context that warrants it, and the evidence for it.</p><p>Semantic lowering makes a unit executable in a stated context. A request to produce a cut can become a selected time range, a proposed change, a review decision, and a render under named grants. Keep the source meaning, the roles and authority, the target, and the evidence of the mapping together. Semantic uppering recognizes a pattern across concrete uses and gives it a stable name, defined inputs and effects, and a boundary. Start from ground capabilities, group them around use cases, and name a recurring composition when the evidence supports reuse.</p><p>The suite map keeps applications at their own semantic level. Its links name relationships such as shared capability, projection, evidence handoff, or comparison. A link carries the context needed to interpret it. Lowering takes place inside a named application or implementation choice with its own source and evidence. A fresh lowering requires its own admission before it can change an existing application, its authority, or its effects.</p><p>The engineering thesis is that, with enough representative journeys, counterexamples, and traceable records, much engineering can be lowered through a relatively small ground vocabulary, then raised into named patterns people can use again. This is a research claim. A missing journey, conflicting outcome, hidden dependency, or change of authority keeps the corresponding pattern open. The Worldwright Lightning path supplies a bounded example of this method in use.</p>
 <h2 id="s-no-hidden-defaults">No hidden defaults</h2><p>Show any preselected choice that changes who can see something, what someone pays, what a tool may do, or who will have to deal with the result. Show it before the action takes effect, with a practical way to change or decline it. A missing permission is a reason to stop. A missing observation stays unknown. Keep explicit values, including zero, distinct from missing values.</p><p>The selected Temple3 laboratory formation contract already rejects hidden defaults and omitted policy rows in its declared registry. This release has narrower, inspectable examples: the Aster tool check requires permission for the named tool, the Church handover check requires permission for the named task, and the relationship test preserves an explicitly supplied zero. These checks cover their own rules. Other choices, including settings people see in an interface, need their own review.</p>
@@ -164,11 +204,7 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <h3>Usewords Lightning</h3><p>The shared proposal and review pattern becomes a tool for work on words without making an AI suggestion a decision.</p><dl>
 <dt>Context</dt><dd>A matter with participants, source material, and a decision under review</dd><dt>Capabilities</dt><dd>Scoped briefing, proposal validation, review, explicit acceptance, and replay</dd>
 <dt>Composition</dt><dd>A matter carries its agreed material, competing proposals, and revisions through one recorded history</dd>
-</dl><p class="src2"><a href="applications-technical.html#app-usewords-lightning">Usewords · First Lightning</a> · The bounded local implementation checks a suggestion against its brief and source revision before it can enter review.</p></article><article class="case-study" id="case-alyv">
-<h3>Alyv (SuperCRM)</h3><p>Alyv gives SuperCRM a concrete test. A reusable referral pattern needs to preserve the local service policy, the people authorized to decide, and the questions still awaiting an answer.</p><dl>
-<dt>Context</dt><dd>A service team deciding what may happen after a referral and who can authorize it</dd><dt>Capabilities</dt><dd>Source capture, relationship records, triage, assigned responsibility, evidence, review and restricted sharing</dd>
-<dt>Composition</dt><dd>A handbook instruction becomes a traceable workflow with a source, an owner and an explicit point for review</dd>
-</dl><p class="src2"><a href="applications-technical.html#app-super-crm">Alyv (SuperCRM)</a> · The retained SuperCRM comes alyv Mission Control rehearsal tracks an unresolved referral routing question through evidence review, marks it as blocked and asks the client for direction.</p></article><article class="case-study" id="case-the-field">
+</dl><p class="src2"><a href="applications-technical.html#app-usewords-lightning">Usewords · First Lightning</a> · The bounded local implementation checks a suggestion against its brief and source revision before it can enter review.</p></article><article class="case-study" id="case-the-field">
 <h3>The Field</h3><p>The household case distinguishes changing circumstances from changing values, and keeps the possibility of correction observable.</p><dl>
 <dt>Context</dt><dd>An inspectable synthetic case about household commitments and changing capacity</dd><dt>Capabilities</dt><dd>Directed relationships, resource constraints, requests, response records, and revisable commitments</dd>
 <dt>Composition</dt><dd>A household explorer that compares declared assumptions and tests role exchange</dd>
@@ -182,7 +218,7 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 
 
 </main>
-<footer>Hope is here · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
 function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));

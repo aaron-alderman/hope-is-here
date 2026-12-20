@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where the Hope Comes From · Hope is here</title>
-<meta name="description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hope is here">
-<meta property="og:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
 <meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/why-technical.html">
 <meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta name="twitter:site" content="@TanksAaron">
 <meta name="twitter:creator" content="@TanksAaron">
 <meta name="twitter:title" content="Hope is here">
-<meta name="twitter:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
 <meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
 <link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/why-technical.html">
 <style>
@@ -54,6 +54,26 @@ nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 8px}
 .home-reading{border-top:1px solid var(--line);margin-top:10px}
 .home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
 .home-credit{margin:16px 0 12px}
+.home-opening{max-width:66ch;margin:25px 0 20px}
+.home-opening h2,.home-paths h2,.home-connection h2{border:0;margin:0 0 12px;padding:0;font-size:clamp(24px,4vw,34px);line-height:1.2;text-wrap:balance}
+.home-opening h2{color:var(--gold)}
+.home-paths{margin:26px 0}
+.home-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.home-path-grid article{border-top:1px solid var(--line);padding-top:12px}
+.home-path-grid h3{margin:0 0 6px;color:var(--ink);font-size:21px;line-height:1.25}
+.home-path-grid p{margin-bottom:10px}
+.home-path-grid .page-menu ul{margin:0}
+.home-connection{max-width:66ch;margin:26px 0 32px;padding-inline-start:16px;border-inline-start:2px solid var(--line)}
+.glossary{max-width:66ch;margin:8px 0}
+.glossary>div{border-top:1px solid var(--line);padding:14px 0}
+.glossary dt{font-size:20px;font-weight:600;color:var(--ink)}
+.glossary dd{margin:3px 0 0}
+.glossary p{margin:0 0 4px}
+.theory-overview ul{list-style:none;padding:0;margin:0;max-width:68ch}
+.theory-overview li{border-top:1px solid var(--line);padding:11px 0}
+.theory-overview a{font-size:20px;text-underline-offset:3px}
+.theory-overview p{margin:2px 0 0}
+.theory-overview+.reader-intro{border-top:1px solid var(--line);padding-top:12px}
 .question-index h2{border:0;margin:12px 0 13px;padding:0;font-size:clamp(24px,4vw,34px)}
 .question-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 38px}
 .question-groups section{border-top:1px solid var(--line);padding-top:12px}
@@ -124,17 +144,27 @@ tr:last-child td{border-bottom:0}
 .moved-anchor:not(:target){display:none}
 nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
-@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <nav class="toc" aria-label="Main navigation"><ul>
-<li><a href="index.html#questions">Questions</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html" aria-current="page">About</a></li>
+<li><a href="index.html#questions">Questions</a></li><li><a href="theory.html">Theory</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html" aria-current="page">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Where the Hope Comes From</h1></header>
 <main>
 <nav class="page-menu" aria-label="Reading depth"><ul><li><a href="why.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Fprogramme.xml">Read the commitments in the source</a></li></ul></nav>
+<section aria-labelledby="s-hope-accountability">
+<h2 id="s-hope-accountability">A way to challenge the people with power</h2>
+<h3>Commitment</h3>
+<p>Aaron’s Christian confession grounds the commitment to welcome and accountability. An institution should give someone it may have harmed a safe way to raise it, access to independent review, and a remedy when harm is found.</p>
+<h3>What we can show today</h3>
+<p>The project records its Christian confession. A separate Encounter test lets an affected person request independent review and blocks an implicated publisher from hearing or closing its own modeled complaint.</p>
+<ul><li><a href="evidence-technical.html#proof-kenotic-records">Three cases from the kenotic review</a></li><li><a href="why-technical.html#s-home-confession">Read the Christian confession</a></li></ul>
+<h3>What still needs work</h3>
+<p>A real community would need to show that people can safely speak, that the reviewer is independent in practice, and that remedies reach the people affected. These are questions about conduct. Faith has its own grounds.</p>
+</section>
 <section class="home-purpose" id="s-ancient-hope" aria-label="An ancient hope in the languages of the present">
   <p>Hope is Here is an attempt to articulate an ancient hope in the languages of the present, to examine its consequences honestly, and to build things through which people might encounter it again.</p>
 </section>
@@ -157,14 +187,14 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
   <p class="src2">Aaron Alderman · <a href="https://x.com/TanksAaron/status/2132807804734062768">2026-12-15, on X</a> <span class="kind k-conjecture">conjecture</span></p>
   <p>Reality operates at every scale through the same recursive structure. The individual, the marriage, the family, the community, the civilization: identical dynamics, different magnitudes.</p><p>The central mechanism: sacrifice is always present and only moves. It is either absorbed voluntarily or passed to others. Voluntary absorption generates the relational field, the emergent space between people operating with honesty and love. Burden passing destroys it. Hell and Eden are simply the aggregate outputs of these choices made repeatedly at every scale.</p><p>The primary obstacle is proxy substitution. The brain necessarily models people and reality rather than perceiving them directly. We relate to our models (aka idols) rather than to actual persons. Rupture in the relational field is almost always proxy collision rather than genuine encounter. The work is perpetual proxy dissolution: returning to the actual person in front of you.</p><p>Language is the mechanism of field entry. You have to speak. Silence passes the burden.</p><p>Scale is the enemy of the field. It can only be built locally and transmitted fractally outward. Top down implementation always fails because voluntary sacrifice cannot be coerced.</p><p>The male/female covenant oriented toward the next generation is the primary load bearing institution. Different but equal, complementary image-bearers, each indispensable.</p><p>The two games: tame reality enough to survive, maintain the relational field enough to thrive. Both必须 be played. Neither alone is sufficient.</p><p>Jesus as functional model, not theological proposition, is the most complete existing demonstration of how this operates embodied in a human life.</p><p>Proxies down. Speak. Absorb. Repeat.</p>
   <p class="src2"><a href="model-technical.html#s-burden-accounting">Burden-accounting qualification</a> · <a href="model-technical.html#s-falsification">Test of a shared mechanism</a></p>
-  <h2 id="s-preface">What this is</h2><p>Admission is not a theory of everything. It is a theory of how any theory, including itself, earns the right to say something.</p><p>Every claim carries a kind, and the kind decides how the claim may move. Proofs are in Lean. The executable model is in Encounter. Facts are REL triples. The whole is sealed with SHA-256.</p><p>Sources are cited from memory and should be checked before they are relied on.</p>
+  <h2 id="s-preface">What this is</h2><p>Admission is not a “theory of everything.” It is a theory of how any theory, including itself, earns the right to say something.</p><p>Every claim carries a kind, and the kind decides how the claim may move. Proofs are in Lean. The executable model is in Encounter. Facts are REL triples. The whole is sealed with SHA-256.</p><p>Sources are cited from memory and should be checked before they are relied on.</p>
   <p>An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.</p>
 </details>
-<p class="src2 home-credit">Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok · Version 0.4.5 · <a href="stewardship.html">Authorship and stewardship</a></p>
+<p class="src2 home-credit">Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok · Version 0.4.7 · <a href="stewardship.html">Authorship and stewardship</a></p>
 
 
 </main>
-<footer>Hope is here · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
 function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));

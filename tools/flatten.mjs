@@ -14,7 +14,7 @@ const doc = readTheory(repo);
 // ---------------------------------------------------------------- schema: tag -> [required, optional]
 const SCHEMA = {
   theory: [['id', 'version', 'title'], ['date', 'authors', 'direction']],
-  section: [['id', 'title'], []],
+  section: [['id', 'title'], ['mentions']],
   p: [[], []],
   kind: [['id', 'moves'], ['alias']],
   primitive: [['id'], []],
@@ -60,9 +60,13 @@ const SCHEMA = {
   albumCase: [['id', 'title', 'choice', 'permission', 'expected'], ['record']],
   readingPlace: [['id', 'page', 'anchor'], []],
   readingPassage: [['id', 'fromPlace', 'toPlace', 'title'], []],
-  readerEntry: [['id', 'page', 'question', 'why', 'detail', 'detailLabel', 'source', 'sourceLabel'], ['place']],
-  readerScene: [['id', 'entry', 'question', 'why', 'detail', 'detailLabel', 'source', 'sourceLabel'], []],
+  readerEntry: [['id', 'page', 'question', 'why', 'answer', 'detail', 'detailLabel', 'source', 'sourceLabel'], ['place']],
+  readerScene: [['id', 'entry', 'question', 'why', 'answer', 'detail', 'detailLabel', 'source', 'sourceLabel'], []],
   homeQuestionGroup: [['id', 'title', 'questions'], []],
+  homePath: [['id', 'title', 'href', 'linkLabel', 'nextHref', 'nextLabel'], ['mentions']],
+  theoryTopic: [['id', 'title', 'href'], []],
+  glossaryEntry: [['id', 'title', 'linkLabel'], ['href', 'reference', 'definitionFirst']],
+  readerGuarantee: [['id', 'reader', 'title', 'commitment', 'verified', 'pending'], ['artifact', 'recordHref', 'recordLabel']],
 };
 const NESTED = ['p', 'proof', 'carried'];
 const CHILDREN = {
@@ -70,7 +74,7 @@ const CHILDREN = {
   section: ['p'], thesis: ['p'], principle: ['proof'], distinction: ['proof'], evidence: ['proof'], covenant: ['proof'],
   claim: ['proof'], proofClaim: ['proof'], profile: ['carried'], instance: ['carried'], readerEntry: ['p'], readerScene: ['p'],
 };
-const REFS = { level: ['level'], of: ['level', 'profile', 'principle'], like: ['pattern'], uses: ['profile'], kind: ['kind'], related: ['application'], application: ['application'], applications: ['application'], reference: ['reference'], artifact: ['reference', 'proofClaim'], fromPlace: ['readingPlace'], toPlace: ['readingPlace'], entry: ['readerEntry'], questions: ['readerEntry', 'readerScene'] };
+const REFS = { level: ['level'], of: ['level', 'profile', 'principle'], like: ['pattern'], uses: ['profile'], kind: ['kind'], related: ['application'], application: ['application'], applications: ['application'], reference: ['reference'], artifact: ['reference', 'proofClaim'], fromPlace: ['readingPlace'], toPlace: ['readingPlace'], entry: ['readerEntry'], questions: ['readerEntry', 'readerScene'], reader: ['readerEntry', 'readerScene'], mentions: ['glossaryEntry'] };
 const FREE_OF = new Set(['promotion']);  // promotion.of names a link subject, not an element
 
 const errs = [];
@@ -95,6 +99,7 @@ const walk = (node, parent) => {
 };
 walk(doc, null);
 
+const guaranteesByReader = new Map();
 const check = (node) => {
   for (const [a, tags] of Object.entries(REFS)) {
     if (!(a in node.attrs) || (node.tag === 'kind' && a === 'kind') || (a === 'of' && FREE_OF.has(node.tag))) continue;
@@ -115,6 +120,26 @@ const check = (node) => {
       (!ids.has(node.attrs.fromPlace) || !ids.has(node.attrs.toPlace) || !node.attrs.title?.trim())) {
     fail(node, 'a reading passage needs two named places and a reader-facing label');
   }
+  if (node.tag === 'homePath') {
+    const { href, linkLabel, nextHref, nextLabel, title } = node.attrs;
+    if (![href, nextHref].every((link) => /^[a-z][a-z-]*\.html(?:#[\w.-]+)?$/.test(link ?? '')) ||
+        ![node.text, title, linkLabel, nextLabel].every((value) => value?.trim())) {
+      fail(node, 'a home path needs an introduction and two labelled local destinations');
+    }
+  }
+  if (node.tag === 'theoryTopic' &&
+      (!/^[a-z][a-z-]*-technical\.html$/.test(node.attrs.href ?? '') || !node.text.trim() || !node.attrs.title?.trim())) {
+    fail(node, 'a theory topic needs a heading, an introduction and a technical page');
+  }
+  if (node.tag === 'glossaryEntry') {
+    const { href, reference, title, linkLabel, definitionFirst } = node.attrs;
+    if ((Boolean(href) === Boolean(reference)) ||
+        (href && !/^[a-z][a-z-]*\.html(?:#[\w.-]+)?$/.test(href)) ||
+        ![node.text, title, linkLabel].every((value) => value?.trim()) ||
+        (definitionFirst !== undefined && definitionFirst !== 'true')) {
+      fail(node, 'a glossary entry needs a definition and one labelled destination');
+    }
+  }
   if (node.tag === 'readerEntry' &&
       (!/^[a-z][a-z-]*\.html$/.test(node.attrs.page ?? '') ||
        (node.attrs.place && ids.get(node.attrs.place)?.tag !== 'readingPlace') ||
@@ -126,6 +151,23 @@ const check = (node) => {
        !node.children.some((child) => child.tag === 'p' && child.text.trim()))) {
     fail(node, 'a reader scene needs one reader entry and a story');
   }
+  if (node.tag === 'readerGuarantee') {
+    const { id, reader, commitment, verified, pending, artifact, recordHref, recordLabel } = node.attrs;
+    if (![commitment, verified, pending].every((value) => value?.trim())) {
+      fail(node, 'a reader guarantee needs a commitment, evidence status and remaining work');
+    }
+    if ((!artifact && !recordHref) || (artifact && !artifact.split(/\s+/).every((ref) => ids.get(ref)?.tag === 'proofClaim')) ||
+        ((recordHref !== undefined || recordLabel !== undefined) &&
+         (!/^[a-z][a-z-]*\.html(?:#[\w.-]+)?$/.test(recordHref ?? '') || !recordLabel?.trim()))) {
+      fail(node, 'a reader guarantee needs a proof claim or a labelled local evidence record');
+    }
+    if (guaranteesByReader.has(reader)) fail(node, `duplicate guarantee for ${reader}`);
+    const [detailPage, detailId] = (ids.get(reader)?.attrs.detail ?? '').split('#');
+    if (!/^[a-z][a-z-]*-technical\.html$/.test(detailPage) || detailId !== id) {
+      fail(node, 'the story’s technical link must point to this guarantee');
+    }
+    guaranteesByReader.set(reader, node);
+  }
   if (node.attrs.url && !/^https:\/\//.test(node.attrs.url)) fail(node, `url must be https: ${node.attrs.url}`);
   if (node.tag === 'application' && ids.get(node.attrs.group)?.tag !== 'appGroup') {
     fail(node, `group="${node.attrs.group}" does not name an application group`);
@@ -136,6 +178,12 @@ const check = (node) => {
   node.children.forEach(check);
 };
 check(doc);
+for (const node of doc.children) {
+  if (['readerEntry', 'readerScene'].includes(node.tag) &&
+      (!node.attrs.answer?.trim() || !guaranteesByReader.has(node.attrs.id))) {
+    fail(node, 'each reader question needs a plain answer and a linked technical guarantee');
+  }
+}
 
 // ---------------------------------------------------------------- kind rules (M2, at the fact level)
 const needs = { established: ['source'], obstruction: ['source'], conjecture: ['test', 'kill'], result: ['source'], norm: ['owners'] };

@@ -27,8 +27,20 @@ const BASE = 'https://aaron-alderman.github.io/hope-is-here/';
 const REPO = 'https://github.com/aaron-alderman/hope-is-here';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const byId = Object.fromEntries(doc.children.filter((n) => n.attrs.id).map((n) => [n.attrs.id, n]));
-const text = (n) => esc(n.text.trim().replace(/\s+/g, ' '));
-const paras = (n) => n.children.filter((c) => c.tag === 'p').map((c) => `<p>${esc(c.text.trim().replace(/\s+/g, ' '))}</p>`).join('');
+const glossaryDestination = ({ href, reference }) => href ?? byId[reference].attrs.url;
+const renderProse = (value, mentions) => {
+  const prose = value.trim().replace(/\s+/g, ' ');
+  if (!mentions) return esc(prose);
+  const entries = mentions.split(/\s+/).map((id) => byId[id].attrs);
+  const destinations = new Map(entries.map((term) => [term.title.toLowerCase(),
+    term.definitionFirst === 'true' ? `glossary.html#${term.id}` : glossaryDestination(term)]));
+  const alternatives = entries.map(({ title }) => title).sort((a, b) => b.length - a.length).map(RegExp.escape);
+  const pattern = new RegExp(`\\b(${alternatives.join('|')})\\b`, 'gi');
+  return prose.split(pattern).map((part, i) => i % 2
+    ? `<a href="${esc(destinations.get(part.toLowerCase()))}">${esc(part)}</a>` : esc(part)).join('');
+};
+const text = (n) => renderProse(n.text, n.attrs.mentions);
+const paras = (n) => n.children.filter((c) => c.tag === 'p').map((c) => `<p>${renderProse(c.text, n.attrs.mentions)}</p>`).join('');
 const badge = (k) => `<span class="kind k-${esc(k)}">${esc(k)}</span>`;
 const proofs = (n) => {
   const ps = n.children.filter((c) => c.tag === 'proof');
@@ -185,6 +197,8 @@ const pageMenu = (label, items) => `<nav class="page-menu" aria-label="${esc(lab
 const readerEntries = all('readerEntry');
 const readerByPage = new Map(readerEntries.map((entry) => [entry.attrs.page, entry]));
 const readerScenes = all('readerScene');
+const scenesFor = (entry) => readerScenes.filter((scene) => scene.attrs.entry === entry.attrs.id);
+const readerGuarantees = all('readerGuarantee');
 const technicalFile = (file) => file.replace(/\.html$/, '-technical.html');
 const readingPassages = all('readingPassage');
 const readingLinks = (place, label = 'Continue exploring') =>
@@ -210,23 +224,52 @@ const depthLinks = (entry, technical = false) => {
     [entrySource(entry), sourceLabel],
   ]);
 };
-const readerBody = (entry, isHome = false) =>
+const readerAnswer = (entry, heading) => `<${heading}>Our answer</${heading}><p>${esc(entry.attrs.answer)}</p>`;
+const readerBody = (entry, { showQuestion = false, related = true } = {}) =>
   `<article class="reader-intro" id="${esc(entry.attrs.id)}">
-${isHome ? `<h2>${esc(entry.attrs.question)}</h2>` : ''}
+${showQuestion ? `<h2>${esc(entry.attrs.question)}</h2>` : ''}
 ${paras(entry)}
+${readerAnswer(entry, 'h2')}
 <h2>Why do we care?</h2>
 <p>${esc(entry.attrs.why)}</p>
 </article>
-${entry.attrs.place && !isHome ? readingLinks(entry.attrs.place, 'Read a related story') : ''}
+${related && entry.attrs.place ? readingLinks(entry.attrs.place, 'Read a related story') : ''}
 ${depthLinks(entry)}
-${readerScenes.filter((scene) => scene.attrs.entry === entry.attrs.id).map((scene) =>
+${scenesFor(entry).map((scene) =>
   `<article class="reader-intro reader-scene" id="${esc(scene.attrs.id)}">
 <h2>${esc(scene.attrs.question)}</h2>
 ${paras(scene)}
+${readerAnswer(scene, 'h3')}
 <h3>Why do we care?</h3>
 <p>${esc(scene.attrs.why)}</p>
 ${depthLinks(scene)}
 </article>`).join('')}`;
+
+const renderReaderGuarantees = (entry) => {
+  const page = technicalFile(entry.attrs.page);
+  const readerIds = [entry, ...scenesFor(entry)].map(({ attrs }) => attrs.id);
+  const local = readerGuarantees.filter(({ attrs }) => byId[attrs.reader].attrs.detail.split('#')[0] === page);
+  const ordered = [
+    ...readerIds.map((id) => local.find(({ attrs }) => attrs.reader === id)).filter(Boolean),
+    ...local.filter(({ attrs }) => !readerIds.includes(attrs.reader)),
+  ];
+  return ordered.map(({ attrs }) => {
+    const references = (attrs.artifact?.split(/\s+/) ?? []).map((id) =>
+      [`evidence-technical.html#${id}`, byId[id].attrs.title]);
+    if (attrs.recordHref) references.push([attrs.recordHref, attrs.recordLabel]);
+    return `
+<section aria-labelledby="${esc(attrs.id)}">
+<h2 id="${esc(attrs.id)}">${esc(attrs.title)}</h2>
+<h3>Commitment</h3>
+<p>${esc(attrs.commitment)}</p>
+<h3>What we can show today</h3>
+<p>${esc(attrs.verified)}</p>
+<ul>${references.map(([href, label]) => `<li><a href="${esc(href)}">${esc(label)}</a></li>`).join('')}</ul>
+<h3>What still needs work</h3>
+<p>${esc(attrs.pending)}</p>
+</section>`;
+  }).join('');
+};
 
 function renderQuestionIndex() {
   const groups = all('homeQuestionGroup');
@@ -238,7 +281,8 @@ function renderQuestionIndex() {
   const link = (id) => {
     const { attrs } = byId[id];
     const href = attrs.entry ? `${byId[attrs.entry].attrs.page}#${id}`
-      : attrs.page === 'index.html' ? `#${id}` : attrs.page;
+      : attrs.page === 'index.html' ? `#${id}`
+      : attrs.page === 'theory.html' ? `theory.html#${id}` : attrs.page;
     return `<li><a href="${esc(href)}">${esc(attrs.question)}</a></li>`;
   };
   return `<nav class="question-index" aria-labelledby="questions">
@@ -248,6 +292,14 @@ function renderQuestionIndex() {
 <ul>${attrs.questions.trim().split(/\s+/).map(link).join('')}</ul>
 </section>`).join('\n')}</div></nav>`;
 }
+
+const theoryTopics = all('theoryTopic');
+const theoryMenu = (active) => pageMenu('Theory sections', [['theory.html', 'Theory overview'],
+  ...theoryTopics.map(({ attrs }) => [attrs.href, attrs.title]).filter(([href]) => href !== active)]);
+const theoryOverview = () => `<nav class="theory-overview" aria-label="Theory sections">
+<ul>${theoryTopics.map((topic) => `<li>
+<a href="${esc(topic.attrs.href)}">${esc(topic.attrs.title)}</a><p>${text(topic)}</p></li>`).join('')}</ul>
+</nav>`;
 
 const renderApplication = (app) => {
   const { id, title, stage, evidence, related, url } = app.attrs;
@@ -262,7 +314,7 @@ const renderFamily = (group) => `<section id="${esc(group.attrs.id)}" class="app
 
 const t = doc.attrs;
 const thesis = byId.key1;
-const desc = 'Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.';
+const desc = 'Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.';
 
 const hero = `<div class="hero-frame">
   <img class="hero" src="hero.jpg" alt="${esc(byId.hero.attrs.alt)}">
@@ -272,11 +324,36 @@ const hero = `<div class="hero-frame">
 
 const authoredPages = [
   { file: 'index.html', title: 'Home', body: `
-<p class="src2 home-credit">A Christian project directed by Aaron Alderman. Everyone is welcome to explore.</p>
+<section class="home-opening" aria-labelledby="s-home-purpose">
+${section('s-home-purpose')}
+${pageMenu('Ways to explore', [['#s-me-and-we', 'Me or me-and-we?'], ['#questions', 'Browse all questions'], ['glossary.html', 'Glossary']])}
+</section>
+<section class="home-paths" aria-labelledby="s-home-paths">
+<h2 id="s-home-paths">Four ways in</h2>
+<div class="home-path-grid">${all('homePath').map((item) => {
+  const { id, title, href, linkLabel, nextHref, nextLabel } = item.attrs;
+  return `<article aria-labelledby="${esc(id)}">
+<h3 id="${esc(id)}">${esc(title)}</h3>
+<p>${text(item)}</p>
+${pageMenu(title, [[href, linkLabel], [nextHref, nextLabel]])}
+</article>`;
+}).join('\n')}</div>
+</section>
+<section class="home-connection" aria-labelledby="s-me-and-we">
+${section('s-me-and-we')}
+${pageMenu('Explore the connection', [['glossary.html#term-me-and-we', 'What me-and-we means'], ['why-technical.html#s-home-confession', 'Where the hope comes from'], ['care-technical.html#s-responsible-help', 'See how help changes as someone learns']])}
+</section>
 ${renderQuestionIndex()}
 <section id="s-shared-ground" aria-label="${esc(byId['s-shared-ground'].attrs.title)}">
-  ${readerBody(readerByPage.get('index.html'), true)}
+  ${readerBody(readerByPage.get('index.html'), { showQuestion: true, related: false })}
 </section>
+` },
+  { file: 'glossary.html', title: 'Glossary', body: `
+<dl class="glossary">${all('glossaryEntry').sort((a, b) => a.attrs.title.localeCompare(b.attrs.title)).map((item) => {
+  const { id, title, linkLabel } = item.attrs;
+  return `<div><dt id="${esc(id)}">${esc(title)}</dt><dd><p>${text(item)}</p>
+<p><a href="${esc(glossaryDestination(item.attrs))}">${esc(linkLabel)}</a></p></dd></div>`;
+}).join('\n')}</dl>
 ` },
   { file: 'why.html', title: 'Where the Hope Comes From', body: `
 <section class="home-purpose" id="s-ancient-hope" aria-label="${esc(byId['s-ancient-hope'].attrs.title)}">
@@ -308,7 +385,12 @@ ${readingLinks('place-hope')}
 <p class="src2 home-credit">${esc(t.authors)} · Version ${esc(t.version)} · <a href="stewardship.html">Authorship and stewardship</a></p>
 ` },
   { file: 'theory.html', title: 'Theory', body: `
+${theoryMenu('theory-technical.html')}
+` },
+  { file: 'theory-claims-technical.html', title: 'Claims and commitments', navFile: 'theory.html', body: `
+${theoryMenu('theory-claims-technical.html')}
 ${section('s-programme')}
+${pageMenu('On this page', [['#s-kinds', 'How the claims are classified'], ['#s-organizational-care', 'Organizational care and correction']])}
 ${all('claim').filter((claim) => claim.attrs.id.startsWith('programme-')).map((claim) =>
   `<article class="case-study" id="${esc(claim.attrs.id)}"><h3>${esc(claim.attrs.title)} ${badge(claim.attrs.kind)}</h3>
 <p>${text(claim)}</p>
@@ -318,28 +400,35 @@ ${proofs(claim)}</article>`).join('')}
 
 ${section('s-organizational-care')}
 <p class="src2"><a href="evidence.html#proof-organizational-care">Shared Encounter test</a> · <a href="care.html#s-ai-care">AI example and evidence</a> · <a href="corrections.html#s-duty-after-change">Australian family law example and proposed duties</a></p>
-${section('s-relational-model')}
 
 ${section('s-kinds')}
 ${table(['Kind', 'Meaning', 'How it moves'], all('kind').map((k) => [badge(k.attrs.id) + (k.attrs.alias ? ` <span class="src2">also: ${esc(k.attrs.alias)}</span>` : ''), text(k), esc(k.attrs.moves)]))}
-
+` },
+  { file: 'theory-foundations-technical.html', title: 'Foundations and physics', navFile: 'theory.html', body: `
+${theoryMenu('theory-foundations-technical.html')}
 ${section('s-meta')}
+<p class="src2"><a href="${esc(byId['ref-spin23-pages'].attrs.url)}">Explore the Spin23 physics programme</a></p>
+${pageMenu('On this page', [['#s-relational-model', 'The relational model'], ['#theory-core-terms', 'Core concepts'], ['#theory-principles', 'Principles'], ['#theory-limit-cases', 'Limits of M11 and M12']])}
 <div class="loop">distinctions → admission → relations → motion → histories → detection → records → revised bounds → distinctions</div>
+${section('s-relational-model')}
+<h2 id="theory-core-terms">Core concepts</h2>
 ${table(['Primitive', 'Meaning'], all('primitive').map((p) => [esc(p.attrs.id.replace('-rule', '').replace('-p', '')), text(p)]))}
+<h2 id="theory-principles">Principles</h2>
 <div class="grid">
 ${all('principle').map((p) => `<div class="card" id="${esc(p.attrs.id)}"><div class="id">${esc(p.attrs.id)}${badge(p.attrs.kind)}</div><h3>${esc(p.attrs.title)}</h3><p>${text(p)}</p>${p.attrs.source ? `<div class="src2">${esc(p.attrs.source)}</div>` : ''}${proofs(p)}${p.attrs.id === 'M12' ? '<p><a href="frontier.html#s-sealing-and-grace">Sealing and grace</a></p>' : ''}</div>`).join('\n')}
 </div>
-<h3>What M11 and M12 are not</h3>
+<h2 id="theory-limit-cases">Limits of M11 and M12</h2>
 ${table(['Principle', 'Is not', 'Because', 'Proved by'], all('distinction').map((d) => [esc(d.attrs.of), esc(d.attrs.from) + (d.attrs.kind ? badge(d.attrs.kind) : ''), text(d), proofs(d)]))}
-
+` },
+  { file: 'theory-connections-technical.html', title: 'Connections across fields', navFile: 'theory.html', body: `
+${theoryMenu('theory-connections-technical.html')}
 ${section('s-bridges')}
 ${table(['From', 'To', 'Kind', 'Bridge', 'Source'], all('bridge').map((b) => [esc(b.attrs.from), esc(b.attrs.to), badge(b.attrs.kind), text(b), esc(b.attrs.source || '')]))}
-<h3>Ostrom's design principles and the formation norms</h3>
+<h2>Ostrom's design principles and the formation norms</h2>
 ${table(['Design principle (Ostrom 1990)', 'Formation norm'], all('correspondence').map((c) => [esc(c.attrs.principle), esc(c.attrs.norm)]))}
-
-${pageMenu('Continue reading', [['model.html', 'Model, predictions and levels'], ['frontier.html', 'Open questions']])}
 ` },
-  { file: 'model.html', title: 'Model and Predictions', body: `
+  { file: 'model.html', title: 'Models and predictions', navFile: 'theory.html', body: `
+${theoryMenu('model-technical.html')}
 ${section('s-candidate')}
 ${section('s-burden-accounting')}
 ${section('s-falsification')}
@@ -365,7 +454,8 @@ ${table(['System', 'Level', 'Role'], all('system').map((s) => [text(s), esc(s.at
 ${section('s-covenants')}
 ${table(['Covenant', 'Terms', 'Breach', 'Sign', 'Text'], all('covenant').map((c) => { const p = byId[c.attrs.like].attrs; return [esc(c.attrs.id), esc(p.terms) + badge(c.attrs.kind), esc(p.breach), esc(c.attrs.sign), esc(c.attrs.text)]; }))}
 ` },
-  { file: 'frontier.html', title: 'Research Frontier', body: `
+  { file: 'frontier.html', title: 'Challenges and corrections', navFile: 'theory.html', body: `
+${theoryMenu('frontier-technical.html')}
 ${section('s-frontier')}
 ${table(['Evidence', 'What it can do', 'Proved by'], all('evidence').map((e) => [esc(e.attrs.id.replace('e-', '')), esc(e.attrs.does), proofs(e)]))}
 ${section('s-l1-correction')}
@@ -498,8 +588,10 @@ ${publicationSection('reader-guide')}
 ` },
 ];
 
+const theoryDetailPages = theoryTopics.map(({ attrs }) => attrs.href).filter((href) => href.startsWith('theory-'));
 const movedFrom = {
-  'theory.html': ['model.html'],
+  'theory.html': ['model.html', ...theoryDetailPages],
+  'theory-technical.html': theoryDetailPages,
   'frontier.html': ['corrections.html'],
   'applications.html': ['walkthrough.html', 'method.html', 'care.html'],
   'evidence.html': ['captures.html', 'public-work.html', 'stewardship.html', 'verification.html'],
@@ -512,14 +604,18 @@ const pages = authoredPages.flatMap((page) => {
   const entry = readerByPage.get(page.file);
   if (!entry || page.file === 'index.html') return [page];
   const basic = { ...page, title: entry.attrs.question, body: readerBody(entry) };
+  if (page.file === 'theory.html') {
+    basic.title = page.title;
+    basic.body = `${theoryOverview()}${readerBody(entry, { showQuestion: true })}`;
+  }
   if (page.file === 'captures.html') {
     return [{ ...basic, body: `<section id="s-application-evidence">${basic.body}</section>` }];
   }
   return [basic, {
     file: technicalFile(page.file),
-    navFile: page.file,
+    navFile: page.navFile ?? page.file,
     title: page.title,
-    body: depthLinks(entry, true) + page.body,
+    body: depthLinks(entry, true) + renderReaderGuarantees(entry) + page.body,
   }];
 });
 const idsIn = (body) => [...body.matchAll(/\bid="([\w.-]+)"/g)].map(([, id]) => id);
@@ -546,7 +642,7 @@ const movedAnchors = (page) => [...legacyTargets.get(page.file)].map(([id, targe
   `<p class="moved-anchor" id="${id}"><a href="${esc(target.href)}">Continue in ${esc(target.title)}</a></p>`
 ).join('');
 const navigation = [
-  ['Questions', 'index.html', '#questions'], ['Applications', 'applications.html'],
+  ['Questions', 'index.html', '#questions'], ['Theory', 'theory.html'], ['Applications', 'applications.html'],
   ['Evidence', 'evidence.html'], ['About', 'why.html'],
 ];
 const siteNav = (current) => navigation.map(([label, file, fragment = '']) =>
@@ -608,6 +704,26 @@ nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 8px}
 .home-reading{border-top:1px solid var(--line);margin-top:10px}
 .home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
 .home-credit{margin:16px 0 12px}
+.home-opening{max-width:66ch;margin:25px 0 20px}
+.home-opening h2,.home-paths h2,.home-connection h2{border:0;margin:0 0 12px;padding:0;font-size:clamp(24px,4vw,34px);line-height:1.2;text-wrap:balance}
+.home-opening h2{color:var(--gold)}
+.home-paths{margin:26px 0}
+.home-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.home-path-grid article{border-top:1px solid var(--line);padding-top:12px}
+.home-path-grid h3{margin:0 0 6px;color:var(--ink);font-size:21px;line-height:1.25}
+.home-path-grid p{margin-bottom:10px}
+.home-path-grid .page-menu ul{margin:0}
+.home-connection{max-width:66ch;margin:26px 0 32px;padding-inline-start:16px;border-inline-start:2px solid var(--line)}
+.glossary{max-width:66ch;margin:8px 0}
+.glossary>div{border-top:1px solid var(--line);padding:14px 0}
+.glossary dt{font-size:20px;font-weight:600;color:var(--ink)}
+.glossary dd{margin:3px 0 0}
+.glossary p{margin:0 0 4px}
+.theory-overview ul{list-style:none;padding:0;margin:0;max-width:68ch}
+.theory-overview li{border-top:1px solid var(--line);padding:11px 0}
+.theory-overview a{font-size:20px;text-underline-offset:3px}
+.theory-overview p{margin:2px 0 0}
+.theory-overview+.reader-intro{border-top:1px solid var(--line);padding-top:12px}
 .question-index h2{border:0;margin:12px 0 13px;padding:0;font-size:clamp(24px,4vw,34px)}
 .question-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 38px}
 .question-groups section{border-top:1px solid var(--line);padding-top:12px}
@@ -678,7 +794,7 @@ tr:last-child td{border-bottom:0}
 .moved-anchor:not(:target){display:none}
 nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
-@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -691,7 +807,7 @@ ${page.file === 'index.html' ? hero : `<header class="lead"><h1 class="paper-tit
 ${page.body}
 ${movedAnchors(page)}
 </main>
-<footer>Hope is here · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="${REPO}">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="${REPO}">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
 function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));
