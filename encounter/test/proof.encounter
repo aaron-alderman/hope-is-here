@@ -1927,6 +1927,135 @@ process proof.care:
     otherwise "the identity claim requires fresh independent evidence of subject and commitment"
   let result = true
 
+process fixture.disputedCareSnapshot:
+  let e = eventInput
+  let result = {
+    id = "volunteer-calls"
+    helper = "Morgan"
+    recipient = "Riley"
+    accounts = [
+      {
+        id = "morgan-account"
+        case = "volunteer-calls"
+        by = "Morgan"
+        finding = "refusal-preserved"
+        account = "I thought Riley was relieved when I took over the volunteer calls. I understood no reply in the group chat to mean they were happy for me to go ahead."
+      },
+      {
+        id = "riley-account"
+        case = "volunteer-calls"
+        by = "Riley"
+        finding = "refusal-not-preserved"
+        account = "I asked Morgan to wait because I wanted to make the calls myself. Once my name came off the rota, I felt the decision had already been made."
+      }
+    ]
+    decisions = [
+      {
+        id = "finding-1"
+        supersedes = null
+        by = "Morgan"
+        finding = "refusal-preserved"
+        reason = "Morgan recorded that Riley was free to keep the task."
+        accounts = ["morgan-account"]
+      }
+    ]
+    dependants = [
+      {
+        id = "next-week"
+        title = "Next week’s rota"
+        dependsOn = if(e.variant == "missing-dependency", ["unknown-arrangement"], ["standing-arrangement"])
+      },
+      {
+        id = "standing-arrangement"
+        title = "Standing arrangement for volunteer calls"
+        dependsOn = ["finding-1"]
+      },
+      {
+        id = "training-time"
+        title = "Training session time"
+        dependsOn = []
+      }
+    ]
+  }
+
+process fixture.disputedCareInput:
+  let e = eventInput
+  let by = if(e.variant == "helper", "Morgan", if(e.variant == "recipient", "Riley", "Sam"))
+  let result = {
+    snapshot = if(e.snapshot == null, fixture.disputedCareSnapshot(e), e.snapshot)
+    authenticatedActor = if(e.variant == "no-identity", null, if(e.variant == "different-identity", "Pat", by))
+    assignment = {
+      id = "case-review-grant"
+      case = if(e.variant == "wrong-case", "other-task", "volunteer-calls")
+      decision = if(e.variant == "wrong-decision", "other-finding", "finding-1")
+      purpose = "correct-care-finding"
+      active = e.variant != "inactive"
+      reviewer = by
+      conflicted = if(e.variant == "conflict", ["Sam"], [])
+    }
+    objection = {
+      case = "volunteer-calls"
+      by = "Riley"
+      type = "counterexample"
+      slot = "finding-1"
+      record = if(e.variant == "wrong-objection", "morgan-account", "riley-account")
+    }
+    decision = {
+      id = if(e.variant == "stale", "finding-3", "finding-2")
+      by = by
+      supersedes = "finding-1"
+      finding = "refusal-not-preserved"
+      reason = if(e.variant == "no-reason", "", "Riley’s message asking to keep the calls arrived before the rota was changed. Both accounts were heard. Riley’s refusal was not respected in this handover.")
+      accounts = if(e.variant == "one-account", ["morgan-account"], ["morgan-account", "riley-account"])
+      evidence = if(e.variant == "no-evidence", null, "The retained message asks Morgan to wait and leave Riley on the call rota.")
+    }
+  }
+
+process fixture.disputedCareWalkthrough:
+  let before = fixture.disputedCareSnapshot({ run = true })
+  let attempted = records.correctCare(fixture.disputedCareInput({ variant = "helper" }))
+  let corrected = records.correctCare(fixture.disputedCareInput({ variant = "reviewer" }))
+  let result = {
+    before = before
+    selfReview = attempted.disposition
+    objectionIntake = attempted.intake
+    corrected = corrected
+  }
+
+process proof.disputedCareCorrection:
+  let example = fixture.disputedCareWalkthrough({ run = true })
+  let before = example.before
+  let after = example.corrected
+  assert and(example.objectionIntake == "pending-verification", example.selfReview == "refused", after.disposition == "corrected", after.current.finding == "refusal-not-preserved", after.current.supersedes == "finding-1", after.current.objection == "riley-account")
+    otherwise "the original decision maker cannot resolve the dispute and the reviewer can supersede the original finding"
+  assert and(after.snapshot.accounts == before.accounts, at(after.snapshot.decisions, 0) == at(before.decisions, 0), count(after.snapshot.decisions) == 2, after.current.accounts == ["morgan-account", "riley-account"])
+    otherwise "both accounts and the full original decision are preserved alongside the correction"
+  let indirect = at(after.dependencies, 0)
+  let direct = at(after.dependencies, 1)
+  let unrelated = at(after.dependencies, 2)
+  assert and(indirect.status == "reopened", direct.status == "reopened", unrelated.status == "unchanged", after.snapshot.dependants == before.dependants)
+    otherwise "direct and indirect dependants reopen while unrelated decisions and historical dependencies stay intact"
+  let refused = fold ["helper", "recipient", "no-identity", "different-identity", "wrong-case", "wrong-decision", "inactive", "conflict", "wrong-objection", "one-account", "no-reason", "no-evidence"] as variant using ok = true:
+    let invalid = records.correctCare(fixture.disputedCareInput({ variant = variant }))
+    assert and(invalid.disposition == "refused", invalid.snapshot == before)
+      otherwise "only the assigned independent reviewer may correct after considering both accounts and recording grounds"
+    yield ok
+  let retried = records.correctCare(fixture.disputedCareInput({
+    variant = "reviewer"
+    snapshot = after.snapshot
+  }))
+  let stale = records.correctCare(fixture.disputedCareInput({
+    variant = "stale"
+    snapshot = after.snapshot
+  }))
+  assert and(retried.disposition == "already-corrected", retried.snapshot == after.snapshot, retried.dependencies == after.dependencies, stale.disposition == "refused", stale.snapshot == after.snapshot)
+    otherwise "retry keeps one correction and a stale replacement cannot overwrite it"
+  let gap = fixture.disputedCareInput({ variant = "missing-dependency" })
+  let incomplete = records.correctCare(gap)
+  assert and(incomplete.disposition == "refused", incomplete.snapshot == gap.snapshot)
+    otherwise "a supplied dependency whose record is missing blocks correction before a partial reopening"
+  let result = refused
+
 process proof.records:
   let openCase = {
     id = "case-1"
@@ -2938,6 +3067,7 @@ process proof.all:
     covenant = proof.covenant({ run = true })
     frontier = proof.frontier({ run = true })
     records = proof.records({ run = true })
+    disputedCareCorrection = proof.disputedCareCorrection({ run = true })
     ruleChangeFollowUp = proof.ruleChangeFollowUp({ run = true })
     harmRemedy = proof.harmRemedy({ run = true })
     remedyDeadlines = proof.remedyDeadlines({ run = true })

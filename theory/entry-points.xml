@@ -226,7 +226,8 @@
       artifact="proof-church-ai-help"/>
   <readerGuarantee id="s-correction-guarantee" reader="reader-frontier" title="Correction, remedy and fair compensation"
       commitment="Give affected people a way to challenge a decision. Preserve the original record, explain the reason for a verified correction while protecting private details, and reopen decisions that depended on it. Assess actual loss and value at risk, meaning what people still stand to lose. Use that assessment to set urgency and guide a reviewable remedy, including compensation where warranted."
-      verified="Lean proves that receiving evidence cannot by itself change a claim’s classification and that a documented counterexample to an established claim is queued. Encounter tests that a finding of harm can open a remedy case without an appeal and that missed deadlines can trigger escalation under the supplied facts."
-      pending="Connect authenticated review and a durable correction record so decisions can be corrected and dependent claims reopened. Test how actual losses and risks are assessed, how compensation is reviewed with affected people, and whether remedies reach them."
-      artifact="proof-frontier proof-duty-to-remedy proof-remedy-deadlines"/>
+      verified="Lean proves that receiving evidence cannot by itself change a claim’s classification. In a fictional care dispute, Encounter checks that an assigned reviewer can append a correction, preserve both accounts and the original finding, and reopen decisions that relied on it. Separate Encounter fixtures cover opening a remedy and escalation."
+      pending="Connect a real identity and assignment service and retain the full correction history. Have an independent reviewer test the process and check that reopened decisions are actually reassessed. In a case of harm, assess actual losses and risks and verify that any agreed remedy reaches those affected."
+      artifact="proof-frontier proof-disputed-care-correction proof-duty-to-remedy proof-remedy-deadlines"
+      recordHref="frontier-technical.html#s-disputed-care-review" recordLabel="Follow the disputed-care case"/>
 </supplement>

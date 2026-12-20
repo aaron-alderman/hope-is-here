@@ -91,6 +91,39 @@ function renderCareComparison() {
 <p class="src2"><a href="${sourceHref('theory/proofs.xml')}">Walkthrough XML</a> · <a href="${sourceHref('encounter/test/proof.encounter')}">Encounter fixture</a></p>`;
 }
 
+function renderDisputedCareReview() {
+  const executed = spawnSync(process.execPath, ['encounter/run.mjs', 'fixture.disputedCareWalkthrough'],
+    { cwd: repo, encoding: 'utf8' });
+  if (executed.status !== 0) throw new Error(executed.error?.message || executed.stderr || executed.stdout);
+  const { before, selfReview, objectionIntake, corrected } = JSON.parse(executed.stdout.slice(executed.stdout.indexOf('\n') + 1));
+  if (objectionIntake !== 'pending-verification' || selfReview !== 'refused' || corrected.disposition !== 'corrected') {
+    throw new Error('Unexpected disputed care review');
+  }
+
+  const { accounts, decisions } = corrected.snapshot;
+  const original = decisions.find(({ id }) => id === corrected.current.supersedes);
+  if (!original || original.id !== before.decisions[0]?.id || accounts.length !== 2) throw new Error('Incomplete dispute history');
+  const names = new Map([[original.id, 'Original finding'],
+    ...corrected.dependencies.map(({ record }) => [record.id, record.title])]);
+  const rows = corrected.dependencies.map(({ record, status }) => [
+    esc(record.title), esc(record.dependsOn.map((id) => names.get(id) ?? id).join(', ') || 'No link to the finding'),
+    status === 'reopened' ? 'Reopened for review' : 'Unchanged',
+  ]);
+  return `${section('s-disputed-care-review')}
+<h3>Both accounts stay on the record</h3>
+${accounts.map(({ by, account }) => `<p><strong>${esc(by)}.</strong> ${esc(account)}</p>`).join('\n')}
+<h3>What changed</h3>
+<p><strong>Original finding, retained.</strong> ${esc(original.reason)}</p>
+<p><strong>Objection accepted for review.</strong> Riley’s account was attached to the finding. The finding stayed in place while the objection waited for review.</p>
+<p><strong>Self-review refused.</strong> Encounter refused ${esc(original.by)}’s attempt to resolve the dispute.</p>
+<p><strong>Current finding, recorded by ${esc(corrected.current.by)}.</strong> ${esc(corrected.current.reason)}</p>
+<h3>What reopened</h3>
+${table(['Decision', 'What it depended on', 'After the correction'], rows)}
+${section('s-disputed-care-checks')}
+${section('s-disputed-care-limits')}
+<p class="src2"><a href="evidence-technical.html#proof-disputed-care-correction">See the Encounter checks</a></p>`;
+}
+
 function renderResponsibleHelp() {
   const cases = all('helpCase');
   const responses = new Map(all('helpResponse').map(({ attrs }) => [attrs.response, attrs.title]));
@@ -461,6 +494,7 @@ ${table(['Evidence', 'What it can do', 'Proved by'], all('evidence').map((e) => 
 ${section('s-l1-correction')}
 <p class="src2"><a href="evidence-technical.html#s-intake-checks">v0.4.8 QA fixes and what the checks establish</a></p>
 ${readingLinks('place-frontier')}
+${renderDisputedCareReview()}
 
 ${section('s-distributed-admission')}
 
@@ -523,6 +557,7 @@ ${renderCareComparison()}
 ${section('s-functional-care')}
 <p class="src2"><a href="${esc(byId['ref-shared-hundred-agents'].attrs.url)}">The hundred-agent thought experiment</a> · <a href="${esc(byId['ref-shared-care-model'].attrs.url)}">The relational care and trust discussion</a></p>
 ${renderResponsibleHelp()}
+<p class="src2"><a href="frontier-technical.html#s-disputed-care-review">When two people disagree about whether help respected a choice</a></p>
 ${readingLinks('place-parent')}
 
 ${section('s-kingdom')}
@@ -561,6 +596,7 @@ ${section('s-public-evidence')}
 ${section('s-intake-checks')}
 ${pageMenu('Evidence intake proofs', [['#proof-experiment-intake', 'QA-001 and QA-004 · experiments and findings'], ['#proof-frontier-replay', 'QA-002 and QA-003 · replay and snapshot validation'], ['#s-independent-verification', 'What still needs independent verification']])}
 ${section('s-independent-verification')}
+<p class="src2"><a href="frontier-technical.html#s-disputed-care-review">QA-005 · follow a disputed finding through correction</a></p>
 ${readingLinks('place-verification')}
 ${section('s-proofs')}
 <div class="grid">${all('proofClaim').map((claim) => `<article class="card proof-claim" id="${esc(claim.attrs.id)}">
@@ -611,10 +647,15 @@ const pages = authoredPages.flatMap((page) => {
     basic.body = `${theoryOverview()}${readerBody(entry, { showQuestion: true })}`;
   }
   if (page.file === 'evidence.html') {
-    basic.body += pageMenu('Evidence intake in v0.4.8', [
+    basic.body += pageMenu('Evidence intake and review', [
+      ['frontier-technical.html#s-disputed-care-review', 'v0.4.9 disputed-care walkthrough'],
+      ['frontier-technical.html#s-disputed-care-limits', 'What the case still needs verified'],
       ['evidence-technical.html#s-intake-checks', 'v0.4.8 QA fixes and checks'],
       ['evidence-technical.html#s-independent-verification', 'What still needs independent verification'],
     ]);
+  }
+  if (page.file === 'frontier.html') {
+    basic.body += pageMenu('A worked example', [['frontier-technical.html#s-disputed-care-review', 'See how a disputed care finding was corrected']]);
   }
   if (page.file === 'captures.html') {
     return [{ ...basic, body: `<section id="s-application-evidence">${basic.body}</section>` }];

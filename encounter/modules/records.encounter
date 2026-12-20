@@ -40,6 +40,135 @@ process records.review:
     record = if(appeal, c.appealRecord, null)
   }
 
+# Follow declared dependencies from superseded decision IDs. Each pass can reach
+# another edge, so one pass per supplied dependant is enough, even with cycles.
+process records.careReviewDependants:
+  let e = eventInput
+  let roots = fold e.decisions as item using ids = []:
+    yield if(item.supersedes == null, ids, append(ids, item.supersedes))
+  let reached = fold e.dependants as pass using seen = roots:
+    let expanded = fold e.dependants as item using found = seen:
+      let affected = fold item.dependsOn as parent using hit = false:
+        yield or(hit, includes(found, parent))
+      yield if(and(affected, not(includes(found, item.id))), append(found, item.id), found)
+    yield expanded
+  let result = fold e.dependants as item using rows = []:
+    yield append(rows, {
+      record = item
+      status = if(includes(reached, item.id), "reopened", "unchanged")
+    })
+
+# The host must separately authenticate the reviewer and supply a trusted grant.
+# This transition binds that grant and the replacement to the current decision.
+process records.correctCare:
+  let e = eventInput
+  let s = e.snapshot
+  let d = e.decision
+  let grant = e.assignment
+  let accounts = if(isArray(s.accounts), s.accounts, [])
+  let decisions = if(isArray(s.decisions), s.decisions, [])
+  let dependants = if(isArray(s.dependants), s.dependants, [])
+  let helper = fold accounts as account using found = null:
+    yield if(account.by == s.helper, account, found)
+  let recipient = fold accounts as account using found = null:
+    yield if(account.by == s.recipient, account, found)
+  let findings = ["refusal-preserved", "refusal-not-preserved", "undetermined"]
+  let people = and(core.named(s.id), core.named(s.helper), core.named(s.recipient), s.helper != s.recipient)
+  let identified = and(count(accounts) == 2, core.named(helper.id), core.named(recipient.id), helper.id != recipient.id)
+  let onCase = and(helper.case == s.id, recipient.case == s.id, core.named(helper.account), core.named(recipient.account))
+  let disputed = and(includes(findings, helper.finding), includes(findings, recipient.finding), helper.finding != recipient.finding)
+  let accountsValid = and(people, identified, onCase, disputed)
+  let start = {
+    valid = true
+    ids = []
+    last = null
+  }
+  let history = fold decisions as item using trail = start:
+    yield {
+      valid = and(trail.valid, core.named(item.id), not(includes(trail.ids, item.id)), item.supersedes == trail.last, core.named(item.by), includes(findings, item.finding), core.named(item.reason))
+      ids = append(trail.ids, item.id)
+      last = item.id
+    }
+  let known = fold dependants as item using ids = history.ids:
+    yield append(ids, item.id)
+  let graphValid = fold dependants as item using valid = isArray(s.dependants):
+    let parents = if(isArray(item.dependsOn), item.dependsOn, [])
+    let linked = fold parents as parent using ok = true:
+      yield and(ok, core.named(parent), includes(known, parent))
+    yield and(valid, core.named(item.id), isArray(item.dependsOn), linked)
+  let snapshotValid = and(accountsValid, history.valid, count(decisions) > 0, graphValid, count(distinct(known)) == count(known))
+  let prior = fold decisions as item using found = null:
+    yield if(item.id == d.supersedes, item, found)
+  let existing = fold decisions as item using found = null:
+    yield if(item.id == d.id, item, found)
+  let objection = e.objection
+  let filed = and(objection.case == s.id, objection.by == s.recipient, objection.record == recipient.id, objection.type == "counterexample", objection.slot == d.supersedes)
+  let intake = frontier.assess({
+    slot = frontier.slot({
+      id = prior.id
+      kind = "result"
+    })
+    evidence = objection
+  })
+  let queued = and(snapshotValid, filed, intake.disposition == "pending-verification")
+  let assessed = if(isArray(d.accounts), d.accounts, [])
+  let bothHeard = and(count(assessed) == 2, includes(assessed, helper.id), includes(assessed, recipient.id))
+  let actorMatches = and(core.named(e.authenticatedActor), e.authenticatedActor == grant.reviewer, d.by == e.authenticatedActor)
+  let grantMatches = and(core.named(grant.id), grant.case == s.id, grant.decision == d.supersedes, grant.purpose == "correct-care-finding")
+  let assigned = and(actorMatches, grantMatches, grant.active == true, isArray(grant.conflicted))
+  let conflicts = if(isArray(grant.conflicted), grant.conflicted, [])
+  let review = records.review({
+    case = {
+      id = s.id
+      affected = [s.recipient]
+      respondent = s.helper
+      conflicted = core.join({
+        a = [s.recipient, prior.by]
+        b = conflicts
+      })
+      reviewers = [grant.reviewer]
+      status = "open"
+    }
+    by = d.by
+    assignedCase = grant.case
+    assignmentActive = assigned
+    purpose = "hearing"
+    reasonRecorded = core.named(d.reason)
+    closureRecorded = bothHeard
+  })
+  let receipt = {
+    id = d.id
+    by = d.by
+    supersedes = d.supersedes
+    finding = d.finding
+    reason = d.reason
+    accounts = [helper.id, recipient.id]
+    evidence = d.evidence
+    assignment = grant.id
+    objection = objection.record
+  }
+  let candidate = and(queued, review.canClose, core.named(d.id), core.named(d.evidence), includes(findings, d.finding), d.finding != prior.finding)
+  let replay = and(candidate, existing != null, existing == receipt)
+  let correct = and(candidate, d.supersedes == history.last, not(includes(known, d.id)))
+  let revised = if(correct, append(decisions, receipt), decisions)
+  let result = {
+    disposition = if(correct, "corrected", if(replay, "already-corrected", "refused"))
+    intake = if(queued, intake.disposition, "refused")
+    snapshot = if(correct, {
+      id = s.id
+      helper = s.helper
+      recipient = s.recipient
+      accounts = accounts
+      decisions = revised
+      dependants = dependants
+    }, s)
+    current = if(snapshotValid, if(correct, receipt, at(decisions, count(decisions) - 1)), null)
+    dependencies = if(snapshotValid, records.careReviewDependants({
+      decisions = revised
+      dependants = dependants
+    }), [])
+  }
+
 # Classify follow-up from a declared rule change and case scope. This returns
 # duties to the responsible institution; the caller supplies lawful access and safety checks.
 process records.followUp:

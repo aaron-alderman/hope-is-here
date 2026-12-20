@@ -394,9 +394,10 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
       artifact=&quot;proof-church-ai-help&quot;/&gt;
   &lt;readerGuarantee id=&quot;s-correction-guarantee&quot; reader=&quot;reader-frontier&quot; title=&quot;Correction, remedy and fair compensation&quot;
       commitment=&quot;Give affected people a way to challenge a decision. Preserve the original record, explain the reason for a verified correction while protecting private details, and reopen decisions that depended on it. Assess actual loss and value at risk, meaning what people still stand to lose. Use that assessment to set urgency and guide a reviewable remedy, including compensation where warranted.&quot;
-      verified=&quot;Lean proves that receiving evidence cannot by itself change a claim’s classification and that a documented counterexample to an established claim is queued. Encounter tests that a finding of harm can open a remedy case without an appeal and that missed deadlines can trigger escalation under the supplied facts.&quot;
-      pending=&quot;Connect authenticated review and a durable correction record so decisions can be corrected and dependent claims reopened. Test how actual losses and risks are assessed, how compensation is reviewed with affected people, and whether remedies reach them.&quot;
-      artifact=&quot;proof-frontier proof-duty-to-remedy proof-remedy-deadlines&quot;/&gt;
+      verified=&quot;Lean proves that receiving evidence cannot by itself change a claim’s classification. In a fictional care dispute, Encounter checks that an assigned reviewer can append a correction, preserve both accounts and the original finding, and reopen decisions that relied on it. Separate Encounter fixtures cover opening a remedy and escalation.&quot;
+      pending=&quot;Connect a real identity and assignment service and retain the full correction history. Have an independent reviewer test the process and check that reopened decisions are actually reassessed. In a case of harm, assess actual losses and risks and verify that any agreed remedy reaches those affected.&quot;
+      artifact=&quot;proof-frontier proof-disputed-care-correction proof-duty-to-remedy proof-remedy-deadlines&quot;
+      recordHref=&quot;frontier-technical.html#s-disputed-care-review&quot; recordLabel=&quot;Follow the disputed-care case&quot;/&gt;
 &lt;/supplement&gt;
 </code></pre>
 </details>
@@ -3832,6 +3833,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;section id=&quot;s-independent-verification&quot; title=&quot;What still needs independent verification&quot;&gt;
     &lt;p&gt;To establish a mathematical claim, a verifier must check the proof artifact against the exact proposition, assumptions, checker version and environment. To establish an empirical result, reviewers need attributable observations, a decision rule recorded before observation, and scrutiny of shared dependencies across datasets, apparatus and teams. Witness identity and authority likewise require verification beyond submitted labels.&lt;/p&gt;
     &lt;p&gt;The current application returns a review record to the caller. Resolving it and correcting dependent claims requires authenticated decisions and durable provenance. The relational predictions and the proposed cross-setting mechanism require independent, preregistered studies against plausible alternatives. The care and handover fixtures exercise their stated rules. Evidence of real-world care or a successful handover must come from the people and work involved.&lt;/p&gt;
+    &lt;p&gt;The fictional disputed-care case exercises a separate correction decision with a supplied reviewer identity and assignment. A real host still has to authenticate the reviewer, verify their assignment and independence, protect and retain the accounts, and carry out the reviews that are reopened.&lt;/p&gt;
     &lt;p&gt;The tally counts signed records within a claim. A reviewer still has to check whether records with different identifiers represent independent observations and whether a caller&#39;s snapshot reflects the original audit. A legacy snapshot can start with an empty history when its tally is zero. To carry forward earlier observations, rebuild from their retained records before processing new submissions.&lt;/p&gt;
   &lt;/section&gt;
   &lt;section id=&quot;s-proofs&quot; title=&quot;What the proofs establish&quot;&gt;
@@ -3880,6 +3882,19 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;proofClaim id=&quot;proof-frontier-replay&quot; title=&quot;One observation record contributes only once per claim&quot; scope=&quot;Lean replay invariants, Encounter regressions and snapshot replay · QA-002 and QA-003&quot;&gt;
     Lean proves that an update preserves a consistent signed tally, that an already recorded identity leaves the slot unchanged, and that its sign persists through any finite stream. Encounter tests refusal of malformed snapshots and retains repeats and sign conflicts in the returned audit. The serialized snapshot carries enough bookkeeping to resume the tested streams. Callers still need to retain the audit and independently establish the provenance of its records.
     &lt;proof ref=&quot;lean:Frontier.update_preserves_tally&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.recorded_key_preserves_slot&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.replay_idempotent&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.stream_retains_recorded_sign&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.replay_after_other_submissions&quot;/&gt;&lt;proof ref=&quot;module:proof.frontierIntakeIntegrity&quot;/&gt;
+  &lt;/proofClaim&gt;
+  &lt;section id=&quot;s-disputed-care-review&quot; title=&quot;When help is disputed, who can change the record?&quot;&gt;
+    &lt;p&gt;In this fictional example, Morgan takes over a set of volunteer calls. Riley says they asked to keep doing them. Morgan recorded the first finding. When the two accounts disagree, Morgan’s own assessment cannot settle it. Sam is assigned to review this case and finding.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;s-disputed-care-checks&quot; title=&quot;What Encounter showed&quot;&gt;
+    &lt;p&gt;Encounter queues Riley’s objection against the original finding, which stays in place pending review. It checks the reviewer’s identity and assignment against the supplied case, requires both accounts and recorded reasons, and appends a replacement without erasing the earlier finding. A repeated correction leaves the record as it was after the first run. A fresh decision aimed at the old finding is refused. Direct and indirect dependants in the case are marked for review. Their previous records remain available.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;s-disputed-care-limits&quot; title=&quot;What still needs independent verification&quot;&gt;
+    &lt;p&gt;The case uses fictional accounts and a supplied reviewer identity and assignment. Encounter checks their scope and separation. Real use still needs an identity and authority source the reviewer cannot supply themselves, independent examination of the evidence, secure retention and access to the records, and people with authority to reassess each reopened decision. Marking it for review leaves that new decision open.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;proofClaim id=&quot;proof-disputed-care-correction&quot; title=&quot;A scoped reviewer can correct a disputed care finding and reopen its dependants&quot; scope=&quot;Encounter fixture · synthetic case and supplied authority · QA-005&quot;&gt;
+    The authored checks queue the recipient’s objection, preserve both accounts and the original finding, accept the assigned independent reviewer’s replacement, and reopen the declared direct and indirect dependants. The fixture refuses self-review, party or conflicted review, a missing or mismatched identity, a missing or out-of-scope assignment, an unlinked objection or dependency, a missing account or grounds, and a stale replacement. Identical retry keeps one correction. The modeled record does not certify a real reviewer or change decisions outside the supplied case graph.
+    &lt;proof ref=&quot;module:records.correctCare&quot;/&gt;&lt;proof ref=&quot;module:proof.disputedCareCorrection&quot;/&gt;
   &lt;/proofClaim&gt;
   &lt;proofClaim id=&quot;proof-agency&quot; title=&quot;Options, self-binding and trust have separate rules&quot; scope=&quot;Lean theorem · covenant and option-list models&quot;&gt;
     If the option check passes, every listed prior option is still present. The covenant predicate refuses when the party binding and the party bound differ, regardless of the submitted consent or disclosure values. Holding a covenant commitment in the model is independent of the current trust value.
@@ -4073,7 +4088,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 <details id="source-theory/theory.rel">
 <summary><code>theory/theory.rel</code></summary>
 <pre><code># Generated from theory/theory.xml, theory/authoring.xml, theory/applications.xml, theory/proofs.xml, theory/programme.xml, theory/records.xml, theory/provenance.xml, theory/walkthrough.xml, theory/evidence.xml, theory/journeys.xml, theory/entry-points.xml by tools/flatten.mjs. Do not edit; edit the XML.
-(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.8&quot;)
+(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.9&quot;)
 (&quot;admission&quot;, &quot;date&quot;, &quot;2026-12-19&quot;)
 (&quot;admission&quot;, &quot;authors&quot;, &quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot;)
 (&quot;admission&quot;, &quot;direction&quot;, &quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot;)
@@ -5550,7 +5565,8 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;s-independent-verification&quot;, &quot;title&quot;, &quot;What still needs independent verification&quot;)
 (&quot;s-independent-verification&quot;, &quot;p1&quot;, &quot;To establish a mathematical claim, a verifier must check the proof artifact against the exact proposition, assumptions, checker version and environment. To establish an empirical result, reviewers need attributable observations, a decision rule recorded before observation, and scrutiny of shared dependencies across datasets, apparatus and teams. Witness identity and authority likewise require verification beyond submitted labels.&quot;)
 (&quot;s-independent-verification&quot;, &quot;p2&quot;, &quot;The current application returns a review record to the caller. Resolving it and correcting dependent claims requires authenticated decisions and durable provenance. The relational predictions and the proposed cross-setting mechanism require independent, preregistered studies against plausible alternatives. The care and handover fixtures exercise their stated rules. Evidence of real-world care or a successful handover must come from the people and work involved.&quot;)
-(&quot;s-independent-verification&quot;, &quot;p3&quot;, &quot;The tally counts signed records within a claim. A reviewer still has to check whether records with different identifiers represent independent observations and whether a caller&#39;s snapshot reflects the original audit. A legacy snapshot can start with an empty history when its tally is zero. To carry forward earlier observations, rebuild from their retained records before processing new submissions.&quot;)
+(&quot;s-independent-verification&quot;, &quot;p3&quot;, &quot;The fictional disputed-care case exercises a separate correction decision with a supplied reviewer identity and assignment. A real host still has to authenticate the reviewer, verify their assignment and independence, protect and retain the accounts, and carry out the reviews that are reopened.&quot;)
+(&quot;s-independent-verification&quot;, &quot;p4&quot;, &quot;The tally counts signed records within a claim. A reviewer still has to check whether records with different identifiers represent independent observations and whether a caller&#39;s snapshot reflects the original audit. A legacy snapshot can start with an empty history when its tally is zero. To carry forward earlier observations, rebuild from their retained records before processing new submissions.&quot;)
 (&quot;s-proofs&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-proofs&quot;, &quot;title&quot;, &quot;What the proofs establish&quot;)
 (&quot;s-proofs&quot;, &quot;p1&quot;, &quot;The audit records which axioms each theorem uses. A theorem about an update can establish a definitional consequence or an engineering invariant, such as retaining the breach record. Encounter fixtures exercise the software, and the frontier parity test compares two implementations on a finite set of inputs. Which laws describe the world remains an empirical question. Ethical commitments and theology have their own grounds.&quot;)
@@ -5644,6 +5660,21 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;proof-frontier-replay&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.stream_retains_recorded_sign&quot;)
 (&quot;proof-frontier-replay&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.replay_after_other_submissions&quot;)
 (&quot;proof-frontier-replay&quot;, &quot;provedBy&quot;, &quot;module:proof.frontierIntakeIntegrity&quot;)
+(&quot;s-disputed-care-review&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-disputed-care-review&quot;, &quot;title&quot;, &quot;When help is disputed, who can change the record?&quot;)
+(&quot;s-disputed-care-review&quot;, &quot;p1&quot;, &quot;In this fictional example, Morgan takes over a set of volunteer calls. Riley says they asked to keep doing them. Morgan recorded the first finding. When the two accounts disagree, Morgan’s own assessment cannot settle it. Sam is assigned to review this case and finding.&quot;)
+(&quot;s-disputed-care-checks&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-disputed-care-checks&quot;, &quot;title&quot;, &quot;What Encounter showed&quot;)
+(&quot;s-disputed-care-checks&quot;, &quot;p1&quot;, &quot;Encounter queues Riley’s objection against the original finding, which stays in place pending review. It checks the reviewer’s identity and assignment against the supplied case, requires both accounts and recorded reasons, and appends a replacement without erasing the earlier finding. A repeated correction leaves the record as it was after the first run. A fresh decision aimed at the old finding is refused. Direct and indirect dependants in the case are marked for review. Their previous records remain available.&quot;)
+(&quot;s-disputed-care-limits&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-disputed-care-limits&quot;, &quot;title&quot;, &quot;What still needs independent verification&quot;)
+(&quot;s-disputed-care-limits&quot;, &quot;p1&quot;, &quot;The case uses fictional accounts and a supplied reviewer identity and assignment. Encounter checks their scope and separation. Real use still needs an identity and authority source the reviewer cannot supply themselves, independent examination of the evidence, secure retention and access to the records, and people with authority to reassess each reopened decision. Marking it for review leaves that new decision open.&quot;)
+(&quot;proof-disputed-care-correction&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
+(&quot;proof-disputed-care-correction&quot;, &quot;title&quot;, &quot;A scoped reviewer can correct a disputed care finding and reopen its dependants&quot;)
+(&quot;proof-disputed-care-correction&quot;, &quot;scope&quot;, &quot;Encounter fixture · synthetic case and supplied authority · QA-005&quot;)
+(&quot;proof-disputed-care-correction&quot;, &quot;text&quot;, &quot;The authored checks queue the recipient’s objection, preserve both accounts and the original finding, accept the assigned independent reviewer’s replacement, and reopen the declared direct and indirect dependants. The fixture refuses self-review, party or conflicted review, a missing or mismatched identity, a missing or out-of-scope assignment, an unlinked objection or dependency, a missing account or grounds, and a stale replacement. Identical retry keeps one correction. The modeled record does not certify a real reviewer or change decisions outside the supplied case graph.&quot;)
+(&quot;proof-disputed-care-correction&quot;, &quot;provedBy&quot;, &quot;module:records.correctCare&quot;)
+(&quot;proof-disputed-care-correction&quot;, &quot;provedBy&quot;, &quot;module:proof.disputedCareCorrection&quot;)
 (&quot;proof-agency&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
 (&quot;proof-agency&quot;, &quot;title&quot;, &quot;Options, self-binding and trust have separate rules&quot;)
 (&quot;proof-agency&quot;, &quot;scope&quot;, &quot;Lean theorem · covenant and option-list models&quot;)
@@ -6737,9 +6768,11 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;s-correction-guarantee&quot;, &quot;reader&quot;, &quot;reader-frontier&quot;)
 (&quot;s-correction-guarantee&quot;, &quot;title&quot;, &quot;Correction, remedy and fair compensation&quot;)
 (&quot;s-correction-guarantee&quot;, &quot;commitment&quot;, &quot;Give affected people a way to challenge a decision. Preserve the original record, explain the reason for a verified correction while protecting private details, and reopen decisions that depended on it. Assess actual loss and value at risk, meaning what people still stand to lose. Use that assessment to set urgency and guide a reviewable remedy, including compensation where warranted.&quot;)
-(&quot;s-correction-guarantee&quot;, &quot;verified&quot;, &quot;Lean proves that receiving evidence cannot by itself change a claim’s classification and that a documented counterexample to an established claim is queued. Encounter tests that a finding of harm can open a remedy case without an appeal and that missed deadlines can trigger escalation under the supplied facts.&quot;)
-(&quot;s-correction-guarantee&quot;, &quot;pending&quot;, &quot;Connect authenticated review and a durable correction record so decisions can be corrected and dependent claims reopened. Test how actual losses and risks are assessed, how compensation is reviewed with affected people, and whether remedies reach them.&quot;)
-(&quot;s-correction-guarantee&quot;, &quot;artifact&quot;, &quot;proof-frontier proof-duty-to-remedy proof-remedy-deadlines&quot;)
+(&quot;s-correction-guarantee&quot;, &quot;verified&quot;, &quot;Lean proves that receiving evidence cannot by itself change a claim’s classification. In a fictional care dispute, Encounter checks that an assigned reviewer can append a correction, preserve both accounts and the original finding, and reopen decisions that relied on it. Separate Encounter fixtures cover opening a remedy and escalation.&quot;)
+(&quot;s-correction-guarantee&quot;, &quot;pending&quot;, &quot;Connect a real identity and assignment service and retain the full correction history. Have an independent reviewer test the process and check that reopened decisions are actually reassessed. In a case of harm, assess actual losses and risks and verify that any agreed remedy reaches those affected.&quot;)
+(&quot;s-correction-guarantee&quot;, &quot;artifact&quot;, &quot;proof-frontier proof-disputed-care-correction proof-duty-to-remedy proof-remedy-deadlines&quot;)
+(&quot;s-correction-guarantee&quot;, &quot;recordHref&quot;, &quot;frontier-technical.html#s-disputed-care-review&quot;)
+(&quot;s-correction-guarantee&quot;, &quot;recordLabel&quot;, &quot;Follow the disputed-care case&quot;)
 (&quot;module.level&quot;, &quot;core.encounter&quot;, &quot;L1&quot;)
 (&quot;module.level&quot;, &quot;bootstrap.encounter&quot;, &quot;L1&quot;)
 (&quot;module.level&quot;, &quot;modules/frontier.encounter&quot;, &quot;L1&quot;)
@@ -6775,7 +6808,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 &lt;!-- Hope is here: the admission theory. This file is canonical: structure and prose. The thesis is quoted as Aaron wrote it.
      tools/flatten.mjs turns it into positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
      Proofs: lean/ (the language of proof). Executable model: encounter/. Site: docs/ (generated). Seal: seal.rel. --&gt;
-&lt;theory id=&quot;admission&quot; version=&quot;0.4.8&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
+&lt;theory id=&quot;admission&quot; version=&quot;0.4.9&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
 
   &lt;section id=&quot;s-preface&quot; title=&quot;What this is&quot;&gt;
     &lt;p&gt;Admission is not a “theory of everything.” It is a theory of how any theory, including itself, earns the right to say something.&lt;/p&gt;
@@ -9882,6 +9915,135 @@ process records.review:
     record = if(appeal, c.appealRecord, null)
   }
 
+# Follow declared dependencies from superseded decision IDs. Each pass can reach
+# another edge, so one pass per supplied dependant is enough, even with cycles.
+process records.careReviewDependants:
+  let e = eventInput
+  let roots = fold e.decisions as item using ids = []:
+    yield if(item.supersedes == null, ids, append(ids, item.supersedes))
+  let reached = fold e.dependants as pass using seen = roots:
+    let expanded = fold e.dependants as item using found = seen:
+      let affected = fold item.dependsOn as parent using hit = false:
+        yield or(hit, includes(found, parent))
+      yield if(and(affected, not(includes(found, item.id))), append(found, item.id), found)
+    yield expanded
+  let result = fold e.dependants as item using rows = []:
+    yield append(rows, {
+      record = item
+      status = if(includes(reached, item.id), &quot;reopened&quot;, &quot;unchanged&quot;)
+    })
+
+# The host must separately authenticate the reviewer and supply a trusted grant.
+# This transition binds that grant and the replacement to the current decision.
+process records.correctCare:
+  let e = eventInput
+  let s = e.snapshot
+  let d = e.decision
+  let grant = e.assignment
+  let accounts = if(isArray(s.accounts), s.accounts, [])
+  let decisions = if(isArray(s.decisions), s.decisions, [])
+  let dependants = if(isArray(s.dependants), s.dependants, [])
+  let helper = fold accounts as account using found = null:
+    yield if(account.by == s.helper, account, found)
+  let recipient = fold accounts as account using found = null:
+    yield if(account.by == s.recipient, account, found)
+  let findings = [&quot;refusal-preserved&quot;, &quot;refusal-not-preserved&quot;, &quot;undetermined&quot;]
+  let people = and(core.named(s.id), core.named(s.helper), core.named(s.recipient), s.helper != s.recipient)
+  let identified = and(count(accounts) == 2, core.named(helper.id), core.named(recipient.id), helper.id != recipient.id)
+  let onCase = and(helper.case == s.id, recipient.case == s.id, core.named(helper.account), core.named(recipient.account))
+  let disputed = and(includes(findings, helper.finding), includes(findings, recipient.finding), helper.finding != recipient.finding)
+  let accountsValid = and(people, identified, onCase, disputed)
+  let start = {
+    valid = true
+    ids = []
+    last = null
+  }
+  let history = fold decisions as item using trail = start:
+    yield {
+      valid = and(trail.valid, core.named(item.id), not(includes(trail.ids, item.id)), item.supersedes == trail.last, core.named(item.by), includes(findings, item.finding), core.named(item.reason))
+      ids = append(trail.ids, item.id)
+      last = item.id
+    }
+  let known = fold dependants as item using ids = history.ids:
+    yield append(ids, item.id)
+  let graphValid = fold dependants as item using valid = isArray(s.dependants):
+    let parents = if(isArray(item.dependsOn), item.dependsOn, [])
+    let linked = fold parents as parent using ok = true:
+      yield and(ok, core.named(parent), includes(known, parent))
+    yield and(valid, core.named(item.id), isArray(item.dependsOn), linked)
+  let snapshotValid = and(accountsValid, history.valid, count(decisions) &gt; 0, graphValid, count(distinct(known)) == count(known))
+  let prior = fold decisions as item using found = null:
+    yield if(item.id == d.supersedes, item, found)
+  let existing = fold decisions as item using found = null:
+    yield if(item.id == d.id, item, found)
+  let objection = e.objection
+  let filed = and(objection.case == s.id, objection.by == s.recipient, objection.record == recipient.id, objection.type == &quot;counterexample&quot;, objection.slot == d.supersedes)
+  let intake = frontier.assess({
+    slot = frontier.slot({
+      id = prior.id
+      kind = &quot;result&quot;
+    })
+    evidence = objection
+  })
+  let queued = and(snapshotValid, filed, intake.disposition == &quot;pending-verification&quot;)
+  let assessed = if(isArray(d.accounts), d.accounts, [])
+  let bothHeard = and(count(assessed) == 2, includes(assessed, helper.id), includes(assessed, recipient.id))
+  let actorMatches = and(core.named(e.authenticatedActor), e.authenticatedActor == grant.reviewer, d.by == e.authenticatedActor)
+  let grantMatches = and(core.named(grant.id), grant.case == s.id, grant.decision == d.supersedes, grant.purpose == &quot;correct-care-finding&quot;)
+  let assigned = and(actorMatches, grantMatches, grant.active == true, isArray(grant.conflicted))
+  let conflicts = if(isArray(grant.conflicted), grant.conflicted, [])
+  let review = records.review({
+    case = {
+      id = s.id
+      affected = [s.recipient]
+      respondent = s.helper
+      conflicted = core.join({
+        a = [s.recipient, prior.by]
+        b = conflicts
+      })
+      reviewers = [grant.reviewer]
+      status = &quot;open&quot;
+    }
+    by = d.by
+    assignedCase = grant.case
+    assignmentActive = assigned
+    purpose = &quot;hearing&quot;
+    reasonRecorded = core.named(d.reason)
+    closureRecorded = bothHeard
+  })
+  let receipt = {
+    id = d.id
+    by = d.by
+    supersedes = d.supersedes
+    finding = d.finding
+    reason = d.reason
+    accounts = [helper.id, recipient.id]
+    evidence = d.evidence
+    assignment = grant.id
+    objection = objection.record
+  }
+  let candidate = and(queued, review.canClose, core.named(d.id), core.named(d.evidence), includes(findings, d.finding), d.finding != prior.finding)
+  let replay = and(candidate, existing != null, existing == receipt)
+  let correct = and(candidate, d.supersedes == history.last, not(includes(known, d.id)))
+  let revised = if(correct, append(decisions, receipt), decisions)
+  let result = {
+    disposition = if(correct, &quot;corrected&quot;, if(replay, &quot;already-corrected&quot;, &quot;refused&quot;))
+    intake = if(queued, intake.disposition, &quot;refused&quot;)
+    snapshot = if(correct, {
+      id = s.id
+      helper = s.helper
+      recipient = s.recipient
+      accounts = accounts
+      decisions = revised
+      dependants = dependants
+    }, s)
+    current = if(snapshotValid, if(correct, receipt, at(decisions, count(decisions) - 1)), null)
+    dependencies = if(snapshotValid, records.careReviewDependants({
+      decisions = revised
+      dependants = dependants
+    }), [])
+  }
+
 # Classify follow-up from a declared rule change and case scope. This returns
 # duties to the responsible institution; the caller supplies lawful access and safety checks.
 process records.followUp:
@@ -12751,6 +12913,135 @@ process proof.care:
     otherwise &quot;the identity claim requires fresh independent evidence of subject and commitment&quot;
   let result = true
 
+process fixture.disputedCareSnapshot:
+  let e = eventInput
+  let result = {
+    id = &quot;volunteer-calls&quot;
+    helper = &quot;Morgan&quot;
+    recipient = &quot;Riley&quot;
+    accounts = [
+      {
+        id = &quot;morgan-account&quot;
+        case = &quot;volunteer-calls&quot;
+        by = &quot;Morgan&quot;
+        finding = &quot;refusal-preserved&quot;
+        account = &quot;I thought Riley was relieved when I took over the volunteer calls. I understood no reply in the group chat to mean they were happy for me to go ahead.&quot;
+      },
+      {
+        id = &quot;riley-account&quot;
+        case = &quot;volunteer-calls&quot;
+        by = &quot;Riley&quot;
+        finding = &quot;refusal-not-preserved&quot;
+        account = &quot;I asked Morgan to wait because I wanted to make the calls myself. Once my name came off the rota, I felt the decision had already been made.&quot;
+      }
+    ]
+    decisions = [
+      {
+        id = &quot;finding-1&quot;
+        supersedes = null
+        by = &quot;Morgan&quot;
+        finding = &quot;refusal-preserved&quot;
+        reason = &quot;Morgan recorded that Riley was free to keep the task.&quot;
+        accounts = [&quot;morgan-account&quot;]
+      }
+    ]
+    dependants = [
+      {
+        id = &quot;next-week&quot;
+        title = &quot;Next week’s rota&quot;
+        dependsOn = if(e.variant == &quot;missing-dependency&quot;, [&quot;unknown-arrangement&quot;], [&quot;standing-arrangement&quot;])
+      },
+      {
+        id = &quot;standing-arrangement&quot;
+        title = &quot;Standing arrangement for volunteer calls&quot;
+        dependsOn = [&quot;finding-1&quot;]
+      },
+      {
+        id = &quot;training-time&quot;
+        title = &quot;Training session time&quot;
+        dependsOn = []
+      }
+    ]
+  }
+
+process fixture.disputedCareInput:
+  let e = eventInput
+  let by = if(e.variant == &quot;helper&quot;, &quot;Morgan&quot;, if(e.variant == &quot;recipient&quot;, &quot;Riley&quot;, &quot;Sam&quot;))
+  let result = {
+    snapshot = if(e.snapshot == null, fixture.disputedCareSnapshot(e), e.snapshot)
+    authenticatedActor = if(e.variant == &quot;no-identity&quot;, null, if(e.variant == &quot;different-identity&quot;, &quot;Pat&quot;, by))
+    assignment = {
+      id = &quot;case-review-grant&quot;
+      case = if(e.variant == &quot;wrong-case&quot;, &quot;other-task&quot;, &quot;volunteer-calls&quot;)
+      decision = if(e.variant == &quot;wrong-decision&quot;, &quot;other-finding&quot;, &quot;finding-1&quot;)
+      purpose = &quot;correct-care-finding&quot;
+      active = e.variant != &quot;inactive&quot;
+      reviewer = by
+      conflicted = if(e.variant == &quot;conflict&quot;, [&quot;Sam&quot;], [])
+    }
+    objection = {
+      case = &quot;volunteer-calls&quot;
+      by = &quot;Riley&quot;
+      type = &quot;counterexample&quot;
+      slot = &quot;finding-1&quot;
+      record = if(e.variant == &quot;wrong-objection&quot;, &quot;morgan-account&quot;, &quot;riley-account&quot;)
+    }
+    decision = {
+      id = if(e.variant == &quot;stale&quot;, &quot;finding-3&quot;, &quot;finding-2&quot;)
+      by = by
+      supersedes = &quot;finding-1&quot;
+      finding = &quot;refusal-not-preserved&quot;
+      reason = if(e.variant == &quot;no-reason&quot;, &quot;&quot;, &quot;Riley’s message asking to keep the calls arrived before the rota was changed. Both accounts were heard. Riley’s refusal was not respected in this handover.&quot;)
+      accounts = if(e.variant == &quot;one-account&quot;, [&quot;morgan-account&quot;], [&quot;morgan-account&quot;, &quot;riley-account&quot;])
+      evidence = if(e.variant == &quot;no-evidence&quot;, null, &quot;The retained message asks Morgan to wait and leave Riley on the call rota.&quot;)
+    }
+  }
+
+process fixture.disputedCareWalkthrough:
+  let before = fixture.disputedCareSnapshot({ run = true })
+  let attempted = records.correctCare(fixture.disputedCareInput({ variant = &quot;helper&quot; }))
+  let corrected = records.correctCare(fixture.disputedCareInput({ variant = &quot;reviewer&quot; }))
+  let result = {
+    before = before
+    selfReview = attempted.disposition
+    objectionIntake = attempted.intake
+    corrected = corrected
+  }
+
+process proof.disputedCareCorrection:
+  let example = fixture.disputedCareWalkthrough({ run = true })
+  let before = example.before
+  let after = example.corrected
+  assert and(example.objectionIntake == &quot;pending-verification&quot;, example.selfReview == &quot;refused&quot;, after.disposition == &quot;corrected&quot;, after.current.finding == &quot;refusal-not-preserved&quot;, after.current.supersedes == &quot;finding-1&quot;, after.current.objection == &quot;riley-account&quot;)
+    otherwise &quot;the original decision maker cannot resolve the dispute and the reviewer can supersede the original finding&quot;
+  assert and(after.snapshot.accounts == before.accounts, at(after.snapshot.decisions, 0) == at(before.decisions, 0), count(after.snapshot.decisions) == 2, after.current.accounts == [&quot;morgan-account&quot;, &quot;riley-account&quot;])
+    otherwise &quot;both accounts and the full original decision are preserved alongside the correction&quot;
+  let indirect = at(after.dependencies, 0)
+  let direct = at(after.dependencies, 1)
+  let unrelated = at(after.dependencies, 2)
+  assert and(indirect.status == &quot;reopened&quot;, direct.status == &quot;reopened&quot;, unrelated.status == &quot;unchanged&quot;, after.snapshot.dependants == before.dependants)
+    otherwise &quot;direct and indirect dependants reopen while unrelated decisions and historical dependencies stay intact&quot;
+  let refused = fold [&quot;helper&quot;, &quot;recipient&quot;, &quot;no-identity&quot;, &quot;different-identity&quot;, &quot;wrong-case&quot;, &quot;wrong-decision&quot;, &quot;inactive&quot;, &quot;conflict&quot;, &quot;wrong-objection&quot;, &quot;one-account&quot;, &quot;no-reason&quot;, &quot;no-evidence&quot;] as variant using ok = true:
+    let invalid = records.correctCare(fixture.disputedCareInput({ variant = variant }))
+    assert and(invalid.disposition == &quot;refused&quot;, invalid.snapshot == before)
+      otherwise &quot;only the assigned independent reviewer may correct after considering both accounts and recording grounds&quot;
+    yield ok
+  let retried = records.correctCare(fixture.disputedCareInput({
+    variant = &quot;reviewer&quot;
+    snapshot = after.snapshot
+  }))
+  let stale = records.correctCare(fixture.disputedCareInput({
+    variant = &quot;stale&quot;
+    snapshot = after.snapshot
+  }))
+  assert and(retried.disposition == &quot;already-corrected&quot;, retried.snapshot == after.snapshot, retried.dependencies == after.dependencies, stale.disposition == &quot;refused&quot;, stale.snapshot == after.snapshot)
+    otherwise &quot;retry keeps one correction and a stale replacement cannot overwrite it&quot;
+  let gap = fixture.disputedCareInput({ variant = &quot;missing-dependency&quot; })
+  let incomplete = records.correctCare(gap)
+  assert and(incomplete.disposition == &quot;refused&quot;, incomplete.snapshot == gap.snapshot)
+    otherwise &quot;a supplied dependency whose record is missing blocks correction before a partial reopening&quot;
+  let result = refused
+
 process proof.records:
   let openCase = {
     id = &quot;case-1&quot;
@@ -13762,6 +14053,7 @@ process proof.all:
     covenant = proof.covenant({ run = true })
     frontier = proof.frontier({ run = true })
     records = proof.records({ run = true })
+    disputedCareCorrection = proof.disputedCareCorrection({ run = true })
     ruleChangeFollowUp = proof.ruleChangeFollowUp({ run = true })
     harmRemedy = proof.harmRemedy({ run = true })
     remedyDeadlines = proof.remedyDeadlines({ run = true })
@@ -16034,6 +16326,39 @@ function renderCareComparison() {
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;${sourceHref(&#39;theory/proofs.xml&#39;)}&quot;&gt;Walkthrough XML&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;encounter/test/proof.encounter&#39;)}&quot;&gt;Encounter fixture&lt;/a&gt;&lt;/p&gt;`;
 }
 
+function renderDisputedCareReview() {
+  const executed = spawnSync(process.execPath, [&#39;encounter/run.mjs&#39;, &#39;fixture.disputedCareWalkthrough&#39;],
+    { cwd: repo, encoding: &#39;utf8&#39; });
+  if (executed.status !== 0) throw new Error(executed.error?.message || executed.stderr || executed.stdout);
+  const { before, selfReview, objectionIntake, corrected } = JSON.parse(executed.stdout.slice(executed.stdout.indexOf(&#39;\n&#39;) + 1));
+  if (objectionIntake !== &#39;pending-verification&#39; || selfReview !== &#39;refused&#39; || corrected.disposition !== &#39;corrected&#39;) {
+    throw new Error(&#39;Unexpected disputed care review&#39;);
+  }
+
+  const { accounts, decisions } = corrected.snapshot;
+  const original = decisions.find(({ id }) =&gt; id === corrected.current.supersedes);
+  if (!original || original.id !== before.decisions[0]?.id || accounts.length !== 2) throw new Error(&#39;Incomplete dispute history&#39;);
+  const names = new Map([[original.id, &#39;Original finding&#39;],
+    ...corrected.dependencies.map(({ record }) =&gt; [record.id, record.title])]);
+  const rows = corrected.dependencies.map(({ record, status }) =&gt; [
+    esc(record.title), esc(record.dependsOn.map((id) =&gt; names.get(id) ?? id).join(&#39;, &#39;) || &#39;No link to the finding&#39;),
+    status === &#39;reopened&#39; ? &#39;Reopened for review&#39; : &#39;Unchanged&#39;,
+  ]);
+  return `${section(&#39;s-disputed-care-review&#39;)}
+&lt;h3&gt;Both accounts stay on the record&lt;/h3&gt;
+${accounts.map(({ by, account }) =&gt; `&lt;p&gt;&lt;strong&gt;${esc(by)}.&lt;/strong&gt; ${esc(account)}&lt;/p&gt;`).join(&#39;\n&#39;)}
+&lt;h3&gt;What changed&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Original finding, retained.&lt;/strong&gt; ${esc(original.reason)}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Objection accepted for review.&lt;/strong&gt; Riley’s account was attached to the finding. The finding stayed in place while the objection waited for review.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Self-review refused.&lt;/strong&gt; Encounter refused ${esc(original.by)}’s attempt to resolve the dispute.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Current finding, recorded by ${esc(corrected.current.by)}.&lt;/strong&gt; ${esc(corrected.current.reason)}&lt;/p&gt;
+&lt;h3&gt;What reopened&lt;/h3&gt;
+${table([&#39;Decision&#39;, &#39;What it depended on&#39;, &#39;After the correction&#39;], rows)}
+${section(&#39;s-disputed-care-checks&#39;)}
+${section(&#39;s-disputed-care-limits&#39;)}
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence-technical.html#proof-disputed-care-correction&quot;&gt;See the Encounter checks&lt;/a&gt;&lt;/p&gt;`;
+}
+
 function renderResponsibleHelp() {
   const cases = all(&#39;helpCase&#39;);
   const responses = new Map(all(&#39;helpResponse&#39;).map(({ attrs }) =&gt; [attrs.response, attrs.title]));
@@ -16404,6 +16729,7 @@ ${table([&#39;Evidence&#39;, &#39;What it can do&#39;, &#39;Proved by&#39;], all
 ${section(&#39;s-l1-correction&#39;)}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence-technical.html#s-intake-checks&quot;&gt;v0.4.8 QA fixes and what the checks establish&lt;/a&gt;&lt;/p&gt;
 ${readingLinks(&#39;place-frontier&#39;)}
+${renderDisputedCareReview()}
 
 ${section(&#39;s-distributed-admission&#39;)}
 
@@ -16466,6 +16792,7 @@ ${renderCareComparison()}
 ${section(&#39;s-functional-care&#39;)}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;${esc(byId[&#39;ref-shared-hundred-agents&#39;].attrs.url)}&quot;&gt;The hundred-agent thought experiment&lt;/a&gt; · &lt;a href=&quot;${esc(byId[&#39;ref-shared-care-model&#39;].attrs.url)}&quot;&gt;The relational care and trust discussion&lt;/a&gt;&lt;/p&gt;
 ${renderResponsibleHelp()}
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;frontier-technical.html#s-disputed-care-review&quot;&gt;When two people disagree about whether help respected a choice&lt;/a&gt;&lt;/p&gt;
 ${readingLinks(&#39;place-parent&#39;)}
 
 ${section(&#39;s-kingdom&#39;)}
@@ -16504,6 +16831,7 @@ ${section(&#39;s-public-evidence&#39;)}
 ${section(&#39;s-intake-checks&#39;)}
 ${pageMenu(&#39;Evidence intake proofs&#39;, [[&#39;#proof-experiment-intake&#39;, &#39;QA-001 and QA-004 · experiments and findings&#39;], [&#39;#proof-frontier-replay&#39;, &#39;QA-002 and QA-003 · replay and snapshot validation&#39;], [&#39;#s-independent-verification&#39;, &#39;What still needs independent verification&#39;]])}
 ${section(&#39;s-independent-verification&#39;)}
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;frontier-technical.html#s-disputed-care-review&quot;&gt;QA-005 · follow a disputed finding through correction&lt;/a&gt;&lt;/p&gt;
 ${readingLinks(&#39;place-verification&#39;)}
 ${section(&#39;s-proofs&#39;)}
 &lt;div class=&quot;grid&quot;&gt;${all(&#39;proofClaim&#39;).map((claim) =&gt; `&lt;article class=&quot;card proof-claim&quot; id=&quot;${esc(claim.attrs.id)}&quot;&gt;
@@ -16554,10 +16882,15 @@ const pages = authoredPages.flatMap((page) =&gt; {
     basic.body = `${theoryOverview()}${readerBody(entry, { showQuestion: true })}`;
   }
   if (page.file === &#39;evidence.html&#39;) {
-    basic.body += pageMenu(&#39;Evidence intake in v0.4.8&#39;, [
+    basic.body += pageMenu(&#39;Evidence intake and review&#39;, [
+      [&#39;frontier-technical.html#s-disputed-care-review&#39;, &#39;v0.4.9 disputed-care walkthrough&#39;],
+      [&#39;frontier-technical.html#s-disputed-care-limits&#39;, &#39;What the case still needs verified&#39;],
       [&#39;evidence-technical.html#s-intake-checks&#39;, &#39;v0.4.8 QA fixes and checks&#39;],
       [&#39;evidence-technical.html#s-independent-verification&#39;, &#39;What still needs independent verification&#39;],
     ]);
+  }
+  if (page.file === &#39;frontier.html&#39;) {
+    basic.body += pageMenu(&#39;A worked example&#39;, [[&#39;frontier-technical.html#s-disputed-care-review&#39;, &#39;See how a disputed care finding was corrected&#39;]]);
   }
   if (page.file === &#39;captures.html&#39;) {
     return [{ ...basic, body: `&lt;section id=&quot;s-application-evidence&quot;&gt;${basic.body}&lt;/section&gt;` }];
