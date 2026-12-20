@@ -57,10 +57,12 @@ const SCHEMA = {
   helpCase: [['id', 'title', 'capacity', 'burden', 'expected'], []],
   helpResponse: [['id', 'title', 'response'], []],
   churchHelpCase: [['id', 'title', 'mode', 'variant', 'capacity', 'expected'], []],
+  albumCase: [['id', 'title', 'choice', 'permission', 'expected'], ['record']],
   readingPlace: [['id', 'page', 'anchor'], []],
   readingPassage: [['id', 'fromPlace', 'toPlace', 'title'], []],
   readerEntry: [['id', 'page', 'question', 'why', 'detail', 'detailLabel', 'source', 'sourceLabel'], ['place']],
   readerScene: [['id', 'entry', 'question', 'why', 'detail', 'detailLabel', 'source', 'sourceLabel'], []],
+  homeQuestionGroup: [['id', 'title', 'questions'], []],
 };
 const NESTED = ['p', 'proof', 'carried'];
 const CHILDREN = {
@@ -68,7 +70,7 @@ const CHILDREN = {
   section: ['p'], thesis: ['p'], principle: ['proof'], distinction: ['proof'], evidence: ['proof'], covenant: ['proof'],
   claim: ['proof'], proofClaim: ['proof'], profile: ['carried'], instance: ['carried'], readerEntry: ['p'], readerScene: ['p'],
 };
-const REFS = { level: ['level'], of: ['level', 'profile', 'principle'], like: ['pattern'], uses: ['profile'], kind: ['kind'], related: ['application'], application: ['application'], applications: ['application'], reference: ['reference'], artifact: ['reference', 'proofClaim'], fromPlace: ['readingPlace'], toPlace: ['readingPlace'], entry: ['readerEntry'] };
+const REFS = { level: ['level'], of: ['level', 'profile', 'principle'], like: ['pattern'], uses: ['profile'], kind: ['kind'], related: ['application'], application: ['application'], applications: ['application'], reference: ['reference'], artifact: ['reference', 'proofClaim'], fromPlace: ['readingPlace'], toPlace: ['readingPlace'], entry: ['readerEntry'], questions: ['readerEntry', 'readerScene'] };
 const FREE_OF = new Set(['promotion']);  // promotion.of names a link subject, not an element
 
 const errs = [];

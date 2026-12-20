@@ -30,7 +30,7 @@ const canonicalTerms = new Map([
 const requiredSources = [
   ...theorySources, ...publicationSources, 'theory/theory.rel', 'theory/links.rel',
   'encounter/application.rel', 'encounter/enc.mjs', 'encounter/run.mjs', ledger,
-  'lean/Audit.lean', 'lean/FrontierParity.lean', 'lean/CareParity.lean', 'lean/audit.rel', 'lean-toolchain',
+  'lean/Audit.lean', 'lean/FrontierParity.lean', 'lean/CareParity.lean', 'lean/Sharing.lean', 'lean/SharingParity.lean', 'lean/audit.rel', 'lean-toolchain',
   'tools/frontier-parity.mjs', 'tools/care-parity.mjs',
   'tools/site.mjs', 'tools/source.mjs', 'tools/publication.mjs', 'tools/stewardship.mjs', 'tools/theory.mjs', 'tools/verify.mjs',
   '.github/workflows/pages.yml',

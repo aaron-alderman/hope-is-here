@@ -20,6 +20,7 @@
 ("application", "module", "modules/trust.encounter")
 ("application", "module", "modules/regard.encounter")
 ("application", "module", "modules/care.encounter")
+("application", "module", "modules/sharing.encounter")
 ("application", "module", "modules/org.encounter")
 ("application", "module", "modules/discern.encounter")
 ("application", "module", "modules/claims.encounter")

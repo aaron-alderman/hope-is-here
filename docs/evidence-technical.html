@@ -37,12 +37,8 @@ a{color:var(--gold)}a:hover{color:#fff}
 header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
 header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
 nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
-nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
-.nav-group{position:relative}
-.nav-group summary{cursor:pointer;color:var(--ink)}
-.nav-group summary.current-group{color:var(--gold)}
-.nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
-.nav-group li a{display:block;padding:6px 8px}
+nav.toc>ul{list-style:none;margin:0 auto;padding:2px 12px;display:flex;flex-wrap:wrap;gap:0 clamp(0px,2vw,18px);justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
+nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 8px}
 .page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
 .home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
 .home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
@@ -57,7 +53,14 @@ nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wra
 .home-principles p{max-width:65ch;margin:0 0 12px}
 .home-reading{border-top:1px solid var(--line);margin-top:10px}
 .home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
-.home-credit{margin-top:22px}
+.home-credit{margin:16px 0 12px}
+.question-index h2{border:0;margin:12px 0 13px;padding:0;font-size:clamp(24px,4vw,34px)}
+.question-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 38px}
+.question-groups section{border-top:1px solid var(--line);padding-top:12px}
+.question-groups h3{margin:0 0 5px;color:var(--dim);font:600 14px/1.5 system-ui,sans-serif}
+.question-groups ul{list-style:none;margin:0;padding:0}
+.question-groups a{display:block;padding:5px 0;line-height:1.45;text-underline-offset:3px}
+#s-shared-ground{border-top:1px solid var(--line);margin-top:28px}
 nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
 main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
 h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
@@ -121,18 +124,16 @@ tr:last-child td{border-bottom:0}
 .moved-anchor:not(:target){display:none}
 nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
-@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<nav class="toc" aria-label="Main navigation"><ul>
+<li><a href="index.html#questions">Questions</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html" aria-current="page">Evidence</a></li><li><a href="why.html">About</a></li>
+</ul></nav>
 <header class="lead"><h1 class="paper-title">Proofs and Verification</h1></header>
-<nav class="toc" aria-label="Reading paths"><ul>
-<li><a href="index.html">Home</a></li><li><a href="walkthrough.html">Walkthrough</a></li><li><a href="applications.html">Applications</a></li><li><details class="nav-group"><summary>Research</summary>
-<ul><li><a href="theory.html">Who gets a say?</a></li><li><a href="model.html">What would change our minds?</a></li><li><a href="method.html">How we approach a problem</a></li><li><a href="care.html">Working with AI</a></li><li><a href="frontier.html">How we handle mistakes</a></li><li><a href="corrections.html">Putting things right</a></li></ul></details></li><li><details class="nav-group"><summary class="current-group">Evidence</summary>
-<ul><li><a href="evidence.html" aria-current="page">What we checked</a></li><li><a href="public-work.html">Where the work started</a></li></ul></details></li><li><details class="nav-group"><summary>About</summary>
-<ul><li><a href="why.html">Where the hope comes from</a></li><li><a href="stewardship.html">Authorship and permission to reuse</a></li><li><a href="source.html">Application source</a></li></ul></details></li>
-</ul></nav><main>
+<main>
 <nav class="page-menu" aria-label="Reading depth"><ul><li><a href="evidence.html">Back to the plain-language overview</a></li><li><a href="verification.html">Inspect the checks and how to run them</a></li></ul></nav>
 <p class="src2"><a href="#proof-church-ai-help">Church on the Air handover proofs</a> · <a href="care-technical.html#s-church-human-trial">Witnessed human trial still needed</a></p>
 <p class="src2"><a href="#proof-responsible-help">Parent–child case proofs</a> · <a href="care-technical.html#s-responsible-help-judgement">What still needs human judgement</a></p>
@@ -140,7 +141,9 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <h2 id="s-independent-verification">What still needs independent verification</h2><p>To establish a mathematical claim, a verifier must check the proof artifact against the exact proposition, assumptions, checker version and environment. To establish an empirical result, reviewers need attributable observations, a decision rule recorded before observation, and scrutiny of shared dependencies across datasets, apparatus and teams. Witness identity and authority likewise require verification beyond submitted labels.</p><p>The current application returns a review record to the caller. Resolving it and correcting dependent claims requires authenticated decisions and durable provenance. The relational predictions and the proposed cross-setting mechanism require independent, preregistered studies against plausible alternatives. The care and handover fixtures exercise their stated rules. Evidence of real-world care or a successful handover must come from the people and work involved.</p>
 <nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="evidence-technical.html#proof-church-ai-help">Inspect one proof and its limits</a></li></ul></nav>
 <h2 id="s-proofs">What the proofs establish</h2><p>The audit records which axioms each theorem uses. A theorem about an update can establish a definitional consequence or an engineering invariant, such as retaining the breach record. Encounter fixtures exercise the software, and the frontier parity test compares two implementations on a finite set of inputs. Which laws describe the world remains an empirical question. Ethical commitments and theology have their own grounds.</p>
-<div class="grid"><article class="card proof-claim" id="proof-care-credit">
+<div class="grid"><article class="card proof-claim" id="proof-photo-album-defaults">
+<h3>An absent or changed sharing choice cannot inherit permission</h3><p class="src2 scope">Lean proof and Encounter examples · proposed sharing of an unpublished album</p>
+<p>A missing choice refuses the share. Sharing requires an explicit choice and matching permission, and returns that exact audience. Changing the audience or using permission for an older album revision blocks sharing. A private choice for an unpublished album returns no audience.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FSharing.lean" title="lean:Sharing.missing_choice_refuses">Lean · missing_choice_refuses</a><a class="proof" href="source.html#source-lean%2FSharing.lean" title="lean:Sharing.missing_permission_cannot_share">Lean · missing_permission_cannot_share</a><a class="proof" href="source.html#source-lean%2FSharing.lean" title="lean:Sharing.share_requires_exact_choice_and_permission">Lean · share_requires_exact_choice_and_permission</a><a class="proof" href="source.html#source-lean%2FSharing.lean" title="lean:Sharing.changed_audience_needs_new_permission">Lean · changed_audience_needs_new_permission</a><a class="proof" href="source.html#source-lean%2FSharing.lean" title="lean:Sharing.stale_permission_cannot_share">Lean · stale_permission_cannot_share</a><a class="proof" href="source.html#source-lean%2FSharing.lean" title="lean:Sharing.private_choice_cannot_share">Lean · private_choice_cannot_share</a><a class="proof" href="source.html#source-lean%2FSharing.lean" title="lean:Sharing.photo_album_examples">Lean · photo_album_examples</a><a class="proof" href="source.html#source-encounter%2Ftest%2Fproof.encounter" title="module:proof.photoAlbumDefaults">Encounter · photoAlbumDefaults</a></div></article><article class="card proof-claim" id="proof-care-credit">
 <h3>Care earns one credit in the relationship where it was observed</h3><p class="src2 scope">Lean theorem and Encounter fixture · scoped evidence ledger</p>
 <p>The recipient can accept a witnessed outcome as one credit toward reliance on a particular actor in a particular context. The receipt records a verified outcome, preserved options and ownership of consequences. Self-report, evidence from another scope and a receipt the recipient declines leave the ledger unchanged. Processing the same receipt twice has the same effect as processing it once. The credit counts accepted evidence within the submitted model. Witness labels are checked for distinctness from the actor. Real identity, independence and reliance need evidence beyond the fixture.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.admitted_care_earns_one">Lean · admitted_care_earns_one</a><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.outside_scope_earns_nothing">Lean · outside_scope_earns_nothing</a><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.no_credit_without_acceptance">Lean · no_credit_without_acceptance</a><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.self_witness_earns_nothing">Lean · self_witness_earns_nothing</a><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.same_receipt_twice">Lean · same_receipt_twice</a></div></article><article class="card proof-claim" id="proof-responsible-help">
 <h3>More than one response can pass, and capacity can change which responses pass</h3><p class="src2 scope">Lean theorems and Encounter fixture · one declared task</p>
@@ -178,7 +181,7 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 
 <p class="moved-anchor" id="s-check"><a href="verification.html#s-check">Continue in Verification specification</a></p>
 </main>
-<footer>Hope is here · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<footer>Hope is here · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
 function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));
@@ -194,17 +197,6 @@ function openLinkedSection() {
 }
 openLinkedSection();
 window.addEventListener('hashchange', openLinkedSection);
-const navGroups = [...document.querySelectorAll('.nav-group')];
-document.addEventListener('click', (event) => {
-  navGroups.filter((group) => !group.contains(event.target)).forEach((group) => { group.open = false; });
-});
-document.addEventListener('keydown', (event) => {
-  const active = document.activeElement?.closest('.nav-group[open]');
-  if (event.key === 'Escape' && active) {
-    active.open = false;
-    active.querySelector('summary').focus();
-  }
-});
 </script>
 </body>
 </html>

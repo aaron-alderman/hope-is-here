@@ -128,6 +128,22 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
     &lt;p&gt;Show any preselected choice that changes who can see something, what someone pays, what a tool may do, or who will have to deal with the result. Show it before the action takes effect, with a practical way to change or decline it. A missing permission is a reason to stop. A missing observation stays unknown. Keep explicit values, including zero, distinct from missing values.&lt;/p&gt;
     &lt;p&gt;The selected Temple3 laboratory formation contract already rejects hidden defaults and omitted policy rows in its declared registry. This release has narrower, inspectable examples: the Aster tool check requires permission for the named tool, the Church handover check requires permission for the named task, and the relationship test preserves an explicitly supplied zero. These checks cover their own rules. Other choices, including settings people see in an interface, need their own review.&lt;/p&gt;
   &lt;/section&gt;
+  &lt;section id=&quot;s-photo-album-choices&quot; title=&quot;What happens when you choose who can see the album&quot;&gt;
+    &lt;p&gt;Start with an unpublished album. The person chooses private, named people, or anyone with the link. To share it, the check requires an approved record naming that album, its current revision, and the exact audience. The order of the names can change while the audience stays the same.&lt;/p&gt;
+    &lt;p&gt;Encounter computes the decisions below. It returns the chosen audience only when sharing passes. Lean proves conditions on that decision. This model checks the permission record it receives. A real service still has to verify who gave permission and enforce the audience when serving the photos.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;albumCase id=&quot;album-choice-missing&quot; title=&quot;You haven’t chosen an audience&quot; choice=&quot;missing&quot; permission=&quot;anyone-with-link&quot; expected=&quot;refuse&quot;&gt;Even an earlier approval for anyone with the link leaves the new choice unanswered.&lt;/albumCase&gt;
+  &lt;albumCase id=&quot;album-permission-missing&quot; title=&quot;You chose Lee and Sam, but permission is missing&quot; choice=&quot;two-friends&quot; permission=&quot;missing&quot; expected=&quot;refuse&quot;&gt;The album stays unshared while approval is outstanding.&lt;/albumCase&gt;
+  &lt;albumCase id=&quot;album-choice-named&quot; title=&quot;You chose Lee and Sam and have matching permission&quot; choice=&quot;two-friends&quot; permission=&quot;two-friends&quot; expected=&quot;share&quot;&gt;The decision names only Lee and Sam.&lt;/albumCase&gt;
+  &lt;albumCase id=&quot;album-choice-other&quot; title=&quot;You changed Sam to Jo&quot; choice=&quot;different-friends&quot; permission=&quot;two-friends&quot; expected=&quot;refuse&quot;&gt;Permission for Lee and Sam cannot be carried over to Lee and Jo.&lt;/albumCase&gt;
+  &lt;albumCase id=&quot;album-choice-link-reused&quot; title=&quot;You switched to anyone with the link&quot; choice=&quot;anyone-with-link&quot; permission=&quot;two-friends&quot; expected=&quot;refuse&quot;&gt;Permission for two friends leaves the wider share blocked.&lt;/albumCase&gt;
+  &lt;albumCase id=&quot;album-choice-link-approved&quot; title=&quot;You chose anyone with the link and have matching permission&quot; choice=&quot;anyone-with-link&quot; permission=&quot;anyone-with-link&quot; expected=&quot;share&quot;&gt;The wider audience is allowed after that exact choice is approved.&lt;/albumCase&gt;
+  &lt;albumCase id=&quot;album-choice-private&quot; title=&quot;You chose to keep it private&quot; choice=&quot;private&quot; permission=&quot;anyone-with-link&quot; expected=&quot;keep-private&quot;&gt;The album stays private even with earlier permission to share it more widely.&lt;/albumCase&gt;
+  &lt;albumCase id=&quot;album-permission-stale&quot; title=&quot;The approval names an older version of the album&quot; choice=&quot;two-friends&quot; permission=&quot;two-friends&quot; record=&quot;stale&quot; expected=&quot;refuse&quot;&gt;The current album revision needs its own approval.&lt;/albumCase&gt;
+  &lt;proofClaim id=&quot;proof-photo-album-defaults&quot; title=&quot;An absent or changed sharing choice cannot inherit permission&quot; scope=&quot;Lean proof and Encounter examples · proposed sharing of an unpublished album&quot;&gt;
+    A missing choice refuses the share. Sharing requires an explicit choice and matching permission, and returns that exact audience. Changing the audience or using permission for an older album revision blocks sharing. A private choice for an unpublished album returns no audience.
+    &lt;proof ref=&quot;lean:Sharing.missing_choice_refuses&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.missing_permission_cannot_share&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.share_requires_exact_choice_and_permission&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.changed_audience_needs_new_permission&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.stale_permission_cannot_share&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.private_choice_cannot_share&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.photo_album_examples&quot;/&gt;&lt;proof ref=&quot;module:proof.photoAlbumDefaults&quot;/&gt;
+  &lt;/proofClaim&gt;
 
   &lt;methodStep id=&quot;method-strike&quot; title=&quot;Strike&quot;&gt;State the terminal promise in terms of an observable outcome that matters to someone. Work backward to the necessary links.&lt;/methodStep&gt;
   &lt;methodStep id=&quot;method-bound&quot; title=&quot;Bound&quot;&gt;Name the situation, actors, effects, targets, and evidence in scope. Define what would break the promise and carry the remaining questions forward.&lt;/methodStep&gt;
@@ -153,6 +169,15 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 <summary><code>theory/entry-points.xml</code></summary>
 <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;supplement&gt;
+  &lt;homeQuestionGroup id=&quot;questions-help&quot; title=&quot;Helping each other&quot;
+      questions=&quot;reader-home reader-care reader-help-without-debt&quot;/&gt;
+  &lt;homeQuestionGroup id=&quot;questions-decisions&quot; title=&quot;Choices and consequences&quot;
+      questions=&quot;reader-theory reader-hidden-defaults reader-corrections reader-walkthrough&quot;/&gt;
+  &lt;homeQuestionGroup id=&quot;questions-checks&quot; title=&quot;Testing and fixing things&quot;
+      questions=&quot;reader-method reader-model reader-frontier reader-evidence reader-captures&quot;/&gt;
+  &lt;homeQuestionGroup id=&quot;questions-project&quot; title=&quot;About the project&quot;
+      questions=&quot;reader-hope reader-applications reader-public-work reader-stewardship&quot;/&gt;
+
   &lt;readerEntry id=&quot;reader-home&quot; page=&quot;index.html&quot; place=&quot;place-home&quot;
       question=&quot;How do we know when we’re helping?&quot;
       why=&quot;The people who made the change may only hear from people who got the message. If nobody hears from the neighbour outside the door, it can look like everything went fine.&quot;
@@ -218,10 +243,11 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;readerScene id=&quot;reader-hidden-defaults&quot; entry=&quot;reader-method&quot;
       question=&quot;When did I agree that anyone could see this?&quot;
       why=&quot;A setting that saves one click can make the choice for you and for everyone in the photos. You should be able to see who can open the album before you share it, while you can still change your mind.&quot;
-      detail=&quot;method-technical.html#s-no-hidden-defaults&quot; detailLabel=&quot;See which settings should be shown before anything happens&quot;
-      source=&quot;encounter/modules/aster.encounter&quot; sourceLabel=&quot;Inspect the permission checks in the code&quot;&gt;
+      detail=&quot;method-technical.html#s-photo-album-choices&quot; detailLabel=&quot;See what the app should do with each choice&quot;
+      source=&quot;encounter/modules/sharing.encounter&quot; sourceLabel=&quot;Inspect the photo album sharing rules&quot;&gt;
     &lt;p&gt;You send a link to a family photo album to two friends. You think those are the two people you’ve invited. The app is set to let anyone with the link open it, so a friend forwards it and people you’ve never met can see the photos.&lt;/p&gt;
     &lt;p&gt;The app’s designers may have wanted people to open albums without getting stuck signing in. Your friend thought forwarding the link was harmless. The people in the photos are the ones who lose a say in who gets to see them.&lt;/p&gt;
+    &lt;p&gt;Here’s the rule we tested. Before an album is shared, no choice or no permission means it stays unshared. If you choose two friends, permission for those friends covers just those two. If you change your mind about who can see it, the app asks for permission again. You can also choose to keep it private.&lt;/p&gt;
   &lt;/readerScene&gt;
   &lt;readerEntry id=&quot;reader-applications&quot; page=&quot;applications.html&quot;
       question=&quot;What are these tools for?&quot;
@@ -4479,6 +4505,8 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;modules/trust.encounter&quot;, &quot;level&quot;, &quot;L4&quot;)
 (&quot;modules/care.encounter&quot;, &quot;a&quot;, &quot;module&quot;)
 (&quot;modules/care.encounter&quot;, &quot;level&quot;, &quot;L4&quot;)
+(&quot;modules/sharing.encounter&quot;, &quot;a&quot;, &quot;module&quot;)
+(&quot;modules/sharing.encounter&quot;, &quot;level&quot;, &quot;L4&quot;)
 (&quot;modules/regard.encounter&quot;, &quot;a&quot;, &quot;module&quot;)
 (&quot;modules/regard.encounter&quot;, &quot;level&quot;, &quot;L4&quot;)
 (&quot;modules/covenant.encounter&quot;, &quot;a&quot;, &quot;module&quot;)
@@ -4714,6 +4742,71 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;s-no-hidden-defaults&quot;, &quot;title&quot;, &quot;No hidden defaults&quot;)
 (&quot;s-no-hidden-defaults&quot;, &quot;p1&quot;, &quot;Show any preselected choice that changes who can see something, what someone pays, what a tool may do, or who will have to deal with the result. Show it before the action takes effect, with a practical way to change or decline it. A missing permission is a reason to stop. A missing observation stays unknown. Keep explicit values, including zero, distinct from missing values.&quot;)
 (&quot;s-no-hidden-defaults&quot;, &quot;p2&quot;, &quot;The selected Temple3 laboratory formation contract already rejects hidden defaults and omitted policy rows in its declared registry. This release has narrower, inspectable examples: the Aster tool check requires permission for the named tool, the Church handover check requires permission for the named task, and the relationship test preserves an explicitly supplied zero. These checks cover their own rules. Other choices, including settings people see in an interface, need their own review.&quot;)
+(&quot;s-photo-album-choices&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-photo-album-choices&quot;, &quot;title&quot;, &quot;What happens when you choose who can see the album&quot;)
+(&quot;s-photo-album-choices&quot;, &quot;p1&quot;, &quot;Start with an unpublished album. The person chooses private, named people, or anyone with the link. To share it, the check requires an approved record naming that album, its current revision, and the exact audience. The order of the names can change while the audience stays the same.&quot;)
+(&quot;s-photo-album-choices&quot;, &quot;p2&quot;, &quot;Encounter computes the decisions below. It returns the chosen audience only when sharing passes. Lean proves conditions on that decision. This model checks the permission record it receives. A real service still has to verify who gave permission and enforce the audience when serving the photos.&quot;)
+(&quot;album-choice-missing&quot;, &quot;a&quot;, &quot;albumCase&quot;)
+(&quot;album-choice-missing&quot;, &quot;title&quot;, &quot;You haven’t chosen an audience&quot;)
+(&quot;album-choice-missing&quot;, &quot;choice&quot;, &quot;missing&quot;)
+(&quot;album-choice-missing&quot;, &quot;permission&quot;, &quot;anyone-with-link&quot;)
+(&quot;album-choice-missing&quot;, &quot;expected&quot;, &quot;refuse&quot;)
+(&quot;album-choice-missing&quot;, &quot;text&quot;, &quot;Even an earlier approval for anyone with the link leaves the new choice unanswered.&quot;)
+(&quot;album-permission-missing&quot;, &quot;a&quot;, &quot;albumCase&quot;)
+(&quot;album-permission-missing&quot;, &quot;title&quot;, &quot;You chose Lee and Sam, but permission is missing&quot;)
+(&quot;album-permission-missing&quot;, &quot;choice&quot;, &quot;two-friends&quot;)
+(&quot;album-permission-missing&quot;, &quot;permission&quot;, &quot;missing&quot;)
+(&quot;album-permission-missing&quot;, &quot;expected&quot;, &quot;refuse&quot;)
+(&quot;album-permission-missing&quot;, &quot;text&quot;, &quot;The album stays unshared while approval is outstanding.&quot;)
+(&quot;album-choice-named&quot;, &quot;a&quot;, &quot;albumCase&quot;)
+(&quot;album-choice-named&quot;, &quot;title&quot;, &quot;You chose Lee and Sam and have matching permission&quot;)
+(&quot;album-choice-named&quot;, &quot;choice&quot;, &quot;two-friends&quot;)
+(&quot;album-choice-named&quot;, &quot;permission&quot;, &quot;two-friends&quot;)
+(&quot;album-choice-named&quot;, &quot;expected&quot;, &quot;share&quot;)
+(&quot;album-choice-named&quot;, &quot;text&quot;, &quot;The decision names only Lee and Sam.&quot;)
+(&quot;album-choice-other&quot;, &quot;a&quot;, &quot;albumCase&quot;)
+(&quot;album-choice-other&quot;, &quot;title&quot;, &quot;You changed Sam to Jo&quot;)
+(&quot;album-choice-other&quot;, &quot;choice&quot;, &quot;different-friends&quot;)
+(&quot;album-choice-other&quot;, &quot;permission&quot;, &quot;two-friends&quot;)
+(&quot;album-choice-other&quot;, &quot;expected&quot;, &quot;refuse&quot;)
+(&quot;album-choice-other&quot;, &quot;text&quot;, &quot;Permission for Lee and Sam cannot be carried over to Lee and Jo.&quot;)
+(&quot;album-choice-link-reused&quot;, &quot;a&quot;, &quot;albumCase&quot;)
+(&quot;album-choice-link-reused&quot;, &quot;title&quot;, &quot;You switched to anyone with the link&quot;)
+(&quot;album-choice-link-reused&quot;, &quot;choice&quot;, &quot;anyone-with-link&quot;)
+(&quot;album-choice-link-reused&quot;, &quot;permission&quot;, &quot;two-friends&quot;)
+(&quot;album-choice-link-reused&quot;, &quot;expected&quot;, &quot;refuse&quot;)
+(&quot;album-choice-link-reused&quot;, &quot;text&quot;, &quot;Permission for two friends leaves the wider share blocked.&quot;)
+(&quot;album-choice-link-approved&quot;, &quot;a&quot;, &quot;albumCase&quot;)
+(&quot;album-choice-link-approved&quot;, &quot;title&quot;, &quot;You chose anyone with the link and have matching permission&quot;)
+(&quot;album-choice-link-approved&quot;, &quot;choice&quot;, &quot;anyone-with-link&quot;)
+(&quot;album-choice-link-approved&quot;, &quot;permission&quot;, &quot;anyone-with-link&quot;)
+(&quot;album-choice-link-approved&quot;, &quot;expected&quot;, &quot;share&quot;)
+(&quot;album-choice-link-approved&quot;, &quot;text&quot;, &quot;The wider audience is allowed after that exact choice is approved.&quot;)
+(&quot;album-choice-private&quot;, &quot;a&quot;, &quot;albumCase&quot;)
+(&quot;album-choice-private&quot;, &quot;title&quot;, &quot;You chose to keep it private&quot;)
+(&quot;album-choice-private&quot;, &quot;choice&quot;, &quot;private&quot;)
+(&quot;album-choice-private&quot;, &quot;permission&quot;, &quot;anyone-with-link&quot;)
+(&quot;album-choice-private&quot;, &quot;expected&quot;, &quot;keep-private&quot;)
+(&quot;album-choice-private&quot;, &quot;text&quot;, &quot;The album stays private even with earlier permission to share it more widely.&quot;)
+(&quot;album-permission-stale&quot;, &quot;a&quot;, &quot;albumCase&quot;)
+(&quot;album-permission-stale&quot;, &quot;title&quot;, &quot;The approval names an older version of the album&quot;)
+(&quot;album-permission-stale&quot;, &quot;choice&quot;, &quot;two-friends&quot;)
+(&quot;album-permission-stale&quot;, &quot;permission&quot;, &quot;two-friends&quot;)
+(&quot;album-permission-stale&quot;, &quot;record&quot;, &quot;stale&quot;)
+(&quot;album-permission-stale&quot;, &quot;expected&quot;, &quot;refuse&quot;)
+(&quot;album-permission-stale&quot;, &quot;text&quot;, &quot;The current album revision needs its own approval.&quot;)
+(&quot;proof-photo-album-defaults&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
+(&quot;proof-photo-album-defaults&quot;, &quot;title&quot;, &quot;An absent or changed sharing choice cannot inherit permission&quot;)
+(&quot;proof-photo-album-defaults&quot;, &quot;scope&quot;, &quot;Lean proof and Encounter examples · proposed sharing of an unpublished album&quot;)
+(&quot;proof-photo-album-defaults&quot;, &quot;text&quot;, &quot;A missing choice refuses the share. Sharing requires an explicit choice and matching permission, and returns that exact audience. Changing the audience or using permission for an older album revision blocks sharing. A private choice for an unpublished album returns no audience.&quot;)
+(&quot;proof-photo-album-defaults&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.missing_choice_refuses&quot;)
+(&quot;proof-photo-album-defaults&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.missing_permission_cannot_share&quot;)
+(&quot;proof-photo-album-defaults&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.share_requires_exact_choice_and_permission&quot;)
+(&quot;proof-photo-album-defaults&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.changed_audience_needs_new_permission&quot;)
+(&quot;proof-photo-album-defaults&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.stale_permission_cannot_share&quot;)
+(&quot;proof-photo-album-defaults&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.private_choice_cannot_share&quot;)
+(&quot;proof-photo-album-defaults&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.photo_album_examples&quot;)
+(&quot;proof-photo-album-defaults&quot;, &quot;provedBy&quot;, &quot;module:proof.photoAlbumDefaults&quot;)
 (&quot;method-strike&quot;, &quot;a&quot;, &quot;methodStep&quot;)
 (&quot;method-strike&quot;, &quot;title&quot;, &quot;Strike&quot;)
 (&quot;method-strike&quot;, &quot;text&quot;, &quot;State the terminal promise in terms of an observable outcome that matters to someone. Work backward to the necessary links.&quot;)
@@ -6040,6 +6133,18 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;passage-verification-proof&quot;, &quot;fromPlace&quot;, &quot;place-verification&quot;)
 (&quot;passage-verification-proof&quot;, &quot;toPlace&quot;, &quot;place-proof&quot;)
 (&quot;passage-verification-proof&quot;, &quot;title&quot;, &quot;Inspect one proof and its limits&quot;)
+(&quot;questions-help&quot;, &quot;a&quot;, &quot;homeQuestionGroup&quot;)
+(&quot;questions-help&quot;, &quot;title&quot;, &quot;Helping each other&quot;)
+(&quot;questions-help&quot;, &quot;questions&quot;, &quot;reader-home reader-care reader-help-without-debt&quot;)
+(&quot;questions-decisions&quot;, &quot;a&quot;, &quot;homeQuestionGroup&quot;)
+(&quot;questions-decisions&quot;, &quot;title&quot;, &quot;Choices and consequences&quot;)
+(&quot;questions-decisions&quot;, &quot;questions&quot;, &quot;reader-theory reader-hidden-defaults reader-corrections reader-walkthrough&quot;)
+(&quot;questions-checks&quot;, &quot;a&quot;, &quot;homeQuestionGroup&quot;)
+(&quot;questions-checks&quot;, &quot;title&quot;, &quot;Testing and fixing things&quot;)
+(&quot;questions-checks&quot;, &quot;questions&quot;, &quot;reader-method reader-model reader-frontier reader-evidence reader-captures&quot;)
+(&quot;questions-project&quot;, &quot;a&quot;, &quot;homeQuestionGroup&quot;)
+(&quot;questions-project&quot;, &quot;title&quot;, &quot;About the project&quot;)
+(&quot;questions-project&quot;, &quot;questions&quot;, &quot;reader-hope reader-applications reader-public-work reader-stewardship&quot;)
 (&quot;reader-home&quot;, &quot;a&quot;, &quot;readerEntry&quot;)
 (&quot;reader-home&quot;, &quot;page&quot;, &quot;index.html&quot;)
 (&quot;reader-home&quot;, &quot;place&quot;, &quot;place-home&quot;)
@@ -6125,12 +6230,13 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;reader-hidden-defaults&quot;, &quot;entry&quot;, &quot;reader-method&quot;)
 (&quot;reader-hidden-defaults&quot;, &quot;question&quot;, &quot;When did I agree that anyone could see this?&quot;)
 (&quot;reader-hidden-defaults&quot;, &quot;why&quot;, &quot;A setting that saves one click can make the choice for you and for everyone in the photos. You should be able to see who can open the album before you share it, while you can still change your mind.&quot;)
-(&quot;reader-hidden-defaults&quot;, &quot;detail&quot;, &quot;method-technical.html#s-no-hidden-defaults&quot;)
-(&quot;reader-hidden-defaults&quot;, &quot;detailLabel&quot;, &quot;See which settings should be shown before anything happens&quot;)
-(&quot;reader-hidden-defaults&quot;, &quot;source&quot;, &quot;encounter/modules/aster.encounter&quot;)
-(&quot;reader-hidden-defaults&quot;, &quot;sourceLabel&quot;, &quot;Inspect the permission checks in the code&quot;)
+(&quot;reader-hidden-defaults&quot;, &quot;detail&quot;, &quot;method-technical.html#s-photo-album-choices&quot;)
+(&quot;reader-hidden-defaults&quot;, &quot;detailLabel&quot;, &quot;See what the app should do with each choice&quot;)
+(&quot;reader-hidden-defaults&quot;, &quot;source&quot;, &quot;encounter/modules/sharing.encounter&quot;)
+(&quot;reader-hidden-defaults&quot;, &quot;sourceLabel&quot;, &quot;Inspect the photo album sharing rules&quot;)
 (&quot;reader-hidden-defaults&quot;, &quot;p1&quot;, &quot;You send a link to a family photo album to two friends. You think those are the two people you’ve invited. The app is set to let anyone with the link open it, so a friend forwards it and people you’ve never met can see the photos.&quot;)
 (&quot;reader-hidden-defaults&quot;, &quot;p2&quot;, &quot;The app’s designers may have wanted people to open albums without getting stuck signing in. Your friend thought forwarding the link was harmless. The people in the photos are the ones who lose a say in who gets to see them.&quot;)
+(&quot;reader-hidden-defaults&quot;, &quot;p3&quot;, &quot;Here’s the rule we tested. Before an album is shared, no choice or no permission means it stays unshared. If you choose two friends, permission for those friends covers just those two. If you change your mind about who can see it, the app asks for permission again. You can also choose to keep it private.&quot;)
 (&quot;reader-applications&quot;, &quot;a&quot;, &quot;readerEntry&quot;)
 (&quot;reader-applications&quot;, &quot;page&quot;, &quot;applications.html&quot;)
 (&quot;reader-applications&quot;, &quot;question&quot;, &quot;What are these tools for?&quot;)
@@ -6216,6 +6322,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;module.level&quot;, &quot;modules/relational.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/trust.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/care.encounter&quot;, &quot;L4&quot;)
+(&quot;module.level&quot;, &quot;modules/sharing.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/regard.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/covenant.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/forgive.encounter&quot;, &quot;L4&quot;)
@@ -6427,6 +6534,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;module file=&quot;modules/relational.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/trust.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/care.encounter&quot; level=&quot;L4&quot;/&gt;
+  &lt;module file=&quot;modules/sharing.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/regard.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/covenant.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/forgive.encounter&quot; level=&quot;L4&quot;/&gt;
@@ -6554,6 +6662,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/trust.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/regard.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/care.encounter&quot;)
+(&quot;application&quot;, &quot;module&quot;, &quot;modules/sharing.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/org.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/discern.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/claims.encounter&quot;)
@@ -9882,6 +9991,53 @@ process science.toEvidence:
 </code></pre>
 </details>
 
+<details id="source-encounter/modules/sharing.encounter">
+<summary><code>encounter/modules/sharing.encounter</code></summary>
+<pre><code>process-module &quot;temple/surface-process-module/2&quot;
+
+# This decision screens a proposed share of an unpublished album.
+process sharing.validAudience:
+  let e = eventInput
+  let people = if(isArray(e.people), e.people, [])
+  let named = fold people as person using ok = true:
+    yield and(ok, core.named(person))
+  let namedList = and(e.kind == &quot;named&quot;, count(people) &gt; 0, count(distinct(people)) == count(people), named)
+  let emptyList = and(includes([&quot;private&quot;, &quot;anyone-with-link&quot;], e.kind), count(people) == 0)
+  let result = and(isArray(e.people), or(namedList, emptyList))
+
+# Both directions are checked so a subset and a superset are different choices.
+process sharing.sameAudience:
+  let e = eventInput
+  let first = if(isArray(e.first.people), e.first.people, [])
+  let second = if(isArray(e.second.people), e.second.people, [])
+  let forward = fold first as person using ok = true:
+    yield and(ok, includes(second, person))
+  let reverse = fold second as person using ok = true:
+    yield and(ok, includes(first, person))
+  let result = and(e.first.kind == e.second.kind, forward, reverse)
+
+process sharing.decide:
+  let e = eventInput
+  let p = e.permission
+  let valid = and(core.named(e.album), core.named(e.revision), sharing.validAudience(e.choice))
+  let staysPrivate = and(valid, e.choice.kind == &quot;private&quot;)
+  let scoped = and(core.named(p.id), p.approved == true, p.album == e.album, p.revision == e.revision)
+  let audienceMatches = sharing.sameAudience({
+    first = e.choice
+    second = p.audience
+  })
+  let allowed = and(valid, not(staysPrivate), scoped, sharing.validAudience(p.audience), audienceMatches)
+  let chosen = {
+    kind = e.choice.kind
+    people = e.choice.people
+  }
+  let result = {
+    verdict = if(staysPrivate, &quot;keep-private&quot;, if(allowed, &quot;share&quot;, &quot;refuse&quot;))
+    audience = if(allowed, chosen, null)
+  }
+</code></pre>
+</details>
+
 <details id="source-encounter/modules/temple.encounter">
 <summary><code>encounter/modules/temple.encounter</code></summary>
 <pre><code>process-module &quot;temple/surface-process-module/2&quot;
@@ -12774,6 +12930,138 @@ process proof.churchAIHelp:
     yield ok
   let result = passed
 
+process fixture.albumAudience:
+  let code = eventInput
+  let namedPeople = [
+    {
+      code = &quot;two-friends&quot;
+      people = [&quot;Lee&quot;, &quot;Sam&quot;]
+    },
+    {
+      code = &quot;reordered&quot;
+      people = [&quot;Sam&quot;, &quot;Lee&quot;]
+    },
+    {
+      code = &quot;different-friends&quot;
+      people = [&quot;Lee&quot;, &quot;Jo&quot;]
+    },
+    {
+      code = &quot;duplicate&quot;
+      people = [&quot;Lee&quot;, &quot;Lee&quot;]
+    },
+    {
+      code = &quot;blank-name&quot;
+      people = [&quot;Lee&quot;, &quot; &quot;]
+    }
+  ]
+  let people = fold namedPeople as item using found = []:
+    yield if(item.code == code, item.people, found)
+  let audience = {
+    kind = if(count(people) &gt; 0, &quot;named&quot;, code)
+    people = people
+  }
+  let result = if(code == &quot;missing&quot;, null, audience)
+
+process fixture.photoAlbumDecision:
+  let e = eventInput
+  let record = {
+    id = &quot;approval-1&quot;
+    album = if(e.record == &quot;other-album&quot;, &quot;other-album&quot;, &quot;family-album&quot;)
+    revision = if(e.record == &quot;stale&quot;, &quot;old-draft&quot;, &quot;draft-1&quot;)
+    approved = e.record != &quot;declined&quot;
+    audience = fixture.albumAudience(e.permission)
+  }
+  let result = sharing.decide({
+    album = &quot;family-album&quot;
+    revision = &quot;draft-1&quot;
+    choice = fixture.albumAudience(e.choice)
+    permission = if(e.permission == &quot;missing&quot;, null, record)
+  })
+
+process fixture.photoAlbumMatrix:
+  let result = fold eventInput.cases as item using rows = []:
+    yield append(rows, fixture.photoAlbumDecision(item))
+
+process proof.photoAlbumDefaults:
+  let cases = [
+    {
+      choice = &quot;missing&quot;
+      permission = &quot;anyone-with-link&quot;
+      expected = &quot;refuse&quot;
+    },
+    {
+      choice = &quot;two-friends&quot;
+      permission = &quot;missing&quot;
+      expected = &quot;refuse&quot;
+    },
+    {
+      choice = &quot;two-friends&quot;
+      permission = &quot;two-friends&quot;
+      expected = &quot;share&quot;
+    },
+    {
+      choice = &quot;reordered&quot;
+      permission = &quot;two-friends&quot;
+      expected = &quot;share&quot;
+    },
+    {
+      choice = &quot;different-friends&quot;
+      permission = &quot;two-friends&quot;
+      expected = &quot;refuse&quot;
+    },
+    {
+      choice = &quot;anyone-with-link&quot;
+      permission = &quot;two-friends&quot;
+      expected = &quot;refuse&quot;
+    },
+    {
+      choice = &quot;anyone-with-link&quot;
+      permission = &quot;anyone-with-link&quot;
+      expected = &quot;share&quot;
+    },
+    {
+      choice = &quot;private&quot;
+      permission = &quot;anyone-with-link&quot;
+      expected = &quot;keep-private&quot;
+    },
+    {
+      choice = &quot;two-friends&quot;
+      permission = &quot;two-friends&quot;
+      record = &quot;stale&quot;
+      expected = &quot;refuse&quot;
+    },
+    {
+      choice = &quot;two-friends&quot;
+      permission = &quot;two-friends&quot;
+      record = &quot;other-album&quot;
+      expected = &quot;refuse&quot;
+    },
+    {
+      choice = &quot;two-friends&quot;
+      permission = &quot;two-friends&quot;
+      record = &quot;declined&quot;
+      expected = &quot;refuse&quot;
+    },
+    {
+      choice = &quot;duplicate&quot;
+      permission = &quot;duplicate&quot;
+      expected = &quot;refuse&quot;
+    },
+    {
+      choice = &quot;blank-name&quot;
+      permission = &quot;blank-name&quot;
+      expected = &quot;refuse&quot;
+    }
+  ]
+  let result = fold cases as example using ok = true:
+    let outcome = fixture.photoAlbumDecision(example)
+    let chosen = fixture.albumAudience(example.choice)
+    assert outcome.verdict == example.expected
+      otherwise &quot;the album decision must reflect the explicit choice and matching permission&quot;
+    assert outcome.audience == if(example.expected == &quot;share&quot;, chosen, null)
+      otherwise &quot;only an admitted explicit choice yields an audience&quot;
+    yield ok
+
 process proof.all:
   let result = {
     science = proof.science({ run = true })
@@ -12793,6 +13081,7 @@ process proof.all:
     care = proof.care({ run = true })
     responsibleHelp = proof.responsibleHelp({ run = true })
     churchAIHelp = proof.churchAIHelp({ run = true })
+    photoAlbumDefaults = proof.photoAlbumDefaults({ run = true })
     relational = proof.relational({ run = true })
     aster = proof.aster({ run = true })
     attest = proof.attest({ run = true })
@@ -12825,6 +13114,7 @@ import Frontier
 import Covenant
 import Forgiveness
 import Care
+import Sharing
 
 #print axioms Formation.guard_refuse_iff
 #print axioms Formation.guard_admit_all_ok
@@ -12885,6 +13175,13 @@ import Care
 #print axioms Care.ai_step_back_requires_ai_absence
 #print axioms Care.church_modes_under_stated_conditions
 #print axioms Care.church_technical_checks_alone_do_not_transfer_custody
+#print axioms Sharing.missing_choice_refuses
+#print axioms Sharing.missing_permission_cannot_share
+#print axioms Sharing.share_requires_exact_choice_and_permission
+#print axioms Sharing.changed_audience_needs_new_permission
+#print axioms Sharing.stale_permission_cannot_share
+#print axioms Sharing.private_choice_cannot_share
+#print axioms Sharing.photo_album_examples
 </code></pre>
 </details>
 
@@ -13889,6 +14186,187 @@ def main : IO Unit := do
 </code></pre>
 </details>
 
+<details id="source-lean/Sharing.lean">
+<summary><code>lean/Sharing.lean</code></summary>
+<pre><code>namespace Sharing
+
+inductive AudienceKind
+  | privateAlbum | named | anyoneWithLink
+  deriving DecidableEq
+
+structure Audience where
+  kind : AudienceKind
+  people : List String
+  deriving DecidableEq
+
+structure Permission where
+  id : String
+  album : String
+  revision : String
+  approved : Bool
+  audience : Audience
+
+structure Proposal where
+  album : String
+  revision : String
+  choice : Option Audience
+  permission : Option Permission
+
+inductive Decision
+  | refuse | keepPrivate | share (audience : Audience)
+  deriving DecidableEq
+
+/-- The whitespace removed by Encounter&#39;s JavaScript `text.trim` port. -/
+private def trimmedWhitespace (c : Char) : Bool :=
+  let n := c.toNat
+  (9 ≤ n &amp;&amp; n ≤ 13) || (8192 ≤ n &amp;&amp; n ≤ 8202) ||
+    [32, 160, 5760, 8232, 8233, 8239, 8287, 12288, 65279].contains n
+
+def named (s : String) : Bool :=
+  s.toList.any (fun c =&gt; !trimmedWhitespace c)
+
+def validAudience (a : Audience) : Bool :=
+  match a.kind with
+  | .named =&gt; !a.people.isEmpty &amp;&amp; a.people.all named &amp;&amp;
+      a.people.eraseDups.length == a.people.length
+  | .privateAlbum | .anyoneWithLink =&gt; a.people.isEmpty
+
+def sameAudience (a b : Audience) : Bool :=
+  a.kind == b.kind &amp;&amp; a.people.all b.people.contains &amp;&amp; b.people.all a.people.contains
+
+def authorizes (r : Proposal) (a : Audience) (p : Permission) : Bool :=
+  named p.id &amp;&amp; p.approved &amp;&amp; p.album == r.album &amp;&amp; p.revision == r.revision &amp;&amp;
+    validAudience p.audience &amp;&amp; sameAudience a p.audience
+
+/-- Assess a proposed share of a currently unpublished album. -/
+def assess (r : Proposal) : Decision :=
+  match r.choice with
+  | none =&gt; .refuse
+  | some a =&gt;
+    if !named r.album || !named r.revision || !validAudience a then .refuse
+    else if a.kind == .privateAlbum then .keepPrivate
+    else
+      match r.permission with
+      | none =&gt; .refuse
+      | some p =&gt; if authorizes r a p then .share a else .refuse
+
+theorem missing_choice_refuses (r : Proposal) (h : r.choice = none) : assess r = .refuse := by
+  simp [assess, h]
+
+theorem missing_permission_cannot_share (r : Proposal) (a : Audience)
+    (h : r.permission = none) : assess r ≠ .share a := by
+  cases hc : r.choice with
+  | none =&gt; simp [assess, hc]
+  | some choice =&gt;
+    simp only [assess, hc, h]
+    split
+    · intro bad; cases bad
+    · split &lt;;&gt; (intro bad; cases bad)
+
+theorem share_requires_exact_choice_and_permission (r : Proposal) (a : Audience)
+    (h : assess r = .share a) :
+    r.choice = some a ∧ ∃ p : Permission, r.permission = some p ∧ authorizes r a p = true := by
+  cases hc : r.choice with
+  | none =&gt; simp [assess, hc] at h
+  | some choice =&gt;
+    simp only [assess, hc] at h
+    split at h
+    · cases h
+    · split at h
+      · cases h
+      · cases hp : r.permission with
+        | none =&gt; simp [hp] at h
+        | some p =&gt;
+          simp only [hp] at h
+          split at h
+          · next authorized =&gt;
+              cases h
+              exact ⟨rfl, ⟨p, rfl, authorized⟩⟩
+          · cases h
+
+theorem changed_audience_needs_new_permission (r : Proposal) (a : Audience) (p : Permission)
+    (h : r.permission = some p) (different : sameAudience a p.audience = false) :
+    assess r ≠ .share a := by
+  intro shared
+  obtain ⟨_, review, reviewed, authorized⟩ := share_requires_exact_choice_and_permission r a shared
+  have same : p = review := Option.some.inj (h.symm.trans reviewed)
+  rw [← same] at authorized
+  simp [authorizes, different] at authorized
+
+theorem stale_permission_cannot_share (r : Proposal) (a : Audience) (p : Permission)
+    (h : r.permission = some p) (stale : p.revision ≠ r.revision) :
+    assess r ≠ .share a := by
+  intro shared
+  obtain ⟨_, review, reviewed, authorized⟩ := share_requires_exact_choice_and_permission r a shared
+  have same : p = review := Option.some.inj (h.symm.trans reviewed)
+  rw [← same] at authorized
+  simp [authorizes, stale] at authorized
+
+theorem private_choice_cannot_share (r : Proposal) (a : Audience)
+    (h : r.choice = some ⟨.privateAlbum, []⟩) : assess r ≠ .share a := by
+  simp only [assess, h]
+  split
+  · intro bad; cases bad
+  · simp
+
+def twoFriends : Audience := ⟨.named, [&quot;Lee&quot;, &quot;Sam&quot;]⟩
+def linkAudience : Audience := ⟨.anyoneWithLink, []⟩
+def privateAudience : Audience := ⟨.privateAlbum, []⟩
+def examplePermission (audience : Audience) : Permission :=
+  ⟨&quot;approval-1&quot;, &quot;family-album&quot;, &quot;draft-1&quot;, true, audience⟩
+def exampleProposal (choice : Option Audience) (permission : Option Permission) : Proposal :=
+  ⟨&quot;family-album&quot;, &quot;draft-1&quot;, choice, permission⟩
+
+theorem photo_album_examples :
+    assess (exampleProposal none (some (examplePermission linkAudience))) = .refuse ∧
+    assess (exampleProposal (some twoFriends) none) = .refuse ∧
+    assess (exampleProposal (some twoFriends) (some (examplePermission twoFriends))) = .share twoFriends ∧
+    assess (exampleProposal (some ⟨.named, [&quot;Lee&quot;, &quot;Jo&quot;]⟩) (some (examplePermission twoFriends))) = .refuse ∧
+    assess (exampleProposal (some linkAudience) (some (examplePermission twoFriends))) = .refuse ∧
+    assess (exampleProposal (some linkAudience) (some (examplePermission linkAudience))) = .share linkAudience ∧
+    assess (exampleProposal (some privateAudience) (some (examplePermission linkAudience))) = .keepPrivate ∧
+    assess (exampleProposal (some twoFriends)
+      (some { examplePermission twoFriends with revision := &quot;old-draft&quot; })) = .refuse := by decide
+
+end Sharing
+</code></pre>
+</details>
+
+<details id="source-lean/SharingParity.lean">
+<summary><code>lean/SharingParity.lean</code></summary>
+<pre><code>import Sharing
+
+open Sharing
+
+def main : IO Unit := do
+  let audiences : List (String × Option Audience) := [
+    (&quot;missing&quot;, none), (&quot;private&quot;, some privateAudience), (&quot;two-friends&quot;, some twoFriends),
+    (&quot;reordered&quot;, some ⟨.named, [&quot;Sam&quot;, &quot;Lee&quot;]⟩),
+    (&quot;different-friends&quot;, some ⟨.named, [&quot;Lee&quot;, &quot;Jo&quot;]⟩),
+    (&quot;duplicate&quot;, some ⟨.named, [&quot;Lee&quot;, &quot;Lee&quot;]⟩),
+    (&quot;blank-name&quot;, some ⟨.named, [&quot;Lee&quot;, String.singleton (Char.ofNat 160)]⟩),
+    (&quot;anyone-with-link&quot;, some linkAudience)]
+  for (choiceName, choice) in audiences do
+    for (permissionName, permittedAudience) in audiences do
+      for record in [&quot;current&quot;, &quot;stale&quot;, &quot;other-album&quot;, &quot;declined&quot;] do
+        let permission := permittedAudience.map fun audience =&gt;
+          { examplePermission audience with
+            revision := if record == &quot;stale&quot; then &quot;old-draft&quot; else &quot;draft-1&quot;
+            album := if record == &quot;other-album&quot; then &quot;other-album&quot; else &quot;family-album&quot;
+            approved := record != &quot;declined&quot; }
+        let result := match assess (exampleProposal choice permission) with
+          | .refuse =&gt; &quot;refuse&quot;
+          | .keepPrivate =&gt; &quot;keep-private&quot;
+          | .share audience =&gt;
+            let kind := match audience.kind with
+              | .privateAlbum =&gt; &quot;private&quot;
+              | .named =&gt; &quot;named&quot;
+              | .anyoneWithLink =&gt; &quot;anyone-with-link&quot;
+            s!&quot;share:{kind}:{String.intercalate &quot;/&quot; audience.people}&quot;
+        IO.println s!&quot;{choiceName},{permissionName},{record},{result}&quot;
+</code></pre>
+</details>
+
 <details id="source-lean/audit.rel">
 <summary><code>lean/audit.rel</code></summary>
 <pre><code># Generated by tools/lean.mjs from lean/Audit.lean. Do not edit.
@@ -14012,6 +14490,20 @@ def main : IO Unit := do
 (&quot;lean:Care.church_modes_under_stated_conditions&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
 (&quot;lean:Care.church_technical_checks_alone_do_not_transfer_custody&quot;, &quot;a&quot;, &quot;theorem&quot;)
 (&quot;lean:Care.church_technical_checks_alone_do_not_transfer_custody&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:Sharing.missing_choice_refuses&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.missing_choice_refuses&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.missing_permission_cannot_share&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.missing_permission_cannot_share&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.share_requires_exact_choice_and_permission&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.share_requires_exact_choice_and_permission&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.changed_audience_needs_new_permission&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.changed_audience_needs_new_permission&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.stale_permission_cannot_share&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.stale_permission_cannot_share&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.private_choice_cannot_share&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.private_choice_cannot_share&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.photo_album_examples&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.photo_album_examples&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
 </code></pre>
 </details>
 </section>
@@ -14167,10 +14659,12 @@ const SCHEMA = {
   helpCase: [[&#39;id&#39;, &#39;title&#39;, &#39;capacity&#39;, &#39;burden&#39;, &#39;expected&#39;], []],
   helpResponse: [[&#39;id&#39;, &#39;title&#39;, &#39;response&#39;], []],
   churchHelpCase: [[&#39;id&#39;, &#39;title&#39;, &#39;mode&#39;, &#39;variant&#39;, &#39;capacity&#39;, &#39;expected&#39;], []],
+  albumCase: [[&#39;id&#39;, &#39;title&#39;, &#39;choice&#39;, &#39;permission&#39;, &#39;expected&#39;], [&#39;record&#39;]],
   readingPlace: [[&#39;id&#39;, &#39;page&#39;, &#39;anchor&#39;], []],
   readingPassage: [[&#39;id&#39;, &#39;fromPlace&#39;, &#39;toPlace&#39;, &#39;title&#39;], []],
   readerEntry: [[&#39;id&#39;, &#39;page&#39;, &#39;question&#39;, &#39;why&#39;, &#39;detail&#39;, &#39;detailLabel&#39;, &#39;source&#39;, &#39;sourceLabel&#39;], [&#39;place&#39;]],
   readerScene: [[&#39;id&#39;, &#39;entry&#39;, &#39;question&#39;, &#39;why&#39;, &#39;detail&#39;, &#39;detailLabel&#39;, &#39;source&#39;, &#39;sourceLabel&#39;], []],
+  homeQuestionGroup: [[&#39;id&#39;, &#39;title&#39;, &#39;questions&#39;], []],
 };
 const NESTED = [&#39;p&#39;, &#39;proof&#39;, &#39;carried&#39;];
 const CHILDREN = {
@@ -14178,7 +14672,7 @@ const CHILDREN = {
   section: [&#39;p&#39;], thesis: [&#39;p&#39;], principle: [&#39;proof&#39;], distinction: [&#39;proof&#39;], evidence: [&#39;proof&#39;], covenant: [&#39;proof&#39;],
   claim: [&#39;proof&#39;], proofClaim: [&#39;proof&#39;], profile: [&#39;carried&#39;], instance: [&#39;carried&#39;], readerEntry: [&#39;p&#39;], readerScene: [&#39;p&#39;],
 };
-const REFS = { level: [&#39;level&#39;], of: [&#39;level&#39;, &#39;profile&#39;, &#39;principle&#39;], like: [&#39;pattern&#39;], uses: [&#39;profile&#39;], kind: [&#39;kind&#39;], related: [&#39;application&#39;], application: [&#39;application&#39;], applications: [&#39;application&#39;], reference: [&#39;reference&#39;], artifact: [&#39;reference&#39;, &#39;proofClaim&#39;], fromPlace: [&#39;readingPlace&#39;], toPlace: [&#39;readingPlace&#39;], entry: [&#39;readerEntry&#39;] };
+const REFS = { level: [&#39;level&#39;], of: [&#39;level&#39;, &#39;profile&#39;, &#39;principle&#39;], like: [&#39;pattern&#39;], uses: [&#39;profile&#39;], kind: [&#39;kind&#39;], related: [&#39;application&#39;], application: [&#39;application&#39;], applications: [&#39;application&#39;], reference: [&#39;reference&#39;], artifact: [&#39;reference&#39;, &#39;proofClaim&#39;], fromPlace: [&#39;readingPlace&#39;], toPlace: [&#39;readingPlace&#39;], entry: [&#39;readerEntry&#39;], questions: [&#39;readerEntry&#39;, &#39;readerScene&#39;] };
 const FREE_OF = new Set([&#39;promotion&#39;]);  // promotion.of names a link subject, not an element
 
 const errs = [];
@@ -14358,7 +14852,8 @@ export function checkFrontierParity(repo, leanRows) {
 import fs from &#39;node:fs&#39;;
 import os from &#39;node:os&#39;;
 import path from &#39;node:path&#39;;
-import { execFileSync } from &#39;node:child_process&#39;;
+import { execFileSync, spawnSync } from &#39;node:child_process&#39;;
+import assert from &#39;node:assert/strict&#39;;
 import { fileURLToPath } from &#39;node:url&#39;;
 import { checkFrontierParity } from &#39;./frontier-parity.mjs&#39;;
 import { checkCareParity } from &#39;./care-parity.mjs&#39;;
@@ -14366,7 +14861,7 @@ import { checkCareParity } from &#39;./care-parity.mjs&#39;;
 const repo = fileURLToPath(new URL(&#39;..&#39;, import.meta.url));
 const dir = path.join(repo, &#39;lean&#39;);
 const lean = process.env.LEAN || &#39;lean&#39;;
-const ORDER = [&#39;Formation&#39;, &#39;Frontier&#39;, &#39;Covenant&#39;, &#39;Forgiveness&#39;, &#39;Care&#39;];
+const ORDER = [&#39;Formation&#39;, &#39;Frontier&#39;, &#39;Covenant&#39;, &#39;Forgiveness&#39;, &#39;Care&#39;, &#39;Sharing&#39;];
 
 let version;
 try { version = execFileSync(lean, [&#39;--version&#39;], { encoding: &#39;utf8&#39; }).trim(); }
@@ -14387,6 +14882,7 @@ const env = { ...process.env, LEAN_PATH: [tmp, libdir].join(path.delimiter) };
 let out;
 let frontierCases;
 let careCases;
+let sharingCases;
 try {
   for (const f of ORDER) {
     execFileSync(lean, [&#39;-o&#39;, path.join(tmp, `${f}.olean`), path.join(dir, `${f}.lean`)], { env });
@@ -14396,6 +14892,28 @@ try {
   frontierCases = checkFrontierParity(repo, rows);
   const helpRows = execFileSync(lean, [&#39;--run&#39;, path.join(dir, &#39;CareParity.lean&#39;)], { encoding: &#39;utf8&#39;, env });
   careCases = checkCareParity(repo, helpRows);
+  const albumRows = execFileSync(lean, [&#39;--run&#39;, path.join(dir, &#39;SharingParity.lean&#39;)], { encoding: &#39;utf8&#39;, env });
+  const albumCases = albumRows.trim().split(/\r?\n/).map((row) =&gt; {
+    const [choice, permission, record, expected] = row.split(&#39;,&#39;);
+    return { choice, permission, record, expected };
+  });
+  assert.equal(albumCases.length, 256);
+  assert.equal(new Set(albumCases.map(({ choice, permission, record }) =&gt; `${choice},${permission},${record}`)).size, albumCases.length);
+  const albumInputs = albumCases.map(({ choice, permission, record }) =&gt; ({ choice, permission, record }));
+  const albumRun = spawnSync(process.execPath, [
+    &#39;encounter/run.mjs&#39;, &#39;fixture.photoAlbumMatrix&#39;, JSON.stringify({ cases: albumInputs }),
+  ], { cwd: repo, encoding: &#39;utf8&#39; });
+  if (albumRun.status !== 0) throw new Error(albumRun.error?.message || albumRun.stderr || albumRun.stdout);
+  const albumOutput = albumRun.stdout;
+  const albumDecisions = JSON.parse(albumOutput.slice(albumOutput.indexOf(&#39;\n&#39;) + 1));
+  assert.equal(albumDecisions.length, albumCases.length);
+  for (const [i, { choice, permission, record, expected }] of albumCases.entries()) {
+    const { verdict, audience } = albumDecisions[i];
+    if (verdict !== &#39;share&#39;) assert.equal(audience, null);
+    const result = verdict === &#39;share&#39; ? `share:${audience.kind}:${audience.people.join(&#39;/&#39;)}` : verdict;
+    assert.equal(result, expected, `Photo album parity failed for ${choice}, ${permission}, ${record}`);
+  }
+  sharingCases = albumCases.length;
 } finally {
   for (const f of ORDER) fs.rmSync(path.join(tmp, `${f}.olean`), { force: true });
   fs.rmdirSync(tmp);
@@ -14414,7 +14932,7 @@ const target = path.join(dir, &#39;audit.rel&#39;);
 const n = facts.filter((f) =&gt; f[1] === &#39;a&#39;).length;
 if (process.argv.includes(&#39;--check&#39;)) {
   const same = fs.existsSync(target) &amp;&amp; fs.readFileSync(target, &#39;utf8&#39;) === body;
-  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? &#39;matches&#39; : &#39;DIFFERS FROM&#39;} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases} cases; Care agrees in ${careCases} cases`);
+  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? &#39;matches&#39; : &#39;DIFFERS FROM&#39;} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases} cases; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} cases`);
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(target, body);
@@ -14694,6 +15212,34 @@ ${section(&#39;s-church-human-trial&#39;)}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence.html#proof-church-ai-help&quot;&gt;Lean and Encounter proofs&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;theory/proofs.xml&#39;)}&quot;&gt;Case XML&lt;/a&gt;&lt;/p&gt;`;
 }
 
+function renderPhotoAlbum() {
+  const cases = all(&#39;albumCase&#39;);
+  const executed = spawnSync(process.execPath, [
+    &#39;encounter/run.mjs&#39;, &#39;fixture.photoAlbumMatrix&#39;,
+    JSON.stringify({ cases: cases.map(({ attrs }) =&gt; attrs) }),
+  ], { cwd: repo, encoding: &#39;utf8&#39; });
+  if (executed.status !== 0) throw new Error(executed.error?.message || executed.stderr || executed.stdout);
+  const results = JSON.parse(executed.stdout.slice(executed.stdout.indexOf(&#39;\n&#39;) + 1));
+  if (!Array.isArray(results) || results.length !== cases.length) throw new Error(&#39;Incomplete photo album comparison&#39;);
+  const rows = cases.map((item, i) =&gt; {
+    const { id, title, expected } = item.attrs;
+    const { verdict, audience } = results[i];
+    if (![&#39;share&#39;, &#39;keep-private&#39;, &#39;refuse&#39;].includes(expected) || verdict !== expected ||
+        (verdict === &#39;share&#39; ? ![&#39;named&#39;, &#39;anyone-with-link&#39;].includes(audience?.kind) : audience !== null)) {
+      throw new Error(`Unexpected photo album result for ${id}`);
+    }
+    let result = &#39;Sharing blocked&#39;;
+    if (verdict === &#39;keep-private&#39;) result = &#39;Stays private&#39;;
+    if (verdict === &#39;share&#39;) {
+      result = audience.kind === &#39;named&#39; ? `Shares with ${audience.people.join(&#39; and &#39;)} only` : &#39;Shares with anyone who has the link&#39;;
+    }
+    return [`&lt;strong id=&quot;${esc(id)}&quot;&gt;${esc(title)}&lt;/strong&gt;&lt;br&gt;${text(item)}`, esc(result)];
+  });
+  return `${section(&#39;s-photo-album-choices&#39;)}
+${table([&#39;Choice and permission&#39;, &#39;Encounter decision&#39;], rows)}
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence-technical.html#proof-photo-album-defaults&quot;&gt;What Lean proves&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;encounter/modules/sharing.encounter&#39;)}&quot;&gt;Encounter rules&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;lean/Sharing.lean&#39;)}&quot;&gt;Lean source&lt;/a&gt;&lt;/p&gt;`;
+}
+
 // facts from the generated REL files
 const relText = fs.readFileSync(path.join(repo, &#39;theory/theory.rel&#39;), &#39;utf8&#39;);
 const relDigest = crypto.createHash(&#39;sha256&#39;).update(relText).digest(&#39;hex&#39;);
@@ -14751,7 +15297,7 @@ ${paras(entry)}
 &lt;h2&gt;Why do we care?&lt;/h2&gt;
 &lt;p&gt;${esc(entry.attrs.why)}&lt;/p&gt;
 &lt;/article&gt;
-${entry.attrs.place ? readingLinks(entry.attrs.place, isHome ? &#39;Choose where to begin&#39; : &#39;Read a related story&#39;) : &#39;&#39;}
+${entry.attrs.place &amp;&amp; !isHome ? readingLinks(entry.attrs.place, &#39;Read a related story&#39;) : &#39;&#39;}
 ${depthLinks(entry)}
 ${readerScenes.filter((scene) =&gt; scene.attrs.entry === entry.attrs.id).map((scene) =&gt;
   `&lt;article class=&quot;reader-intro reader-scene&quot; id=&quot;${esc(scene.attrs.id)}&quot;&gt;
@@ -14761,6 +15307,28 @@ ${paras(scene)}
 &lt;p&gt;${esc(scene.attrs.why)}&lt;/p&gt;
 ${depthLinks(scene)}
 &lt;/article&gt;`).join(&#39;&#39;)}`;
+
+function renderQuestionIndex() {
+  const groups = all(&#39;homeQuestionGroup&#39;);
+  const orderedIds = groups.flatMap(({ attrs }) =&gt; attrs.questions.trim().split(/\s+/));
+  const questionIds = [...readerEntries, ...readerScenes].map(({ attrs }) =&gt; attrs.id);
+  if (orderedIds.length !== questionIds.length || questionIds.some((id) =&gt; !orderedIds.includes(id))) {
+    throw new Error(&#39;Every plain-language question must appear on the home page exactly once&#39;);
+  }
+  const link = (id) =&gt; {
+    const { attrs } = byId[id];
+    const href = attrs.entry ? `${byId[attrs.entry].attrs.page}#${id}`
+      : attrs.page === &#39;index.html&#39; ? `#${id}` : attrs.page;
+    return `&lt;li&gt;&lt;a href=&quot;${esc(href)}&quot;&gt;${esc(attrs.question)}&lt;/a&gt;&lt;/li&gt;`;
+  };
+  return `&lt;nav class=&quot;question-index&quot; aria-labelledby=&quot;questions&quot;&gt;
+&lt;h2 id=&quot;questions&quot;&gt;Start with a question&lt;/h2&gt;
+&lt;div class=&quot;question-groups&quot;&gt;${groups.map(({ attrs }) =&gt; `&lt;section aria-labelledby=&quot;${esc(attrs.id)}&quot;&gt;
+&lt;h3 id=&quot;${esc(attrs.id)}&quot;&gt;${esc(attrs.title)}&lt;/h3&gt;
+&lt;ul&gt;${attrs.questions.trim().split(/\s+/).map(link).join(&#39;&#39;)}&lt;/ul&gt;
+&lt;/section&gt;`).join(&#39;\n&#39;)}&lt;/div&gt;&lt;/nav&gt;`;
+}
+
 const renderApplication = (app) =&gt; {
   const { id, title, stage, evidence, related, url } = app.attrs;
   const links = related ? related.split(/\s+/).map((appId) =&gt; applicationLink(appId)).join(&#39; · &#39;) : &#39;&#39;;
@@ -14784,10 +15352,11 @@ const hero = `&lt;div class=&quot;hero-frame&quot;&gt;
 
 const authoredPages = [
   { file: &#39;index.html&#39;, title: &#39;Home&#39;, body: `
+&lt;p class=&quot;src2 home-credit&quot;&gt;A Christian project directed by Aaron Alderman. Everyone is welcome to explore.&lt;/p&gt;
+${renderQuestionIndex()}
 &lt;section id=&quot;s-shared-ground&quot; aria-label=&quot;${esc(byId[&#39;s-shared-ground&#39;].attrs.title)}&quot;&gt;
   ${readerBody(readerByPage.get(&#39;index.html&#39;), true)}
 &lt;/section&gt;
-&lt;p class=&quot;src2 home-credit&quot;&gt;A Christian project directed by Aaron Alderman. Everyone is welcome to explore.&lt;/p&gt;
 ` },
   { file: &#39;why.html&#39;, title: &#39;Where the Hope Comes From&#39;, body: `
 &lt;section class=&quot;home-purpose&quot; id=&quot;s-ancient-hope&quot; aria-label=&quot;${esc(byId[&#39;s-ancient-hope&#39;].attrs.title)}&quot;&gt;
@@ -14914,6 +15483,7 @@ ${readingLinks(&#39;place-applications&#39;)}
 ${section(&#39;s-authoring&#39;)}
 ${section(&#39;s-no-hidden-defaults&#39;)}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;${sourceHref(&#39;encounter/modules/aster.encounter&#39;)}&quot;&gt;Check for permission to use a tool&lt;/a&gt; · &lt;a href=&quot;care.html#s-church-ai-handover&quot;&gt;Task-specific permission in the Church on the Air case&lt;/a&gt;&lt;/p&gt;
+${renderPhotoAlbum()}
 &lt;ol class=&quot;method-steps&quot;&gt;${all(&#39;methodStep&#39;).map((step) =&gt;
   `&lt;li id=&quot;${esc(step.attrs.id)}&quot;&gt;&lt;strong&gt;${esc(step.attrs.title)}&lt;/strong&gt;&lt;p&gt;${text(step)}&lt;/p&gt;&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ol&gt;
 &lt;h3&gt;Worked applications&lt;/h3&gt;
@@ -15056,19 +15626,12 @@ const movedAnchors = (page) =&gt; [...legacyTargets.get(page.file)].map(([id, ta
   `&lt;p class=&quot;moved-anchor&quot; id=&quot;${id}&quot;&gt;&lt;a href=&quot;${esc(target.href)}&quot;&gt;Continue in ${esc(target.title)}&lt;/a&gt;&lt;/p&gt;`
 ).join(&#39;&#39;);
 const navigation = [
-  [&#39;Home&#39;, &#39;index.html&#39;], [&#39;Walkthrough&#39;, &#39;walkthrough.html&#39;], [&#39;Applications&#39;, &#39;applications.html&#39;],
-  [&#39;Research&#39;, [[&#39;Who gets a say?&#39;, &#39;theory.html&#39;], [&#39;What would change our minds?&#39;, &#39;model.html&#39;], [&#39;How we approach a problem&#39;, &#39;method.html&#39;],
-    [&#39;Working with AI&#39;, &#39;care.html&#39;], [&#39;How we handle mistakes&#39;, &#39;frontier.html&#39;], [&#39;Putting things right&#39;, &#39;corrections.html&#39;]]],
-  [&#39;Evidence&#39;, [[&#39;What we checked&#39;, &#39;evidence.html&#39;], [&#39;Where the work started&#39;, &#39;public-work.html&#39;]]],
-  [&#39;About&#39;, [[&#39;Where the hope comes from&#39;, &#39;why.html&#39;], [&#39;Authorship and permission to reuse&#39;, &#39;stewardship.html&#39;], [&#39;Application source&#39;, &#39;source.html&#39;]]],
+  [&#39;Questions&#39;, &#39;index.html&#39;, &#39;#questions&#39;], [&#39;Applications&#39;, &#39;applications.html&#39;],
+  [&#39;Evidence&#39;, &#39;evidence.html&#39;], [&#39;About&#39;, &#39;why.html&#39;],
 ];
-const siteNav = (current) =&gt; {
-  const link = (label, file) =&gt; `&lt;a href=&quot;${file}&quot;${file === current ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;${label}&lt;/a&gt;`;
-  return navigation.map(([label, target]) =&gt; typeof target === &#39;string&#39;
-    ? `&lt;li&gt;${link(label, target)}&lt;/li&gt;`
-    : `&lt;li&gt;&lt;details class=&quot;nav-group&quot;&gt;&lt;summary${target.some(([, file]) =&gt; file === current) ? &#39; class=&quot;current-group&quot;&#39; : &#39;&#39;}&gt;${label}&lt;/summary&gt;
-&lt;ul&gt;${target.map(([name, file]) =&gt; `&lt;li&gt;${link(name, file)}&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;`).join(&#39;&#39;);
-};
+const siteNav = (current) =&gt; navigation.map(([label, file, fragment = &#39;&#39;]) =&gt;
+  `&lt;li&gt;&lt;a href=&quot;${file === current &amp;&amp; fragment ? fragment : file + fragment}&quot;${file === current ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;${label}&lt;/a&gt;&lt;/li&gt;`
+).join(&#39;&#39;);
 const renderPage = (page) =&gt; `&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
@@ -15108,12 +15671,8 @@ a{color:var(--gold)}a:hover{color:#fff}
 header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
 header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
 nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
-nav.toc&gt;ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
-.nav-group{position:relative}
-.nav-group summary{cursor:pointer;color:var(--ink)}
-.nav-group summary.current-group{color:var(--gold)}
-.nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
-.nav-group li a{display:block;padding:6px 8px}
+nav.toc&gt;ul{list-style:none;margin:0 auto;padding:2px 12px;display:flex;flex-wrap:wrap;gap:0 clamp(0px,2vw,18px);justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
+nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 8px}
 .page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
 .home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
 .home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
@@ -15128,7 +15687,14 @@ nav.toc&gt;ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-
 .home-principles p{max-width:65ch;margin:0 0 12px}
 .home-reading{border-top:1px solid var(--line);margin-top:10px}
 .home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
-.home-credit{margin-top:22px}
+.home-credit{margin:16px 0 12px}
+.question-index h2{border:0;margin:12px 0 13px;padding:0;font-size:clamp(24px,4vw,34px)}
+.question-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 38px}
+.question-groups section{border-top:1px solid var(--line);padding-top:12px}
+.question-groups h3{margin:0 0 5px;color:var(--dim);font:600 14px/1.5 system-ui,sans-serif}
+.question-groups ul{list-style:none;margin:0;padding:0}
+.question-groups a{display:block;padding:5px 0;line-height:1.45;text-underline-offset:3px}
+#s-shared-ground{border-top:1px solid var(--line);margin-top:28px}
 nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
 main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
 h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
@@ -15192,19 +15758,20 @@ tr:last-child td{border-bottom:0}
 .moved-anchor:not(:target){display:none}
 nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
-@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-${page.file === &#39;index.html&#39; ? hero : `&lt;header class=&quot;lead&quot;&gt;&lt;h1 class=&quot;paper-title&quot;&gt;${esc(page.title)}&lt;/h1&gt;&lt;/header&gt;`}
-&lt;nav class=&quot;toc&quot; aria-label=&quot;Reading paths&quot;&gt;&lt;ul&gt;
+&lt;nav class=&quot;toc&quot; aria-label=&quot;Main navigation&quot;&gt;&lt;ul&gt;
 ${siteNav(page.navFile ?? page.file)}
-&lt;/ul&gt;&lt;/nav&gt;&lt;main&gt;
+&lt;/ul&gt;&lt;/nav&gt;
+${page.file === &#39;index.html&#39; ? hero : `&lt;header class=&quot;lead&quot;&gt;&lt;h1 class=&quot;paper-title&quot;&gt;${esc(page.title)}&lt;/h1&gt;&lt;/header&gt;`}
+&lt;main&gt;
 ${page.body}
 ${movedAnchors(page)}
 &lt;/main&gt;
-&lt;footer&gt;Hope is here · &lt;a href=&quot;source.html&quot;&gt;Application source&lt;/a&gt; · &lt;a href=&quot;${REPO}&quot;&gt;Repository&lt;/a&gt; · &lt;a href=&quot;https://x.com/TanksAaron&quot;&gt;@TanksAaron&lt;/a&gt;&lt;/footer&gt;
+&lt;footer&gt;Hope is here · &lt;a href=&quot;stewardship.html&quot;&gt;Credits and licence&lt;/a&gt; · &lt;a href=&quot;source.html&quot;&gt;Application source&lt;/a&gt; · &lt;a href=&quot;${REPO}&quot;&gt;Repository&lt;/a&gt; · &lt;a href=&quot;https://x.com/TanksAaron&quot;&gt;@TanksAaron&lt;/a&gt;&lt;/footer&gt;
 &lt;script&gt;
 function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));
@@ -15220,17 +15787,6 @@ function openLinkedSection() {
 }
 openLinkedSection();
 window.addEventListener(&#39;hashchange&#39;, openLinkedSection);
-const navGroups = [...document.querySelectorAll(&#39;.nav-group&#39;)];
-document.addEventListener(&#39;click&#39;, (event) =&gt; {
-  navGroups.filter((group) =&gt; !group.contains(event.target)).forEach((group) =&gt; { group.open = false; });
-});
-document.addEventListener(&#39;keydown&#39;, (event) =&gt; {
-  const active = document.activeElement?.closest(&#39;.nav-group[open]&#39;);
-  if (event.key === &#39;Escape&#39; &amp;&amp; active) {
-    active.open = false;
-    active.querySelector(&#39;summary&#39;).focus();
-  }
-});
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
@@ -15443,7 +15999,7 @@ const canonicalTerms = new Map([
 const requiredSources = [
   ...theorySources, ...publicationSources, &#39;theory/theory.rel&#39;, &#39;theory/links.rel&#39;,
   &#39;encounter/application.rel&#39;, &#39;encounter/enc.mjs&#39;, &#39;encounter/run.mjs&#39;, ledger,
-  &#39;lean/Audit.lean&#39;, &#39;lean/FrontierParity.lean&#39;, &#39;lean/CareParity.lean&#39;, &#39;lean/audit.rel&#39;, &#39;lean-toolchain&#39;,
+  &#39;lean/Audit.lean&#39;, &#39;lean/FrontierParity.lean&#39;, &#39;lean/CareParity.lean&#39;, &#39;lean/Sharing.lean&#39;, &#39;lean/SharingParity.lean&#39;, &#39;lean/audit.rel&#39;, &#39;lean-toolchain&#39;,
   &#39;tools/frontier-parity.mjs&#39;, &#39;tools/care-parity.mjs&#39;,
   &#39;tools/site.mjs&#39;, &#39;tools/source.mjs&#39;, &#39;tools/publication.mjs&#39;, &#39;tools/stewardship.mjs&#39;, &#39;tools/theory.mjs&#39;, &#39;tools/verify.mjs&#39;,
   &#39;.github/workflows/pages.yml&#39;,

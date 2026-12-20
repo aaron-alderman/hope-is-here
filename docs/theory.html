@@ -37,12 +37,8 @@ a{color:var(--gold)}a:hover{color:#fff}
 header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
 header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
 nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
-nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
-.nav-group{position:relative}
-.nav-group summary{cursor:pointer;color:var(--ink)}
-.nav-group summary.current-group{color:var(--gold)}
-.nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
-.nav-group li a{display:block;padding:6px 8px}
+nav.toc>ul{list-style:none;margin:0 auto;padding:2px 12px;display:flex;flex-wrap:wrap;gap:0 clamp(0px,2vw,18px);justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
+nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 8px}
 .page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
 .home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
 .home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
@@ -57,7 +53,14 @@ nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wra
 .home-principles p{max-width:65ch;margin:0 0 12px}
 .home-reading{border-top:1px solid var(--line);margin-top:10px}
 .home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
-.home-credit{margin-top:22px}
+.home-credit{margin:16px 0 12px}
+.question-index h2{border:0;margin:12px 0 13px;padding:0;font-size:clamp(24px,4vw,34px)}
+.question-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 38px}
+.question-groups section{border-top:1px solid var(--line);padding-top:12px}
+.question-groups h3{margin:0 0 5px;color:var(--dim);font:600 14px/1.5 system-ui,sans-serif}
+.question-groups ul{list-style:none;margin:0;padding:0}
+.question-groups a{display:block;padding:5px 0;line-height:1.45;text-underline-offset:3px}
+#s-shared-ground{border-top:1px solid var(--line);margin-top:28px}
 nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
 main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
 h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
@@ -121,18 +124,16 @@ tr:last-child td{border-bottom:0}
 .moved-anchor:not(:target){display:none}
 nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
-@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<nav class="toc" aria-label="Main navigation"><ul>
+<li><a href="index.html#questions">Questions</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
+</ul></nav>
 <header class="lead"><h1 class="paper-title">Who gets a say when a decision affects them?</h1></header>
-<nav class="toc" aria-label="Reading paths"><ul>
-<li><a href="index.html">Home</a></li><li><a href="walkthrough.html">Walkthrough</a></li><li><a href="applications.html">Applications</a></li><li><details class="nav-group"><summary class="current-group">Research</summary>
-<ul><li><a href="theory.html" aria-current="page">Who gets a say?</a></li><li><a href="model.html">What would change our minds?</a></li><li><a href="method.html">How we approach a problem</a></li><li><a href="care.html">Working with AI</a></li><li><a href="frontier.html">How we handle mistakes</a></li><li><a href="corrections.html">Putting things right</a></li></ul></details></li><li><details class="nav-group"><summary>Evidence</summary>
-<ul><li><a href="evidence.html">What we checked</a></li><li><a href="public-work.html">Where the work started</a></li></ul></details></li><li><details class="nav-group"><summary>About</summary>
-<ul><li><a href="why.html">Where the hope comes from</a></li><li><a href="stewardship.html">Authorship and permission to reuse</a></li><li><a href="source.html">Application source</a></li></ul></details></li>
-</ul></nav><main>
+<main>
 <article class="reader-intro" id="reader-theory">
 
 <p>Your manager moves the last shift back half an hour so there are enough people to close. At home, half an hour is the difference between collecting your child and arriving after the doors are locked.</p><p>From the manager’s desk, there’s a real staffing gap. From where you stand, a shift you could work has become one you might have to give up. There may be someone who would happily start and finish later. Nobody asked before the new timetable went out.</p>
@@ -144,7 +145,7 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 
 <p class="moved-anchor" id="s-programme"><a href="theory-technical.html#s-programme">Continue in Theory</a></p><p class="moved-anchor" id="programme-ai"><a href="theory-technical.html#programme-ai">Continue in Theory</a></p><p class="moved-anchor" id="programme-safety"><a href="theory-technical.html#programme-safety">Continue in Theory</a></p><p class="moved-anchor" id="programme-civilization"><a href="theory-technical.html#programme-civilization">Continue in Theory</a></p><p class="moved-anchor" id="programme-flourishing"><a href="theory-technical.html#programme-flourishing">Continue in Theory</a></p><p class="moved-anchor" id="programme-kenosis"><a href="theory-technical.html#programme-kenosis">Continue in Theory</a></p><p class="moved-anchor" id="programme-correction"><a href="theory-technical.html#programme-correction">Continue in Theory</a></p><p class="moved-anchor" id="programme-hope"><a href="theory-technical.html#programme-hope">Continue in Theory</a></p><p class="moved-anchor" id="s-organizational-care"><a href="theory-technical.html#s-organizational-care">Continue in Theory</a></p><p class="moved-anchor" id="s-relational-model"><a href="theory-technical.html#s-relational-model">Continue in Theory</a></p><p class="moved-anchor" id="s-kinds"><a href="theory-technical.html#s-kinds">Continue in Theory</a></p><p class="moved-anchor" id="s-meta"><a href="theory-technical.html#s-meta">Continue in Theory</a></p><p class="moved-anchor" id="M1"><a href="theory-technical.html#M1">Continue in Theory</a></p><p class="moved-anchor" id="M2"><a href="theory-technical.html#M2">Continue in Theory</a></p><p class="moved-anchor" id="M3"><a href="theory-technical.html#M3">Continue in Theory</a></p><p class="moved-anchor" id="M4"><a href="theory-technical.html#M4">Continue in Theory</a></p><p class="moved-anchor" id="M5"><a href="theory-technical.html#M5">Continue in Theory</a></p><p class="moved-anchor" id="M6"><a href="theory-technical.html#M6">Continue in Theory</a></p><p class="moved-anchor" id="M7"><a href="theory-technical.html#M7">Continue in Theory</a></p><p class="moved-anchor" id="M8"><a href="theory-technical.html#M8">Continue in Theory</a></p><p class="moved-anchor" id="M9"><a href="theory-technical.html#M9">Continue in Theory</a></p><p class="moved-anchor" id="M10"><a href="theory-technical.html#M10">Continue in Theory</a></p><p class="moved-anchor" id="M11"><a href="theory-technical.html#M11">Continue in Theory</a></p><p class="moved-anchor" id="M12"><a href="theory-technical.html#M12">Continue in Theory</a></p><p class="moved-anchor" id="s-bridges"><a href="theory-technical.html#s-bridges">Continue in Theory</a></p><p class="moved-anchor" id="reader-model"><a href="model.html#reader-model">Continue in What would make us change our minds?</a></p><p class="moved-anchor" id="s-candidate"><a href="model-technical.html#s-candidate">Continue in Model and Predictions</a></p><p class="moved-anchor" id="s-burden-accounting"><a href="model-technical.html#s-burden-accounting">Continue in Model and Predictions</a></p><p class="moved-anchor" id="s-falsification"><a href="model-technical.html#s-falsification">Continue in Model and Predictions</a></p><p class="moved-anchor" id="P1"><a href="model-technical.html#P1">Continue in Model and Predictions</a></p><p class="moved-anchor" id="P2"><a href="model-technical.html#P2">Continue in Model and Predictions</a></p><p class="moved-anchor" id="P3"><a href="model-technical.html#P3">Continue in Model and Predictions</a></p><p class="moved-anchor" id="P4"><a href="model-technical.html#P4">Continue in Model and Predictions</a></p><p class="moved-anchor" id="P5"><a href="model-technical.html#P5">Continue in Model and Predictions</a></p><p class="moved-anchor" id="P6"><a href="model-technical.html#P6">Continue in Model and Predictions</a></p><p class="moved-anchor" id="s-remainder"><a href="model-technical.html#s-remainder">Continue in Model and Predictions</a></p><p class="moved-anchor" id="s-levels"><a href="model-technical.html#s-levels">Continue in Model and Predictions</a></p><p class="moved-anchor" id="s-covenants"><a href="model-technical.html#s-covenants">Continue in Model and Predictions</a></p>
 </main>
-<footer>Hope is here · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<footer>Hope is here · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
 function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));
@@ -160,17 +161,6 @@ function openLinkedSection() {
 }
 openLinkedSection();
 window.addEventListener('hashchange', openLinkedSection);
-const navGroups = [...document.querySelectorAll('.nav-group')];
-document.addEventListener('click', (event) => {
-  navGroups.filter((group) => !group.contains(event.target)).forEach((group) => { group.open = false; });
-});
-document.addEventListener('keydown', (event) => {
-  const active = document.activeElement?.closest('.nav-group[open]');
-  if (event.key === 'Escape' && active) {
-    active.open = false;
-    active.querySelector('summary').focus();
-  }
-});
 </script>
 </body>
 </html>

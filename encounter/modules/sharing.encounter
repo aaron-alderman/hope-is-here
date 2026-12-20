@@ -1,0 +1,42 @@
+process-module "temple/surface-process-module/2"
+
+# This decision screens a proposed share of an unpublished album.
+process sharing.validAudience:
+  let e = eventInput
+  let people = if(isArray(e.people), e.people, [])
+  let named = fold people as person using ok = true:
+    yield and(ok, core.named(person))
+  let namedList = and(e.kind == "named", count(people) > 0, count(distinct(people)) == count(people), named)
+  let emptyList = and(includes(["private", "anyone-with-link"], e.kind), count(people) == 0)
+  let result = and(isArray(e.people), or(namedList, emptyList))
+
+# Both directions are checked so a subset and a superset are different choices.
+process sharing.sameAudience:
+  let e = eventInput
+  let first = if(isArray(e.first.people), e.first.people, [])
+  let second = if(isArray(e.second.people), e.second.people, [])
+  let forward = fold first as person using ok = true:
+    yield and(ok, includes(second, person))
+  let reverse = fold second as person using ok = true:
+    yield and(ok, includes(first, person))
+  let result = and(e.first.kind == e.second.kind, forward, reverse)
+
+process sharing.decide:
+  let e = eventInput
+  let p = e.permission
+  let valid = and(core.named(e.album), core.named(e.revision), sharing.validAudience(e.choice))
+  let staysPrivate = and(valid, e.choice.kind == "private")
+  let scoped = and(core.named(p.id), p.approved == true, p.album == e.album, p.revision == e.revision)
+  let audienceMatches = sharing.sameAudience({
+    first = e.choice
+    second = p.audience
+  })
+  let allowed = and(valid, not(staysPrivate), scoped, sharing.validAudience(p.audience), audienceMatches)
+  let chosen = {
+    kind = e.choice.kind
+    people = e.choice.people
+  }
+  let result = {
+    verdict = if(staysPrivate, "keep-private", if(allowed, "share", "refuse"))
+    audience = if(allowed, chosen, null)
+  }

@@ -3,6 +3,7 @@ import Frontier
 import Covenant
 import Forgiveness
 import Care
+import Sharing
 
 #print axioms Formation.guard_refuse_iff
 #print axioms Formation.guard_admit_all_ok
@@ -63,3 +64,10 @@ import Care
 #print axioms Care.ai_step_back_requires_ai_absence
 #print axioms Care.church_modes_under_stated_conditions
 #print axioms Care.church_technical_checks_alone_do_not_transfer_custody
+#print axioms Sharing.missing_choice_refuses
+#print axioms Sharing.missing_permission_cannot_share
+#print axioms Sharing.share_requires_exact_choice_and_permission
+#print axioms Sharing.changed_audience_needs_new_permission
+#print axioms Sharing.stale_permission_cannot_share
+#print axioms Sharing.private_choice_cannot_share
+#print axioms Sharing.photo_album_examples

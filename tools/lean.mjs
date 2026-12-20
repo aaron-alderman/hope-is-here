@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
+import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { checkFrontierParity } from './frontier-parity.mjs';
 import { checkCareParity } from './care-parity.mjs';
@@ -11,7 +12,7 @@ import { checkCareParity } from './care-parity.mjs';
 const repo = fileURLToPath(new URL('..', import.meta.url));
 const dir = path.join(repo, 'lean');
 const lean = process.env.LEAN || 'lean';
-const ORDER = ['Formation', 'Frontier', 'Covenant', 'Forgiveness', 'Care'];
+const ORDER = ['Formation', 'Frontier', 'Covenant', 'Forgiveness', 'Care', 'Sharing'];
 
 let version;
 try { version = execFileSync(lean, ['--version'], { encoding: 'utf8' }).trim(); }
@@ -32,6 +33,7 @@ const env = { ...process.env, LEAN_PATH: [tmp, libdir].join(path.delimiter) };
 let out;
 let frontierCases;
 let careCases;
+let sharingCases;
 try {
   for (const f of ORDER) {
     execFileSync(lean, ['-o', path.join(tmp, `${f}.olean`), path.join(dir, `${f}.lean`)], { env });
@@ -41,6 +43,28 @@ try {
   frontierCases = checkFrontierParity(repo, rows);
   const helpRows = execFileSync(lean, ['--run', path.join(dir, 'CareParity.lean')], { encoding: 'utf8', env });
   careCases = checkCareParity(repo, helpRows);
+  const albumRows = execFileSync(lean, ['--run', path.join(dir, 'SharingParity.lean')], { encoding: 'utf8', env });
+  const albumCases = albumRows.trim().split(/\r?\n/).map((row) => {
+    const [choice, permission, record, expected] = row.split(',');
+    return { choice, permission, record, expected };
+  });
+  assert.equal(albumCases.length, 256);
+  assert.equal(new Set(albumCases.map(({ choice, permission, record }) => `${choice},${permission},${record}`)).size, albumCases.length);
+  const albumInputs = albumCases.map(({ choice, permission, record }) => ({ choice, permission, record }));
+  const albumRun = spawnSync(process.execPath, [
+    'encounter/run.mjs', 'fixture.photoAlbumMatrix', JSON.stringify({ cases: albumInputs }),
+  ], { cwd: repo, encoding: 'utf8' });
+  if (albumRun.status !== 0) throw new Error(albumRun.error?.message || albumRun.stderr || albumRun.stdout);
+  const albumOutput = albumRun.stdout;
+  const albumDecisions = JSON.parse(albumOutput.slice(albumOutput.indexOf('\n') + 1));
+  assert.equal(albumDecisions.length, albumCases.length);
+  for (const [i, { choice, permission, record, expected }] of albumCases.entries()) {
+    const { verdict, audience } = albumDecisions[i];
+    if (verdict !== 'share') assert.equal(audience, null);
+    const result = verdict === 'share' ? `share:${audience.kind}:${audience.people.join('/')}` : verdict;
+    assert.equal(result, expected, `Photo album parity failed for ${choice}, ${permission}, ${record}`);
+  }
+  sharingCases = albumCases.length;
 } finally {
   for (const f of ORDER) fs.rmSync(path.join(tmp, `${f}.olean`), { force: true });
   fs.rmdirSync(tmp);
@@ -59,7 +83,7 @@ const target = path.join(dir, 'audit.rel');
 const n = facts.filter((f) => f[1] === 'a').length;
 if (process.argv.includes('--check')) {
   const same = fs.existsSync(target) && fs.readFileSync(target, 'utf8') === body;
-  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? 'matches' : 'DIFFERS FROM'} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases} cases; Care agrees in ${careCases} cases`);
+  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? 'matches' : 'DIFFERS FROM'} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases} cases; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} cases`);
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(target, body);

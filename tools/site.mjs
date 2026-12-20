@@ -132,6 +132,34 @@ ${section('s-church-human-trial')}
 <p class="src2"><a href="evidence.html#proof-church-ai-help">Lean and Encounter proofs</a> · <a href="${sourceHref('theory/proofs.xml')}">Case XML</a></p>`;
 }
 
+function renderPhotoAlbum() {
+  const cases = all('albumCase');
+  const executed = spawnSync(process.execPath, [
+    'encounter/run.mjs', 'fixture.photoAlbumMatrix',
+    JSON.stringify({ cases: cases.map(({ attrs }) => attrs) }),
+  ], { cwd: repo, encoding: 'utf8' });
+  if (executed.status !== 0) throw new Error(executed.error?.message || executed.stderr || executed.stdout);
+  const results = JSON.parse(executed.stdout.slice(executed.stdout.indexOf('\n') + 1));
+  if (!Array.isArray(results) || results.length !== cases.length) throw new Error('Incomplete photo album comparison');
+  const rows = cases.map((item, i) => {
+    const { id, title, expected } = item.attrs;
+    const { verdict, audience } = results[i];
+    if (!['share', 'keep-private', 'refuse'].includes(expected) || verdict !== expected ||
+        (verdict === 'share' ? !['named', 'anyone-with-link'].includes(audience?.kind) : audience !== null)) {
+      throw new Error(`Unexpected photo album result for ${id}`);
+    }
+    let result = 'Sharing blocked';
+    if (verdict === 'keep-private') result = 'Stays private';
+    if (verdict === 'share') {
+      result = audience.kind === 'named' ? `Shares with ${audience.people.join(' and ')} only` : 'Shares with anyone who has the link';
+    }
+    return [`<strong id="${esc(id)}">${esc(title)}</strong><br>${text(item)}`, esc(result)];
+  });
+  return `${section('s-photo-album-choices')}
+${table(['Choice and permission', 'Encounter decision'], rows)}
+<p class="src2"><a href="evidence-technical.html#proof-photo-album-defaults">What Lean proves</a> · <a href="${sourceHref('encounter/modules/sharing.encounter')}">Encounter rules</a> · <a href="${sourceHref('lean/Sharing.lean')}">Lean source</a></p>`;
+}
+
 // facts from the generated REL files
 const relText = fs.readFileSync(path.join(repo, 'theory/theory.rel'), 'utf8');
 const relDigest = crypto.createHash('sha256').update(relText).digest('hex');
@@ -189,7 +217,7 @@ ${paras(entry)}
 <h2>Why do we care?</h2>
 <p>${esc(entry.attrs.why)}</p>
 </article>
-${entry.attrs.place ? readingLinks(entry.attrs.place, isHome ? 'Choose where to begin' : 'Read a related story') : ''}
+${entry.attrs.place && !isHome ? readingLinks(entry.attrs.place, 'Read a related story') : ''}
 ${depthLinks(entry)}
 ${readerScenes.filter((scene) => scene.attrs.entry === entry.attrs.id).map((scene) =>
   `<article class="reader-intro reader-scene" id="${esc(scene.attrs.id)}">
@@ -199,6 +227,28 @@ ${paras(scene)}
 <p>${esc(scene.attrs.why)}</p>
 ${depthLinks(scene)}
 </article>`).join('')}`;
+
+function renderQuestionIndex() {
+  const groups = all('homeQuestionGroup');
+  const orderedIds = groups.flatMap(({ attrs }) => attrs.questions.trim().split(/\s+/));
+  const questionIds = [...readerEntries, ...readerScenes].map(({ attrs }) => attrs.id);
+  if (orderedIds.length !== questionIds.length || questionIds.some((id) => !orderedIds.includes(id))) {
+    throw new Error('Every plain-language question must appear on the home page exactly once');
+  }
+  const link = (id) => {
+    const { attrs } = byId[id];
+    const href = attrs.entry ? `${byId[attrs.entry].attrs.page}#${id}`
+      : attrs.page === 'index.html' ? `#${id}` : attrs.page;
+    return `<li><a href="${esc(href)}">${esc(attrs.question)}</a></li>`;
+  };
+  return `<nav class="question-index" aria-labelledby="questions">
+<h2 id="questions">Start with a question</h2>
+<div class="question-groups">${groups.map(({ attrs }) => `<section aria-labelledby="${esc(attrs.id)}">
+<h3 id="${esc(attrs.id)}">${esc(attrs.title)}</h3>
+<ul>${attrs.questions.trim().split(/\s+/).map(link).join('')}</ul>
+</section>`).join('\n')}</div></nav>`;
+}
+
 const renderApplication = (app) => {
   const { id, title, stage, evidence, related, url } = app.attrs;
   const links = related ? related.split(/\s+/).map((appId) => applicationLink(appId)).join(' · ') : '';
@@ -222,10 +272,11 @@ const hero = `<div class="hero-frame">
 
 const authoredPages = [
   { file: 'index.html', title: 'Home', body: `
+<p class="src2 home-credit">A Christian project directed by Aaron Alderman. Everyone is welcome to explore.</p>
+${renderQuestionIndex()}
 <section id="s-shared-ground" aria-label="${esc(byId['s-shared-ground'].attrs.title)}">
   ${readerBody(readerByPage.get('index.html'), true)}
 </section>
-<p class="src2 home-credit">A Christian project directed by Aaron Alderman. Everyone is welcome to explore.</p>
 ` },
   { file: 'why.html', title: 'Where the Hope Comes From', body: `
 <section class="home-purpose" id="s-ancient-hope" aria-label="${esc(byId['s-ancient-hope'].attrs.title)}">
@@ -352,6 +403,7 @@ ${readingLinks('place-applications')}
 ${section('s-authoring')}
 ${section('s-no-hidden-defaults')}
 <p class="src2"><a href="${sourceHref('encounter/modules/aster.encounter')}">Check for permission to use a tool</a> · <a href="care.html#s-church-ai-handover">Task-specific permission in the Church on the Air case</a></p>
+${renderPhotoAlbum()}
 <ol class="method-steps">${all('methodStep').map((step) =>
   `<li id="${esc(step.attrs.id)}"><strong>${esc(step.attrs.title)}</strong><p>${text(step)}</p></li>`).join('')}</ol>
 <h3>Worked applications</h3>
@@ -494,19 +546,12 @@ const movedAnchors = (page) => [...legacyTargets.get(page.file)].map(([id, targe
   `<p class="moved-anchor" id="${id}"><a href="${esc(target.href)}">Continue in ${esc(target.title)}</a></p>`
 ).join('');
 const navigation = [
-  ['Home', 'index.html'], ['Walkthrough', 'walkthrough.html'], ['Applications', 'applications.html'],
-  ['Research', [['Who gets a say?', 'theory.html'], ['What would change our minds?', 'model.html'], ['How we approach a problem', 'method.html'],
-    ['Working with AI', 'care.html'], ['How we handle mistakes', 'frontier.html'], ['Putting things right', 'corrections.html']]],
-  ['Evidence', [['What we checked', 'evidence.html'], ['Where the work started', 'public-work.html']]],
-  ['About', [['Where the hope comes from', 'why.html'], ['Authorship and permission to reuse', 'stewardship.html'], ['Application source', 'source.html']]],
+  ['Questions', 'index.html', '#questions'], ['Applications', 'applications.html'],
+  ['Evidence', 'evidence.html'], ['About', 'why.html'],
 ];
-const siteNav = (current) => {
-  const link = (label, file) => `<a href="${file}"${file === current ? ' aria-current="page"' : ''}>${label}</a>`;
-  return navigation.map(([label, target]) => typeof target === 'string'
-    ? `<li>${link(label, target)}</li>`
-    : `<li><details class="nav-group"><summary${target.some(([, file]) => file === current) ? ' class="current-group"' : ''}>${label}</summary>
-<ul>${target.map(([name, file]) => `<li>${link(name, file)}</li>`).join('')}</ul></details></li>`).join('');
-};
+const siteNav = (current) => navigation.map(([label, file, fragment = '']) =>
+  `<li><a href="${file === current && fragment ? fragment : file + fragment}"${file === current ? ' aria-current="page"' : ''}>${label}</a></li>`
+).join('');
 const renderPage = (page) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -546,12 +591,8 @@ a{color:var(--gold)}a:hover{color:#fff}
 header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
 header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
 nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
-nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
-.nav-group{position:relative}
-.nav-group summary{cursor:pointer;color:var(--ink)}
-.nav-group summary.current-group{color:var(--gold)}
-.nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
-.nav-group li a{display:block;padding:6px 8px}
+nav.toc>ul{list-style:none;margin:0 auto;padding:2px 12px;display:flex;flex-wrap:wrap;gap:0 clamp(0px,2vw,18px);justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
+nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 8px}
 .page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
 .home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
 .home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
@@ -566,7 +607,14 @@ nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wra
 .home-principles p{max-width:65ch;margin:0 0 12px}
 .home-reading{border-top:1px solid var(--line);margin-top:10px}
 .home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
-.home-credit{margin-top:22px}
+.home-credit{margin:16px 0 12px}
+.question-index h2{border:0;margin:12px 0 13px;padding:0;font-size:clamp(24px,4vw,34px)}
+.question-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 38px}
+.question-groups section{border-top:1px solid var(--line);padding-top:12px}
+.question-groups h3{margin:0 0 5px;color:var(--dim);font:600 14px/1.5 system-ui,sans-serif}
+.question-groups ul{list-style:none;margin:0;padding:0}
+.question-groups a{display:block;padding:5px 0;line-height:1.45;text-underline-offset:3px}
+#s-shared-ground{border-top:1px solid var(--line);margin-top:28px}
 nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
 main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
 h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
@@ -630,19 +678,20 @@ tr:last-child td{border-bottom:0}
 .moved-anchor:not(:target){display:none}
 nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
-@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-${page.file === 'index.html' ? hero : `<header class="lead"><h1 class="paper-title">${esc(page.title)}</h1></header>`}
-<nav class="toc" aria-label="Reading paths"><ul>
+<nav class="toc" aria-label="Main navigation"><ul>
 ${siteNav(page.navFile ?? page.file)}
-</ul></nav><main>
+</ul></nav>
+${page.file === 'index.html' ? hero : `<header class="lead"><h1 class="paper-title">${esc(page.title)}</h1></header>`}
+<main>
 ${page.body}
 ${movedAnchors(page)}
 </main>
-<footer>Hope is here · <a href="source.html">Application source</a> · <a href="${REPO}">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<footer>Hope is here · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="${REPO}">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
 function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));
@@ -658,17 +707,6 @@ function openLinkedSection() {
 }
 openLinkedSection();
 window.addEventListener('hashchange', openLinkedSection);
-const navGroups = [...document.querySelectorAll('.nav-group')];
-document.addEventListener('click', (event) => {
-  navGroups.filter((group) => !group.contains(event.target)).forEach((group) => { group.open = false; });
-});
-document.addEventListener('keydown', (event) => {
-  const active = document.activeElement?.closest('.nav-group[open]');
-  if (event.key === 'Escape' && active) {
-    active.open = false;
-    active.querySelector('summary').focus();
-  }
-});
 </script>
 </body>
 </html>

@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <supplement>
+  <homeQuestionGroup id="questions-help" title="Helping each other"
+      questions="reader-home reader-care reader-help-without-debt"/>
+  <homeQuestionGroup id="questions-decisions" title="Choices and consequences"
+      questions="reader-theory reader-hidden-defaults reader-corrections reader-walkthrough"/>
+  <homeQuestionGroup id="questions-checks" title="Testing and fixing things"
+      questions="reader-method reader-model reader-frontier reader-evidence reader-captures"/>
+  <homeQuestionGroup id="questions-project" title="About the project"
+      questions="reader-hope reader-applications reader-public-work reader-stewardship"/>
+
   <readerEntry id="reader-home" page="index.html" place="place-home"
       question="How do we know when we’re helping?"
       why="The people who made the change may only hear from people who got the message. If nobody hears from the neighbour outside the door, it can look like everything went fine."
@@ -65,10 +74,11 @@
   <readerScene id="reader-hidden-defaults" entry="reader-method"
       question="When did I agree that anyone could see this?"
       why="A setting that saves one click can make the choice for you and for everyone in the photos. You should be able to see who can open the album before you share it, while you can still change your mind."
-      detail="method-technical.html#s-no-hidden-defaults" detailLabel="See which settings should be shown before anything happens"
-      source="encounter/modules/aster.encounter" sourceLabel="Inspect the permission checks in the code">
+      detail="method-technical.html#s-photo-album-choices" detailLabel="See what the app should do with each choice"
+      source="encounter/modules/sharing.encounter" sourceLabel="Inspect the photo album sharing rules">
     <p>You send a link to a family photo album to two friends. You think those are the two people you’ve invited. The app is set to let anyone with the link open it, so a friend forwards it and people you’ve never met can see the photos.</p>
     <p>The app’s designers may have wanted people to open albums without getting stuck signing in. Your friend thought forwarding the link was harmless. The people in the photos are the ones who lose a say in who gets to see them.</p>
+    <p>Here’s the rule we tested. Before an album is shared, no choice or no permission means it stays unshared. If you choose two friends, permission for those friends covers just those two. If you change your mind about who can see it, the app asks for permission again. You can also choose to keep it private.</p>
   </readerScene>
   <readerEntry id="reader-applications" page="applications.html"
       question="What are these tools for?"

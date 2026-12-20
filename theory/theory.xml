@@ -196,6 +196,7 @@
   <module file="modules/relational.encounter" level="L4"/>
   <module file="modules/trust.encounter" level="L4"/>
   <module file="modules/care.encounter" level="L4"/>
+  <module file="modules/sharing.encounter" level="L4"/>
   <module file="modules/regard.encounter" level="L4"/>
   <module file="modules/covenant.encounter" level="L4"/>
   <module file="modules/forgive.encounter" level="L4"/>

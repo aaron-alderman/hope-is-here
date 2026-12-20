@@ -37,12 +37,8 @@ a{color:var(--gold)}a:hover{color:#fff}
 header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
 header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
 nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
-nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
-.nav-group{position:relative}
-.nav-group summary{cursor:pointer;color:var(--ink)}
-.nav-group summary.current-group{color:var(--gold)}
-.nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
-.nav-group li a{display:block;padding:6px 8px}
+nav.toc>ul{list-style:none;margin:0 auto;padding:2px 12px;display:flex;flex-wrap:wrap;gap:0 clamp(0px,2vw,18px);justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
+nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 8px}
 .page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
 .home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
 .home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
@@ -57,7 +53,14 @@ nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wra
 .home-principles p{max-width:65ch;margin:0 0 12px}
 .home-reading{border-top:1px solid var(--line);margin-top:10px}
 .home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
-.home-credit{margin-top:22px}
+.home-credit{margin:16px 0 12px}
+.question-index h2{border:0;margin:12px 0 13px;padding:0;font-size:clamp(24px,4vw,34px)}
+.question-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 38px}
+.question-groups section{border-top:1px solid var(--line);padding-top:12px}
+.question-groups h3{margin:0 0 5px;color:var(--dim);font:600 14px/1.5 system-ui,sans-serif}
+.question-groups ul{list-style:none;margin:0;padding:0}
+.question-groups a{display:block;padding:5px 0;line-height:1.45;text-underline-offset:3px}
+#s-shared-ground{border-top:1px solid var(--line);margin-top:28px}
 nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
 main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
 h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
@@ -121,23 +124,24 @@ tr:last-child td{border-bottom:0}
 .moved-anchor:not(:target){display:none}
 nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
-@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<nav class="toc" aria-label="Main navigation"><ul>
+<li><a href="index.html#questions">Questions</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
+</ul></nav>
 <header class="lead"><h1 class="paper-title">Encounter and the Lightning Method</h1></header>
-<nav class="toc" aria-label="Reading paths"><ul>
-<li><a href="index.html">Home</a></li><li><a href="walkthrough.html">Walkthrough</a></li><li><a href="applications.html">Applications</a></li><li><details class="nav-group"><summary class="current-group">Research</summary>
-<ul><li><a href="theory.html">Who gets a say?</a></li><li><a href="model.html">What would change our minds?</a></li><li><a href="method.html" aria-current="page">How we approach a problem</a></li><li><a href="care.html">Working with AI</a></li><li><a href="frontier.html">How we handle mistakes</a></li><li><a href="corrections.html">Putting things right</a></li></ul></details></li><li><details class="nav-group"><summary>Evidence</summary>
-<ul><li><a href="evidence.html">What we checked</a></li><li><a href="public-work.html">Where the work started</a></li></ul></details></li><li><details class="nav-group"><summary>About</summary>
-<ul><li><a href="why.html">Where the hope comes from</a></li><li><a href="stewardship.html">Authorship and permission to reuse</a></li><li><a href="source.html">Application source</a></li></ul></details></li>
-</ul></nav><main>
+<main>
 <nav class="page-menu" aria-label="Reading depth"><ul><li><a href="method.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Fauthoring.xml">Inspect how the method and cases are defined</a></li></ul></nav>
 
 <h2 id="s-authoring">Encounter authoring and the Lightning method</h2><p>Encounter authoring is Aaron’s template for approaching a problem and developing an application. Begin with the outcome someone needs in a particular situation. Map the people and things involved, the relationships among them, the decisions each role is entitled to make, and the evidence that an outcome occurred. The application’s source carries that meaning. A screen, an agent action, and a compiled target can each present or execute part of it through an explicit relationship.</p><p>The Lightning method works backward from a bounded promise and asks what must be true at every link. Use MECE analysis to make cases mutually exclusive and collectively exhaustive for one declared question and scope. Record gaps, refusals, and unknowns. A person, action, or event can still participate in several contexts. Preserve those relationships when mapping another question. Test a symmetry by changing what ought to be interchangeable. Where the outcome changes, name the distinction, the context that warrants it, and the evidence for it.</p><p>Semantic lowering makes a unit executable in a stated context. A request to produce a cut can become a selected time range, a proposed change, a review decision, and a render under named grants. Keep the source meaning, the roles and authority, the target, and the evidence of the mapping together. Semantic uppering recognizes a pattern across concrete uses and gives it a stable name, defined inputs and effects, and a boundary. Start from ground capabilities, group them around use cases, and name a recurring composition when the evidence supports reuse.</p><p>The suite map keeps applications at their own semantic level. Its links name relationships such as shared capability, projection, evidence handoff, or comparison. A link carries the context needed to interpret it. Lowering takes place inside a named application or implementation choice with its own source and evidence. A fresh lowering requires its own admission before it can change an existing application, its authority, or its effects.</p><p>The engineering thesis is that, with enough representative journeys, counterexamples, and traceable records, much engineering can be lowered through a relatively small ground vocabulary, then raised into named patterns people can use again. This is a research claim. A missing journey, conflicting outcome, hidden dependency, or change of authority keeps the corresponding pattern open. The Worldwright Lightning path supplies a bounded example of this method in use.</p>
 <h2 id="s-no-hidden-defaults">No hidden defaults</h2><p>Show any preselected choice that changes who can see something, what someone pays, what a tool may do, or who will have to deal with the result. Show it before the action takes effect, with a practical way to change or decline it. A missing permission is a reason to stop. A missing observation stays unknown. Keep explicit values, including zero, distinct from missing values.</p><p>The selected Temple3 laboratory formation contract already rejects hidden defaults and omitted policy rows in its declared registry. This release has narrower, inspectable examples: the Aster tool check requires permission for the named tool, the Church handover check requires permission for the named task, and the relationship test preserves an explicitly supplied zero. These checks cover their own rules. Other choices, including settings people see in an interface, need their own review.</p>
 <p class="src2"><a href="source.html#source-encounter%2Fmodules%2Faster.encounter">Check for permission to use a tool</a> · <a href="care-technical.html#s-church-ai-handover">Task-specific permission in the Church on the Air case</a></p>
+<h2 id="s-photo-album-choices">What happens when you choose who can see the album</h2><p>Start with an unpublished album. The person chooses private, named people, or anyone with the link. To share it, the check requires an approved record naming that album, its current revision, and the exact audience. The order of the names can change while the audience stays the same.</p><p>Encounter computes the decisions below. It returns the chosen audience only when sharing passes. Lean proves conditions on that decision. This model checks the permission record it receives. A real service still has to verify who gave permission and enforce the audience when serving the photos.</p>
+<div class="table"><table><thead><tr><th>Choice and permission</th><th>Encounter decision</th></tr></thead><tbody><tr><td><strong id="album-choice-missing">You haven’t chosen an audience</strong><br>Even an earlier approval for anyone with the link leaves the new choice unanswered.</td><td>Sharing blocked</td></tr><tr><td><strong id="album-permission-missing">You chose Lee and Sam, but permission is missing</strong><br>The album stays unshared while approval is outstanding.</td><td>Sharing blocked</td></tr><tr><td><strong id="album-choice-named">You chose Lee and Sam and have matching permission</strong><br>The decision names only Lee and Sam.</td><td>Shares with Lee and Sam only</td></tr><tr><td><strong id="album-choice-other">You changed Sam to Jo</strong><br>Permission for Lee and Sam cannot be carried over to Lee and Jo.</td><td>Sharing blocked</td></tr><tr><td><strong id="album-choice-link-reused">You switched to anyone with the link</strong><br>Permission for two friends leaves the wider share blocked.</td><td>Sharing blocked</td></tr><tr><td><strong id="album-choice-link-approved">You chose anyone with the link and have matching permission</strong><br>The wider audience is allowed after that exact choice is approved.</td><td>Shares with anyone who has the link</td></tr><tr><td><strong id="album-choice-private">You chose to keep it private</strong><br>The album stays private even with earlier permission to share it more widely.</td><td>Stays private</td></tr><tr><td><strong id="album-permission-stale">The approval names an older version of the album</strong><br>The current album revision needs its own approval.</td><td>Sharing blocked</td></tr></tbody></table></div>
+<p class="src2"><a href="evidence-technical.html#proof-photo-album-defaults">What Lean proves</a> · <a href="source.html#source-encounter%2Fmodules%2Fsharing.encounter">Encounter rules</a> · <a href="source.html#source-lean%2FSharing.lean">Lean source</a></p>
 <ol class="method-steps"><li id="method-strike"><strong>Strike</strong><p>State the terminal promise in terms of an observable outcome that matters to someone. Work backward to the necessary links.</p></li><li id="method-bound"><strong>Bound</strong><p>Name the situation, actors, effects, targets, and evidence in scope. Define what would break the promise and carry the remaining questions forward.</p></li><li id="method-differentiate"><strong>Differentiate</strong><p>Make the cases MECE for the current question. Exchange names, roles, order, or targets where they should be interchangeable. Record which differences matter and why.</p></li><li id="method-relate"><strong>Relate</strong><p>Give each link a type. A grant authorizes an effect, a witness records it, a projection exposes it, and an analogy can suggest a further test.</p></li><li id="method-project"><strong>Project</strong><p>Choose how the same meaning appears or runs in the selected context. Lower it to declared capabilities with explicit inputs, effects, ownership, and refusal conditions.</p></li><li id="method-test"><strong>Test</strong><p>Collect independent evidence for each link. Test the intended journey, a neighboring case that should fail, and what survives a change of context.</p></li><li id="method-recompose"><strong>Recompose</strong><p>Upper repeated, tested capability groups into a named unit. Keep its required context and use only the capabilities a new composition actually needs.</p></li><li id="method-correct"><strong>Correct</strong><p>Reopen the earliest affected link when evidence changes. Revise the source, regenerate its projections, and keep the earlier record and useful branches available.</p></li></ol>
 <h3>Worked applications</h3>
 <article class="case-study" id="case-ground-zero">
@@ -178,7 +182,7 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 
 
 </main>
-<footer>Hope is here · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<footer>Hope is here · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
 function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));
@@ -194,17 +198,6 @@ function openLinkedSection() {
 }
 openLinkedSection();
 window.addEventListener('hashchange', openLinkedSection);
-const navGroups = [...document.querySelectorAll('.nav-group')];
-document.addEventListener('click', (event) => {
-  navGroups.filter((group) => !group.contains(event.target)).forEach((group) => { group.open = false; });
-});
-document.addEventListener('keydown', (event) => {
-  const active = document.activeElement?.closest('.nav-group[open]');
-  if (event.key === 'Escape' && active) {
-    active.open = false;
-    active.querySelector('summary').focus();
-  }
-});
 </script>
 </body>
 </html>

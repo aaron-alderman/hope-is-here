@@ -2617,6 +2617,138 @@ process proof.churchAIHelp:
     yield ok
   let result = passed
 
+process fixture.albumAudience:
+  let code = eventInput
+  let namedPeople = [
+    {
+      code = "two-friends"
+      people = ["Lee", "Sam"]
+    },
+    {
+      code = "reordered"
+      people = ["Sam", "Lee"]
+    },
+    {
+      code = "different-friends"
+      people = ["Lee", "Jo"]
+    },
+    {
+      code = "duplicate"
+      people = ["Lee", "Lee"]
+    },
+    {
+      code = "blank-name"
+      people = ["Lee", " "]
+    }
+  ]
+  let people = fold namedPeople as item using found = []:
+    yield if(item.code == code, item.people, found)
+  let audience = {
+    kind = if(count(people) > 0, "named", code)
+    people = people
+  }
+  let result = if(code == "missing", null, audience)
+
+process fixture.photoAlbumDecision:
+  let e = eventInput
+  let record = {
+    id = "approval-1"
+    album = if(e.record == "other-album", "other-album", "family-album")
+    revision = if(e.record == "stale", "old-draft", "draft-1")
+    approved = e.record != "declined"
+    audience = fixture.albumAudience(e.permission)
+  }
+  let result = sharing.decide({
+    album = "family-album"
+    revision = "draft-1"
+    choice = fixture.albumAudience(e.choice)
+    permission = if(e.permission == "missing", null, record)
+  })
+
+process fixture.photoAlbumMatrix:
+  let result = fold eventInput.cases as item using rows = []:
+    yield append(rows, fixture.photoAlbumDecision(item))
+
+process proof.photoAlbumDefaults:
+  let cases = [
+    {
+      choice = "missing"
+      permission = "anyone-with-link"
+      expected = "refuse"
+    },
+    {
+      choice = "two-friends"
+      permission = "missing"
+      expected = "refuse"
+    },
+    {
+      choice = "two-friends"
+      permission = "two-friends"
+      expected = "share"
+    },
+    {
+      choice = "reordered"
+      permission = "two-friends"
+      expected = "share"
+    },
+    {
+      choice = "different-friends"
+      permission = "two-friends"
+      expected = "refuse"
+    },
+    {
+      choice = "anyone-with-link"
+      permission = "two-friends"
+      expected = "refuse"
+    },
+    {
+      choice = "anyone-with-link"
+      permission = "anyone-with-link"
+      expected = "share"
+    },
+    {
+      choice = "private"
+      permission = "anyone-with-link"
+      expected = "keep-private"
+    },
+    {
+      choice = "two-friends"
+      permission = "two-friends"
+      record = "stale"
+      expected = "refuse"
+    },
+    {
+      choice = "two-friends"
+      permission = "two-friends"
+      record = "other-album"
+      expected = "refuse"
+    },
+    {
+      choice = "two-friends"
+      permission = "two-friends"
+      record = "declined"
+      expected = "refuse"
+    },
+    {
+      choice = "duplicate"
+      permission = "duplicate"
+      expected = "refuse"
+    },
+    {
+      choice = "blank-name"
+      permission = "blank-name"
+      expected = "refuse"
+    }
+  ]
+  let result = fold cases as example using ok = true:
+    let outcome = fixture.photoAlbumDecision(example)
+    let chosen = fixture.albumAudience(example.choice)
+    assert outcome.verdict == example.expected
+      otherwise "the album decision must reflect the explicit choice and matching permission"
+    assert outcome.audience == if(example.expected == "share", chosen, null)
+      otherwise "only an admitted explicit choice yields an audience"
+    yield ok
+
 process proof.all:
   let result = {
     science = proof.science({ run = true })
@@ -2636,6 +2768,7 @@ process proof.all:
     care = proof.care({ run = true })
     responsibleHelp = proof.responsibleHelp({ run = true })
     churchAIHelp = proof.churchAIHelp({ run = true })
+    photoAlbumDefaults = proof.photoAlbumDefaults({ run = true })
     relational = proof.relational({ run = true })
     aster = proof.aster({ run = true })
     attest = proof.attest({ run = true })
