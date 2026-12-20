@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Budget retries across a request chain</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Pass the remaining retry budget across dependency boundaries.</para>
+    <para>The example admits two retry attempts for one request, then refuses a third. Its budget counts extra attempts after the initial calls.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke, number.calculate</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A request context or shared budget store</td>
+          <td>Scope credit to the original request and deadline. Independent callers need an atomic reservation to spend shared credit.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let a = budget.spend(2)
+  let b = budget.spend(a.left)
+  let c = budget.spend(b.left)
+  assert and(a.allowed, b.allowed, not(c.allowed), eq(c.left, 0))
+    otherwise "Retry budget overspent."
+  let result = f"first={a.allowed} | second={b.allowed} | third={c.allowed}"
+
+process budget.spend:
+  let remaining = eventInput
+  let allowed = remaining &gt; 0
+  let result = {
+    allowed = allowed
+    left = if(allowed, remaining - 1, 0)
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-shared-retry-budget/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">first=true | second=true | third=false</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retry-backoff.html">Retry backoff with jitter</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

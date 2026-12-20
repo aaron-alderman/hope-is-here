@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Build a CLI with arguments</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Separate argument interpretation from reporting.</para>
+    <para>The fixture checks a valid argument vector, omitted arguments, and an unknown command. The runnable entry returns a text summary. A real CLI can pass eventInput to the same interpreter.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>The Encounter CLI runtime</td>
+          <td>Supply command arguments through eventInput and return text. Use the host entry or launcher to map failures to diagnostic output and exit status.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let valid = command.parse(["show", "r-7"])
+  let absent = command.parse([])
+  let invalid = command.parse(["close", "r-7"])
+  assert and(eq(valid.id, "r-7"), eq(absent.usage, "show ID"), eq(invalid.usage, "show ID"))
+    otherwise "Argument contract changed."
+  let result = f"show={valid.id} | empty usage={absent.usage} | unknown usage={invalid.usage}"
+
+process command.parse:
+  let args = eventInput
+  let valid = and(eq(count(args), 2), eq(at(args, 0), "show"), at(args, 1))
+  let result = if(valid, { id = at(args, 1) }, { usage = "show ID" })</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-cli-arguments/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">show=r-7 | empty usage=show ID | unknown usage=show ID</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-record-validation.html">Record validation</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

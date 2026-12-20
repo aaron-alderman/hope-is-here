@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Timeouts and deadlines</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Represent a time budget as an absolute deadline and pass it through the job or call context. A result observed at or after the deadline is too late for this caller. Reuse the same deadline across retries so each attempt consumes the original budget.</para>
+    <para>This example supplies elapsed ticks explicitly. It checks a pending job before the deadline, a result observed in time, and the same result observed exactly at the deadline.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Calls the deadline decision with supplied time and compares or subtracts numeric ticks.</td>
+        </tr>
+        <tr>
+          <th scope="row">Waiting and interrupting I/O</th>
+          <td>A host clock and a bounded wait or cancellable I/O adapter</td>
+          <td>Obtain current time from a trusted clock and use a host timer or timeout-aware port to bound actual waiting. The pure decision process only classifies the observation.</td>
+        </tr>
+        <tr>
+          <th scope="row">Outstanding work after timeout</th>
+          <td>A job status capability or a cooperative cancellation channel</td>
+          <td>Keep the job id available for lookup. Send a cancellation request separately when the caller no longer wants the work.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let pending = deadline.observe({
+    now = 8
+    deadline = 10
+    completion = null
+  })
+  let early = deadline.observe({
+    now = 9
+    deadline = 10
+    completion = { value = "lamp" }
+  })
+  let late = deadline.observe({
+    now = 10
+    deadline = 10
+    completion = { value = "lamp" }
+  })
+  assert and(eq(pending.status, "pending"), eq(pending.remaining, 2))
+    otherwise "Expected two ticks of remaining wait."
+  assert and(eq(early.status, "ready"), eq(early.value, "lamp"))
+    otherwise "Expected the result before the deadline."
+  assert and(eq(late.status, "timed-out"), eq(late.value, null))
+    otherwise "The deadline boundary must time out."
+  let result = f"pending={pending.remaining} | ready={early.value} | at deadline={late.status}"
+
+process deadline.observe:
+  let input = eventInput
+  let expired = input.now &gt;= input.deadline
+  let ready = and(not(expired), input.completion)
+  let result = {
+    status = if(expired, "timed-out", if(ready, "ready", "pending"))
+    remaining = if(expired, 0, input.deadline - input.now)
+    value = if(ready, input.completion.value, null)
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-timeouts/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">pending=2 | ready=lamp | at deadline=timed-out</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>Use one clock domain for a deadline and its comparisons. Prefer a monotonic clock for elapsed budgets within one host. Across hosts, pass a remaining budget or follow an explicit distributed deadline convention that accounts for clock skew.</para>
+    <para>Distinguish the caller’s wait deadline, an I/O timeout, and the worker’s lease expiry. A caller can time out after a remote effect has already committed. Query the outcome or retry with the same operation identity when the effect can be deduplicated. A cancellation request is a separate decision.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-async-jobs.html">Async jobs</link> Keep a job id available for status reads.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-job-cancellation.html">Job cancellation</link> Ask the worker to stop at a safe checkpoint.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

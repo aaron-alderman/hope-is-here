@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Write table-driven tests</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Run one decision against a table of named expectations.</para>
+    <para>Keep success and refusal cases together. Use case ids in assertion messages so the failing row is easy to locate.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke, number.calculate</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A test runner or CLI invocation</td>
+          <td>Run tests in a clean fixture directory. Capture the declared example output and report each failed case with its inputs.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let cases = [{
+    id = "empty"
+    count = 0
+    expected = "idle"
+  }, {
+    id = "one"
+    count = 1
+    expected = "ready"
+  }, {
+    id = "invalid"
+    count = -1
+    expected = "invalid"
+  }]
+  each cases as test:
+    let actual = work.classify(test.count)
+    assert eq(actual, test.expected)
+      otherwise f"Case {test.id} failed."
+  let result = f"{count(cases)} cases passed"
+
+process work.classify:
+  let count = eventInput
+  let result = if(count &lt; 0, "invalid", if(count == 0, "idle", "ready"))</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-table-driven-tests/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">3 cases passed</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-record-validation.html">Record validation</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

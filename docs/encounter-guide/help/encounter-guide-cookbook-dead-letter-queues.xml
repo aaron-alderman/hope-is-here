@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Dead-letter queues</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Give each job a bounded attempt budget. Retry transient failures while budget remains. Quarantine permanent failures and exhausted jobs with their identity, payload, attempt number, and failure reason.</para>
+    <para>This example retries a transient failure on attempt one, quarantines the same job after attempt two, and quarantines a malformed request on its first attempt. Each decision returns one disposition and the record to transfer.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Classifies each fixture failure and compares the current attempt with the limit. All decisions are in memory.</td>
+        </tr>
+        <tr>
+          <th scope="row">Durable retry or quarantine</th>
+          <td>A queue adapter with atomic disposition, or a durable store plus a reliably delivered outbox</td>
+          <td>Record the source claim’s final disposition and the replacement retry or dead-letter record together. Bind the change to the current claim. Deduplicate deliveries with a stable identity.</td>
+        </tr>
+        <tr>
+          <th scope="row">Review and redrive</th>
+          <td>An access-controlled quarantine store and an operator action or approved policy</td>
+          <td>Inspect the recorded reason and payload, repair or approve the request, and write a new delivery linked to the original job.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let job = {
+    id = "j-7"
+    payload = "repair lamp"
+    attempt = 1
+    limit = 2
+  }
+  let first = delivery.failed({
+    job = job
+    retryable = true
+    reason = "Store unavailable."
+  })
+  assert and(eq(first.kind, "retry"), eq(first.record.attempt, 2), eq(first.record.id, job.id))
+    otherwise "Expected a second attempt under the same job id."
+  let exhausted = delivery.failed({
+    job = first.record
+    retryable = true
+    reason = "Store unavailable."
+  })
+  let permanent = delivery.failed({
+    job = job
+    retryable = false
+    reason = "Malformed request."
+  })
+  assert and(eq(exhausted.kind, "dead-letter"), eq(exhausted.record.attempt, 2), eq(exhausted.record.payload, job.payload))
+    otherwise "Expected the exhausted job to be preserved."
+  assert and(eq(permanent.kind, "dead-letter"), eq(permanent.record.attempt, 1), eq(permanent.record.reason, "Malformed request."))
+    otherwise "Expected immediate quarantine for a permanent failure."
+  let result = f"retry attempt={first.record.attempt} | exhausted={exhausted.record.reason} | permanent={permanent.record.reason}"
+
+process delivery.failed:
+  let input = eventInput
+  let job = input.job
+  assert and(job.attempt &gt;= 1, job.limit &gt;= job.attempt, input.reason)
+    otherwise "Expected a valid attempt and failure reason."
+  let retry = and(input.retryable, job.attempt &lt; job.limit)
+  let result = {
+    kind = if(retry, "retry", "dead-letter")
+    record = {
+      id = job.id
+      payload = job.payload
+      attempt = if(retry, job.attempt + 1, job.attempt)
+      limit = job.limit
+      reason = input.reason
+    }
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-dead-letter-queues/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">retry attempt=2 | exhausted=Store unavailable. | permanent=Malformed request.</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>Classify errors at a stable boundary, such as an explicit transient/permanent field returned by a host adapter. In a queue, track actual delivery claims and persist the attempt count. Use bounded delay and a separate retry schedule to avoid immediate churn.</para>
+    <para>Quarantine ends automatic delivery for the original job. Preserve provenance when redriving, enforce a fresh retry budget and deduplication policy, and keep sensitive payloads under the same access and retention controls as the original queue.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-worker-queues.html">Worker queues</link> Tie a delivery disposition to the active claim.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-backpressure.html">Backpressure</link> Include delayed retries in the applicable work budget.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

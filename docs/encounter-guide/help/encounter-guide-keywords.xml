@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Keyword and source-form index</title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="index">
+    <title>Keyword and source-form index</title>
+    <para>Contextual words, literal values, and execution bindings recognized by the native /1 and /2 source profiles.</para>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Available in</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-as.html"><code>as</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-assert.html"><code>assert</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-call.html"><code>call</code></link>
+          </th>
+          <td>/1</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-catch.html"><code>catch</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-each.html"><code>each</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-event-input.html"><code>eventInput</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-interpolated-text.html"><code>f"</code></link>
+          </th>
+          <td>/2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-false.html"><code>false</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-fold.html"><code>fold</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-let.html"><code>let</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-null.html"><code>null</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-otherwise.html"><code>otherwise</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-port.html"><code>port</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-process.html"><code>process</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-process-module.html"><code>process-module</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-profile.html"><code>profile</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-result.html"><code>result</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-starts.html"><code>starts</code></link>
+          </th>
+          <td>/1</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-true.html"><code>true</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-try.html"><code>try</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-using.html"><code>using</code></link>
+          </th>
+          <td>/2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-when.html"><code>when</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-keyword-yield.html"><code>yield</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+</article>

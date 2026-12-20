@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Adapt an older interface</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Translate a legacy record at the edge of a new process.</para>
+    <para>Keep field renaming in a dedicated adapter. Validate the old required fields before passing the new record shape to the consumer.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code></td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A decoder or compatibility entry</td>
+          <td>Identify the legacy input profile at the boundary and keep compatibility fixtures for each supported caller.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let new = repair.adapt({
+    repair_id = "r-7"
+    owner_name = "Ada"
+  })
+  let refusal = ""
+  try:
+    let ignored = repair.adapt({ owner_name = "Ada" })
+  catch fault:
+    let refusal = fault.message
+  assert and(eq(new.id, "r-7"), eq(new.owner, "Ada"), eq(refusal, "Legacy id required."))
+    otherwise "Adapter changed the contract."
+  let result = f"{new.id} owner={new.owner} | missing id refused"
+
+process repair.adapt:
+  let old = eventInput
+  assert at(old, "repair_id")
+    otherwise "Legacy id required."
+  let result = {
+    id = old.repair_id
+    owner = at(old, "owner_name")
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-adapt-an-interface/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">r-7 owner=Ada | missing id refused</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-record-validation.html">Record validation</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

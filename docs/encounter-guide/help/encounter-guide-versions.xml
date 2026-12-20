@@ -1,0 +1,231 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" version="5.2" xml:lang="en">
+  <info>
+    <title>Encounter /1 and /2</title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="design">
+    <title>Original design and human-friendly source</title>
+    <para>/1 is the original Encounter language design. Variable reads use a dollar sign, operators use named calls, and port effects bind results with an arrow. /2 adds human-friendly representations, including bare variable reads, list literals, interpolation, and assignment syntax for port calls.</para>
+    <para>The <code>process-module</code> header chooses the grammar per file. A /2-capable application can link /1 and /2 modules together. The original /1 seed needs the /2 frontend to accept /2 source.</para>
+    <figure xml:id="version-overview" role="layout-diagram layout-rules">
+      <title>Syntax at a glance</title>
+      <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Task</th>
+          <th scope="col">Encounter /1</th>
+          <th scope="col">Encounter /2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Read a field</th>
+          <td><code>$repair.minutes</code></td>
+          <td><code>repair.minutes</code></td>
+        </tr>
+        <tr>
+          <th scope="row">Make a list</th>
+          <td><code>list("open", "done")</code></td>
+          <td><code>["open", "done"]</code></td>
+        </tr>
+        <tr>
+          <th scope="row">Build a record</th>
+          <td><code>{ item = "lamp"; minutes = 10 }</code></td>
+          <td>Write one field per line between braces.</td>
+        </tr>
+        <tr>
+          <th scope="row">Format text</th>
+          <td><code>concat("Repair: ", $item)</code></td>
+          <td><code>f"Repair: {item}"</code></td>
+        </tr>
+        <tr>
+          <th scope="row">Call a port</th>
+          <td><code>port text.trim { value = $input } → cleaned</code></td>
+          <td><code>let cleaned = port text.trim { value = input }</code></td>
+        </tr>
+        <tr>
+          <th scope="row">Call a process with input</th>
+          <td><code>port kernel.invoke { query = "queue.select"; input = $jobs } → selected</code></td>
+          <td><code>let selected = queue.select(jobs)</code></td>
+        </tr>
+        <tr>
+          <th scope="row">Pass an empty list</th>
+          <td>Use <code>input = list()</code> with <code>kernel.invoke</code>.</td>
+          <td>Use <code>cli.main([])</code>. Declared processes take one input value.</td>
+        </tr>
+      </tbody>
+      </informaltable>
+    </figure>
+  </section>
+  <section xml:id="compare-variable-reads">
+    <title>Variable reads</title>
+    <para>Both expressions read the minutes field from the same repair record. /1 marks the read with a dollar sign. /2 reads the bare identifier and field path.</para>
+    <figure xml:id="pair-variable-reads" role="layout-diagram">
+      <title>Variable reads in /1 and /2</title>
+      <itemizedlist role="version-pair">
+        <listitem>
+          <para><emphasis role="bold">Encounter /1</emphasis></para>
+          <literallayout role="encounter-v1" class="monospaced">let minutes = $repair.minutes</literallayout>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Encounter /2</emphasis></para>
+          <literallayout role="encounter-v2" class="monospaced">let minutes = repair.minutes</literallayout>
+        </listitem>
+      </itemizedlist>
+    </figure>
+  </section>
+  <section xml:id="compare-record-fields">
+    <title>Record fields</title>
+    <para>Both records hold the same item and minute count. /1 separates fields with a semicolon. /2 separates them with a physical newline.</para>
+    <figure xml:id="pair-record-fields" role="layout-diagram">
+      <title>Record fields in /1 and /2</title>
+      <itemizedlist role="version-pair">
+        <listitem>
+          <para><emphasis role="bold">Encounter /1</emphasis></para>
+          <literallayout role="encounter-v1" class="monospaced">let repair = {
+  item = " lamp ";
+  minutes = 10
+}</literallayout>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Encounter /2</emphasis></para>
+          <literallayout role="encounter-v2" class="monospaced">let repair = {
+  item = " lamp "
+  minutes = 10
+}</literallayout>
+        </listitem>
+      </itemizedlist>
+    </figure>
+  </section>
+  <section xml:id="compare-port-calls">
+    <title>Port calls</title>
+    <para>Both calls pass the item to the granted <code>text.trim</code> port. /1 binds the reply with an arrow. /2 binds it with <code>let</code>.</para>
+    <figure xml:id="pair-port-calls" role="layout-diagram">
+      <title>Port calls in /1 and /2</title>
+      <itemizedlist role="version-pair">
+        <listitem>
+          <para><emphasis role="bold">Encounter /1</emphasis></para>
+          <literallayout role="encounter-v1" class="monospaced">port text.trim {
+  value = $repair.item
+} → cleaned</literallayout>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Encounter /2</emphasis></para>
+          <literallayout role="encounter-v2" class="monospaced">let cleaned = port text.trim {
+  value = repair.item
+}</literallayout>
+        </listitem>
+      </itemizedlist>
+    </figure>
+  </section>
+  <section xml:id="compare-folds">
+    <title>Folds</title>
+    <para>Both folds start at zero and add the next job’s minutes. /1 names the destination on the <code>yield</code> line. /2 names it on the opening <code>let</code> line.</para>
+    <figure xml:id="pair-folds" role="layout-diagram">
+      <title>Folds in /1 and /2</title>
+      <itemizedlist role="version-pair">
+        <listitem>
+          <para><emphasis role="bold">Encounter /1</emphasis></para>
+          <literallayout role="encounter-v1" class="monospaced">fold $jobs as value; sum starts 0:
+  yield add($sum, $value) → total</literallayout>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Encounter /2</emphasis></para>
+          <literallayout role="encounter-v2" class="monospaced">let total = fold jobs as value using sum = 0:
+  yield sum + value</literallayout>
+        </listitem>
+      </itemizedlist>
+    </figure>
+  </section>
+  <section xml:id="run-comparison">
+    <title>Run the paired examples</title>
+    <para>Both programs use all four excerpts and return <code>lamp: 10 min | total=35</code>. The REL declarations grant <code>text.trim</code>. Save each version separately as <code>main.encounter</code> and <code>application.rel</code>, then run <code>encounter run --declaration . application.rel</code> with the matching compiler.</para>
+  </section>
+  <section xml:id="comparison-v1">
+    <title>Run the /1 program</title>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  let repair = {
+    item = " lamp ";
+    minutes = 10
+  }
+  let minutes = $repair.minutes
+  port text.trim {
+    value = $repair.item
+  } → cleaned
+  let jobs = list($minutes, 25)
+  fold $jobs as value; sum starts 0:
+    yield add($sum, $value) → total
+  let result = concat($cleaned, ": ", $minutes, " min | total=", $total)</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/comparison-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "text.trim")</programlisting>
+    <screen role="expected-stdout">lamp: 10 min | total=35</screen>
+  </section>
+  <section xml:id="comparison-v2">
+    <title>Run the /2 program</title>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let repair = {
+    item = " lamp "
+    minutes = 10
+  }
+  let minutes = repair.minutes
+  let cleaned = port text.trim {
+    value = repair.item
+  }
+  let jobs = [minutes, 25]
+  let total = fold jobs as value using sum = 0:
+    yield sum + value
+  let result = f"{cleaned}: {minutes} min | total={total}"</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/comparison-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "text.trim")</programlisting>
+    <screen role="expected-stdout">lamp: 10 min | total=35</screen>
+  </section>
+  <section xml:id="arithmetic">
+    <title>Arithmetic grouping</title>
+    <para>Both programs below compute the same repair rate. /1 calls <code>number.calculate</code> explicitly for multiplication and division. /2 spells out the order with parentheses. A level such as <code>b * 10 + 25</code> is rejected because it contains two infix operators. Write <code>(b * 10) + 25</code> to select the order.</para>
+    <para>A /1 bare call runs with a copy of caller scope and returns its <code>result</code> binding. When migrating to a /2 explicit-input call, pack the values the callee needs into its input.</para>
+  </section>
+  <section xml:id="rate-v1">
+    <title>Repair rate in /1</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. In that directory run <code>encounter run --declaration . application.rel</code>. The last block is the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  let job = { name = "lamp"; units = 2 }
+  port number.calculate { operation = "multiply"; values = list($job.units, 10) } → subtotal
+  port number.calculate { operation = "divide"; values = list(add($subtotal, 25), 50) } → rate
+  let result = concat($job.name, ": ", $rate)</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/rate-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">lamp: 0.9</screen>
+  </section>
+  <section xml:id="rate-v2">
+    <title>Repair rate in /2</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. In that directory run <code>encounter run --declaration . application.rel</code>. The last block is the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let job = {
+    name = "lamp"
+    units = 2
+  }
+  let b = job.units
+  let rate = ((b * 10) + 25) / 50
+  let result = f"{job.name}: {rate}"</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/rate-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">lamp: 0.9</screen>
+  </section>
+</article>

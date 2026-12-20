@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Graceful shutdown</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>On a shutdown request, stop accepting requests and stop claiming new jobs. Let admitted work settle until a fixed deadline. Exit cleanly after the last active operation finishes. At the deadline, hand the remaining operations to the host’s recovery policy.</para>
+    <para>The fixture starts with one active job, begins draining, refuses a new offer, and compares two outcomes. Work that settles before the deadline allows a clean exit. Work still active at the deadline produces a recovery list.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Runs drain, offer, settlement, and exit decisions in memory with an explicit clock value.</td>
+        </tr>
+        <tr>
+          <th scope="row">Stopping admission</th>
+          <td>A host lifecycle signal and traffic or queue control</td>
+          <td>Translate the shutdown signal into a single drain request. Stop receiving new requests and claims, and allow the traffic controller to observe readiness before tearing down listeners.</td>
+        </tr>
+        <tr>
+          <th scope="row">Draining and recovery</th>
+          <td>A trusted clock, a durable queue or operation store, and a host exit mechanism</td>
+          <td>Flush confirmed results, release or leave unfinished claims for lease recovery according to the adapter’s contract, and enforce the host termination deadline.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let serving = {
+    phase = "serving"
+    active = ["j-7"]
+    deadline = null
+  }
+  let draining = shutdown.begin({
+    service = serving
+    deadline = 15
+  })
+  let repeat = shutdown.begin({
+    service = draining
+    deadline = 20
+  })
+  let offered = shutdown.offer({
+    service = repeat
+    id = "j-8"
+  })
+  let waiting = shutdown.progress({
+    service = offered.service
+    now = 14
+  })
+  let settled = shutdown.settle({
+    service = offered.service
+    id = "j-7"
+  })
+  let clean = shutdown.progress({
+    service = settled
+    now = 14
+  })
+  let elapsed = shutdown.progress({
+    service = offered.service
+    now = 15
+  })
+  assert and(eq(repeat.deadline, 15), eq(offered.status, "refused"), eq(offered.service.active, ["j-7"]))
+    otherwise "Draining must keep the original deadline and refuse new jobs."
+  assert and(eq(waiting.status, "waiting"), eq(clean.status, "clean-exit"), eq(elapsed.status, "deadline"), eq(elapsed.recover, ["j-7"]))
+    otherwise "Expected clean exit or durable recovery as appropriate."
+  let result = f"new work={offered.status} | before deadline={waiting.status} | settled={clean.status} | deadline recovery={at(elapsed.recover, 0)}"
+
+process shutdown.begin:
+  let input = eventInput
+  let service = input.service
+  let result = if(service.phase == "serving", {
+    phase = "draining"
+    active = service.active
+    deadline = input.deadline
+  }, service)
+
+process shutdown.offer:
+  let input = eventInput
+  let service = input.service
+  let accepted = service.phase == "serving"
+  let result = {
+    status = if(accepted, "accepted", "refused")
+    service = if(accepted, {
+      phase = service.phase
+      active = append(service.active, [input.id])
+      deadline = service.deadline
+    }, service)
+  }
+
+process shutdown.settle:
+  let input = eventInput
+  let service = input.service
+  assert includes(service.active, input.id)
+    otherwise "Expected an admitted job."
+  let result = {
+    phase = service.phase
+    active = filter(service.active, "id", id != input.id)
+    deadline = service.deadline
+  }
+
+process shutdown.progress:
+  let input = eventInput
+  let service = input.service
+  assert service.phase == "draining"
+    otherwise "Expected a draining service."
+  let empty = count(service.active) == 0
+  let expired = input.now &gt;= service.deadline
+  let result = {
+    status = if(empty, "clean-exit", if(expired, "deadline", "waiting"))
+    recover = if(and(not(empty), expired), service.active, [])
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-graceful-shutdown/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">new work=refused | before deadline=waiting | settled=clean-exit | deadline recovery=j-7</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>A repeated shutdown signal retains the first deadline in this policy. Coordinate the instance’s own deadline with the supervisor’s termination allowance. Budget time for publishing final acknowledgements, flushing receipts, and closing resources.</para>
+    <para>The fixture returns a recovery list. It does not terminate a process or acknowledge an unfinished job. A hosted worker should acknowledge successes only after their durable result commits. Unfinished jobs should remain recoverable through the queue’s lease or redelivery mechanism.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-probes.html">Readiness and liveness probes</link> Route traffic away while the instance drains.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-worker-queues.html">Worker queues</link> Recover work whose claim was left outstanding.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-job-cancellation.html">Job cancellation</link> Coordinate any explicit stop request with the worker.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

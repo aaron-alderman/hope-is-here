@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Keyword and source form: <code>yield</code></title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="usage">
+    <title>Usage</title>
+    <para>Finish the <code>fold</code> suite with <code>yield</code> and the expression that becomes the next accumulator.</para>
+  </section>
+  <section xml:id="versions">
+    <title>Version differences</title>
+    <para>In /1, the <code>yield</code> line also names the destination after an arrow. In /2, the enclosing let names the destination. This clause belongs directly to a <code>fold</code> suite.</para>
+  </section>
+  <section xml:id="yield-v1">
+    <title>Run the /1 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  fold list(2, 3) as item; tally starts 10:
+    yield add($tally, $item) → total
+  let result = concat("Total: ", $total)</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/yield-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">Total: 15</screen>
+  </section>
+  <section xml:id="yield-v2">
+    <title>Run the /2 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let total = fold [2, 3] as item using tally = 10:
+    yield tally + item
+  let result = f"Total: {total}"</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/yield-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">Total: 15</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related reference</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-keywords.html">Keyword index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-keyword-fold.html">Fold keyword</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

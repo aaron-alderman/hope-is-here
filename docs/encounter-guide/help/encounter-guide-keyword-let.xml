@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Keyword and source form: <code>let</code></title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="usage">
+    <title>Usage</title>
+    <para>Use <code>let</code> name = expression to bind a value in the current scope. A second let with the same name replaces the binding in that scope.</para>
+  </section>
+  <section xml:id="versions">
+    <title>Version differences</title>
+    <para>Use <code>$name</code> to read it in /1 and name in /2. /2 also uses let to bind an explicit port response or fold result. The built-in <code>let(...)</code> creates an expression-local binding.</para>
+  </section>
+  <section xml:id="let-v1">
+    <title>Run the /1 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  let name = "Ada"
+  let result = $name</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/let-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">Ada</screen>
+  </section>
+  <section xml:id="let-v2">
+    <title>Run the /2 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let name = "Ada"
+  let result = name</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/let-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">Ada</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related reference</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-keywords.html">Keyword index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-operator-let.html">Built-in <code>let(...)</code></link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

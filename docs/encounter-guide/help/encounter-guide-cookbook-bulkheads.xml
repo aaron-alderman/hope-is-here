@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Bulkheads</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Partition capacity so one workload can fill its own pool while another still has room. A pool can represent a worker group, a connection pool, or a separately budgeted downstream dependency.</para>
+    <para>The fixture gives reports and interactive work one slot each. It fills reports, refuses a second report, admits an interactive request, rejects a release against the wrong pool, then frees the report slot without changing the interactive claim.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code>, <code>record.put</code></td>
+          <td>Invokes pool admission and release, compares occupancy to the selected limit, and returns a copy with only that pool updated.</td>
+        </tr>
+        <tr>
+          <th scope="row">Real resource isolation</th>
+          <td>Separate or explicitly budgeted host worker slots, queues, or connections</td>
+          <td>Reserve capacity for each workload. Configure independent limits at the resource that can actually saturate.</td>
+        </tr>
+        <tr>
+          <th scope="row">Shared admission state</th>
+          <td>An atomic reservation and release capability</td>
+          <td>Serialize admission decisions within each pool. Use scoped tokens and reclaim abandoned reservations through a lease or other trusted recovery mechanism.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let pools = {
+    report = {
+      limit = 1
+      active = []
+    }
+    interactive = {
+      limit = 1
+      active = []
+    }
+  }
+  let report = pool.offer({
+    pools = pools
+    pool = "report"
+    token = "report-1"
+  })
+  let full = pool.offer({
+    pools = report.pools
+    pool = "report"
+    token = "report-2"
+  })
+  let interactive = pool.offer({
+    pools = full.pools
+    pool = "interactive"
+    token = "lookup-1"
+  })
+  assert and(eq(full.status, "busy"), eq(full.pools, report.pools), eq(interactive.status, "accepted"))
+    otherwise "The report pool must not consume the interactive slot."
+  let refusal = "missing refusal"
+  try:
+    let unexpected = pool.release({
+      pools = interactive.pools
+      pool = "interactive"
+      token = "report-1"
+    })
+  catch fault:
+    let refusal = fault.message
+  let released = pool.release({
+    pools = interactive.pools
+    pool = "report"
+    token = "report-1"
+  })
+  let resumed = pool.offer({
+    pools = released
+    pool = "report"
+    token = "report-2"
+  })
+  assert and(eq(refusal, "Reservation missing from pool."), eq(resumed.status, "accepted"), eq(resumed.pools.interactive.active, ["lookup-1"]))
+    otherwise "A release must affect only the selected pool."
+  let result = f"report={full.status} | interactive={interactive.status} | wrong pool refused | report after release={resumed.status}"
+
+process pool.offer:
+  let input = eventInput
+  let pool = at(input.pools, input.pool)
+  assert pool
+    otherwise "Unknown pool."
+  assert not(includes(pool.active, input.token))
+    otherwise "Reservation already exists."
+  let available = count(pool.active) &lt; pool.limit
+  let updated = input.pools
+  when available:
+    let updated = port record.put {
+      record = input.pools
+      key = input.pool
+      value = {
+        limit = pool.limit
+        active = append(pool.active, [input.token])
+      }
+    }
+  let result = {
+    status = if(available, "accepted", "busy")
+    pools = updated
+  }
+
+process pool.release:
+  let input = eventInput
+  let pool = at(input.pools, input.pool)
+  assert pool
+    otherwise "Unknown pool."
+  assert includes(pool.active, input.token)
+    otherwise "Reservation missing from pool."
+  let result = port record.put {
+    record = input.pools
+    key = input.pool
+    value = {
+      limit = pool.limit
+      active = filter(pool.active, "token", token != input.token)
+    }
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-bulkheads/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")
+("application", "grant", "record.put")</programlisting>
+    <screen role="expected-stdout">report=busy | interactive=accepted | wrong pool refused | report after release=accepted</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>This fixture tracks logical reservations. The host must enforce the corresponding resource limits. Independent counters provide little isolation if both workloads can exhaust the same connection pool, thread pool, or downstream quota.</para>
+    <para>Choose partition keys from trusted request context. Set a per-pool bound and an overall host bound. Measure saturation separately so you can tell which pool is refusing work and whether the shared ceiling is responsible.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-worker-queues.html">Worker queues</link> Use scoped claims and lease recovery.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-load-shedding.html">Load shedding</link> Choose what to refuse as shared capacity runs out.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

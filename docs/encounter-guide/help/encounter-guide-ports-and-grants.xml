@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Ports and grants</title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="grant-flow">
+    <title>From an application grant to a port reply</title>
+    <para>A port is a named capability with an argument and reply contract. The REL application declaration grants the capability by name. A source call to <code>text.trim</code> supplies a record with a text <code>value</code> and binds the trimmed text that comes back.</para>
+    <figure xml:id="port-grant-flow" role="layout-diagram">
+      <title>How the grant reaches the call</title>
+      <orderedlist role="layout-flow">
+        <listitem>
+          <para><emphasis role="bold">Declare the capability</emphasis></para>
+          <para><code>("application", "grant", "text.trim")</code> in <code>application.rel</code>.</para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Check the reachable call at admission</emphasis></para>
+          <para>The compiler matches the port name <code>text.trim</code> against the application grants. A missing grant stops admission before <code>cli.main</code> runs.</para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Run the admitted call</emphasis></para>
+          <para>The runtime supplies <code>{ value = label }</code> in /2, or <code>{ value = $label }</code> in /1, and binds the reply as <code>cleaned</code>.</para>
+        </listitem>
+      </orderedlist>
+    </figure>
+    <para>The grant allows the call. The runtime still needs to support that port, and the supplied value must satisfy the port contract. An admission failure happens outside the process body, so a <code>try</code> block inside the entry cannot handle a missing grant.</para>
+  </section>
+  <section xml:id="port-call-forms">
+    <title>Write the same call in /1 and /2</title>
+    <para>Both examples use the same grant and argument field. /1 uses an arrow for the reply binding. /2 uses a <code>let</code> binding with the port expression.</para>
+    <figure xml:id="pair-port-grants" role="layout-diagram">
+      <title>Port call syntax by version</title>
+      <itemizedlist role="version-pair">
+        <listitem>
+          <para><emphasis role="bold">Encounter /1</emphasis></para>
+          <literallayout role="encounter-v1" class="monospaced">port text.trim { value = $label } → cleaned</literallayout>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Encounter /2</emphasis></para>
+          <literallayout role="encounter-v2" class="monospaced">let cleaned = port text.trim { value = label }</literallayout>
+        </listitem>
+      </itemizedlist>
+    </figure>
+  </section>
+  <section xml:id="run-grant-examples">
+    <title>Run with and without the grant</title>
+    <para>For each example, save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Use the compiler for that version and run <code>encounter run --declaration . application.rel</code>. The refusal cases use the identical source and remove only the grant. A refusal writes a diagnostic to standard error and exits with a nonzero status.</para>
+  </section>
+  <section xml:id="ports-v1-granted">
+    <title>Grant present in /1</title>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  let label = "  lamp  "
+  port text.trim { value = $label } → cleaned
+  let result = concat("Trimmed: ", $cleaned)</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/port-grants-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "text.trim")</programlisting>
+    <screen role="expected-stdout">Trimmed: lamp</screen>
+  </section>
+  <section xml:id="ports-v1-missing">
+    <title>Grant missing in /1</title>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  let label = "  lamp  "
+  port text.trim { value = $label } → cleaned
+  let result = concat("Trimmed: ", $cleaned)</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/port-grants-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stderr">cli.main: port not granted: text.trim</screen>
+  </section>
+  <section xml:id="ports-v2-granted">
+    <title>Grant present in /2</title>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let label = "  lamp  "
+  let cleaned = port text.trim { value = label }
+  let result = concat("Trimmed: ", cleaned)</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/port-grants-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "text.trim")</programlisting>
+    <screen role="expected-stdout">Trimmed: lamp</screen>
+  </section>
+  <section xml:id="ports-v2-missing">
+    <title>Grant missing in /2</title>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let label = "  lamp  "
+  let cleaned = port text.trim { value = label }
+  let result = concat("Trimmed: ", cleaned)</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/port-grants-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stderr">port not granted: text.trim</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related guide pages</title>
+    <itemizedlist>
+      <listitem><para><link xlink:href="encounter-guide-application-declarations.html">Application declarations and entry points</link> puts the grant alongside modules, entries, and datasets.</para></listitem>
+      <listitem><para><link xlink:href="encounter-guide-execution.html">Execution model</link> follows the application from admission through the reply.</para></listitem>
+      <listitem><para><link xlink:href="encounter-guide-versions.html">Encounter /1 and /2</link> compares port syntax alongside other language forms.</para></listitem>
+      <listitem><para><link xlink:href="encounter-guide-cookbook-minimum-grants.html">Declare minimum grants</link> shows how to grant only the capabilities a program uses.</para></listitem>
+    </itemizedlist>
+  </section>
+</article>

@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Reconcile divergent records</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Compare two edits against their common base.</para>
+    <para>Keep a change made by one side, or an equal change made by both. Surface different changes as a conflict with both alternatives preserved.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A reader for the base and both revisions</td>
+          <td>Record the common base and save a resolved value against a fresh revision. Send unresolved conflicts to an explicit resolution workflow.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let merged = value.merge({
+    base = "open"
+    left = "open"
+    right = "assigned"
+  })
+  let conflict = value.merge({
+    base = "open"
+    left = "assigned"
+    right = "cancelled"
+  })
+  assert and(eq(merged.value, "assigned"), eq(conflict.status, "conflict"), eq(conflict.left, "assigned"), eq(conflict.right, "cancelled"))
+    otherwise "Divergent changes were lost."
+  let result = f"merged={merged.value} | {conflict.status}={conflict.left}/{conflict.right}"
+
+process value.merge:
+  let input = eventInput
+  let conflict = and(input.left != input.right, input.left != input.base, input.right != input.base)
+  let result = {
+    status = if(conflict, "conflict", "merged")
+    value = if(conflict, null, if(input.left == input.base, input.right, input.left))
+    left = input.left
+    right = input.right
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-reconcile-records/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">merged=assigned | conflict=assigned/cancelled</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-cqrs.html">CQRS</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

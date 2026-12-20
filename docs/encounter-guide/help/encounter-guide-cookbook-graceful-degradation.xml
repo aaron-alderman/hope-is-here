@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Graceful degradation</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Separate required data from optional enrichment. Keep the useful core response when enrichment is temporarily unavailable, mark its quality explicitly, and use cached details only within a known age bound.</para>
+    <para>This repair view returns live details when available, cached details exactly at the permitted age, and the basic response once the cache is too old. An absent core record refuses instead of returning a misleading view.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Selects a response from supplied core, optional service status, and cache age. It performs no network or cache I/O.</td>
+        </tr>
+        <tr>
+          <th scope="row">Live and cached data</th>
+          <td>An optional timeout-aware adapter, a cache reader and a trusted clock</td>
+          <td>Classify dependency unavailability explicitly. Read a cache entry for the same entity and authority context, and compute its age against the freshness policy.</td>
+        </tr>
+        <tr>
+          <th scope="row">Response contract</th>
+          <td>A host response channel and quality telemetry</td>
+          <td>Expose whether the response is live, cached, or basic. Preserve authorization, required validation, and integrity checks in every service mode.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let live = view.choose({
+    core = { id = "r-7" }
+    optional = {
+      status = "ready"
+      detail = "lamp live"
+    }
+    cache = null
+  })
+  let cached = view.choose({
+    core = { id = "r-7" }
+    optional = { status = "unavailable" }
+    cache = {
+      age = 30
+      detail = "lamp saved"
+    }
+  })
+  let basic = view.choose({
+    core = { id = "r-7" }
+    optional = { status = "unavailable" }
+    cache = {
+      age = 31
+      detail = "expired detail"
+    }
+  })
+  let missing = "missing refusal"
+  try:
+    let unexpected = view.choose({
+      core = null
+      optional = { status = "unavailable" }
+      cache = null
+    })
+  catch fault:
+    let missing = fault.message
+  assert and(eq(live.mode, "live"), eq(live.detail, "lamp live"), eq(cached.mode, "cached"), eq(cached.detail, "lamp saved"))
+    otherwise "Expected live or fresh-enough details."
+  assert and(eq(basic.mode, "basic"), eq(basic.detail, null), eq(basic.id, "r-7"), eq(missing, "Required repair unavailable."))
+    otherwise "Expected the basic view or a core-data refusal."
+  let result = f"{live.mode}={live.detail} | {cached.mode}={cached.detail} | {basic.mode}={basic.id} | core missing refused"
+
+process view.choose:
+  let input = eventInput
+  assert input.core
+    otherwise "Required repair unavailable."
+  assert includes(["ready", "unavailable"], input.optional.status)
+    otherwise "Unexpected enrichment outcome."
+  let cache = input.cache
+  let usable = and(cache, cache.age &gt;= 0, cache.age &lt;= 30)
+  let live = input.optional.status == "ready"
+  let result = {
+    id = input.core.id
+    mode = if(live, "live", if(usable, "cached", "basic"))
+    detail = if(live, input.optional.detail, if(usable, cache.detail, null))
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-graceful-degradation/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">live=lamp live | cached=lamp saved | basic=r-7 | core missing refused</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>Define which features may degrade and specify the age and completeness callers can tolerate. Keep the reduced path cheap. If a fallback calls the same saturated dependency, it can make the incident worse.</para>
+    <para>Handle known availability outcomes explicitly so unexpected errors stay visible. Report fallback mode and age so callers can choose how to use the response. Expire or bypass cached details when their identity, permission scope, or source revision no longer matches.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-timeouts.html">Timeouts and deadlines</link> Bound the optional enrichment call.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-weak-map.html">Weak-map alternatives</link> Use a stable key and an explicit freshness rule.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-circuit-breakers.html">Circuit breakers</link> Avoid calling an unhealthy optional dependency on every request.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

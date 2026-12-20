@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Job cancellation</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Model cancellation as a state change. A queued job may cancel immediately. A running job first records cancel-requested. The worker checks that state at a safe checkpoint and acknowledges it. The actual completion and cancellation paths compete against the same revision.</para>
+    <para>This example exercises immediate cancellation, deferred cancellation, a stale success proposal, and the opposite race where a completed job refuses a later cancellation request.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code></td>
+          <td>Runs state transitions and revision checks against in-memory records. The caller supplies the current job snapshot and the attempted base revision.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted cancellation and completion</th>
+          <td>An atomic job-state store, such as a bound revision store with <code>storage.snapshot</code> and <code>storage.cas</code></td>
+          <td>Commit state changes against the current revision and make the final outcome available by job id. Refresh state before sending another proposal.</td>
+        </tr>
+        <tr>
+          <th scope="row">Active workers and outside effects</th>
+          <td>A worker checkpoint or host-provided cancellation mechanism, plus support from any cancellable adapter</td>
+          <td>Observe the request before starting the next step. Where the effect already happened, reconcile it explicitly rather than treating cancellation as rollback.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let queued = {
+    revision = 0
+    status = "queued"
+  }
+  let running = {
+    revision = 0
+    status = "running"
+  }
+  let cancelledQueued = job.update({
+    job = queued
+    base = 0
+    action = "cancel"
+  })
+  let requested = job.update({
+    job = running
+    base = 0
+    action = "cancel"
+  })
+  let cancelledRunning = job.update({
+    job = requested
+    base = 1
+    action = "acknowledge"
+  })
+  assert and(eq(cancelledQueued.status, "cancelled"), eq(requested.status, "cancel-requested"), eq(cancelledRunning.status, "cancelled"))
+    otherwise "Expected both cancellation paths."
+  let stale = "missing refusal"
+  try:
+    let unexpected = job.update({
+      job = requested
+      base = 0
+      action = "complete"
+    })
+  catch fault:
+    let stale = fault.message
+  let completed = job.update({
+    job = running
+    base = 0
+    action = "complete"
+  })
+  let terminal = "missing refusal"
+  try:
+    let unexpected = job.update({
+      job = completed
+      base = 1
+      action = "cancel"
+    })
+  catch fault:
+    let terminal = fault.message
+  assert and(eq(stale, "Stale revision."), eq(terminal, "Action not allowed."), eq(completed.status, "succeeded"))
+    otherwise "The first committed terminal decision must hold."
+  let result = f"queued={cancelledQueued.status} | running={requested.status} to {cancelledRunning.status} | stale completion refused | completion-first={completed.status}"
+
+process job.update:
+  let input = eventInput
+  let job = input.job
+  assert input.base == job.revision
+    otherwise "Stale revision."
+  let rules = {
+    queued = { cancel = "cancelled" }
+    running = {
+      cancel = "cancel-requested"
+      complete = "succeeded"
+    }
+    "cancel-requested" = { acknowledge = "cancelled" }
+    cancelled = {}
+    succeeded = {}
+  }
+  let allowed = or(at(rules, job.status), {})
+  let next = at(allowed, input.action)
+  assert next
+    otherwise "Action not allowed."
+  let result = {
+    status = next
+    revision = job.revision + 1
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-job-cancellation/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">queued=cancelled | running=cancel-requested to cancelled | stale completion refused | completion-first=succeeded</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>The fixture inspects two possible orders using separate immutable snapshots. An application with independent workers must make the revision check and state write atomic. Expose cancel-requested separately from cancelled so callers can tell whether the worker has acknowledged the request.</para>
+    <para>A worker should check for cancellation before important work and between steps. A process that is blocked in a port needs the host or adapter to offer an interruptible wait. Make cleanup and compensation idempotent if they may be retried.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-timeouts.html">Timeouts and deadlines</link> Distinguish a timed-out wait from a request to stop.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retries.html">Idempotent retries with optimistic concurrency</link> Resolve conflicts at the commit boundary.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

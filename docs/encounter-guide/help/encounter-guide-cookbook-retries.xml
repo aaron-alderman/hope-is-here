@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Idempotent retries with optimistic concurrency</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Give an operation a stable id and an expected base revision. Check for an existing operation id before rejecting a stale base: the original successful write advanced the revision, so an exact retry is expected to appear stale when judged only by its base.</para>
+    <para>This example advances a counter, retries the same operation, tries to reuse its id with a changed payload, and tries a different operation against the old base. It then commits a fresh operation and checks that a late retry returns the old receipt while retaining the newer state.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code></td>
+          <td>Calls the linked commit process while passing the state and operation ledger in memory.</td>
+        </tr>
+        <tr>
+          <th scope="row">Durable concurrent writes</th>
+          <td>Hosted <code>storage.cas</code> and a bound revision store</td>
+          <td>Atomically decide operation identity and revision at the write boundary. Bind the operation id, base, documents, and metadata to the committed receipt.</td>
+        </tr>
+        <tr>
+          <th scope="row">Readback and recovery</th>
+          <td><code>storage.snapshot</code> for revisions and <code>storage.operation</code> when recovering a receipt by operation id</td>
+          <td>A lost response can be retried with its original operation identity. A fresh command needs an independently chosen identity and a valid base.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let initial = {
+    revision = 0
+    count = 0
+    operations = []
+  }
+  let command = {
+    id = "op-7"
+    base = 0
+    delta = 1
+  }
+  let applied = counter.commit({
+    state = initial
+    command = command
+  })
+  let retry = counter.commit({
+    state = applied.state
+    command = command
+  })
+  assert and(eq(applied, retry), eq(retry.state.count, 1), eq(retry.state.revision, 1))
+    otherwise "The retry must return the original receipt without writing."
+  let conflict = "missing refusal"
+  try:
+    let unexpected = counter.commit({
+      state = retry.state
+      command = {
+        id = "op-7"
+        base = 0
+        delta = 2
+      }
+    })
+  catch fault:
+    let conflict = fault.message
+  let stale = "missing refusal"
+  try:
+    let unexpected = counter.commit({
+      state = retry.state
+      command = {
+        id = "op-8"
+        base = 0
+        delta = 1
+      }
+    })
+  catch fault:
+    let stale = fault.message
+  assert and(eq(conflict, "Operation identity conflict."), eq(stale, "Stale revision."))
+    otherwise "Expected distinct conflict and stale refusals."
+  let fresh = counter.commit({
+    state = retry.state
+    command = {
+      id = "op-9"
+      base = 1
+      delta = 1
+    }
+  })
+  let late = counter.commit({
+    state = fresh.state
+    command = command
+  })
+  assert and(eq(late.receipt, applied.receipt), eq(late.state, fresh.state), eq(late.state.count, 2))
+    otherwise "Late retry must preserve the current state and return the old receipt."
+  let receipt = late.receipt
+  let result = f"{receipt.id} at revision {receipt.revision} | retry kept count={retry.state.count} | identity conflict and stale refused | fresh count={late.state.count}"
+
+process counter.commit:
+  let state = eventInput.state
+  let command = eventInput.command
+  let matches = filter(state.operations, "saved", eq(saved.command.id, command.id))
+  let result = null
+  when count(matches):
+    let saved = at(matches, 0)
+    assert eq(saved.command, command)
+      otherwise "Operation identity conflict."
+    let result = {
+      state = state
+      receipt = saved.receipt
+    }
+  when not(count(matches)):
+    assert command.base == state.revision
+      otherwise "Stale revision."
+    let revision = state.revision + 1
+    let receipt = {
+      id = command.id
+      revision = revision
+    }
+    let saved = {
+      command = command
+      receipt = receipt
+    }
+    let result = {
+      state = {
+        revision = revision
+        count = state.count + command.delta
+        operations = append(state.operations, [saved])
+      }
+      receipt = receipt
+    }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-retries/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">op-7 at revision 1 | retry kept count=1 | identity conflict and stale refused | fresh count=2</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>The fixture demonstrates the decision order in one process. In a real service the existing-operation check and the base check must share the same atomic commit boundary. Separate read and write calls leave a race between concurrent writers.</para>
+    <para>Retry a lost response with the same operation id and exactly the same base, payload, and binding metadata. If a different operation hits a stale revision, read the current state and re-evaluate the command before submitting a fresh operation. Keep external effects out of the retry path, or deliver them with their own idempotency contract.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-state-machines.html">State machines</link> Validate the proposed transition before attempting the write.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-event-sourcing.html">Event sourcing and replay</link> Apply the same identity and base checks to event appends.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

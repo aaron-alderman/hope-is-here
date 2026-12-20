@@ -12,7 +12,7 @@ import { checkCareParity } from './care-parity.mjs';
 const repo = fileURLToPath(new URL('..', import.meta.url));
 const dir = path.join(repo, 'lean');
 const lean = process.env.LEAN || 'lean';
-const ORDER = ['Formation', 'Frontier', 'Covenant', 'Forgiveness', 'Care', 'Sharing'];
+const ORDER = ['Formation', 'Frontier', 'Covenant', 'Forgiveness', 'Care', 'Sharing', 'Addressability', 'BindingLifecycle'];
 
 let version;
 try { version = execFileSync(lean, ['--version'], { encoding: 'utf8' }).trim(); }
@@ -35,6 +35,8 @@ let frontierCases;
 let careCases;
 let sharingCases;
 let albumAccessCases;
+let addressabilityCases;
+let lifecycleCases;
 try {
   for (const f of ORDER) {
     execFileSync(lean, ['-o', path.join(tmp, `${f}.olean`), path.join(dir, `${f}.lean`)], { env });
@@ -86,9 +88,48 @@ try {
     }
   }
   albumAccessCases = accessRows.length;
+  const addressRows = execFileSync(lean, ['--run', path.join(dir, 'AddressabilityParity.lean')], { encoding: 'utf8', env });
+  const addressRun = runAddressability();
+  const addressExpected = addressRows.trim().split(/\r?\n/);
+  assert.equal(addressExpected.length, 16);
+  assert.deepEqual(addressRun, addressExpected, 'Addressability disagrees between Encounter and Lean');
+  addressabilityCases = addressExpected.length;
+  const lifecycleRows = execFileSync(lean, ['--run', path.join(dir, 'BindingLifecycleParity.lean')], { encoding: 'utf8', env });
+  const lifecycleExpected = lifecycleRows.trim().split(/\r?\n/);
+  assert.equal(lifecycleExpected.length, 24);
+  assert.deepEqual([true, false].flatMap(cafeLifecycleRows), lifecycleExpected, 'Binding lifecycle disagrees between Encounter and Lean');
+  lifecycleCases = lifecycleExpected.length;
 } finally {
   for (const f of ORDER) fs.rmSync(path.join(tmp, `${f}.olean`), { force: true });
   fs.rmdirSync(tmp);
+}
+
+function runAddressability() {
+  const run = spawnSync(process.execPath, ['encounter/run.mjs', 'fixture.addressabilityWalkthrough'], { cwd: repo, encoding: 'utf8' });
+  if (run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
+  const { repair, workBoards } = JSON.parse(run.stdout.slice(run.stdout.indexOf('\n') + 1));
+  const decisions = repair.map(({ variant, verdict, connection }) => {
+    if (verdict !== 'bound') {
+      assert.equal(connection, null);
+      return `${variant},${verdict}`;
+    }
+    const { scope, handle, version } = connection.target;
+    return [variant, verdict, scope, handle, version, connection.effect].join(',');
+  });
+  for (const key of ['impact', 'withoutDirect', 'withoutHarborboard', 'retainedByHarborboard', 'retainedByBrowser']) {
+    decisions.push([key, ...workBoards[key].map(({ handle }) => handle)].join(','));
+  }
+  return decisions;
+}
+
+function cafeLifecycleRows(coverage) {
+  const run = spawnSync(process.execPath, ['encounter/run.mjs', 'fixture.cafeLifecycle', JSON.stringify({ coverage })],
+    { cwd: repo, encoding: 'utf8' });
+  if (run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
+  const { rows } = JSON.parse(run.stdout.slice(run.stdout.indexOf('\n') + 1));
+  return rows.map(({ verdict, state, receipt }) => [coverage, verdict, state.revision, state.binding?.target.version ?? '-',
+    state.take ? `${state.take.target.version}:${state.take.active}` : '-', state.available.map(({ version }) => version).join('/'),
+    receipt ? `${receipt.command.id}:${receipt.revision}` : '-', state.receipts.map(({ command }) => command.id).join('/')].join(','));
 }
 
 const facts = [['lean', 'version', (version.match(/version ([\d.]+)/) || [, version])[1]]];
@@ -104,7 +145,7 @@ const target = path.join(dir, 'audit.rel');
 const n = facts.filter((f) => f[1] === 'a').length;
 if (process.argv.includes('--check')) {
   const same = fs.existsSync(target) && fs.readFileSync(target, 'utf8') === body;
-  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? 'matches' : 'DIFFERS FROM'} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases.intake} intake cases and ${frontierCases.replaySteps} steps across ${frontierCases.streams} replay streams; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} proposal cases and ${albumAccessCases} access cases`);
+  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? 'matches' : 'DIFFERS FROM'} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases.intake} intake cases and ${frontierCases.replaySteps} steps across ${frontierCases.streams} replay streams; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} proposal cases and ${albumAccessCases} access cases; Addressability agrees in ${addressabilityCases} binding and graph checks and ${lifecycleCases} lifecycle steps`);
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(target, body);

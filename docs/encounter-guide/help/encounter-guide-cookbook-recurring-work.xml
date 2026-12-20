@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Schedule recurring work</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Choose one policy for intervals missed while the service was offline.</para>
+    <para>This fixed-interval fixture coalesces missed ticks into the latest due occurrence. It returns the next tick and refuses to enqueue before that tick. The occurrence id can deduplicate a repeated wake-up.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke, number.calculate</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A trusted clock, scheduler, and durable cursor</td>
+          <td>Persist the next tick and the accepted occurrence atomically. Choose explicit catch-up, skip, or coalescing semantics.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let catchup = schedule.tick({
+    due = 10
+    now = 27
+  })
+  let early = schedule.tick({
+    due = catchup.next
+    now = 29
+  })
+  assert and(eq(catchup.id, "cleanup-25"), eq(catchup.next, 30), eq(early.id, null), eq(early.next, 30))
+    otherwise "The recurrence cursor is incorrect."
+  let result = f"occurrence={catchup.id} | next={catchup.next} | early waiting"
+
+process schedule.tick:
+  let input = eventInput
+  let elapsed = input.now - input.due
+  let ready = elapsed &gt;= 0
+  let latest = if(ready, input.now - (elapsed % 5), input.due)
+  let result = {
+    id = if(ready, f"cleanup-{latest}", null)
+    next = if(ready, latest + 5, input.due)
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-recurring-work/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">occurrence=cleanup-25 | next=30 | early waiting</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-async-jobs.html">Async jobs</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

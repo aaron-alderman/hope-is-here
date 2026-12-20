@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Encounter worked projects</title>
+    <releaseinfo>Encounter Language Guide · Worked projects</releaseinfo>
+  </info>
+  <section xml:id="projects">
+    <title>Download a project</title>
+    <para>Each project includes complete Encounter source, a REL declaration, and any fixtures needed to run it. The source ZIP and its checksum are available on each project page.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-projects-invoice-cli.html">Invoice CLI</link> Validate command arguments and calculate in integer cents.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-projects-inventory-import.html">Inventory import</link> Parse CSV, validate rows, and summarize stock.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-projects-http-status.html">HTTP status endpoint</link> Start a loopback listener and verify real HTTP responses.</para>
+      </listitem>
+      <listitem>
+        <para><link xlink:href="encounter-guide-projects-repair-cafe.html">Repair Café</link> Install pinned packages offline and report on a repair queue.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

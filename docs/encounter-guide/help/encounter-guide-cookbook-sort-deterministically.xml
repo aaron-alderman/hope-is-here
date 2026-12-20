@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Sort deterministically</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Define a tie-breaker for rows that share a sort key.</para>
+    <para>Order by numeric priority, then by text id. The example selects the next row with a fold, removes it by unique id, and repeats. This small-list algorithm scans the remaining rows on each pass.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code>, <code>text.compare</code></td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>An ordered data source for large inputs</td>
+          <td>Use a host sort or query with the same secondary key and collation when the dataset exceeds the local work budget.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let sorted = repair.order([{
+    priority = 2
+    id = "a"
+  }, {
+    priority = 1
+    id = "c"
+  }, {
+    priority = 1
+    id = "b"
+  }])
+  assert eq(sorted, ["b", "c", "a"])
+    otherwise "Priority or tie-break order changed."
+  let result = f"{at(sorted, 0)},{at(sorted, 1)},{at(sorted, 2)}"
+
+process repair.order:
+  let rows = eventInput
+  let sorted = fold rows as step using state = {
+    remaining = rows
+    ids = []
+  }:
+    let best = fold state.remaining as candidate using chosen = at(state.remaining, 0):
+      let compare = port text.compare {
+        left = candidate.id
+        right = chosen.id
+      }
+      let earlier = or(candidate.priority &lt; chosen.priority, and(candidate.priority == chosen.priority, compare &lt; 0))
+      yield if(earlier, candidate, chosen)
+    yield {
+      remaining = filter(state.remaining, "row", row.id != best.id)
+      ids = append(state.ids, [best.id])
+    }
+  let result = sorted.ids</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-sort-deterministically/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")
+("application", "grant", "text.compare")</programlisting>
+    <screen role="expected-stdout">b,c,a</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-collection-pipelines.html">Collection pipelines</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Application declarations and entry points</title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="wiring">
+    <title>How application.rel connects the pieces</title>
+    <para>An application declaration is a set of REL triples. The <code>application</code> subject names the state profile, module files, exposed entries, named datasets, and capability grants. A <code>data.NAME</code> subject supplies the source and format for a named dataset.</para>
+    <figure xml:id="declaration-flow" role="layout-diagram">
+      <title>From the declaration to the dataset read</title>
+      <orderedlist role="layout-flow">
+        <listitem>
+          <para><emphasis role="bold">Load modules</emphasis></para>
+          <para><code>("application", "module", "main.encounter")</code> loads the entry module. A second <code>module</code> fact loads <code>report.encounter</code> with the helper.</para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Expose entries</emphasis></para>
+          <para><code>("application", "entry", "cli.main")</code> makes the CLI entry available. <code>test.report</code> has its own entry fact. Both call <code>report.summary</code> through the granted <code>kernel.invoke</code> capability.</para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Bind a named dataset</emphasis></para>
+          <para><code>("application", "dataset", "repairs")</code> associates the name with <code>data.repairs</code>. <code>("data.repairs", "source", "repairs.rel")</code> points at the file, and <code>rel-facts</code> presents each row with <code>s</code>, <code>p</code>, and <code>o</code> fields.</para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Grant the read capability</emphasis></para>
+          <para><code>("application", "grant", "application.data")</code> permits the helper’s <code>application.data</code> call. The call requests <code>repairs</code> by name.</para>
+        </listitem>
+      </orderedlist>
+    </figure>
+    <para>The module’s <code>process-module</code> header selects its grammar. The declaration selects which files and entries belong to the application. A helper reachable from an admitted entry can be called within the application without an entry fact of its own.</para>
+  </section>
+  <section xml:id="entry-contracts">
+    <title>Choose the entry for the host</title>
+    <itemizedlist>
+      <listitem><para><code>encounter run --declaration . application.rel</code> invokes the declared <code>cli.main</code>. It receives a list of CLI argument strings as <code>eventInput</code> and returns one text value to standard output.</para></listitem>
+      <listitem><para><code>encounter test --declaration . application.rel</code> runs the declared <code>test.*</code> entries in declaration order. Each receives <code>null</code> with a fresh execution budget and must return <code>true</code>.</para></listitem>
+      <listitem><para>Hosted request and browser profiles select their own named entries, such as <code>app.request</code>, and supply that host’s input and result shapes.</para></listitem>
+    </itemizedlist>
+    <para>Keep these examples in separate directories. Save the labeled blocks as <code>main.encounter</code>, <code>application.rel</code>, <code>report.encounter</code>, and <code>repairs.rel</code>. The <code>stateProfile</code> is required. Paths resolve within the declaration root. The optional <code>sha256</code> pins the dataset bytes. Save <code>repairs.rel</code> exactly as shown, without a final newline.</para>
+  </section>
+  <section xml:id="declaration-v1">
+    <title>Run the /1 application</title>
+    <para><code>run</code> without arguments produces the output below. Appending <code>lamp "floor lamp"</code> passes two arguments and changes the final count to <code>2</code>. Running <code>test</code> prints <code>ok - test.report</code>.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  port kernel.invoke { query = "report.summary"; input = list() } → summary
+  let result = concat($summary, " | args=", count($eventInput))
+
+process test.report:
+  port kernel.invoke { query = "report.summary"; input = list() } → summary
+  assert eq($summary, "First repair: lamp | 2 rows")
+    otherwise "Expected the repair dataset."
+  let result = true</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/declaration-v1")
+("application", "module", "main.encounter")
+("application", "module", "report.encounter")
+("application", "entry", "cli.main")
+("application", "entry", "test.report")
+("application", "grant", "kernel.invoke")
+("application", "grant", "application.data")
+("application", "dataset", "repairs")
+("data.repairs", "source", "repairs.rel")
+("data.repairs", "format", "rel-facts")
+("data.repairs", "sha256", "0bb525e9cfa04d61172cbf859a14e9cef27c079435911280899b9cd4df6cebcd")</programlisting>
+    <para><code>report.encounter</code></para>
+    <programlisting language="encounter" role="report.encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process report.summary:
+  port application.data { name = "repairs" } → rows
+  let first = at($rows, 0)
+  let result = concat("First repair: ", $first.s, " | ", count($rows), " rows")</programlisting>
+    <para><code>repairs.rel</code></para>
+    <programlisting language="rel" role="repairs.rel" xml:space="preserve">("lamp", "status", "open")
+("radio", "status", "done")</programlisting>
+    <screen role="expected-stdout">First repair: lamp | 2 rows | args=0</screen>
+  </section>
+  <section xml:id="declaration-v2">
+    <title>Run the /2 application</title>
+    <para><code>run</code> without arguments produces the output below. Appending <code>lamp "floor lamp"</code> passes two arguments and changes the final count to <code>2</code>. Running <code>test</code> prints <code>ok - test.report</code>.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let summary = report.summary([])
+  let result = concat(summary, " | args=", count(eventInput))
+
+process test.report:
+  let summary = report.summary([])
+  assert eq(summary, "First repair: lamp | 2 rows")
+    otherwise "Expected the repair dataset."
+  let result = true</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/declaration-v2")
+("application", "module", "main.encounter")
+("application", "module", "report.encounter")
+("application", "entry", "cli.main")
+("application", "entry", "test.report")
+("application", "grant", "kernel.invoke")
+("application", "grant", "application.data")
+("application", "dataset", "repairs")
+("data.repairs", "source", "repairs.rel")
+("data.repairs", "format", "rel-facts")
+("data.repairs", "sha256", "0bb525e9cfa04d61172cbf859a14e9cef27c079435911280899b9cd4df6cebcd")</programlisting>
+    <para><code>report.encounter</code></para>
+    <programlisting language="encounter" role="report.encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process report.summary:
+  let rows = port application.data { name = "repairs" }
+  let first = at(rows, 0)
+  let result = concat("First repair: ", first.s, " | ", count(rows), " rows")</programlisting>
+    <para><code>repairs.rel</code></para>
+    <programlisting language="rel" role="repairs.rel" xml:space="preserve">("lamp", "status", "open")
+("radio", "status", "done")</programlisting>
+    <screen role="expected-stdout">First repair: lamp | 2 rows | args=0</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related guide pages</title>
+    <itemizedlist>
+      <listitem><para><link xlink:href="encounter-guide-ports-and-grants.html">Ports and grants</link> shows what happens when a reachable call lacks a grant.</para></listitem>
+      <listitem><para><link xlink:href="encounter-guide-execution.html">Execution model</link> follows admission, invocation, and the reply.</para></listitem>
+    </itemizedlist>
+  </section>
+</article>

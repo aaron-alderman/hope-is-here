@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Request and reply with correlation IDs</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Accept a response only for the matching outstanding request.</para>
+    <para>Carry a correlation id through the envelope. A wrong id is refused even when the response contains an otherwise usable payload.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A transport and a request tracker</td>
+          <td>Associate outstanding requests with callers and deadlines. Handle duplicate or late replies without completing another request.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let reply = request.accept({
+    pending = "q-7"
+    reply = {
+      correlation = "q-7"
+      value = "lamp"
+    }
+  })
+  let refusal = ""
+  try:
+    let ignored = request.accept({
+      pending = "q-7"
+      reply = {
+        correlation = "q-8"
+        value = "lamp"
+      }
+    })
+  catch fault:
+    let refusal = fault.message
+  assert and(eq(reply, "lamp"), eq(refusal, "Correlation mismatch."))
+    otherwise "A reply crossed request boundaries."
+  let result = f"reply={reply} | wrong correlation refused"
+
+process request.accept:
+  let input = eventInput
+  assert input.pending == input.reply.correlation
+    otherwise "Correlation mismatch."
+  let result = input.reply.value</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-request-reply-correlation/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">reply=lamp | wrong correlation refused</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-messages.html">Message passing</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-timeouts.html">Timeouts and deadlines</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

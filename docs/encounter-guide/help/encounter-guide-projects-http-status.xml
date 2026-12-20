@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>HTTP status endpoint</title>
+    <releaseinfo>Encounter Language Guide · Worked projects</releaseinfo>
+  </info>
+  <section xml:id="start">
+    <title>Download and unpack</title>
+    <para>Serve a small status endpoint with the portable Encounter /2 HTTP listener.</para>
+    <para>
+      <link xlink:href="../downloads/encounter-project-http-status.zip">Download source ZIP</link> · <link xlink:href="../downloads/encounter-project-http-status.zip.sha256">SHA-256</link>
+    </para>
+    <para>The archive contains main.encounter and application.rel. Use the Encounter /2 compiler from the catalogue and run the commands from the unpacked directory. Substitute the path to your compiler for encounter-v2.</para>
+  </section>
+  <section xml:id="run">
+    <title>Run and test the project</title>
+    <para>
+      <code>encounter-v2 test --declaration . application.rel</code> returns <code>a passing test.routes result</code>.</para>
+    <para>
+      <code>curl -i http://127.0.0.1:8080/status</code> returns <code>HTTP 200 with the body ready</code>.</para>
+    <para>
+      <code>curl -i http://127.0.0.1:8080/missing</code> returns <code>HTTP 404 with the body route not found</code>.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Host capabilities</title>
+    <para>Run with the downloadable Encounter /2 host that provides serve. The listener binds to loopback. The REL declaration exposes app.request and test.routes, and kernel.invoke lets the tests call the handler. The application has no external dependency or store grant.</para>
+  </section>
+  <section xml:id="design">
+    <title>How the project works</title>
+    <para>Start the listener with encounter-v2 serve --declaration . application.rel 8080. Keep it running while you send requests from a second terminal. Stop it with Ctrl+C. The downloadable host accepts GET and returns 405 for POST.</para>
+    <para>The handler checks the path and returns a record containing status and text. Readiness is constant in this project. Add qualified dependency observations or a drain signal before using it to route live service traffic.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related material</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-projects.html">Worked projects index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-http-request.html">HTTP request handling</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-probes.html">Readiness and liveness probes</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Declare minimum grants</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Grant only the admitted capability the program uses.</para>
+    <para>The successful declaration allows text.trim. A second declaration omits the grant and checks the native refusal. The trusted host decides which grants it admits.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>text.trim</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A capability-aware linker and deployment policy</td>
+          <td>Review the declared ports and keep the declaration scoped to the entry. Preserve the admission failure in the qualification record.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let result = port text.trim { value = " lamp " }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-minimum-grants/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "text.trim")</programlisting>
+    <screen role="expected-stdout">lamp</screen>
+  </section>
+  <section xml:id="refusal-v2">
+    <title>Verify refusal without the grant</title>
+    <para>Use a fresh directory and save the blocks as main.encounter and application.rel. Run encounter run --declaration . application.rel. It should exit with an error and print the diagnostic shown below.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let result = port text.trim { value = " lamp " }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/minimum-grants/refusal/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stderr">port not granted: text.trim</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-authorize-a-command.html">Authorize a command</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

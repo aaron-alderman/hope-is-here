@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documents>
+  <document id="authoring-overview" title="Make something you can still change">
+    <p>Write down what you want to happen, who gets a say, and what should happen when something goes wrong. Then build something another person can understand, change, and run.</p>
+  </document>
+  <document id="authoring-intro" title="Introduction to Authoring">
+    <heading id="what-is-authoring">What is authoring?</heading>
+    <p>Imagine you run a repair café. “Book a repair” sounds simple until two people need the same bench, a part goes missing, or a volunteer has to make a decision. Authoring means making those choices explicit so someone else can understand and change the way the café works.</p>
+    <heading id="authoring-and-programming">How does authoring differ from programming?</heading>
+    <p>Programming specifies what a computer does. Authoring also records what the people involved mean, who can decide, and what should remain open to change. A program can carry out part of that agreement.</p>
+    <heading id="authoring-after-ai">If AI disappears, can I continue to author?</heading>
+    <p><t value="Try explaining one rule, changing it, rerunning the work, and recovering the earlier version without the originating AI. The camera handover shows what was rehearsed and what still needs a witnessed human trial. "/><a href="care-technical.html#s-church-human-trial">Read what the handover still needs to show</a></p>
+    <heading id="authoring-practices">Authoring best practices</heading>
+    <ul>
+      <li>Start with a real situation. Ask who can make a choice and who bears the cost when it goes wrong.</li>
+      <li>Write down assumptions and permission explicitly. Include cases where someone declines, a record is missing, or the same event arrives twice.</li>
+      <li>Give each rule an example someone else can run. Preserve the input, outcome, and earlier versions so the rule can be challenged and changed.</li>
+    </ul>
+    <p><a href="method-technical.html#s-authoring">Read the Lightning method in practice</a></p>
+    <heading id="authoring-questions">Authoring Q&amp;A</heading>
+    <p><strong>Do I have to start with code?</strong><t value=" Start with a situation and one decision people can disagree about. Put each choice and consequence in plain language before giving it a runnable form."/></p>
+    <p><strong>What if someone finds a mistake?</strong><t value=" Keep the original result and the objection visible. Show what changed and which earlier decisions need another look. "/><a href="frontier-technical.html#s-qa-real-correction">Follow a real correction</a></p>
+  </document>
+  <document id="authoring-languages" title="Encounter, XML, REL and Lean">
+    <heading id="encounter-language-guide">Encounter Language Guide</heading>
+    <p><t value="Learn the language through the Encounter guide, with chapters on execution, permissions, application declarations, a cookbook, and worked projects. Hope Is Here renders these chapters from the DocBook source bundled with the Encounter 0.1.16 standalone package. "/><a href="encounter-guide/docs/encounter-guide.html">Open the Encounter Language Guide</a></p>
+    <heading id="xml-authoring">XML authoring</heading>
+    <p><t value="XML names the parts people author and read, such as a question, a section, or a walkthrough. Hope Is Here generates pages from these source documents. "/><a href="source.html#source-theory%2Fauthoring.xml">Inspect an authored XML source</a></p>
+    <heading id="what-is-rel">What is REL?</heading>
+    <p><t value="REL records facts as triples. A triple can name a record, a property of that record, and the value of that property. In the correction replay, REL supplies the observation and the results the run must match. "/><a href="source.html#source-encounter%2Fqa%2Freplay.rel">Read the replay inputs</a></p>
+    <heading id="lean-integration">How does Lean integrate?</heading>
+    <p><t value="Lean proves rules about a stated model. Encounter runs examples against the executable rules. The release checks compare both on supplied inputs. The proof and the comparison each have their own scope. "/><a href="evidence-technical.html#proof-frontier-replay">See the replay proof and its limits</a></p>
+    <heading id="combining-formats">Combining Encounter, XML, REL and Lean</heading>
+    <p><t value="The real QA correction brings all four together. XML explains the challenge, REL holds the inputs and recorded run, Encounter evaluates the inputs, and Lean checks the rule about counting a repeat. "/><a href="frontier-technical.html#s-qa-correction-replay">Follow the example through the four formats</a></p>
+    <heading id="temple">Temple</heading>
+    <p><t value="Temple3 is the project’s protocol for recording who may make a change and what a witness needs to check. Encounter expresses application rules and REL carries the declarations and records. "/><a href="applications-technical.html#app-temple3">Open the Temple3 entry</a></p>
+  </document>
+  <document id="authoring-suite" title="Application Suite">
+    <p>Explore places to make, run, and inspect work, then follow the catalogue to see the wider suite.</p>
+    <ul>
+      <li><a href="applications-technical.html#app-sourcery-os">Sourcery OS AppDev and Workspace</a><t value=" · Start with the desktop and registry demonstrations."/></li>
+      <li><a href="applications-technical.html#app-game-hub">Game Hub</a><t value=" · Find games, design tools, and workbenches."/></li>
+    </ul>
+    <heading id="sourcery-os">Sourcery OS</heading>
+    <p><t value="A native workspace for finding and using applications and capabilities in the context of the work. The reason to build an OS is to explore whether those connections can be part of the desktop itself. The retained Workspace and Registry Demo cover specific capabilities. "/><a href="applications-technical.html#app-sourcery-os">See features and documented maturity</a></p>
+    <heading id="factory-kenotic-core">Factory Kenotic Core (FKC) VM</heading>
+    <p><t value="FKC explores how to give an agent a defined task and limit what it can do. It is kenotic when the machine's power serves the task, decisions stay attributable to people, and the agent can hand the work back. Start with one bounded task and inspect the qualification before relying on it more widely. "/><a href="applications-technical.html#app-fkc">Open the FKC design and evidence</a></p>
+    <heading id="ground-zero-metaverse">Ground Zero Metaverse</heading>
+    <p><t value="Start with a visible need in a world and follow it into an actual piece of work. At Maya’s Repair Café, a machine, its version, a repair request, and the people doing the work can stay connected. The same approach could connect other shared spaces to the work that keeps them going. "/><a href="method-technical.html#s-addressability">See what happens at the Repair Café</a></p>
+  </document>
+  <document id="assurance-permission" title="Permission and boundaries">
+    <p>Can I see who agreed to a use, when it ends, and what changes when permission is withdrawn?</p>
+    <ul>
+      <li><a href="method-technical.html#s-photo-album-access">Follow a photo album through viewing, download, expiry and withdrawal</a></li>
+      <li><a href="method-technical.html#s-photo-album-live-enforcement">See what a live service still has to enforce</a></li>
+      <li><a href="method-technical.html#s-addressability-limits">Check what the Repair Café examples establish</a></li>
+      <li><a href="method-technical.html#s-cafe-binding-lifecycle">Check a failed save, a retried replacement, and the old training take</a></li>
+    </ul>
+  </document>
+  <document id="assurance-care" title="Care and handover">
+    <p>Can someone refuse help, and can they carry on after the helper steps back?</p>
+    <ul>
+      <li><a href="evidence-technical.html#proof-responsible-help">See how the choices change as a child becomes more capable</a></li>
+      <li><a href="care-technical.html#s-church-rehearsal">Read the Church on the Air rehearsal</a></li>
+      <li><a href="care-technical.html#s-church-human-trial">See what still needs a witnessed human trial</a></li>
+    </ul>
+  </document>
+  <document id="assurance-corrections" title="Challenges and corrections">
+    <p>Who can challenge a finding, who can hear it, and what changes after a correction?</p>
+    <ul>
+      <li><a href="frontier-technical.html#s-qa-real-correction">Follow the real duplicate-observation correction</a></li>
+      <li><a href="frontier-technical.html#s-qa-correction-review">See why independent sign-off is still open</a></li>
+      <li><a href="frontier-technical.html#s-disputed-care-review">See how the fictional care dispute preserves both accounts</a></li>
+    </ul>
+  </document>
+  <document id="assurance-reproduction" title="Reproduction and proofs">
+    <p>Can I rerun the check and see what follows from the inputs and assumptions?</p>
+    <ul>
+      <li><a href="verification.html">Run the release checks</a></li>
+      <li><a href="evidence-technical.html#s-proofs">Read the Encounter and Lean proof catalogue</a></li>
+      <li><a href="captures.html">Browse retained application records</a></li>
+      <li><a href="source.html">Inspect the application source</a></li>
+    </ul>
+  </document>
+  <document id="assurance-research" title="Claims and research">
+    <p>What evidence could change our minds about the broader proposal?</p>
+    <ul>
+      <li><a href="model-technical.html#s-falsification">Read the test that could rule out a shared mechanism</a></li>
+      <li><a href="evidence-technical.html#s-independent-verification">See which claims still need independent verification</a></li>
+      <li><a href="public-work.html">Trace the research sources</a></li>
+    </ul>
+  </document>
+</documents>

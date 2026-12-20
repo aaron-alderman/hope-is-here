@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Health checks</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Collect bounded observations of required and optional dependencies. Attach a sample time so an old success cannot stand in for a current observation. Aggregate the observations into healthy, degraded, or unhealthy and include a concise reason for each failed check.</para>
+    <para>This example uses two dependencies. It tests a fully healthy report, an optional dependency failure, a required dependency failure, and a stale success. A stale required observation makes the overall report unhealthy.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Aggregates supplied observations and applies a numeric freshness limit. The example uses no network or runtime clock.</td>
+        </tr>
+        <tr>
+          <th scope="row">Dependency checks</th>
+          <td>Timeout-aware host adapters, a trusted clock, and bounded sampling</td>
+          <td>Collect each observation under its own time budget. Use narrow read-only checks. Sample and cache results so a health request does not cause a burst of dependency calls.</td>
+        </tr>
+        <tr>
+          <th scope="row">Health reporting</th>
+          <td>A host route or monitoring publisher with an appropriate access policy</td>
+          <td>Expose the aggregate and approved reason codes. Keep detailed errors and connection metadata in diagnostics with separate access controls.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let store = {
+    name = "store"
+    required = true
+    ok = true
+    sampled = 9
+  }
+  let index = {
+    name = "search"
+    required = false
+    ok = true
+    sampled = 9
+  }
+  let healthy = health.report({
+    now = 10
+    checks = [store, index]
+  })
+  let degraded = health.report({
+    now = 10
+    checks = [store, {
+      name = "search"
+      required = false
+      ok = false
+      sampled = 9
+    }]
+  })
+  let unhealthy = health.report({
+    now = 10
+    checks = [{
+      name = "store"
+      required = true
+      ok = false
+      sampled = 9
+    }, index]
+  })
+  let expired = health.report({
+    now = 16
+    checks = [store]
+  })
+  assert and(eq(healthy.status, "healthy"), eq(degraded.status, "degraded"), eq(degraded.reasons, ["search:failed"]))
+    otherwise "Expected optional failure to degrade health."
+  assert and(eq(unhealthy.status, "unhealthy"), eq(unhealthy.reasons, ["store:failed"]), eq(expired.status, "unhealthy"), eq(expired.reasons, ["store:stale"]))
+    otherwise "Required failure or stale data must make health unhealthy."
+  let result = f"{healthy.status} | {degraded.status} {at(degraded.reasons, 0)} | {unhealthy.status} {at(unhealthy.reasons, 0)} | {at(expired.reasons, 0)}"
+
+process health.report:
+  let input = eventInput
+  assert count(input.checks)
+    otherwise "Expected health observations."
+  let summary = fold input.checks as check using report = {
+    requiredFailed = false
+    reasons = []
+  }:
+    let age = input.now - check.sampled
+    let fresh = and(age &gt;= 0, age &lt;= 5)
+    let reason = if(fresh, if(check.ok, null, "failed"), "stale")
+    let requiredFailed = if(and(check.required, reason), true, report.requiredFailed)
+    let reasons = if(reason, append(report.reasons, [f"{check.name}:{reason}"]), report.reasons)
+    yield {
+      requiredFailed = requiredFailed
+      reasons = reasons
+    }
+  let result = {
+    status = if(summary.requiredFailed, "unhealthy", if(count(summary.reasons), "degraded", "healthy"))
+    reasons = summary.reasons
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-health-checks/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">healthy | degraded search:failed | unhealthy store:failed | store:stale</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>This fixture treats observations older than five ticks, or observations dated in the future, as stale. In a hosted service, define the expected check inventory so a missing observation can be reported as unknown or unhealthy. Supply a trustworthy sampling clock and a configured freshness limit.</para>
+    <para>Use the detailed report to diagnose impairment. Feed only the dependency checks that matter for traffic into readiness. Keep liveness tied to the service’s own ability to make progress.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-probes.html">Readiness and liveness probes</link> Map service signals to traffic and restart decisions.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-graceful-degradation.html">Graceful degradation</link> Keep serving the core feature when an optional dependency fails.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

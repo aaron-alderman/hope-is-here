@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Event sourcing and replay</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Record what happened as ordered domain events. A projection starts from known state and folds those events into the current view. Replaying the same ordered events with the same projection code gives the same result.</para>
+    <para>This example replays an inventory stream twice, reconstructs a historical quantity from a prefix, and refuses a stream with a sequence gap. Each event carries a stream position, a kind, and its quantity.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Invokes replay over event lists in memory and evaluates numeric comparisons and subtraction. It reads no clock and performs no external writes.</td>
+        </tr>
+        <tr>
+          <th scope="row">Durable event stream</th>
+          <td>An append-only event store, or hosted <code>storage.cas</code> with a bound revision store and application-owned event records</td>
+          <td>Append events at an expected stream revision and preserve their order and identity.</td>
+        </tr>
+        <tr>
+          <th scope="row">Recovery and projections</th>
+          <td>A host capability that reads the saved events or a bound <code>storage.snapshot</code> containing the event records</td>
+          <td>Read the ordered log or a verified prefix. Track projection checkpoints by stream identity and sequence.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let first = {
+    sequence = 1
+    kind = "stock.received"
+    quantity = 5
+  }
+  let second = {
+    sequence = 2
+    kind = "stock.sent"
+    quantity = 2
+  }
+  let events = [first, second]
+  let head = inventory.replay(events)
+  let repeated = inventory.replay(events)
+  let historical = inventory.replay([first])
+  assert and(eq(head, repeated), eq(head.quantity, 3), eq(historical.quantity, 5))
+    otherwise "Replay result changed."
+  let refusal = "missing refusal"
+  try:
+    let unexpected = inventory.replay([second])
+  catch fault:
+    let refusal = fault.message
+  assert refusal == "Expected the next sequence."
+    otherwise "Expected a sequence gap refusal."
+  let result = f"at 1={historical.quantity} | at {head.sequence}={head.quantity} | replay agrees | gap refused"
+
+process inventory.replay:
+  let state = fold eventInput as event using projection = {
+    sequence = 0
+    quantity = 0
+  }:
+    assert event.sequence == (projection.sequence + 1)
+      otherwise "Expected the next sequence."
+    assert includes(["stock.received", "stock.sent"], event.kind)
+      otherwise "Unknown inventory event."
+    assert event.quantity &gt;= 0
+      otherwise "Expected a nonnegative quantity."
+    let quantity = if(event.kind == "stock.received", projection.quantity + event.quantity, projection.quantity - event.quantity)
+    assert quantity &gt;= 0
+      otherwise "Shipment would overdraw stock."
+    yield {
+      sequence = event.sequence
+      quantity = quantity
+    }
+  let result = state</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-event-sourcing/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">at 1=5 | at 2=3 | replay agrees | gap refused</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>Store the data the projection needs in the event payload. Keep external calls and current time out of replay. Record an event schema version, retain old event interpretation or migrate it explicitly, and version projection code when its interpretation changes.</para>
+    <para>The hosted storage history contract reports store revisions. Define your own domain event records and recording policy. A stored snapshot can accelerate replay if it identifies the stream, sequence, and projection version it represents.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-cqrs.html">CQRS</link> Serve a query from a projection built by replay.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retries.html">Idempotent retries with optimistic concurrency</link> Protect the append against retries and competing writers.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

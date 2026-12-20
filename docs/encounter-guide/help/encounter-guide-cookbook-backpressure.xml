@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Backpressure</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Admission is where producers learn whether a consumer has room. Set a capacity, count outstanding work, and return an explicit busy response when full. In this recipe, a pending job and a claimed job both consume capacity until completion.</para>
+    <para>With unique job ids, the example fills a two-job queue, refuses a third job, and claims one of the accepted jobs. It verifies that claiming does not free capacity. After acknowledgement, retrying the third job succeeds.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Invokes bounded admission, claim, and acknowledgement. The capacity check uses a numeric comparison.</td>
+        </tr>
+        <tr>
+          <th scope="row">Concurrent producers and consumers</th>
+          <td>A bounded host queue or a bound revision store with <code>storage.cas</code></td>
+          <td>Enforce the capacity check and enqueue at one atomic boundary. Count the work that is still the system’s responsibility.</td>
+        </tr>
+        <tr>
+          <th scope="row">Upstream clients</th>
+          <td>A host response channel and a caller retry policy</td>
+          <td>Expose busy as a distinct outcome. An HTTP adapter can translate temporary overload to an appropriate response and include a retry delay when it can justify one.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let empty = {
+    limit = 2
+    pending = []
+    active = []
+  }
+  let first = queue.offer({
+    queue = empty
+    id = "j-7"
+  })
+  let second = queue.offer({
+    queue = first.queue
+    id = "j-8"
+  })
+  let full = queue.offer({
+    queue = second.queue
+    id = "j-9"
+  })
+  assert and(eq(first.status, "accepted"), eq(second.status, "accepted"), eq(full.status, "busy"), eq(full.queue, second.queue))
+    otherwise "A busy offer must leave the queue unchanged."
+  let claimed = queue.claim(full.queue)
+  assert and(eq(claimed.id, "j-7"), eq(claimed.queue.pending, ["j-8"]))
+    otherwise "Expected the first job to become active."
+  let stillFull = queue.offer({
+    queue = claimed.queue
+    id = "j-9"
+  })
+  assert and(eq(stillFull.status, "busy"), eq(stillFull.queue, claimed.queue))
+    otherwise "Claiming must not release capacity."
+  let freed = queue.ack({
+    queue = stillFull.queue
+    id = claimed.id
+  })
+  let retried = queue.offer({
+    queue = freed
+    id = "j-9"
+  })
+  assert and(eq(retried.status, "accepted"), eq(retried.queue.pending, ["j-8", "j-9"]), eq(retried.queue.active, []))
+    otherwise "Expected acknowledgement to free one slot."
+  let result = f"capacity={retried.queue.limit} | busy before and after claim | accepted after acknowledgement | pending={count(retried.queue.pending)}"
+
+process queue.offer:
+  let input = eventInput
+  let queue = input.queue
+  let outstanding = count(queue.pending) + count(queue.active)
+  let available = outstanding &lt; queue.limit
+  let result = {
+    status = if(available, "accepted", "busy")
+    queue = if(available, {
+      limit = queue.limit
+      pending = append(queue.pending, [input.id])
+      active = queue.active
+    }, queue)
+  }
+
+process queue.claim:
+  let queue = eventInput
+  assert count(queue.pending)
+    otherwise "No pending work."
+  let id = at(queue.pending, 0)
+  let result = {
+    id = id
+    queue = {
+      limit = queue.limit
+      pending = filter(queue.pending, "pendingId", pendingId != id)
+      active = append(queue.active, [id])
+    }
+  }
+
+process queue.ack:
+  let input = eventInput
+  assert includes(input.queue.active, input.id)
+    otherwise "Job is not active."
+  let result = {
+    limit = input.queue.limit
+    pending = input.queue.pending
+    active = filter(input.queue.active, "activeId", activeId != input.id)
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-backpressure/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">capacity=2 | busy before and after claim | accepted after acknowledgement | pending=2</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>Choose the capacity unit that matches the bottleneck, such as jobs, bytes, or weighted work. A system can cap both pending work and active worker slots. Count downstream work as well when acknowledging upstream would otherwise hide an overload.</para>
+    <para>Return a busy response before accepting responsibility for new work. Configure callers to back off, bound their retry budget, and add jitter where appropriate. If retrying a submission after losing a response, use an idempotency key to distinguish an already accepted job from a fresh offer.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-worker-queues.html">Worker queues</link> Separate claim from completion.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retries.html">Idempotent retries with optimistic concurrency</link> Deduplicate retried work at the enqueue boundary.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

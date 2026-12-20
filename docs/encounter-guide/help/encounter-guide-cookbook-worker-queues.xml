@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Worker queues</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>A queue separates pending work from claims. A claim binds a job to a worker for a bounded interval. Acknowledge using the claim token so an expired worker cannot complete a job that has been assigned again.</para>
+    <para>The example starts with two pending jobs. Worker A claims the first, its lease expires, and worker B claims that job again. The old acknowledgement is refused. Worker B acknowledges the new claim, and the second job stays pending.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Runs FIFO selection, claim expiry, and acknowledgement in memory. The caller supplies time, lease duration, and claim tokens.</td>
+        </tr>
+        <tr>
+          <th scope="row">Concurrent workers</th>
+          <td>An atomic durable queue adapter, or a bound revision store with <code>storage.snapshot</code> and <code>storage.cas</code></td>
+          <td>Make each claim, expiry, and acknowledgement a conditional update so two workers cannot commit the same claim.</td>
+        </tr>
+        <tr>
+          <th scope="row">Lease time and retry policy</th>
+          <td>A trusted clock and a host scheduler or wake-up mechanism</td>
+          <td>Drive expiry, renewal, delayed retries, and dead-letter handling. The host must generate fresh claim tokens and bind them to the worker and job.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let queue = {
+    pending = ["j-7", "j-8"]
+    active = null
+  }
+  let first = queue.claim({
+    queue = queue
+    worker = "A"
+    token = "lease-a"
+    now = 10
+    duration = 5
+  })
+  assert and(eq(first.active.job, "j-7"), eq(first.pending, ["j-8"]))
+    otherwise "Expected the first pending job."
+  let early = queue.expire({
+    queue = first
+    now = 14
+  })
+  assert eq(early, first)
+    otherwise "A live lease should survive expiry checks."
+  let expired = queue.expire({
+    queue = first
+    now = 15
+  })
+  let second = queue.claim({
+    queue = expired
+    worker = "B"
+    token = "lease-b"
+    now = 15
+    duration = 5
+  })
+  let refusal = "missing refusal"
+  try:
+    let unexpected = queue.ack({
+      queue = second
+      token = "lease-a"
+      now = 16
+    })
+  catch fault:
+    let refusal = fault.message
+  assert refusal == "Claim no longer active."
+    otherwise "The old token must be refused."
+  let done = queue.ack({
+    queue = second
+    token = "lease-b"
+    now = 16
+  })
+  assert and(eq(done.active, null), eq(done.pending, ["j-8"]))
+    otherwise "Expected one pending job after acknowledgement."
+  let result = f"{first.active.job}: {first.active.worker} to {second.active.worker} | old claim refused | pending={at(done.pending, 0)}"
+
+process queue.claim:
+  let input = eventInput
+  let queue = input.queue
+  assert and(eq(queue.active, null), count(queue.pending), input.worker, input.token)
+    otherwise "Expected pending work and a free worker slot."
+  assert input.duration &gt; 0
+    otherwise "Expected a positive lease duration."
+  let first = at(queue.pending, 0)
+  let result = {
+    pending = filter(queue.pending, "id", id != first)
+    active = {
+      job = first
+      worker = input.worker
+      token = input.token
+      until = input.now + input.duration
+    }
+  }
+
+process queue.expire:
+  let input = eventInput
+  let queue = input.queue
+  let lease = queue.active
+  let result = queue
+  when lease:
+    when lease.until &lt;= input.now:
+      let result = {
+        pending = append([lease.job], queue.pending)
+        active = null
+      }
+
+process queue.ack:
+  let input = eventInput
+  let queue = input.queue
+  let lease = queue.active
+  assert lease
+    otherwise "Claim no longer active."
+  assert and(eq(lease.token, input.token), input.now &lt; lease.until)
+    otherwise "Claim no longer active."
+  let result = {
+    pending = queue.pending
+    active = null
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-worker-queues/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">j-7: A to B | old claim refused | pending=j-8</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>This fixture models one active slot, unique job ids, and requeueing an expired job at the front. A production queue can use many claim records and a retry policy that keeps a failing job from blocking newer work.</para>
+    <para>A lease expiring means delivery can repeat. Make the job’s effects idempotent and persist completion under the current claim. A fencing token checked at the write boundary prevents a late worker from overwriting another worker’s result. A clean acknowledgement by itself cannot undo an external effect performed by an expired worker.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retries.html">Idempotent retries with optimistic concurrency</link> Bind each commit to the right operation and revision.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-backpressure.html">Backpressure</link> Bound the total number of pending and claimed jobs.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

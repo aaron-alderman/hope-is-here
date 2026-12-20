@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Package a reusable library</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Separate a stable exported process from its consumers.</para>
+    <para>The runnable fixture links two modules and tests the same export from a consumer. At release time bundle the library source and DocBook Help, declare the public export and exact dependency versions, then publish and record the package digest in the consumer lock. An offline install uses the pinned archives from cache.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code></td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>The Encounter package registry and installer</td>
+          <td>Publish the versioned source and Help through a qualified registry. In a fresh consumer install from a populated cache and run the consumer against the installed module.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first two blocks as <code>main.encounter</code> and <code>application.rel</code>. Save the third block as library.encounter. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let minutes = library.combine([10, 15])
+  let empty = library.combine([])
+  assert and(eq(minutes, 25), eq(empty, 0))
+    otherwise "Library export changed."
+  let result = f"library total={minutes} | empty={empty}"</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-package-a-library/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "module", "library.encounter")</programlisting>
+    <programlisting language="encounter" role="library.encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process library.combine:
+  let result = fold eventInput as value using total = 0:
+    yield total + value</programlisting>
+    <screen role="expected-stdout">library total=25 | empty=0</screen>
+  </section>
+  <section xml:id="release-workflow">
+    <title>Release and install from cache</title>
+    <para>List the package id, version, public exports, grants, and exact dependencies in the package’s DocBook manifest. The release process checks the examples and emits an archive and its SHA-256. Use the manifest and the archive digest together when pinning the consumer’s REL lock.</para>
+    <para>To try the installer with published packages, extract the <link xlink:href="../downloads/registry-client-linux-x64.zip">Linux registry client</link>. Copy the two package archives from the cache directory in the <link xlink:href="../downloads/encounter-packages-windows-x64-1.0.2.zip">1.0.2 package kit</link> into the client’s consumer directory beside <code>packages.lock.rel</code>.</para>
+    <para>From the extracted Linux client directory, run <code>./encounter run --declaration consumer installer.rel offline</code>. Expect <code>Installed 2 pinned packages (offline).</code> Then run <code>./encounter test --declaration consumer application.rel</code> to exercise the installed packages. The installer writes the installed DocBook Help next to the consumer declaration.</para>
+    <para>See <link xlink:href="std-1.0.2.html">std 1.0.2 Help</link> for a published package manifest and its downloadable XML.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-extract-a-process.html">Extract a reusable process</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

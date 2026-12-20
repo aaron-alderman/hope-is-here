@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Carry correlation across process and port calls</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Forward a small correlation context and a capability-specific payload.</para>
+    <para>A request identifier follows the result through linked processes. The digest port takes only the text it needs. The fixture checks the digest and the returned correlation independently.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke, digest.sha256</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A trusted ingress and trace sink</td>
+          <td>Issue or validate a correlation id at ingress. Attach it to diagnostic events and explicitly propagate it through adapters that participate in tracing.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let reply = work.submit({
+    correlation = "req-7"
+    text = "abc"
+    privateNote = "fixture"
+  })
+  assert and(eq(reply.correlation, "req-7"), eq(reply.digest, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"), not(at(reply, "privateNote")))
+    otherwise "Correlation or capability input changed."
+  let result = f"{reply.correlation} | digest verified"
+
+process work.submit:
+  let input = eventInput
+  assert input.correlation
+    otherwise "Correlation required."
+  let result = work.hash({
+    correlation = input.correlation
+    text = input.text
+  })
+
+process work.hash:
+  let input = eventInput
+  let digest = port digest.sha256 { text = input.text }
+  let result = {
+    correlation = input.correlation
+    digest = digest
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-carry-correlation/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "digest.sha256")</programlisting>
+    <screen role="expected-stdout">req-7 | digest verified</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-request-reply-correlation.html">Request and reply with correlation IDs</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Validate untrusted input at the boundary</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Validate the action and pass an allowlisted record to the next process.</para>
+    <para>The fixture checks that an unrecognized action is refused and that a caller-supplied role field never becomes part of the normalized command.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke, value.describe</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A bounded decoder and trusted caller context</td>
+          <td>Apply size and shape limits, route only known actions, and derive authority from the host session before invoking any effect.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let cleaned = command.normalize({
+    action = "show"
+    id = "r-7"
+    role = "owner"
+  })
+  let refusal = ""
+  try:
+    let ignored = command.normalize({
+      action = "unknown"
+      id = "r-7"
+    })
+  catch fault:
+    let refusal = fault.message
+  assert and(eq(cleaned.id, "r-7"), not(at(cleaned, "role")), eq(refusal, "Unknown action."))
+    otherwise "Unexpected input reached the command boundary."
+  let result = f"show={cleaned.id} | role ignored | action refused"
+
+process command.normalize:
+  let input = eventInput
+  assert eq(at(input, "action"), "show")
+    otherwise "Unknown action."
+  let id = at(input, "id")
+  let shape = port value.describe { value = id }
+  assert and(eq(shape.type, "string"), id)
+    otherwise "Expected a text id."
+  let result = {
+    action = "show"
+    id = id
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-untrusted-input-boundary/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "value.describe")</programlisting>
+    <screen role="expected-stdout">show=r-7 | role ignored | action refused</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-record-validation.html">Record validation</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

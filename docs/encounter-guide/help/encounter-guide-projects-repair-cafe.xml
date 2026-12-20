@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Repair Café</title>
+    <releaseinfo>Encounter Language Guide · Worked projects</releaseinfo>
+  </info>
+  <section xml:id="download">
+    <title>Download and unpack</title>
+    <para>Build a report from a repair queue. The ZIP bundles Encounter source, REL repair records and declarations, the package lock, and the pinned <code>encounter/std</code> and <code>encounter/test</code> packages.</para>
+    <para><link xlink:href="../downloads/encounter-project-repair-cafe.zip">Download source ZIP</link> · <link xlink:href="../downloads/encounter-project-repair-cafe.zip.sha256">SHA-256</link></para>
+    <para>Get the Linux client from the Encounter Complete Kit before going offline. In the commands below, <code>encounter</code> is that client. Use its full path if it is outside your PATH. Run the commands inside the unpacked source ZIP directory.</para>
+  </section>
+  <section xml:id="offline">
+    <title>Walk through the project offline</title>
+    <orderedlist>
+      <listitem>
+        <para>Install the two packages from the bundled REL cache.</para>
+        <para><code>encounter run --declaration . installer.rel offline</code></para>
+        <para>Expect <code>Installed 2 pinned packages (offline).</code> The installer checks the lock hashes and writes the linked modules and <filename>application.rel</filename>.</para>
+      </listitem>
+      <listitem>
+        <para>List the open repairs.</para>
+        <para><code>encounter run --declaration . application.rel open</code></para>
+        <para>Expect two open repairs totaling 65 minutes. The bicycle brake takes 40 minutes and the floor lamp takes 25.</para>
+        <para>Run it with <code>done</code> to see the completed repair or <code>all</code> to see all three. Try <code>unknown</code> to see the warning and fallback to open repairs.</para>
+      </listitem>
+      <listitem>
+        <para>Run the report and recovery tests.</para>
+        <para><code>encounter test --declaration . application.rel</code></para>
+        <para>Expect <code>ok - test.report</code> and <code>ok - test.recovery</code>.</para>
+      </listitem>
+    </orderedlist>
+  </section>
+  <section xml:id="design">
+    <title>Follow the source</title>
+    <para>Start with <filename>repairs.rel</filename>. Each fact specifies the item, its status, and the repair time in minutes. <filename>kitchen-sink.encounter</filename> validates the records, filters by status, and calculates the total minutes. <filename>packages.lock.rel</filename> pins both packages by version and SHA-256. The offline run needs no registry or network access.</para>
+    <para>Read the <link xlink:href="encounter-guide-cookbook-package-a-library.html">package-a-library recipe</link> for the publishing side, or return to the <link xlink:href="encounter-guide-projects.html">worked projects index</link>.</para>
+  </section>
+</article>

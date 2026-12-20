@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Retry backoff with jitter</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Retry transient failures with a bounded budget. Double the delay ceiling each retry until it reaches a cap, then sample a delay from zero up to the ceiling. This full-jitter policy spreads retries that would otherwise wake together.</para>
+    <para>The example uses zero-based retry numbers and supplies three deterministic draws. It checks a first delay, growth, capping, an exhausted budget, and refusal to schedule an attempt at the caller’s deadline.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code>, <code>number.isNatural</code></td>
+          <td>Evaluates the retry policy, validates the retry number, and uses explicit time and a supplied sample.</td>
+        </tr>
+        <tr>
+          <th scope="row">Scheduling retries</th>
+          <td>A host clock, delayed job scheduler, and a per-attempt randomness source</td>
+          <td>Read the current time and sample a delay after a retryable failure. Persist the retry with its due time or let an approved scheduler own it.</td>
+        </tr>
+        <tr>
+          <th scope="row">Retrying effects</th>
+          <td>An idempotency contract and a cancellation or deadline check</td>
+          <td>Reuse the original operation identity when a prior attempt may already have committed. Recheck the budget and deadline when the scheduled job wakes.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let first = retry.plan({
+    retry = 0
+    now = 100
+    deadline = 200
+    sample = 0.5
+  })
+  let growth = retry.plan({
+    retry = 1
+    now = 100
+    deadline = 200
+    sample = 0.25
+  })
+  let capped = retry.plan({
+    retry = 3
+    now = 100
+    deadline = 200
+    sample = 0.75
+  })
+  let exhausted = retry.plan({
+    retry = 4
+    now = 100
+    deadline = 200
+    sample = 0.75
+  })
+  let late = retry.plan({
+    retry = 3
+    now = 100
+    deadline = 130
+    sample = 0.75
+  })
+  assert and(eq(first.ceiling, 10), eq(first.delay, 5), eq(growth.ceiling, 20), eq(growth.delay, 5))
+    otherwise "Expected exponential growth and the supplied jitter."
+  assert and(eq(capped.ceiling, 40), eq(capped.delay, 30), eq(capped.due, 130))
+    otherwise "Expected the cap and jittered due time."
+  assert and(eq(exhausted.status, "exhausted"), eq(late.status, "deadline"))
+    otherwise "Expected the retry budget and deadline to stop scheduling."
+  let result = f"first={first.delay} | growth={growth.ceiling} | capped={capped.delay} | {exhausted.status} | {late.status}"
+
+process retry.plan:
+  let input = eventInput
+  let natural = port number.isNatural { value = input.retry }
+  assert natural
+    otherwise "Expected a natural retry number."
+  assert and(input.sample &gt;= 0, input.sample &lt; 1)
+    otherwise "Expected a sample in [0, 1)."
+  let result = { status = "exhausted" }
+  when input.retry &lt; 4:
+    let ceiling = fold range(input.retry) as step using bound = 10:
+      let doubled = bound * 2
+      yield if(doubled &gt; 40, 40, doubled)
+    let delay = port number.calculate {
+      operation = "floor"
+      values = [ceiling * input.sample]
+    }
+    let due = input.now + delay
+    let result = {
+      status = if(due &lt; input.deadline, "scheduled", "deadline")
+      ceiling = ceiling
+      delay = delay
+      due = due
+    }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-retry-backoff/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")
+("application", "grant", "number.isNatural")</programlisting>
+    <screen role="expected-stdout">first=5 | growth=20 | capped=30 | exhausted | deadline</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>This fixture starts at 10 ticks, caps the ceiling at 40, and permits four retries after the original attempt. Flooring the sample product gives an integer delay in the interval from zero through ceiling minus one. Use a consistent tick unit for the scheduler and deadline.</para>
+    <para>Apply backoff only to failures eligible for retry. In production, wake at or after the due time and stop if cancellation or the deadline has intervened. A blocked host call requires its own I/O timeout.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-timeouts.html">Timeouts and deadlines</link> Carry one deadline through all attempts.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retries.html">Idempotent retries with optimistic concurrency</link> Use the same operation identity when the result of an effect is uncertain.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

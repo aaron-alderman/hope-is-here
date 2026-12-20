@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<article xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://docbook.org/ns/docbook" version="5.2" xml:lang="en">
+  <info>
+    <title>Minicrypt</title>
+    <releaseinfo>Encounter Language Guide · Minicrypt</releaseinfo>
+  </info>
+  <section xml:id="start">
+    <title>Survival guide</title>
+    <para>Practise operating services when strangers cannot set up a secret using classical public-key key establishment.</para>
+    <para>These read-only lessons use simulated evidence. Read a story, predict the outcome, then compare it with the recorded Encounter replay.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-minicrypt-training.html">Formation training</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-minicrypt-institutions.html">Institution designs</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="related">
+    <title>Related pages</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide.html">Encounter Language Guide</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

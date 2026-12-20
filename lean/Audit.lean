@@ -4,6 +4,8 @@ import Covenant
 import Forgiveness
 import Care
 import Sharing
+import Addressability
+import BindingLifecycle
 
 #print axioms Formation.guard_refuse_iff
 #print axioms Formation.guard_admit_all_ok
@@ -86,3 +88,22 @@ import Sharing
 #print axioms Sharing.stale_state_refuses_access
 #print axioms Sharing.prior_permission_refuses_access
 #print axioms Sharing.saved_copy_unchanged
+#print axioms Addressability.bound_requires_exact_fit_current_authority
+#print axioms Addressability.latest_cannot_bind
+#print axioms Addressability.no_grant_cannot_bind
+#print axioms Addressability.changed_version_needs_new_grant
+#print axioms Addressability.observing_step_preserves_retention
+#print axioms Addressability.repair_cafe_exact_binding
+#print axioms Addressability.work_boards_two_paths
+#print axioms Addressability.work_boards_observation_and_retention
+#print axioms BindingLifecycle.save_failure_leaves_room_and_journal
+#print axioms BindingLifecycle.successful_save_adds_exactly_one_receipt
+#print axioms BindingLifecycle.exact_retry_reads_original
+#print axioms BindingLifecycle.changed_retry_conflicts
+#print axioms BindingLifecycle.replacement_preserves_take
+#print axioms BindingLifecycle.unknown_coverage_blocks_unplug
+#print axioms BindingLifecycle.active_pin_blocks_unplug
+#print axioms BindingLifecycle.current_binding_blocks_unplug
+#print axioms BindingLifecycle.clear_unplug_changes_only_availability
+#print axioms BindingLifecycle.cafe_lifecycle_verdicts
+#print axioms BindingLifecycle.cafe_unplug_preserves_history

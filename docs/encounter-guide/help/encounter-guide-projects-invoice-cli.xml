@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Invoice CLI</title>
+    <releaseinfo>Encounter Language Guide · Worked projects</releaseinfo>
+  </info>
+  <section xml:id="start">
+    <title>Download and unpack</title>
+    <para>Calculate a line total from a quantity and a unit price expressed in integer cents.</para>
+    <para>
+      <link xlink:href="../downloads/encounter-project-invoice-cli.zip">Download source ZIP</link> · <link xlink:href="../downloads/encounter-project-invoice-cli.zip.sha256">SHA-256</link>
+    </para>
+    <para>The archive contains main.encounter and application.rel. Use the Encounter /2 compiler from the catalogue and run the commands from the unpacked directory. Substitute the path to your compiler for encounter-v2.</para>
+  </section>
+  <section xml:id="run">
+    <title>Run and test the project</title>
+    <para>
+      <code>encounter-v2 run --declaration . application.rel 2 1250</code> returns <code>2 × 1250 cents = 2500 cents</code>.</para>
+    <para>
+      <code>encounter-v2 test --declaration . application.rel</code> returns <code>passing test.total and test.reject results</code>.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Host capabilities</title>
+    <para>This project uses the /2 CLI host. Its declaration grants kernel.invoke for linked processes and number.parse, number.isNatural, and number.calculate for input and arithmetic. It has no file-write or network grant.</para>
+  </section>
+  <section xml:id="design">
+    <title>How the project works</title>
+    <para>The CLI passes the two arguments to the calculation process as text. The parser checks canonical unsigned decimal spelling, then bounds both integers before multiplying. Zero is valid as a unit price. Quantity must be positive.</para>
+    <para>Try the price 1.50 to see the fractional-cent refusal. The example calculates one line total. A multi-line invoice can fold totals across validated lines; add a separate rounding rule before introducing fractional prices.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related material</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-projects.html">Worked projects index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-cli-arguments.html">CLI arguments</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-cross-field-invariants.html">Cross-field invariants</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

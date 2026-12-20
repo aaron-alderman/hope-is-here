@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Import and export files</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Decode bounded CSV text and emit a normalized export value.</para>
+    <para>The fixture parses CSV through csv.read, checks the header and row count, and constructs a small export from validated fields. The export is a simple id=value report line. A production writer must apply the escaping rules of its chosen output format.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke, csv.read, number.parse, number.isNatural</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A file adapter and an explicit overwrite policy</td>
+          <td>Read scoped UTF-8 bytes, decode and validate them, and write the export to an approved destination. Use an atomic replace or refusal if a destination already exists.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let exported = file.transform("id,minutes\nr-7,10\n")
+  let refusal = ""
+  try:
+    let ignored = file.transform("wrong,minutes\nr-7,10\n")
+  catch fault:
+    let refusal = fault.message
+  assert and(eq(exported, "r-7=10"), eq(refusal, "Expected id and minutes columns."))
+    otherwise "Unexpected import or export."
+  let result = f"export={exported} | header refused"
+
+process file.transform:
+  let rows = port csv.read { text = eventInput }
+  assert count(rows) == 2
+    otherwise "Expected a header and one row."
+  let header = at(rows, 0)
+  let row = at(rows, 1)
+  assert and(eq(header.cells, ["id", "minutes"]), eq(count(row.cells), 2))
+    otherwise "Expected id and minutes columns."
+  let id = at(row.cells, 0)
+  let minutes = port number.parse {
+    value = at(row.cells, 1)
+    radix = 10
+  }
+  let natural = port number.isNatural { value = minutes }
+  assert and(id, natural)
+    otherwise "Expected an id and unsigned minutes."
+  let result = f"{id}={minutes}"</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-file-import-export/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "csv.read")
+("application", "grant", "number.parse")
+("application", "grant", "number.isNatural")</programlisting>
+    <screen role="expected-stdout">export=r-7=10 | header refused</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-partition-rows.html">Partition accepted and rejected rows</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

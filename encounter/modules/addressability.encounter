@@ -1,0 +1,177 @@
+process-module "temple/surface-process-module/2"
+
+# A handle is scoped. Only an exact version can be used as a durable endpoint.
+process addressability.exact:
+  let a = eventInput
+  let result = and(core.named(a.scope), core.named(a.handle), core.named(a.version), a.version != "latest")
+
+process addressability.address:
+  let a = eventInput
+  let result = {
+    scope = a.scope
+    handle = a.handle
+    version = a.version
+  }
+
+# This constructor carries the selected coordinates. It grants no authority.
+process addressability.connection:
+  let s = eventInput.socket
+  let p = eventInput.plug
+  let result = {
+    consumer = addressability.address(s.consumer)
+    target = addressability.address(p.target)
+    slot = s.slot
+    contract = s.contract
+    role = s.role
+    kind = s.kind
+    effect = s.effect
+  }
+
+process addressability.bind:
+  let e = eventInput
+  let s = e.socket
+  let p = e.plug
+  let g = e.grant
+  let connection = addressability.connection({
+    socket = s
+    plug = p
+  })
+  let exact = and(addressability.exact(s.consumer), addressability.exact(p.target))
+  let fits = and(core.named(s.slot), core.named(s.contract), core.named(s.role), core.named(s.kind),
+    s.contract == p.contract, s.role == p.role, s.kind == p.kind, includes(["observing", "retaining"], s.effect))
+  let current = e.current == connection.consumer
+  let allowed = and(core.named(s.owner), core.named(e.actor), g.approved == true,
+    g.issuer == s.owner, g.actor == e.actor, g.connection == connection)
+  let verdict = if(not(exact), "inexact-address", if(not(fits), "incompatible", if(not(current), "stale", if(allowed, "bound", "unauthorized"))))
+  let result = {
+    verdict = verdict
+    connection = if(verdict == "bound", connection, null)
+  }
+
+# Use admitted records from one declared graph. Both edge effects contribute to
+# impact. A retention query follows retaining edges only, in the other direction.
+process addressability.impact:
+  let e = eventInput
+  let seen = fold e.connections as pass using known = [e.changed]:
+    let next = fold e.connections as link using reached = known:
+      yield if(and(includes(reached, link.target), not(includes(reached, link.consumer))), append(reached, link.consumer), reached)
+    yield next
+  let result = fold seen as a using affected = []:
+    yield if(a == e.changed, affected, append(affected, a))
+
+process addressability.retained:
+  let e = eventInput
+  let result = fold e.connections as pass using known = e.roots:
+    let next = fold e.connections as link using reached = known:
+      yield if(and(link.effect == "retaining", includes(reached, link.consumer), not(includes(reached, link.target))), append(reached, link.target), reached)
+    yield next
+
+# One managed slot. The room revision is both the check-before-write basis and
+# the namespace for the operation journal. Availability describes new uses.
+process addressability.lifecycleBinding:
+  let e = eventInput
+  let consumer = {
+    scope = e.state.scope
+    handle = e.state.room
+    version = concat(e.state.revision + 1)
+  }
+  let socket = {
+    consumer = consumer
+    slot = e.state.slot
+    owner = e.state.owner
+    contract = "AddressableAssetSocket/1"
+    role = "room.furnishing"
+    kind = "asset"
+    effect = "retaining"
+  }
+  let offered = addressability.connection({
+    socket = socket
+    plug = e.command.plug
+  })
+  # The caller of this helper has checked approval of the complete command.
+  let result = addressability.bind({
+    socket = socket
+    plug = e.command.plug
+    current = consumer
+    actor = e.command.actor
+    grant = {
+      approved = true
+      issuer = e.state.owner
+      actor = e.command.actor
+      connection = offered
+    }
+  })
+
+process addressability.lifecyclePlan:
+  let s = eventInput.state
+  let c = eventInput.command
+  let kind = c.kind
+  let target = c.target
+  let installing = includes(["commit", "replace"], kind)
+  let binding = if(installing, addressability.lifecycleBinding(eventInput), null)
+  let known = and(addressability.exact(target), includes(s.available, target))
+  let installed = s.binding.target == target
+  let pinned = and(s.take.active == true, s.take.target == target)
+  let slotReady = if(kind == "commit", s.binding == null, and(s.binding != null, not(installed)))
+  let pinReady = and(installed, s.take == null)
+  let unplugReady = if(s.coverage != true, "coverage-unknown", if(or(installed, pinned), "in-use", "ready"))
+  let verdict = if(not(known), "unknown-version",
+    if(installing, if(and(slotReady, binding.verdict == "bound", binding.connection.target == target), "ready", "binding-refused"),
+    if(kind == "pin-take", if(pinReady, "ready", "take-refused"),
+    if(kind == "release-take", if(pinned, "ready", "take-refused"),
+    if(kind == "unplug", unplugReady, "unknown-command")))))
+  let take = {
+    target = target
+    active = kind == "pin-take"
+  }
+  let available = fold s.available as option using remaining = []:
+    yield if(option == target, remaining, append(remaining, option))
+  let result = {
+    verdict = verdict
+    binding = if(installing, binding.connection, s.binding)
+    take = if(includes(["pin-take", "release-take"], kind), take, s.take)
+    available = if(kind == "unplug", available, s.available)
+  }
+
+process addressability.saveLifecycle:
+  let e = eventInput
+  let s = e.state
+  let c = e.command
+  let prior = fold s.receipts as receipt using found = null:
+    yield if(receipt.command.id == c.id, receipt, found)
+  let actor = and(core.named(c.actor), e.actor == c.actor)
+  let forRoom = and(c.scope == s.scope, c.room == s.room, c.slot == s.slot)
+  let approved = and(core.named(c.id), core.named(s.owner), e.approval.issuer == s.owner, e.approval.command == c)
+  let basis = and(core.finiteNumber(s.revision), s.revision >= 0, s.revision < 9007199254740991,
+    (s.revision % 1) == 0, c.basis == s.revision)
+  let precheck = if(not(and(actor, forRoom)), "unauthorized",
+    if(prior != null, if(prior.command == c, "replayed", "operation-conflict"),
+    if(not(approved), "unauthorized", if(basis, "ready", "stale"))))
+  let plan = if(precheck == "ready", addressability.lifecyclePlan({ state = s
+    command = c }), null)
+  let verdict = if(precheck != "ready", precheck,
+    if(plan.verdict != "ready", plan.verdict, if(e.saved == true, "committed", "save-failed")))
+  let receipt = {
+    command = c
+    revision = s.revision + 1
+    binding = plan.binding
+    take = plan.take
+    available = plan.available
+  }
+  let next = {
+    scope = s.scope
+    room = s.room
+    slot = s.slot
+    owner = s.owner
+    revision = receipt.revision
+    coverage = s.coverage
+    binding = receipt.binding
+    take = receipt.take
+    available = receipt.available
+    receipts = append(s.receipts, receipt)
+  }
+  let result = {
+    verdict = verdict
+    state = if(verdict == "committed", next, s)
+    receipt = if(verdict == "committed", receipt, if(verdict == "replayed", prior, null))
+  }

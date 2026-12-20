@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Publish/subscribe</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Publish an event under a topic and consult a subscription table to determine who should receive it. This example dispatches synchronously in subscriber-list order. Static branches identify the admitted process for each subscriber name.</para>
+    <para>The example checks two subscribers, an unrelated subscriber that receives nothing, and an unknown topic that records zero deliveries.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code></td>
+          <td>Calls the publisher and each statically linked subscriber. The subscription table is an ordinary record in process memory.</td>
+        </tr>
+        <tr>
+          <th scope="row">External or durable subscribers</th>
+          <td>Broker or delivery adapter, plus a durable subscription store if required</td>
+          <td>Own subscriptions, queue delivery, and define retry, ordering, acknowledgement, and replay behavior.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let subscriptions = {
+    "repair.completed" = ["audit", "notice"]
+    "repair.opened" = ["other"]
+  }
+  let completed = publish.event({
+    subscriptions = subscriptions
+    topic = "repair.completed"
+    id = "r-7"
+  })
+  let opened = publish.event({
+    subscriptions = subscriptions
+    topic = "repair.opened"
+    id = "r-8"
+  })
+  let ignored = publish.event({
+    subscriptions = subscriptions
+    topic = "repair.deleted"
+    id = "r-7"
+  })
+  assert eq(completed, ["audit:r-7", "notice:r-7"])
+    otherwise "Topic dispatch or delivery order changed."
+  assert eq(opened, ["other:r-8"])
+    otherwise "The opened event reached the wrong subscriber."
+  assert count(ignored) == 0
+    otherwise "Unknown topic unexpectedly delivered."
+  let result = f"{at(completed, 0)}, {at(completed, 1)} | unknown={count(ignored)}"
+
+process publish.event:
+  let event = eventInput
+  let subscribers = or(at(event.subscriptions, event.topic), [])
+  let deliveries = fold subscribers as subscriber using acks = []:
+    let ack = subscriber.deliver({
+      subscriber = subscriber
+      id = event.id
+    })
+    yield append(acks, [ack])
+  let result = deliveries
+
+process subscriber.deliver:
+  let delivery = eventInput
+  assert includes(["audit", "notice", "other"], delivery.subscriber)
+    otherwise "Unknown subscriber."
+  let result = if(
+    delivery.subscriber == "audit",
+    audit.receive(delivery.id),
+    if(delivery.subscriber == "notice", notice.receive(delivery.id), other.receive(delivery.id))
+  )
+
+process audit.receive:
+  let result = f"audit:{eventInput}"
+
+process notice.receive:
+  let result = f"notice:{eventInput}"
+
+process other.receive:
+  let result = f"other:{eventInput}"</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-pubsub/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">audit:r-7, notice:r-7 | unknown=0</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>Synchronous fan-out fails on the first subscriber refusal. Earlier deliveries can already have happened, so a retry of the whole publication can repeat them. A broker can track delivery independently for each subscriber. Choose an event id and a deduplication policy for each consumer.</para>
+    <para>Keep subscriber lookup and admission distinct. This recipe maps subscriber identifiers to known process calls. Loading a topic or subscriber name from a record does not grant it permission to invoke arbitrary code.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-messages.html">Message passing</link> Define the event envelope and response contract.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

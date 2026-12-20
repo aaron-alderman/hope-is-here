@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Emit structured diagnostics</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Keep stable reason codes and attributable context in a diagnostic record.</para>
+    <para>The fixture reports an approved stage, subject id, and reason. It verifies that an input note stays outside the diagnostic record.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A diagnostic sink and a disclosure policy</td>
+          <td>Send the record to a granted logging or monitoring adapter. Set retention, severity, and access rules independently of the application outcome.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let report = diagnostics.describe({
+    id = "r-7"
+    valid = false
+    note = "private input"
+  })
+  let good = diagnostics.describe({
+    id = "r-8"
+    valid = true
+  })
+  assert and(eq(report.code, "repair-invalid"), eq(report.stage, "validation"), not(at(report, "note")), eq(good.code, "repair-valid"))
+    otherwise "Diagnostic schema or disclosure changed."
+  let result = f"{report.stage}/{report.code}/{report.id} | {good.code}"
+
+process diagnostics.describe:
+  let input = eventInput
+  let result = {
+    stage = "validation"
+    code = if(input.valid, "repair-valid", "repair-invalid")
+    id = input.id
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-structured-diagnostics/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">validation/repair-invalid/r-7 | repair-valid</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-structured-outcomes.html">Use structured outcome records</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

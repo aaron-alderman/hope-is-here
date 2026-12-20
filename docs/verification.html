@@ -161,21 +161,23 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
   .walkthrough-label{display:block;margin-top:7px;color:var(--dim);font:600 12px/1.4 system-ui,sans-serif}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <nav class="toc" aria-label="Main navigation"><ul>
-<li><a href="index.html#questions">Questions</a></li><li><a href="theory.html">Theory</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
+<li><a href="index.html#questions">Questions</a></li><li><a href="theory.html">Theory</a></li><li><a href="authoring.html">Authoring</a></li><li><a href="assurance.html" class="nav-section">Assurance</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Verification specification</h1></header>
 <main id="main-content" tabindex="-1">
 
+
 <h2 id="s-check">How to check it</h2><p>node tools/verify.mjs checks the XML, REL, Encounter proofs and layering, source catalog, and file seal. It compares the recorded Lean audit when Lean is installed. Release verification requires Lean and runs the application's stewardship gate before publication.</p><p>The seal cannot attest itself (M4). Record the verified root digest in the commit and release notes, where others can compare it.</p>
-<div class="facts">theory/theory.xml  → 2837 positive facts (theory/theory.rel)
-theory.rel sha256  81fbb1ee052c89223e4224e91cf7c16e4c110e45a23e5060f077abf2fd4b5829
-Lean 4.21.0       81 theorems, no sorry, no declared axioms (40 rest on no axioms at all)
-Encounter          34 proof groups; declared call edges checked for layering
+<div class="facts">theory/theory.xml  → 3016 positive facts (theory/theory.rel)
+theory.rel sha256  a96c57de54e0305314be54a9cab3ab4a05b7ef2ec8e8eac01b1ef1c2f817ee9c
+Lean 4.21.0       100 theorems, no sorry, no declared axioms (47 rest on no axioms at all)
+Encounter          36 proof groups; declared call edges checked for layering
 corpus links       1603 (theory/links.rel)
 
 git clone https://github.com/aaron-alderman/hope-is-here

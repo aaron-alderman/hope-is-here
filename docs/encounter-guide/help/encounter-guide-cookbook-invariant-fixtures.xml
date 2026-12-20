@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Check invariants over bounded fixtures</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Check a rule across a small explicit range of inputs.</para>
+    <para>This fixture crosses queue occupancy and capacity values from one through three. It verifies that admission never raises occupancy above capacity and that a refusal leaves the count unchanged.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke, number.calculate</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A bounded test runner</td>
+          <td>Cap generated cases and include threshold values. Use concurrent host tests to qualify atomic admission when multiple workers share the same queue.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let values = range(3)
+  each values as limit:
+    each values as occupied:
+      when occupied &lt;= limit:
+        let outcome = queue.offer({
+          limit = limit
+          occupied = occupied
+        })
+        assert outcome.occupied &lt;= limit
+          otherwise f"Exceeded capacity {limit}."
+        assert or(outcome.accepted, eq(outcome.occupied, occupied))
+          otherwise "Refusal changed occupancy."
+  let result = "6 bounded admission cases passed"
+
+process queue.offer:
+  let input = eventInput
+  let allowed = input.occupied &lt; input.limit
+  let result = {
+    accepted = allowed
+    occupied = if(allowed, input.occupied + 1, input.occupied)
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-invariant-fixtures/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">6 bounded admission cases passed</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-backpressure.html">Backpressure</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

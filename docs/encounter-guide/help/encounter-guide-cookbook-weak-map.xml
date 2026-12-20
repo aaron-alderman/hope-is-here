@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Weak-map alternatives</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Weak maps tie cache lifetime to whether an object is still reachable. Encounter process values do not expose a weak-reference or garbage-collection contract. For cached derived data, use a stable key and an explicit lifetime rule.</para>
+    <para>This example combines a stable id, a source revision, and a time-to-live. The caller supplies time, making expiry tests deterministic. A lookup at the deadline misses, a newer revision invalidates an entry, and a sweep removes expired entries.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Invokes cache lookup and sweep in memory and compares the expiry deadline. The caller supplies time and revision.</td>
+        </tr>
+        <tr>
+          <th scope="row">Shared cache across entries</th>
+          <td>A host-provided cache or store</td>
+          <td>Own shared state, eviction, and any atomic update behavior. Include the relevant owner or namespace in the key if the cache serves multiple callers.</td>
+        </tr>
+        <tr>
+          <th scope="row">Time-driven eviction</th>
+          <td>A trusted clock or scheduled host invocation</td>
+          <td>Supply the current time to lookup or sweep. A host scheduler is needed only for background cleanup.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let cache = [{
+    id = "r-7"
+    revision = 3
+    expires = 120
+    value = "lamp summary"
+  }]
+  let hit = cache.lookup({
+    entries = cache
+    id = "r-7"
+    revision = 3
+    now = 119
+  })
+  let changed = cache.lookup({
+    entries = cache
+    id = "r-7"
+    revision = 4
+    now = 119
+  })
+  let expired = cache.lookup({
+    entries = cache
+    id = "r-7"
+    revision = 3
+    now = 120
+  })
+  let remaining = cache.sweep({
+    entries = cache
+    now = 120
+  })
+  assert eq(hit, "lamp summary")
+    otherwise "A live entry must hit."
+  assert and(eq(changed, null), eq(expired, null), eq(remaining, []))
+    otherwise "Revision or expiry checks failed."
+  let result = f"hit={hit} | revision miss | expiry miss | remaining={count(remaining)}"
+
+process cache.lookup:
+  let input = eventInput
+  let matches = filter(
+    input.entries,
+    "entry",
+    and(eq(entry.id, input.id), eq(entry.revision, input.revision), entry.expires &gt; input.now)
+  )
+  let result = if(count(matches), at(at(matches, 0), "value"), null)
+
+process cache.sweep:
+  let input = eventInput
+  let result = filter(input.entries, "entry", entry.expires &gt; input.now)</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-weak-map/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">hit=lamp summary | revision miss | expiry miss | remaining=0</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>Revision checks are useful for derived data. A bounded cache is useful when memory use matters. Explicit removal on close or delete is useful when the owner lifecycle is known. If you need garbage-collection-driven lifetime, use a host adapter that expressly supplies that contract.</para>
+    <para>A time-to-live limits use of stale data, while a sweep actually removes entries. A capacity bound protects memory between sweeps. This educational cache returns <code>null</code> for a miss; use a tagged hit record if a stored <code>null</code> needs to be distinguishable.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-cqrs.html">CQRS</link> Use read-model revision as part of cache validity.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

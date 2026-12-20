@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Preserve order within a partition</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Track the next sequence separately for each partition.</para>
+    <para>A job in partition B can advance when partition A is waiting. Refuse an event with a sequence gap for its own partition.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke, record.put</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>Partition-aware routing and an atomic cursor store</td>
+          <td>Assign each key to one ordered delivery path. Commit effects and the cursor together when the adapter supports that boundary.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let first = stream.advance({
+    cursors = { a = 0 }
+    key = "a"
+    sequence = 1
+  })
+  let next = stream.advance({
+    cursors = first
+    key = "b"
+    sequence = 1
+  })
+  let refusal = ""
+  try:
+    let ignored = stream.advance({
+      cursors = next
+      key = "a"
+      sequence = 3
+    })
+  catch fault:
+    let refusal = fault.message
+  assert and(eq(next.a, 1), eq(next.b, 1), eq(refusal, "Sequence gap."))
+    otherwise "Expected independent ordered cursors."
+  let result = f"a={next.a} | b={next.b} | gap refused"
+
+process stream.advance:
+  let input = eventInput
+  let prior = or(at(input.cursors, input.key), 0)
+  assert input.sequence == (prior + 1)
+    otherwise "Sequence gap."
+  let result = port record.put {
+    record = input.cursors
+    key = input.key
+    value = input.sequence
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-ordered-partitions/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "record.put")</programlisting>
+    <screen role="expected-stdout">a=1 | b=1 | gap refused</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-worker-queues.html">Worker queues</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

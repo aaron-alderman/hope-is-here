@@ -1,0 +1,189 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Encounter grammar</title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="reading">
+    <title>Reading the grammar</title>
+    <para>Square brackets mark optional material and braces mark repetition. Quoted terminals appear literally. NL, INDENT, and DEDENT represent logical line and layout boundaries. The compiler also checks port grants, call targets, and operator arity during admission.</para>
+  </section>
+  <section xml:id="expressions-v1">
+    <title>Expressions in /1</title>
+    <para>Use parentheses to delimit a built-in call's argument list. Each argument is an expression, so it can contain another call. Nesting specifies which calls run before the outer call. The /1 grammar has no standalone grouping or infix arithmetic form.</para>
+    <figure xml:id="expression-tree-v1" role="layout-diagram">
+      <title>/1 expression tree · nested built-in calls</title>
+      <itemizedlist role="expression-tree">
+        <listitem>
+          <para><emphasis role="bold">Outer call</emphasis> <code>add(add(2, 3), 4)</code></para>
+          <itemizedlist>
+            <listitem>
+              <para>First argument · <code>add(2, 3)</code></para>
+              <itemizedlist>
+                <listitem><para>Arguments · <code>2</code> and <code>3</code></para></listitem>
+                <listitem><para>Inner result · <code>5</code></para></listitem>
+              </itemizedlist>
+            </listitem>
+            <listitem><para>Second argument · <code>4</code></para></listitem>
+            <listitem><para>Outer result · <code>9</code></para></listitem>
+          </itemizedlist>
+        </listitem>
+      </itemizedlist>
+    </figure>
+  </section>
+  <section xml:id="refusals-v1">
+    <title>Where /1 requires call parentheses</title>
+    <itemizedlist>
+      <listitem><para><code role="rejected-expression">add 2, 3</code> omits the required argument parentheses. The compiler reports <code role="expected-diagnostic">cli.main: unsupported atom add</code>.</para></listitem>
+      <listitem><para><code role="rejected-expression">(2)</code> uses standalone grouping. The compiler reports <code role="expected-diagnostic">cli.main: expected source name</code>. Write <code>2</code> for the literal.</para></listitem>
+      <listitem><para><code role="rejected-expression">2 + 3</code> uses infix notation. The compiler reports <code role="expected-diagnostic">cli.main: unexpected source tail + 3</code>. Write <code>add(2, 3)</code>.</para></listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="expression-example-v1">
+    <title>Run the /1 expression example</title>
+    <para>Save the two blocks as <code>main.encounter</code> and <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> with the /1 compiler.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  let value = add(add(2, 3), 4)
+  let result = concat("nested=", $value)</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/expression-grammar-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">nested=9</screen>
+  </section>
+  <section xml:id="expressions-v2">
+    <title>Expressions in /2</title>
+    <para>At each expression level, write either one atom or two atoms joined by one infix operator. A grouped expression such as <code>(2 + 3)</code> is an atom at the enclosing level. Each call argument and each interpolation expression also starts its own expression level.</para>
+    <figure xml:id="expression-tree-v2" role="layout-diagram">
+      <title>/2 expression trees · choose the inner operation</title>
+      <itemizedlist role="expression-tree">
+        <listitem>
+          <para><emphasis role="bold">Add first</emphasis> <code>(2 + 3) * 4</code></para>
+          <itemizedlist>
+            <listitem><para>Left atom · <code>(2 + 3)</code> groups an addition and yields <code>5</code>.</para></listitem>
+            <listitem><para>Outer operator · <code>*</code></para></listitem>
+            <listitem><para>Right atom · <code>4</code></para></listitem>
+            <listitem><para>Result · <code>20</code></para></listitem>
+          </itemizedlist>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Multiply first</emphasis> <code>2 + (3 * 4)</code></para>
+          <itemizedlist>
+            <listitem><para>Left atom · <code>2</code></para></listitem>
+            <listitem><para>Outer operator · <code>+</code></para></listitem>
+            <listitem><para>Right atom · <code>(3 * 4)</code> groups a multiplication and yields <code>12</code>.</para></listitem>
+            <listitem><para>Result · <code>14</code></para></listitem>
+          </itemizedlist>
+        </listitem>
+      </itemizedlist>
+    </figure>
+    <para><code>2 + 3</code> needs no grouping because it has one operator. In <code>add(2, 3 * 4)</code>, the multiplication already occupies its own argument expression, so it needs no extra parentheses.</para>
+  </section>
+  <section xml:id="refusals-v2">
+    <title>Where /2 requires grouping</title>
+    <itemizedlist>
+      <listitem><para><code role="rejected-expression">2 + 3 * 4</code> puts two operators at one level. The compiler reports <code role="expected-diagnostic">Add parentheses to show which operation happens first. near let value = 2 + 3 * 4</code></para></listitem>
+      <listitem><para><code role="rejected-expression">(2 + 3 * 4)</code> still puts both operators at the same inner level. The compiler reports <code role="expected-diagnostic">Add parentheses to show which operation happens first. near let value = ( 2 + 3 * 4 )</code> Group the operation you want to evaluate first.</para></listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="expression-example-v2">
+    <title>Run the /2 expression examples</title>
+    <para>Save the two blocks as <code>main.encounter</code> and <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> with the /2 compiler. Multiplication uses the <code>number.calculate</code> grant.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let single = 2 + 3
+  let left = (2 + 3) * 4
+  let right = 2 + (3 * 4)
+  let argument = add(2, 3 * 4)
+  let result = f"single={single} | add first={left} | multiply first={right} | argument={argument}"</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/expression-grammar-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">single=5 | add first=20 | multiply first=14 | argument=14</screen>
+  </section>
+  <section xml:id="grammar-v1">
+    <title>Encounter /1 grammar</title>
+    <programlisting language="ebnf" xml:space="preserve">module       = header, NL, [ "profile", string, NL ], { process } ;
+process      = "process", process-name, ":", NL, INDENT, stmt, { stmt }, DEDENT ;
+stmt         = let-stmt | port-stmt | fold-stmt | when-stmt | each-stmt | try-stmt | assert-stmt | call-stmt ;
+when-stmt    = "when", expr, ":", NL, INDENT, stmt, { stmt }, DEDENT ;
+each-stmt    = "each", expr, "as", binding, ":", NL, suite ;
+try-stmt     = "try:", NL, suite, "catch", binding, ":", NL, suite ;
+suite        = [ INDENT, stmt, { stmt }, DEDENT ] ;
+let-stmt     = "let", binding, "=", expr, NL ;
+bool         = "true" | "false" ;
+digit        = "0" … "9" ;
+json-number  = [ "-" ], ( "0" | "1" … "9", { digit } ),
+               [ ".", digit, { digit } ], [ ("e" | "E"), [ "+" | "-" ], digit, { digit } ] ;
+string       = JSON double-quoted string with JSON escapes ;
+process-name = text after the column-zero "process " prefix and before the final ":" ;
+word         = ( ASCII-letter | digit | "_" | "-" | "." ), { ASCII-letter | digit | "_" | "-" | "." } ;
+
+header       = 'process-module "temple/surface-process-module/1"' ;
+binding      = word ;
+port-stmt    = "port", word, expr, "→", binding, NL ;
+call-stmt    = "call", word, NL ;
+fold-stmt    = "fold", expr, "as", binding, ";", binding, "starts", expr, ":", NL,
+               INDENT, { stmt }, "yield", expr, "→", binding, NL, DEDENT ;
+assert-stmt  = "assert", expr, NL, INDENT, "otherwise", string, NL, DEDENT ;
+expr         = string | number | bool | "null" | reference | record | builtin-call ;
+number       = json-number restricted to one word token ;
+reference    = "$", word ;                  (* split word at each dot *)
+record       = "{", [ field, { ";", field } ], "}" ;
+field        = ( word | string ), "=", expr ;
+builtin-call = builtin, "(", [ expr, { ",", expr } ], ")" ;</programlisting>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="process-source-v1.html">Encounter /1 Language Spec</link> Lexical, statement, and operator rules.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="grammar-v2">
+    <title>Encounter /2 grammar</title>
+    <programlisting language="ebnf" xml:space="preserve">module       = header, NL, [ "profile", string, NL ], { process } ;
+process      = "process", process-name, ":", NL, INDENT, stmt, { stmt }, DEDENT ;
+stmt         = let-stmt | port-stmt | fold-stmt | when-stmt | each-stmt | try-stmt | assert-stmt ;
+when-stmt    = "when", expr, ":", NL, INDENT, stmt, { stmt }, DEDENT ;
+each-stmt    = "each", expr, "as", binding, ":", NL, suite ;
+try-stmt     = "try:", NL, suite, "catch", binding, ":", NL, suite ;
+suite        = [ INDENT, stmt, { stmt }, DEDENT ] ;
+let-stmt     = "let", binding, "=", expr, NL ;
+bool         = "true" | "false" ;
+digit        = "0" … "9" ;
+json-number  = [ "-" ], ( "0" | "1" … "9", { digit } ),
+               [ ".", digit, { digit } ], [ ("e" | "E"), [ "+" | "-" ], digit, { digit } ] ;
+string       = JSON double-quoted string with JSON escapes ;
+process-name = text after the column-zero "process " prefix and before the final ":" ;
+word         = ( ASCII-letter | digit | "_" | "-" | "." ), { ASCII-letter | digit | "_" | "-" | "." } ;
+
+header       = 'process-module "temple/surface-process-module/2"' ;
+identifier   = ( ASCII-letter | "_" ), { ASCII-letter | digit | "_" } ;
+binding      = identifier except "true", "false", "null" ;
+port-stmt    = "let", binding, "=", "port", word, record, [ infix, atom ], NL ;
+fold-stmt    = "let", binding, "=", "fold", expr, "as", binding, "using", binding, "=", expr, ":", NL,
+               INDENT, { stmt }, "yield", expr, NL, DEDENT ;
+assert-stmt  = "assert", expr, NL, INDENT, "otherwise", expr, NL, DEDENT ;
+expr         = atom, [ infix, atom ] ;
+atom         = "(", expr, ")" | list | record | interpolated | string | json-number | bool | "null"
+             | path, [ "(", arguments, ")" ] ;
+path         = identifier, { ".", identifier } ;
+list         = "[", arguments, "]" ;
+arguments    = [ expr, { ",", expr }, [ "," ] ] ;
+record       = "{", [ field, { field-break, field } ], "}" ;
+field        = ( identifier | string ), "=", expr ;
+field-break  = physical newline with optional surrounding layout whitespace ;
+interpolated = 'f"', { text-unit | "{{" | "}}" | "{", expr, "}" }, '"' ;
+text-unit    = JSON string unit excluding unescaped curly braces and closing quote ;
+infix        = "+" | "-" | "*" | "/" | "%" | "==" | "!=" | "&lt;" | "&lt;=" | "&gt;" | "&gt;=" ;</programlisting>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="process-source-v2.html">Encounter /2 Language Spec</link> Lexical, statement, and operator rules.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Keyword: <code>fold</code></title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="usage">
+    <title>When to use <code>fold</code></title>
+    <para>Use <code>fold</code> when one result depends on the whole list, such as a total, grouped report, or index. The source list and initializer are evaluated before iteration. Each item gets a local scope with the current accumulator. The final yield in that scope becomes the next accumulator.</para>
+    <para>Empty input returns the initializer. A non-list raises an error. The <code>yield</code> line belongs directly to the <code>fold</code> suite. In /1 the <code>yield</code> line names the destination with an arrow. In /2 the <code>let</code> binding names it and the item and accumulator names must differ. The <code>fold(...)</code> expression is a separate built-in.</para>
+  </section>
+  <section xml:id="fold-v1">
+    <title>Total repair minutes in /1</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. In that directory run <code>encounter run --declaration . application.rel</code>. The last block is the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  fold list(10, 15) as minutes; tally starts 0:
+    yield add($tally, $minutes) → total
+  let result = concat("Minutes: ", $total)</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/fold-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">Minutes: 25</screen>
+  </section>
+  <section xml:id="fold-v2">
+    <title>Total repair minutes in /2</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. In that directory run <code>encounter run --declaration . application.rel</code>. The last block is the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let total = fold [10, 15] as minutes using tally = 0:
+    yield tally + minutes
+  let result = f"Minutes: {total}"</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/fold-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">Minutes: 25</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related reference</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-keywords.html">Keyword index</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

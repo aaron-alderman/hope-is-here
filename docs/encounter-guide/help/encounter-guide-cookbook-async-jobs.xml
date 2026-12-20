@@ -1,0 +1,207 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Async jobs</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Separate submission, execution, and status reads. Submission returns an acceptance receipt with a stable job id. A worker later takes that id through running to succeeded or failed. A status read reports the latest recorded outcome.</para>
+    <para>The runnable /2 example invokes the steps in sequence with explicit state. It verifies that acceptance has no output, a successful job has a value, a failed job has a diagnostic, and a completed job cannot be started again.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code></td>
+          <td>Calls submit, start, finish, and status as linked processes using in-memory records.</td>
+        </tr>
+        <tr xml:id="grants-resource-wakeups">
+          <th scope="row">Runnable wakeup example</th>
+          <td><code>kernel.invoke</code>, <code>wakeup.publish</code></td>
+          <td>Links the revision reader and handler, and declares the publication port used by the hosted application.</td>
+        </tr>
+        <tr>
+          <th scope="row">Independent worker turns</th>
+          <td>A host scheduler or queue adapter and a durable job store</td>
+          <td>Persist the job before reporting acceptance. Start a worker on a separate host turn and persist its progress and terminal result.</td>
+        </tr>
+        <tr>
+          <th scope="row">Status reads and recovery</th>
+          <td>A state read capability and an atomic write boundary</td>
+          <td>Expose status by job id under the appropriate caller scope. A bound revision store can use <code>storage.snapshot</code> and storage.cas. Recover work left running after a crashed worker through the host’s lease policy.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let accepted = job.submit({
+    id = "j-7"
+    request = "trim label"
+  })
+  let waiting = job.status(accepted.job)
+  assert and(eq(waiting.status, "queued"), eq(waiting.output, null), eq(accepted.id, waiting.id))
+    otherwise "Acceptance must precede completion."
+  let running = job.start(accepted.job)
+  let complete = job.finish({
+    job = running
+    ok = true
+    value = "lamp"
+  })
+  let failed = job.finish({
+    job = running
+    ok = false
+    value = "Source unavailable."
+  })
+  let falseJob = job.finish({
+    job = running
+    ok = true
+    value = false
+  })
+  let final = job.status(complete)
+  let error = job.status(failed)
+  let falseStatus = job.status(falseJob)
+  assert eq(falseStatus.output, false)
+    otherwise "A successful false result must be preserved."
+  assert and(eq(final.status, "succeeded"), eq(final.output, "lamp"), eq(final.error, null))
+    otherwise "Expected successful completion."
+  assert and(eq(error.status, "failed"), eq(error.output, null), eq(error.error, "Source unavailable."))
+    otherwise "Expected a terminal failure."
+  let refusal = "missing refusal"
+  try:
+    let unexpected = job.start(complete)
+  catch fault:
+    let refusal = fault.message
+  assert refusal == "Expected a queued job."
+    otherwise "Completed job should refuse a new start."
+  let result = f"{waiting.id}: {waiting.status} | {final.status}={final.output} | {error.status}={error.error}"
+
+process job.submit:
+  let input = eventInput
+  assert and(input.id, input.request)
+    otherwise "A job id and request are required."
+  let result = {
+    id = input.id
+    job = {
+      id = input.id
+      request = input.request
+      status = "queued"
+    }
+  }
+
+process job.start:
+  let job = eventInput
+  assert job.status == "queued"
+    otherwise "Expected a queued job."
+  let result = {
+    id = job.id
+    request = job.request
+    status = "running"
+  }
+
+process job.finish:
+  let input = eventInput
+  assert input.job.status == "running"
+    otherwise "Expected a running job."
+  let result = {
+    id = input.job.id
+    request = input.job.request
+    status = if(input.ok, "succeeded", "failed")
+    output = if(input.ok, input.value, null)
+    error = if(input.ok, null, input.value)
+  }
+
+process job.status:
+  let job = eventInput
+  let result = {
+    id = job.id
+    status = job.status
+    output = if(job.status == "succeeded", job.output, null)
+    error = if(job.status == "failed", job.error, null)
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-async-jobs/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">j-7: queued | succeeded=lamp | failed=Source unavailable.</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>A static Encounter call finishes before the caller continues. In a hosted asynchronous service, acknowledgement and execution happen on separate host turns. The acceptance receipt records that the request was stored. A later status read or completion notification reports the result.</para>
+    <para>Arrange cancellation as a recorded state transition or a cancellation request. If a cancellation can race with completion, let the store decide which terminal change commits. The successful and failed paths above replay independent alternatives from the same running fixture.</para>
+  </section>
+  <section xml:id="resource-wakeups">
+    <title>Post-commit resource wakeups</title>
+    <para>A durable application can declare a wakeup subscription in its REL application declaration. Its handler and latest-revision reader are ordinary admitted Encounter processes.</para>
+    <para>The command-line example calls the latest-revision reader and handler directly using a fixed committed revision. In the hosted application, call <code>catalogue.publish</code> after a successful commit. The port returns after publication is durable, and a separate worker invokes the handler with <code>eventInput.resource</code> and <code>eventInput.revision</code>.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let revision = catalogue.latestRevision({resource = "catalogue"})
+  let result = catalogue.refreshIndex({
+    resource = "catalogue"
+    revision = revision
+  })
+
+process catalogue.refreshIndex:
+  let result = f"{eventInput.resource} revision {eventInput.revision}"
+
+process catalogue.latestRevision:
+  let result = 11
+
+process catalogue.publish:
+  let result = port wakeup.publish {
+    resource = "catalogue"
+    revision = eventInput.revision
+  }
+</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/wakeup-example/1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "entry", "catalogue.refreshIndex")
+("application", "entry", "catalogue.latestRevision")
+("application", "wakeup", "refresh-index")
+("wakeup.refresh-index", "resource", "catalogue")
+("wakeup.refresh-index", "handler", "catalogue.refreshIndex")
+("wakeup.refresh-index", "latest", "catalogue.latestRevision")
+("application", "grant", "wakeup.publish")
+("application", "grant", "kernel.invoke")
+</programlisting>
+    <screen role="expected-stdout" xml:space="preserve">catalogue revision 11</screen>
+    <para>The scheduler selects queued foreground work first. A running handler continues while foreground work runs. A subscription has one active invocation. If revisions 12 and 13 are published while it handles 11, the next invocation receives 13. Successful completion acknowledges the selected revision. Failure leaves its revision pending and briefly delays a retry of that revision. A newer revision is eligible immediately.</para>
+    <para>When the runtime acquires delivery ownership, it runs the declared latest-revision entry with <code>eventInput.resource</code>. The entry returns the latest committed revision or <code>null</code> for an empty resource. This recovers a commit that completed before the publisher could call the port. The runtime stores publication and acknowledgment cursors separately from application revisions. Keep the subscription identifier and resource stable across upgrades.</para>
+    <para>Replaying an acknowledged revision leaves the cursor unchanged. Interruption after the handler has produced effects and before acknowledgment can repeat delivery. Use the resource and revision to make handler effects idempotent. The deployed host needs a durable application store and a background invocation binding. The native declared application and pinned image launch bind both.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-state-machines.html">State machines</link> Define allowed lifecycle transitions.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-worker-queues.html">Worker queues</link> Hand off a job using a lease and acknowledgement.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

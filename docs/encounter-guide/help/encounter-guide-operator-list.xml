@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Built-in: <code>list(...)</code></title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="usage">
+    <title>Usage</title>
+    <para>Evaluate members in order and construct a list. Zero arguments produce an empty list.</para>
+    <para>In /2, [1, 2] is the literal spelling of <code>list(1, 2)</code>. Use <code>list()</code> or [] for zero members.</para>
+    <para>
+      <code>list(values…)</code>
+    </para>
+  </section>
+  <section xml:id="example-v1">
+    <title>Run the /1 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  assert eq(list(1, 2), list(1, 2))
+    otherwise "Unexpected value."
+  let result = "passed"</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/operator-list-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">passed</screen>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the /2 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  assert eq([1, 2], [1, 2])
+    otherwise "Unexpected value."
+  let result = "passed"</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/operator-list-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">passed</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related reference</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-operators.html">Built-in operator index</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

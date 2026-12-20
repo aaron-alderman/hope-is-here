@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Rate limiting</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>A token bucket controls how often new work enters. Start with a bounded number of tokens, replenish them over time, and spend a token for each accepted request. The cap bounds bursts and the refill rate controls sustained traffic.</para>
+    <para>This fixture uses a two-token bucket with one token per tick. It spends both tokens, refuses a third request in the same tick, accepts after a refill, and checks that a long idle interval cannot exceed the burst cap.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Calls a token-bucket decision with an in-memory bucket and supplied integer ticks.</td>
+        </tr>
+        <tr>
+          <th scope="row">Shared limits</th>
+          <td>A trusted clock and an atomic per-key state update</td>
+          <td>Refill and spend in one transaction or compare-and-swap operation. Partition state by the identity and policy the limit applies to.</td>
+        </tr>
+        <tr>
+          <th scope="row">Client feedback</th>
+          <td>A host response channel</td>
+          <td>Return a distinct rate-limited outcome. Include a retry time derived from the policy when the host can provide a useful estimate.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let initial = {
+    tokens = 2
+    tick = 0
+  }
+  let first = limiter.offer({
+    bucket = initial
+    now = 0
+  })
+  let second = limiter.offer({
+    bucket = first.bucket
+    now = 0
+  })
+  let blocked = limiter.offer({
+    bucket = second.bucket
+    now = 0
+  })
+  let refill = limiter.offer({
+    bucket = blocked.bucket
+    now = 1
+  })
+  let idle = limiter.offer({
+    bucket = refill.bucket
+    now = 10
+  })
+  assert and(eq(first.status, "accepted"), eq(second.status, "accepted"), eq(second.bucket.tokens, 0))
+    otherwise "Expected the initial two-token burst."
+  assert and(eq(blocked.status, "rate-limited"), eq(blocked.bucket, second.bucket))
+    otherwise "A third offer must spend no token."
+  assert and(eq(refill.status, "accepted"), eq(refill.bucket.tokens, 0), eq(idle.bucket.tokens, 1))
+    otherwise "Expected a refill of one and a capped idle refill."
+  let refusal = "missing refusal"
+  try:
+    let unexpected = limiter.offer({
+      bucket = idle.bucket
+      now = 9
+    })
+  catch fault:
+    let refusal = fault.message
+  assert refusal == "Clock moved backwards."
+    otherwise "Expected clock regression to be refused."
+  let result = f"burst=2 | {blocked.status} | refill={refill.status} | after idle={idle.bucket.tokens} token | clock regression refused"
+
+process limiter.offer:
+  let input = eventInput
+  let bucket = input.bucket
+  assert input.now &gt;= bucket.tick
+    otherwise "Clock moved backwards."
+  let elapsed = input.now - bucket.tick
+  let replenished = bucket.tokens + elapsed
+  let available = if(replenished &gt; 2, 2, replenished)
+  let allowed = available &gt;= 1
+  let result = {
+    status = if(allowed, "accepted", "rate-limited")
+    bucket = {
+      tokens = if(allowed, available - 1, available)
+      tick = input.now
+    }
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-rate-limiting/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">burst=2 | rate-limited | refill=accepted | after idle=1 token | clock regression refused</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>Use trusted ticks with a well-defined unit and a nondecreasing value. This example replenishes only whole tokens at each tick. A fractional refill policy needs to preserve its fractional credit across requests or derive it from a finer-grained clock.</para>
+    <para>Rate limiting controls arrival frequency. Backpressure bounds work already outstanding. A hosted service may need both policies. For multiple workers, let the shared state boundary apply refill and spend together so simultaneous requests cannot spend the same token.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-backpressure.html">Backpressure</link> Bound work already accepted.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retry-backoff.html">Retry backoff with jitter</link> Space out attempts after a limit response.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

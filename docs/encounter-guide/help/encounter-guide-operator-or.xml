@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Built-in: <code>or(...)</code></title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="usage">
+    <title>First truthy value</title>
+    <para><code>or(value, ...)</code> accepts any number of operands, including zero. It evaluates every operand in order and returns the first truthy value. If all operands are falsey, or if there are no operands, it returns null. A falsey value includes <code>false</code>, <code>null</code>, absent, numeric zero, and empty text.</para>
+    <para>A later operand can still raise an error after an earlier operand succeeded. Use <code>if</code> when a branch must stay unevaluated. Use or to select among defaults that are safe to compute.</para>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Call</th>
+          <th scope="col">Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><code>or("", "open", "done")</code></th>
+          <td><code>"open"</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>or(false, 0, "")</code></th>
+          <td><code>null</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>or()</code></th>
+          <td><code>null</code></td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="or-v1">
+    <title>Defaults and eager evaluation in /1</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. In that directory run <code>encounter run --declaration . application.rel</code>. The last block is the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  let status = or("", "open", "done")
+  assert eq(or(false, 0, ""), null)
+    otherwise "Expected null for falsey inputs."
+  assert eq(or(), null)
+    otherwise "Expected null for no inputs."
+  try:
+    let unused = or("already selected", raise("later operand ran"))
+  catch fault:
+    let result = concat($status, " | ", $fault.message)</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/or-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">open | later operand ran</screen>
+  </section>
+  <section xml:id="or-v2">
+    <title>Defaults and eager evaluation in /2</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. In that directory run <code>encounter run --declaration . application.rel</code>. The last block is the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let status = or("", "open", "done")
+  assert eq(or(false, 0, ""), null)
+    otherwise "Expected null for falsey inputs."
+  assert eq(or(), null)
+    otherwise "Expected null for no inputs."
+  try:
+    let unused = or("already selected", raise("later operand ran"))
+  catch fault:
+    let result = f"{status} | {fault.message}"</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/or-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">open | later operand ran</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related reference</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-operators.html">Built-in operator index</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

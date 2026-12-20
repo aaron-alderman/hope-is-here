@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Partition state by tenant</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Resolve the same record id within the authenticated tenant partition.</para>
+    <para>The fixture uses the same id in two partitions. It reads each tenant’s own value and refuses a request for a different tenant before the record lookup.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A trusted tenant identity and a tenant-scoped store</td>
+          <td>Enforce tenant scope at the data adapter as well as the entry. Apply the same scope to cache keys, background work, and diagnostics.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let tenants = {
+    a = { "r-7" = "lamp" }
+    b = { "r-7" = "radio" }
+  }
+  let own = tenant.read({
+    tenants = tenants
+    caller = "a"
+    requested = "a"
+    id = "r-7"
+  })
+  let other = tenant.read({
+    tenants = tenants
+    caller = "b"
+    requested = "b"
+    id = "r-7"
+  })
+  let refusal = ""
+  try:
+    let ignored = tenant.read({
+      tenants = tenants
+      caller = "a"
+      requested = "b"
+      id = "r-7"
+    })
+  catch fault:
+    let refusal = fault.message
+  assert and(eq(own, "lamp"), eq(other, "radio"), eq(refusal, "Tenant mismatch."))
+    otherwise "Data crossed tenant boundaries."
+  let result = f"a={own} | b={other} | cross-tenant refused"
+
+process tenant.read:
+  let input = eventInput
+  assert and(input.caller, input.caller == input.requested)
+    otherwise "Tenant mismatch."
+  let partition = at(input.tenants, input.caller)
+  assert partition
+    otherwise "Tenant missing."
+  let result = at(partition, input.id)</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-tenant-state/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">a=lamp | b=radio | cross-tenant refused</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-authorize-a-command.html">Authorize a command</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-weak-map.html">Weak-map alternatives</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

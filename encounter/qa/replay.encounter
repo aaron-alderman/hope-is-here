@@ -1,0 +1,98 @@
+process-module "temple/surface-process-module/2"
+
+process qa.field:
+  let result = fold eventInput.rows as row using value = null:
+    yield if(and(row.s == eventInput.subject, row.p == eventInput.predicate), row.o, value)
+
+process qa.slot:
+  let result = {
+    id = eventInput.id
+    kind = eventInput.kind
+    support = eventInput.support
+    claim = null
+    domain = null
+    observations = null
+    deps = null
+    owners = null
+    test = null
+    kill = null
+  }
+
+process cli.main:
+  let rows = port application.data { name = "replay" }
+  let id = qa.field({
+    rows = rows
+    subject = "slot"
+    predicate = "id"
+  })
+  let kind = qa.field({
+    rows = rows
+    subject = "slot"
+    predicate = "kind"
+  })
+  let initial = qa.field({
+    rows = rows
+    subject = "slot"
+    predicate = "support"
+  })
+  let type = qa.field({
+    rows = rows
+    subject = "observation"
+    predicate = "type"
+  })
+  let record = qa.field({
+    rows = rows
+    subject = "observation"
+    predicate = "record"
+  })
+  let sign = qa.field({
+    rows = rows
+    subject = "observation"
+    predicate = "sign"
+  })
+  let submissions = qa.field({
+    rows = rows
+    subject = "replay"
+    predicate = "submissions"
+  })
+  let oldCount = qa.field({
+    rows = rows
+    subject = "old-snapshot"
+    predicate = "support"
+  })
+  let support = port json.parse { text = initial }
+  let unit = port json.parse { text = sign }
+  let countToReplay = port json.parse { text = submissions }
+  let legacySupport = port json.parse { text = oldCount }
+  let observation = {
+    slot = id
+    type = type
+    record = record
+    sign = unit
+  }
+  let evidence = fold range(countToReplay) as index using events = []:
+    yield append(events, [observation])
+  let slot = qa.slot({
+    id = id
+    kind = kind
+    support = support
+  })
+  let oldSlot = qa.slot({
+    id = id
+    kind = kind
+    support = legacySupport
+  })
+  let replay = frontier.audit({
+    slots = [slot]
+    evidence = evidence
+  })
+  let oldSnapshot = frontier.audit({
+    slots = [oldSlot]
+    evidence = [observation]
+  })
+  let result = port json.stringify {
+    value = {
+      replay = replay
+      oldSnapshot = oldSnapshot
+    }
+  }

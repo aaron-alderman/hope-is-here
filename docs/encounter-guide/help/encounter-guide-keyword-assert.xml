@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Keyword and source form: <code>assert</code></title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="usage">
+    <title>Usage</title>
+    <para>Require a truthy condition. Supply an indented <code>otherwise</code> clause immediately after it.</para>
+  </section>
+  <section xml:id="versions">
+    <title>Version differences</title>
+    <para>/1 requires a quoted refusal string. /2 also accepts a message expression and evaluates it on refusal.</para>
+  </section>
+  <section xml:id="assert-v1">
+    <title>Run the /1 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  let name = "Ada"
+  assert count($name)
+    otherwise "A name is required."
+  let result = $name</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/assert-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">Ada</screen>
+  </section>
+  <section xml:id="assert-v2">
+    <title>Run the /2 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let name = "Ada"
+  assert count(name)
+    otherwise "A name is required."
+  let result = name</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/assert-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">Ada</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related reference</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-keywords.html">Keyword index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-operator-raise.html">Built-in <code>raise(...)</code></link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

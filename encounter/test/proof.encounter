@@ -3147,6 +3147,389 @@ process proof.photoAlbumDefaults:
       otherwise "only an admitted explicit choice yields an audience"
     yield ok
 
+process fixture.addressableRepair:
+  let variation = eventInput.variant
+  let room = {
+    scope = "repair-cafe"
+    handle = "room"
+    version = "33"
+  }
+  let asset = {
+    scope = "sim-warehouse"
+    handle = "repair-cafe.espresso"
+    version = "approved-glb"
+  }
+  let socket = {
+    consumer = room
+    slot = "MACHINE-001"
+    owner = "room-owner"
+    contract = "AddressableAssetSocket/1"
+    role = "room.furnishing"
+    kind = "asset"
+    effect = "retaining"
+  }
+  let suppliedTarget = if(variation == "alias", {
+    scope = asset.scope
+    handle = asset.handle
+    version = "latest"
+  },
+    if(variation == "replacement", {
+      scope = asset.scope
+      handle = asset.handle
+      version = "replacement-glb"
+    }, asset))
+  let plug = {
+    target = suppliedTarget
+    contract = if(variation == "wrong-contract", "AddressableAssetSocket/2", socket.contract)
+    role = if(variation == "wrong-role", "room.preview", socket.role)
+    kind = if(variation == "wrong-kind", "report", socket.kind)
+  }
+  let approvedPlug = {
+    target = asset
+    contract = socket.contract
+    role = socket.role
+    kind = socket.kind
+  }
+  let grant = {
+    approved = true
+    actor = "installer"
+    issuer = if(variation == "wrong-owner", "other-owner", socket.owner)
+    connection = addressability.connection({
+      socket = socket
+      plug = approvedPlug
+    })
+  }
+  let result = addressability.bind({
+    socket = socket
+    plug = if(variation == "bare-path", "assets/machine.glb", plug)
+    grant = if(variation == "no-grant", null, grant)
+    actor = if(variation == "wrong-actor", "other-installer", "installer")
+    current = if(variation == "stale", {
+      scope = room.scope
+      handle = room.handle
+      version = "34"
+    }, room)
+  })
+
+process fixture.addressableWorkLink:
+  let e = eventInput
+  let socket = {
+    consumer = e.consumer
+    slot = e.slot
+    owner = e.consumer.scope
+    contract = "RenderDependency/1"
+    role = "render.requires"
+    kind = e.kind
+    effect = e.effect
+  }
+  let plug = {
+    target = e.target
+    contract = socket.contract
+    role = socket.role
+    kind = e.kind
+  }
+  let binding = addressability.bind({
+    socket = socket
+    plug = plug
+    actor = "build-owner"
+    current = e.consumer
+    grant = {
+      approved = true
+      actor = "build-owner"
+      issuer = socket.owner
+      connection = addressability.connection({
+        socket = socket
+        plug = plug
+      })
+    }
+  })
+  assert binding.verdict == "bound"
+    otherwise "the fixture uses admitted dependency records"
+  let result = binding.connection
+
+process fixture.addressableWorkBoards:
+  let serializer = {
+    scope = "rendering"
+    handle = "html.serialize"
+    version = "module-v1"
+  }
+  let contract = {
+    scope = "rendering"
+    handle = "html-serialize"
+    version = "contract-v1"
+  }
+  let harbor = {
+    scope = "work-boards"
+    handle = "Harborboard"
+    version = "build-1"
+  }
+  let garden = {
+    scope = "work-boards"
+    handle = "WorkGarden browser"
+    version = "build-1"
+  }
+  let linux = {
+    scope = "work-boards"
+    handle = "WorkGarden Linux surface"
+    version = "build-1"
+  }
+  let tasks = [
+    {
+      consumer = harbor
+      target = contract
+      slot = "serializer-contract"
+      kind = "contract"
+      effect = "retaining"
+    },
+    {
+      consumer = harbor
+      target = serializer
+      slot = "direct-module"
+      kind = "module"
+      effect = "retaining"
+    },
+    {
+      consumer = garden
+      target = contract
+      slot = "browser-review"
+      kind = "contract"
+      effect = "observing"
+    },
+    {
+      consumer = contract
+      target = serializer
+      slot = "implementation"
+      kind = "module"
+      effect = "retaining"
+    }
+  ]
+  let links = fold tasks as task using admitted = []:
+    yield append(admitted, fixture.addressableWorkLink(task))
+  let indirect = fold links as link using remaining = []:
+    yield if(link.slot == "direct-module", remaining, append(remaining, link))
+  let disconnected = fold indirect as link using remaining = []:
+    yield if(link.slot == "serializer-contract", remaining, append(remaining, link))
+  let result = {
+    impact = addressability.impact({
+      changed = serializer
+      connections = links
+    })
+    withoutDirect = addressability.impact({
+      changed = serializer
+      connections = indirect
+    })
+    withoutHarborboard = addressability.impact({
+      changed = serializer
+      connections = disconnected
+    })
+    retainedByHarborboard = addressability.retained({
+      roots = [harbor]
+      connections = links
+    })
+    retainedByBrowser = addressability.retained({
+      roots = [garden]
+      connections = links
+    })
+    unrelated = linux
+  }
+
+process fixture.addressabilityWalkthrough:
+  let cases = ["exact", "bare-path", "alias", "wrong-contract", "wrong-role", "wrong-kind", "replacement", "wrong-owner", "wrong-actor", "no-grant", "stale"]
+  let repair = fold cases as variant using rows = []:
+    let decision = fixture.addressableRepair({ variant = variant })
+    yield append(rows, {
+      variant = variant
+      verdict = decision.verdict
+      connection = decision.connection
+    })
+  let result = {
+    repair = repair
+    workBoards = fixture.addressableWorkBoards({})
+  }
+
+process proof.addressability:
+  let example = fixture.addressabilityWalkthrough({})
+  let repair = example.repair
+  let work = example.workBoards
+  let verdicts = fold repair as row using seen = []:
+    yield append(seen, row.verdict)
+  assert verdicts == ["bound", "inexact-address", "inexact-address", "incompatible", "incompatible", "incompatible", "unauthorized", "unauthorized", "unauthorized", "unauthorized", "stale"]
+    otherwise "only the exact compatible, current and authorized Repair Café plug binds"
+  let accepted = at(repair, 0)
+  let noRefusedConnections = fold repair as row using ok = true:
+    yield and(ok, or(row.verdict == "bound", row.connection == null))
+  assert and(accepted.connection.target.version == "approved-glb", accepted.connection.effect == "retaining", noRefusedConnections)
+    otherwise "the receipt pins the approved version, and refusals issue no connection"
+  let original = fold work.impact as entry using names = []:
+    yield append(names, entry.handle)
+  let alternate = fold work.withoutDirect as entry using names = []:
+    yield append(names, entry.handle)
+  let disconnected = fold work.withoutHarborboard as entry using names = []:
+    yield append(names, entry.handle)
+  assert and(original == ["Harborboard", "html-serialize", "WorkGarden browser"],
+    alternate == ["html-serialize", "Harborboard", "WorkGarden browser"],
+    disconnected == ["html-serialize", "WorkGarden browser"], not(includes(work.impact, work.unrelated)))
+    otherwise "impact follows either path and drops a consumer after its last path is removed"
+  assert and(count(work.retainedByHarborboard) == 3, count(work.retainedByBrowser) == 1)
+    otherwise "an observing dependency can carry impact without giving the target a retention root"
+  let result = true
+
+process fixture.cafeLifecycleCommand:
+  let e = eventInput
+  let result = {
+    scope = "repair-cafe"
+    room = "room"
+    slot = "MACHINE-001"
+    actor = "installer"
+    id = e.id
+    kind = e.kind
+    basis = e.basis
+    target = e.target
+    plug = {
+      target = e.target
+      contract = "AddressableAssetSocket/1"
+      role = "room.furnishing"
+      kind = "asset"
+    }
+  }
+
+process fixture.cafeLifecycleSave:
+  let e = eventInput
+  let result = addressability.saveLifecycle({
+    state = e.state
+    command = e.command
+    actor = "installer"
+    approval = {
+      issuer = if(e.approved == false, "other-owner", "room-owner")
+      command = e.command
+    }
+    saved = e.saved
+  })
+
+process fixture.cafeLifecycle:
+  let old = { scope = "sim-warehouse"
+    handle = "repair-cafe.espresso"
+    version = "original" }
+  let new = { scope = "sim-warehouse"
+    handle = "repair-cafe.espresso"
+    version = "replacement" }
+  let initial = {
+    scope = "repair-cafe"
+    room = "room"
+    slot = "MACHINE-001"
+    owner = "room-owner"
+    revision = 0
+    coverage = eventInput.coverage
+    binding = null
+    take = null
+    available = [old, new]
+    receipts = []
+  }
+  let install = fixture.cafeLifecycleCommand({ id = "install"
+    kind = "commit"
+    basis = 0
+    target = old })
+  let committed = fixture.cafeLifecycleSave({ state = initial
+    command = install
+    saved = true })
+  let pin = fixture.cafeLifecycleCommand({ id = "pin"
+    kind = "pin-take"
+    basis = 1
+    target = old })
+  let pinned = fixture.cafeLifecycleSave({ state = committed.state
+    command = pin
+    saved = true })
+  let replace = fixture.cafeLifecycleCommand({ id = "replace"
+    kind = "replace"
+    basis = 2
+    target = new })
+  let failed = fixture.cafeLifecycleSave({ state = pinned.state
+    command = replace
+    saved = false })
+  let replaced = fixture.cafeLifecycleSave({ state = failed.state
+    command = replace
+    saved = true })
+  let retry = fixture.cafeLifecycleSave({ state = replaced.state
+    command = replace
+    saved = false })
+  let changed = fixture.cafeLifecycleCommand({ id = "replace"
+    kind = "unplug"
+    basis = 3
+    target = old })
+  let conflict = fixture.cafeLifecycleSave({ state = retry.state
+    command = changed
+    saved = true })
+  let stale = fixture.cafeLifecycleCommand({ id = "stale"
+    kind = "release-take"
+    basis = 2
+    target = old })
+  let staleSave = fixture.cafeLifecycleSave({ state = replaced.state
+    command = stale
+    saved = true })
+  let early = fixture.cafeLifecycleCommand({ id = "unplug-early"
+    kind = "unplug"
+    basis = 3
+    target = old })
+  let blocked = fixture.cafeLifecycleSave({ state = replaced.state
+    command = early
+    saved = true })
+  let endTake = fixture.cafeLifecycleCommand({ id = "release"
+    kind = "release-take"
+    basis = 3
+    target = old })
+  let released = fixture.cafeLifecycleSave({ state = blocked.state
+    command = endTake
+    saved = true })
+  let unplug = fixture.cafeLifecycleCommand({ id = "unplug"
+    kind = "unplug"
+    basis = 4
+    target = old })
+  let unauthorized = fixture.cafeLifecycleSave({ state = released.state
+    command = unplug
+    saved = true
+    approved = false })
+  let unplugged = fixture.cafeLifecycleSave({ state = released.state
+    command = unplug
+    saved = true })
+  let liveTarget = fixture.cafeLifecycleCommand({ id = "unplug-current"
+    kind = "unplug"
+    basis = 5
+    target = new })
+  let liveBlocked = fixture.cafeLifecycleSave({ state = unplugged.state
+    command = liveTarget
+    saved = true })
+  let result = {
+    original = old
+    replacement = new
+    rows = [committed, pinned, failed, replaced, retry, conflict, staleSave, blocked, released, unauthorized, unplugged, liveBlocked]
+  }
+
+process proof.cafeLifecycle:
+  let demo = fixture.cafeLifecycle({ coverage = true })
+  let steps = demo.rows
+  let verdicts = fold steps as step using outcomes = []:
+    yield append(outcomes, step.verdict)
+  assert verdicts == ["committed", "committed", "save-failed", "committed", "replayed", "operation-conflict", "stale", "in-use", "committed", "unauthorized", "committed", "in-use"]
+    otherwise "the lifecycle distinguishes refusal, failed save, retry and a committed change"
+  let pinned = at(steps, 1)
+  let failed = at(steps, 2)
+  let replaced = at(steps, 3)
+  let replayed = at(steps, 4)
+  let unplugged = at(steps, 10)
+  assert and(failed.state == pinned.state, failed.receipt == null,
+    replayed.state == replaced.state, replayed.receipt == replaced.receipt)
+    otherwise "failure leaves both the room and journal intact, while retry retrieves the original receipt"
+  assert and(replaced.state.take == pinned.state.take, replaced.state.binding.target == demo.replacement,
+    unplugged.state.available == [demo.replacement], unplugged.state.take.target == demo.original,
+    unplugged.state.take.active == false, count(unplugged.state.receipts) == 5)
+    otherwise "replacement preserves the original take pin and unplug preserves history"
+  let incomplete = fixture.cafeLifecycle({ coverage = false })
+  let stopped = at(incomplete.rows, 10)
+  let before = at(incomplete.rows, 8)
+  assert and(stopped.verdict == "coverage-unknown", stopped.state == before.state, stopped.receipt == null)
+    otherwise "unplug is refused when the reference inventory is incomplete"
+  let result = true
+
 process proof.all:
   let result = {
     science = proof.science({ run = true })
@@ -3171,6 +3554,8 @@ process proof.all:
     churchAIHelp = proof.churchAIHelp({ run = true })
     photoAlbumDefaults = proof.photoAlbumDefaults({ run = true })
     photoAlbumAccess = proof.photoAlbumAccess({ run = true })
+    addressability = proof.addressability({ run = true })
+    cafeLifecycle = proof.cafeLifecycle({ run = true })
     relational = proof.relational({ run = true })
     aster = proof.aster({ run = true })
     attest = proof.attest({ run = true })

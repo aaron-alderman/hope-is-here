@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Migrate a versioned record</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Upgrade a legacy record while preserving its identity.</para>
+    <para>Accept known versions and refuse future versions. Passing an already migrated value through this process returns the same value.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A versioned reader and conditional writer</td>
+          <td>Qualify old and new fixtures. For a persistent migration, save against the read revision and retain a recovery point.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let migrated = repair.migrate({
+    id = "r-7"
+    version = 1
+    minutes = 10
+  })
+  let refusal = ""
+  try:
+    let ignored = repair.migrate({ version = 3 })
+  catch fault:
+    let refusal = fault.message
+  assert and(eq(migrated.id, "r-7"), eq(migrated.version, 2), eq(migrated.estimate.minutes, 10), eq(repair.migrate(migrated), migrated), eq(refusal, "Unsupported version."))
+    otherwise "Migration lost identity or accepted an unsupported version."
+  let result = f"{migrated.id} v{migrated.version} | minutes={migrated.estimate.minutes} | future refused"
+
+process repair.migrate:
+  let input = eventInput
+  assert includes([1, 2], input.version)
+    otherwise "Unsupported version."
+  let result = if(input.version == 2, input, {
+    id = input.id
+    version = 2
+    estimate = { minutes = input.minutes }
+  })</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-migrate-a-record/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">r-7 v2 | minutes=10 | future refused</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-adapt-an-interface.html">Adapt an older interface</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

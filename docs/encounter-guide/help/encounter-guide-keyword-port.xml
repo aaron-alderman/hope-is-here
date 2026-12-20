@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Keyword and source form: <code>port</code></title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="usage">
+    <title>Usage</title>
+    <para>Call a named host capability with its argument record. The application must grant the port. Its contract determines argument types and possible effects.</para>
+  </section>
+  <section xml:id="versions">
+    <title>Version differences</title>
+    <para>In /1, name the output after the arrow. In /2, put let output = before <code>port</code>. A host failure propagates unless a handler catches it.</para>
+  </section>
+  <section xml:id="port-v1">
+    <title>Run the /1 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  port text.trim { value = " Ada " } → name
+  let result = $name</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/port-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "text.trim")</programlisting>
+    <screen role="expected-stdout">Ada</screen>
+  </section>
+  <section xml:id="port-v2">
+    <title>Run the /2 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let name = port text.trim { value = " Ada " }
+  let result = name</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/port-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "text.trim")</programlisting>
+    <screen role="expected-stdout">Ada</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related reference</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-keywords.html">Keyword index</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

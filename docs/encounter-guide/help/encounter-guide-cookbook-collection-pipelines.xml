@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Collection pipelines</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Use filter to select rows, map to construct a view, and fold to reduce the view to one accumulator. Name the intermediate values so a reader can tell whether each step keeps original records or produces new ones.</para>
+    <para>The example selects open repairs, projects their ids and minutes, then totals the selected minutes. It verifies stable ordering, a zero-minute repair, unchanged input, and an empty result with a zero total.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code></td>
+          <td>Invokes the summary process. Filtering, mapping, and folding use local values, with no clock, persistent store, or transport.</td>
+        </tr>
+        <tr>
+          <th scope="row">Reading source rows</th>
+          <td>An application dataset grant or a host adapter appropriate to the input</td>
+          <td>Supply validated rows in their intended order. For large inputs, page or chunk them at the host boundary and carry a fold accumulator forward.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let rows = [{
+    id = "r-1"
+    status = "open"
+    minutes = 15
+  }, {
+    id = "r-2"
+    status = "done"
+    minutes = 99
+  }, {
+    id = "r-3"
+    status = "open"
+    minutes = 0
+  }]
+  let summary = repair.summarize(rows)
+  let empty = repair.summarize([])
+  assert and(eq(summary.ids, ["r-1", "r-3"]), eq(summary.total, 15), eq(count(rows), 3))
+    otherwise "Expected stable selection and unchanged input."
+  assert and(eq(empty.ids, []), eq(empty.total, 0))
+    otherwise "Expected an empty view and a zero total."
+  let result = f"selected={at(summary.ids, 0)},{at(summary.ids, 1)} | minutes={summary.total} | empty={empty.total}"
+
+process repair.summarize:
+  let open = filter(eventInput, "row", row.status == "open")
+  let view = map(open, "row", {
+    id = row.id
+    minutes = row.minutes
+  })
+  let ids = map(view, "row", row.id)
+  let total = fold view as row using minutes = 0:
+    yield minutes + row.minutes
+  let result = {
+    ids = ids
+    total = total
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-collection-pipelines/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">selected=r-1,r-3 | minutes=15 | empty=0</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>Use this pipeline with records that have already passed shape and type checks. Filtering and mapping in the fixture materialize lists. For an unbounded input or a large dataset, ask the host for bounded pages or push eligible filtering into the data source.</para>
+    <para>Fold once when you only need an aggregate. Keep explicit intermediate results when the caller also needs a selected view or a list of diagnostic rows.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-record-validation.html">Record validation</link> Normalize rows before entering the pipeline.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-joining-two-lists.html">Joining two lists</link> Enrich a selected view with lookup data.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

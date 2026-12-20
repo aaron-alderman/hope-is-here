@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Joining two lists</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Build a lookup from right-side keys, then map the left rows in their original order. This left join emits one result for every left row and fills the label with <code>null</code> when the selected right record is absent.</para>
+    <para>The fixture joins repair rows to customer records. It checks a match, an unmatched key, a repeated left key, an empty right list, and explicit refusal of duplicate right keys.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>record.put</code></td>
+          <td>Invokes the join and builds a local keyed record. Each <code>record.put</code> returns an updated copy.</td>
+        </tr>
+        <tr>
+          <th scope="row">Loading the inputs</th>
+          <td>An application dataset grant or source-specific read adapter</td>
+          <td>Read validated rows and agree on a key representation before joining. Qualify pagination and ordering if they matter to the output.</td>
+        </tr>
+        <tr>
+          <th scope="row">Large or many-to-many joins</th>
+          <td>A data store or host that can perform the required join</td>
+          <td>Declare cardinality and missing-key behavior. Use indexed storage or bounded batches for large inputs rather than building a copy of the complete lookup on each update.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let repairs = [{
+    id = "r-7"
+    customer = "c-2"
+  }, {
+    id = "r-8"
+    customer = "c-9"
+  }, {
+    id = "r-9"
+    customer = "c-2"
+  }]
+  let customers = [{
+    id = "c-2"
+    label = "Ada"
+  }]
+  let joined = lookup.join({
+    left = repairs
+    right = customers
+  })
+  let empty = lookup.join({
+    left = repairs
+    right = []
+  })
+  let matched = at(joined, 0)
+  let unmatched = at(joined, 1)
+  let repeated = at(joined, 2)
+  let absent = at(empty, 0)
+  assert and(eq(matched.id, "r-7"), eq(matched.label, "Ada"), eq(unmatched.id, "r-8"), eq(unmatched.label, null), eq(repeated.label, "Ada"), eq(absent.label, null))
+    otherwise "Expected the left rows, in order, with explicit missing labels."
+  let refusal = "missing refusal"
+  try:
+    let unexpected = lookup.join({
+      left = repairs
+      right = append(customers, customers)
+    })
+  catch fault:
+    let refusal = fault.message
+  assert refusal == "Duplicate right key."
+    otherwise "Expected duplicate right keys to be refused."
+  let result = f"{matched.id}={matched.label} | {unmatched.id}=missing | {repeated.id}={repeated.label} | duplicate refused"
+
+process lookup.join:
+  let input = eventInput
+  let index = fold input.right as customer using byId = {}:
+    assert not(at(byId, customer.id))
+      otherwise "Duplicate right key."
+    let next = port record.put {
+      record = byId
+      key = customer.id
+      value = customer
+    }
+    yield next
+  let result = map(input.left, "repair", {
+    id = repair.id
+    label = if(at(index, repair.customer), at(at(index, repair.customer), "label"), null)
+  })</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-joining-two-lists/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "record.put")</programlisting>
+    <screen role="expected-stdout">r-7=Ada | r-8=missing | r-9=Ada | duplicate refused</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>This recipe assumes validated, nonempty text ids and at most one right row per key. A many-to-many join needs lists of matches and an explicit choice about how many result rows each left record emits.</para>
+    <para>Decide whether a missing key should preserve the left row, drop it, or refuse. Preserve missing matches as explicit <code>null</code> in a left join when the consumer needs to distinguish them from omitted rows.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-record-validation.html">Record validation</link> Validate and normalize lookup keys before indexing.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-collection-pipelines.html">Collection pipelines</link> Filter or aggregate the joined results.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Fan out and gather</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Gather independent results by child id under a partial-failure policy.</para>
+    <para>The fixture gathers ordered child outcomes and accepts one successful response as its minimum. A gathered report retains failed child ids. It models a completed list of observations in memory.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A dispatcher, completion tracker, and deadline</td>
+          <td>Bound fan-out and choose whether to wait for all children, stop at a quorum, or return a partial result when time runs out. Deduplicate receipts by child id.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let summary = batch.gather([{
+    id = "a"
+    ok = true
+  }, {
+    id = "b"
+    ok = false
+  }])
+  let failed = batch.gather([{ id = "b"
+    ok = false
+  }])
+  assert and(eq(summary.succeeded, ["a"]), eq(summary.failed, ["b"]), eq(summary.status, "partial"), eq(failed.status, "unavailable"))
+    otherwise "Unexpected gather outcome."
+  let result = f"{summary.status} | ok={at(summary.succeeded, 0)} | failed={at(summary.failed, 0)}"
+
+process batch.gather:
+  let rows = eventInput
+  let succeeded = map(filter(rows, "row", row.ok), "row", row.id)
+  let failed = map(filter(rows, "row", not(row.ok)), "row", row.id)
+  let result = {
+    status = if(count(succeeded), if(count(failed), "partial", "complete"), "unavailable")
+    succeeded = succeeded
+    failed = failed
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-fan-out-and-gather/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">partial | ok=a | failed=b</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-pubsub.html">Publish/subscribe</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-graceful-degradation.html">Graceful degradation</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

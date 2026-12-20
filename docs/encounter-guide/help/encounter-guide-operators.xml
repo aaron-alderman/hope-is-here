@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Built-in operator index</title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="index">
+    <title>Built-in operator index</title>
+    <para>The 22 named native built-in operators shared by /1 and /2. The /2 spec also defines symbolic infix forms.</para>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Available in</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-add.html"><code>add(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-and.html"><code>and(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-append.html"><code>append(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-at.html"><code>at(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-concat.html"><code>concat(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-count.html"><code>count(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-distinct.html"><code>distinct(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-eq.html"><code>eq(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-every.html"><code>every(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-filter.html"><code>filter(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-fold.html"><code>fold(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-if.html"><code>if(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-includes.html"><code>includes(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-is-array.html"><code>isArray(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-let.html"><code>let(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-list.html"><code>list(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-map.html"><code>map(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-not.html"><code>not(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-or.html"><code>or(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-raise.html"><code>raise(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-range.html"><code>range(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <link xlink:href="encounter-guide-operator-some.html"><code>some(...)</code></link>
+          </th>
+          <td>/1, /2</td>
+        </tr>
+      </tbody>
+    </informaltable>
+    <para>
+      <link xlink:href="process-source-v2.html">See the /2 Language Spec for infix syntax and grants.</link>
+    </para>
+  </section>
+</article>

@@ -124,6 +124,53 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
     &lt;p&gt;The suite map keeps applications at their own semantic level. Its links name relationships such as shared capability, projection, evidence handoff, or comparison. A link carries the context needed to interpret it. Lowering takes place inside a named application or implementation choice with its own source and evidence. A fresh lowering requires its own admission before it can change an existing application, its authority, or its effects.&lt;/p&gt;
     &lt;p&gt;The engineering thesis is that, with enough representative journeys, counterexamples, and traceable records, much engineering can be lowered through a relatively small ground vocabulary, then raised into named patterns people can use again. This is a research claim. A missing journey, conflicting outcome, hidden dependency, or change of authority keeps the corresponding pattern open. The Worldwright Lightning path supplies a bounded example of this method in use.&lt;/p&gt;
   &lt;/section&gt;
+  &lt;section id=&quot;s-addressability&quot; title=&quot;How do we know what we’re connecting to?&quot;&gt;
+    &lt;p&gt;If a café replaces its coffee machine model, an older training video still needs the model it was made with. The machine can keep its name while the training video names the exact version it depends on. A file path or a link to the latest version can change under somebody’s work.&lt;/p&gt;
+    &lt;p&gt;Addressability gives a thing a stable name within its context and lets a lasting connection pin an exact version. A socket declares what a place or program can accept. A plug offers a particular thing and says what it can do there. Binding records the match, who approved it, and what the connection promises. The bytes needed to reopen a version have their own custody and retention rules.&lt;/p&gt;
+    &lt;p&gt;The model checks one plug at a time. The socket and plug must agree on the contract version, role and kind. Both endpoints must name an exact version. The consumer must still be on the revision in the request. Approval must name the same actor, owner, endpoints, slot and effect. An adapter would need its own admitted mapping. This model accepts exact matches.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;s-addressable-repair&quot; title=&quot;Repair Café · which machine fits this slot?&quot;&gt;
+    &lt;p&gt;The example is based on the protected Repair Café candidate on aaron-dev. Its room owner recorded a binding for the MACHINE-001 furnishing slot. The local model uses representative version labels. It asks whether the approved espresso machine can fill this exact room slot and what happens when an input changes.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;addressableCase id=&quot;addressable-exact&quot; title=&quot;Offer the approved machine version for this room revision&quot; variant=&quot;exact&quot; expected=&quot;bound&quot;&gt;Records a retaining connection to the selected machine version.&lt;/addressableCase&gt;
+  &lt;addressableCase id=&quot;addressable-path&quot; title=&quot;Offer only a file path&quot; variant=&quot;bare-path&quot; expected=&quot;inexact-address&quot;&gt;The path supplies no scoped version.&lt;/addressableCase&gt;
+  &lt;addressableCase id=&quot;addressable-alias&quot; title=&quot;Ask for whichever version is latest&quot; variant=&quot;alias&quot; expected=&quot;inexact-address&quot;&gt;A lasting connection must first resolve to an exact version.&lt;/addressableCase&gt;
+  &lt;addressableCase id=&quot;addressable-contract&quot; title=&quot;Offer a different contract version&quot; variant=&quot;wrong-contract&quot; expected=&quot;incompatible&quot;&gt;Compatibility with the requested contract has not been established.&lt;/addressableCase&gt;
+  &lt;addressableCase id=&quot;addressable-role&quot; title=&quot;Offer the machine as a preview&quot; variant=&quot;wrong-role&quot; expected=&quot;incompatible&quot;&gt;The room slot calls for a furnishing.&lt;/addressableCase&gt;
+  &lt;addressableCase id=&quot;addressable-kind&quot; title=&quot;Offer a report in the furnishing slot&quot; variant=&quot;wrong-kind&quot; expected=&quot;incompatible&quot;&gt;The slot calls for an asset.&lt;/addressableCase&gt;
+  &lt;addressableCase id=&quot;addressable-replacement&quot; title=&quot;Reuse the approval for a replacement model&quot; variant=&quot;replacement&quot; expected=&quot;unauthorized&quot;&gt;The approval names the earlier version.&lt;/addressableCase&gt;
+  &lt;addressableCase id=&quot;addressable-owner&quot; title=&quot;Bring approval from a different owner&quot; variant=&quot;wrong-owner&quot; expected=&quot;unauthorized&quot;&gt;The issuer must match the declared room owner.&lt;/addressableCase&gt;
+  &lt;addressableCase id=&quot;addressable-actor&quot; title=&quot;Have a different installer use the approval&quot; variant=&quot;wrong-actor&quot; expected=&quot;unauthorized&quot;&gt;The approval names a specific installer.&lt;/addressableCase&gt;
+  &lt;addressableCase id=&quot;addressable-unapproved&quot; title=&quot;Offer a compatible model without approval&quot; variant=&quot;no-grant&quot; expected=&quot;unauthorized&quot;&gt;Fit alone supplies no authority to bind.&lt;/addressableCase&gt;
+  &lt;addressableCase id=&quot;addressable-stale&quot; title=&quot;Install after the room revision changes&quot; variant=&quot;stale&quot; expected=&quot;stale&quot;&gt;The request needs review against the current room.&lt;/addressableCase&gt;
+  &lt;section id=&quot;s-cafe-binding-lifecycle&quot; title=&quot;Repair Café · replace the machine without breaking the old take&quot;&gt;
+    &lt;p&gt;The café installs a machine model and makes a training take that needs that exact version. Later, the café wants a replacement. The room and the training take each keep their own reference, so putting a new machine in the room leaves the old take pinned to the original.&lt;/p&gt;
+    &lt;p&gt;Each save names the room, slot, current revision, operation identity and exact machine version. A successful save records the change and its receipt together. A failed save leaves both as they were. A failed attempt can be tried again. If the save succeeded but its reply was lost, submitting the same command returns the original receipt. Reusing the operation identity for a changed command is refused.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;cafeLifecycleCase id=&quot;cafe-life-commit&quot; title=&quot;Install the original machine&quot; expected=&quot;committed&quot;&gt;The room gains the original version and the journal gains its installation receipt.&lt;/cafeLifecycleCase&gt;
+  &lt;cafeLifecycleCase id=&quot;cafe-life-pin&quot; title=&quot;Save the training take&quot; expected=&quot;committed&quot;&gt;The take now requires the exact original version.&lt;/cafeLifecycleCase&gt;
+  &lt;cafeLifecycleCase id=&quot;cafe-life-fail&quot; title=&quot;The replacement save fails&quot; expected=&quot;save-failed&quot;&gt;The room, take and journal stay as they were. There is no replacement receipt.&lt;/cafeLifecycleCase&gt;
+  &lt;cafeLifecycleCase id=&quot;cafe-life-replace&quot; title=&quot;Try the replacement again&quot; expected=&quot;committed&quot;&gt;The new machine is installed. The old training take stays pinned to the original.&lt;/cafeLifecycleCase&gt;
+  &lt;cafeLifecycleCase id=&quot;cafe-life-replay&quot; title=&quot;The reply was lost. Retry the same command&quot; expected=&quot;replayed&quot;&gt;The request returns the original replacement receipt. The journal still has one replacement.&lt;/cafeLifecycleCase&gt;
+  &lt;cafeLifecycleCase id=&quot;cafe-life-conflict&quot; title=&quot;Reuse the replacement’s operation ID for a different command&quot; expected=&quot;operation-conflict&quot;&gt;The journal already binds that ID to the replacement.&lt;/cafeLifecycleCase&gt;
+  &lt;cafeLifecycleCase id=&quot;cafe-life-stale&quot; title=&quot;Try to end the take from an earlier room revision&quot; expected=&quot;stale&quot;&gt;A new save must use the current revision.&lt;/cafeLifecycleCase&gt;
+  &lt;cafeLifecycleCase id=&quot;cafe-life-held&quot; title=&quot;Try to unplug the original while the take needs it&quot; expected=&quot;in-use&quot;&gt;The active pin keeps the original available.&lt;/cafeLifecycleCase&gt;
+  &lt;cafeLifecycleCase id=&quot;cafe-life-release&quot; title=&quot;End the take’s commitment&quot; expected=&quot;committed&quot;&gt;The take’s original reference remains in history. Its retention commitment ends.&lt;/cafeLifecycleCase&gt;
+  &lt;cafeLifecycleCase id=&quot;cafe-life-unapproved&quot; title=&quot;Try to unplug the original without the owner’s approval&quot; expected=&quot;unauthorized&quot;&gt;The end of the commitment supplies no authority to unplug.&lt;/cafeLifecycleCase&gt;
+  &lt;cafeLifecycleCase id=&quot;cafe-life-unplug&quot; title=&quot;Unplug the original with approval and complete coverage&quot; expected=&quot;committed&quot;&gt;The original leaves the available set. Prior room and take receipts are still in the journal.&lt;/cafeLifecycleCase&gt;
+  &lt;cafeLifecycleCase id=&quot;cafe-life-current&quot; title=&quot;Try to unplug the machine still in the room&quot; expected=&quot;in-use&quot;&gt;The active room binding keeps the replacement available.&lt;/cafeLifecycleCase&gt;
+  &lt;section id=&quot;s-cafe-unplug-scope&quot; title=&quot;When is it safe to unplug a version?&quot;&gt;
+    &lt;p&gt;Unplug here means withdrawing one exact version from the managed set of available models. The owner needs current approval and a complete inventory for the declared scope. Any current room binding or active training pin on that version blocks the withdrawal. With incomplete coverage the same request is refused even after the take ends. Physical deletion, storage recovery and other consumers’ custody are separate decisions.&lt;/p&gt;
+    &lt;p&gt;Encounter and Lean compare the room revision, installed version, take status, available versions and receipts at every step. The failed save and lost reply are modeled inputs. The storage owner of a deployed service must enforce the revision check and commit the state and durable operation receipt together, then confirm the result on readback. Real unplugging additionally needs evidence that the reference inventory is complete.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;s-addressable-work-boards&quot; title=&quot;Work Boards · who relies on this serializer?&quot;&gt;
+    &lt;p&gt;This reduced graph is based on the Work Boards rendering dependency example. Harborboard has a direct path to the serializer and a second path through its contract. The WorkGarden browser observes the contract. The WorkGarden Linux surface has no path in this fixture. The examples follow incoming connections to find what needs reassessment and follow outgoing retaining connections to find what has to stay available.&lt;/p&gt;
+    &lt;p&gt;Remove the direct path and Harborboard still appears once. Remove its remaining path and Harborboard drops out. The browser remains affected through its observing connection. Starting a retention check at the browser protects only that root in this graph. Starting at Harborboard in the original graph also keeps the contract and serializer in reach.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;s-addressability-limits&quot; title=&quot;What the checks cover&quot;&gt;
+    &lt;p&gt;Lean proves the conditions for a binding and that an observing edge adds nothing in a retention step. It evaluates the Work Boards graph before and after removing the two paths. Encounter runs the positive and refusal cases and traces the same small graph. An affected result identifies what needs reassessment. Removing a path changes this report without approving a deletion or changing a downstream decision.&lt;/p&gt;
+    &lt;p&gt;These checks use supplied contracts, identities, grants, exact version labels and graph edges. The production owner must authenticate authority, resolve versions to immutable records, enforce the write at the current revision, persist the binding with the change, and account for missing consumers before making retention decisions. The local examples exercise neither the protected installation nor the live Work Boards graph.&lt;/p&gt;
+  &lt;/section&gt;
   &lt;section id=&quot;s-no-hidden-defaults&quot; title=&quot;No hidden defaults&quot;&gt;
     &lt;p&gt;Show any preselected choice that changes who can see something, what someone pays, what a tool may do, or who will have to deal with the result. Show it before the action takes effect, with a practical way to change or decline it. A missing permission is a reason to stop. A missing observation stays unknown. Keep explicit values, including zero, distinct from missing values.&lt;/p&gt;
     &lt;p&gt;The selected Temple3 laboratory formation contract already rejects hidden defaults and omitted policy rows in its declared registry. This release has narrower, inspectable examples: the Aster tool check requires permission for the named tool, the Church handover check requires permission for the named task, and the relationship test preserves an explicitly supplied zero. These checks cover their own rules. Other choices, including settings people see in an interface, need their own review.&lt;/p&gt;
@@ -475,6 +522,9 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;/section&gt;
 
   &lt;glossaryEntry id=&quot;term-ai-care&quot; title=&quot;AI Care&quot; href=&quot;care-technical.html#s-ai-care&quot; linkLabel=&quot;Read the design and checks&quot;&gt;An approach to AI help that asks what the person wants, gives them a real choice, and checks whether they are better able to carry on. The handover rules have been tested in bounded cases.&lt;/glossaryEntry&gt;
+  &lt;glossaryEntry id=&quot;term-addressability&quot; title=&quot;Addressability&quot; href=&quot;method-technical.html#s-addressability&quot; linkLabel=&quot;See the Repair Café and Work Boards examples&quot;&gt;A stable identity within a context, with a way to name the exact version a lasting connection depends on.&lt;/glossaryEntry&gt;
+  &lt;glossaryEntry id=&quot;term-typed-socket&quot; title=&quot;Typed socket&quot; href=&quot;method-technical.html#s-addressable-repair&quot; linkLabel=&quot;See what can fill the café slot&quot;&gt;A declaration of what a particular place or module accepts, including the role, type, contract version and effect of a binding.&lt;/glossaryEntry&gt;
+  &lt;glossaryEntry id=&quot;term-typed-plug&quot; title=&quot;Typed plug&quot; href=&quot;method-technical.html#s-addressable-repair&quot; linkLabel=&quot;See which offers pass&quot;&gt;An offer of a particular version for a socket, with its declared type, role and contract. Approval is a separate part of binding it.&lt;/glossaryEntry&gt;
   &lt;glossaryEntry id=&quot;term-encounter&quot; title=&quot;Encounter&quot; href=&quot;method-technical.html#s-authoring&quot; linkLabel=&quot;See how Encounter authoring works&quot;&gt;A language people can use to describe work, name its assumptions and permissions, and turn that description into something executable and editable.&lt;/glossaryEntry&gt;
   &lt;glossaryEntry id=&quot;term-fkc&quot; title=&quot;FKC&quot; href=&quot;applications-technical.html#app-fkc&quot; linkLabel=&quot;Open the FKC entry&quot;&gt;An AI safety design that gives an agent a defined task and limits what it can do. It keeps a record of actions within that boundary so someone else can inspect them.&lt;/glossaryEntry&gt;
   &lt;glossaryEntry id=&quot;term-formation&quot; title=&quot;Formation&quot; href=&quot;theory-foundations-technical.html#M6&quot; linkLabel=&quot;Read the scoped formation model&quot;&gt;The process of becoming more capable through doing meaningful work, gaining skill, taking responsibility and learning to extend what others built. The project’s accounting model covers one defined part of that process.&lt;/glossaryEntry&gt;
@@ -3846,6 +3896,18 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 <summary><code>theory/proofs.xml</code></summary>
 <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;supplement&gt;
+  &lt;proofClaim id=&quot;proof-cafe-binding-lifecycle&quot; title=&quot;A replacement keeps the take pinned, and retry keeps the original receipt&quot; scope=&quot;Lean transition theorems and Encounter replay · one managed café slot and one training take&quot;&gt;
+    A successful modeled save advances the revision and appends one receipt for its resulting snapshot. Failure leaves the snapshot and journal unchanged. An exact replay of an admitted command returns the original receipt without making another change, and modified reuse of its operation identity is refused. Replacing the active connection preserves the training take. A current binding, an active pin or incomplete coverage blocks logical unplugging. The final café state preserves the released take and its historical version while keeping the replacement available.
+    &lt;proof ref=&quot;lean:BindingLifecycle.save_failure_leaves_room_and_journal&quot;/&gt;&lt;proof ref=&quot;lean:BindingLifecycle.successful_save_adds_exactly_one_receipt&quot;/&gt;&lt;proof ref=&quot;lean:BindingLifecycle.exact_retry_reads_original&quot;/&gt;&lt;proof ref=&quot;lean:BindingLifecycle.changed_retry_conflicts&quot;/&gt;&lt;proof ref=&quot;lean:BindingLifecycle.replacement_preserves_take&quot;/&gt;&lt;proof ref=&quot;lean:BindingLifecycle.unknown_coverage_blocks_unplug&quot;/&gt;&lt;proof ref=&quot;lean:BindingLifecycle.active_pin_blocks_unplug&quot;/&gt;&lt;proof ref=&quot;lean:BindingLifecycle.current_binding_blocks_unplug&quot;/&gt;&lt;proof ref=&quot;lean:BindingLifecycle.clear_unplug_changes_only_availability&quot;/&gt;&lt;proof ref=&quot;lean:BindingLifecycle.cafe_lifecycle_verdicts&quot;/&gt;&lt;proof ref=&quot;lean:BindingLifecycle.cafe_unplug_preserves_history&quot;/&gt;&lt;proof ref=&quot;module:proof.cafeLifecycle&quot;/&gt;
+  &lt;/proofClaim&gt;
+  &lt;proofClaim id=&quot;proof-addressable-binding&quot; title=&quot;A durable binding pins an exact compatible version and requires matching approval&quot; scope=&quot;Lean binding theorem and Encounter refusal cases · Repair Café model&quot;&gt;
+    A successful binding names the exact versions on both sides and carries the declared slot, contract, role, type and reference effect. It requires the supplied current consumer revision and approval for those exact coordinates. The original approval cannot be reused for another target version. Encounter checks a bare path, a latest selector, wrong contract, role or kind, a changed target, wrong issuer or actor, absent approval and a stale consumer revision.
+    &lt;proof ref=&quot;lean:Addressability.bound_requires_exact_fit_current_authority&quot;/&gt;&lt;proof ref=&quot;lean:Addressability.latest_cannot_bind&quot;/&gt;&lt;proof ref=&quot;lean:Addressability.no_grant_cannot_bind&quot;/&gt;&lt;proof ref=&quot;lean:Addressability.changed_version_needs_new_grant&quot;/&gt;&lt;proof ref=&quot;lean:Addressability.repair_cafe_exact_binding&quot;/&gt;&lt;proof ref=&quot;module:proof.addressability&quot;/&gt;
+  &lt;/proofClaim&gt;
+  &lt;proofClaim id=&quot;proof-addressable-impact&quot; title=&quot;Removing one path leaves other dependencies in place&quot; scope=&quot;Lean finite graph results and Encounter replay · reduced Work Boards example&quot;&gt;
+    A change to the serializer reaches Harborboard along either admitted path. Removing both removes Harborboard from the affected set. The observing WorkGarden browser still shows up in impact, but its reference does not extend retention. These results concern the declared graph. Completeness of a deployed dependency inventory requires separate evidence.
+    &lt;proof ref=&quot;lean:Addressability.observing_step_preserves_retention&quot;/&gt;&lt;proof ref=&quot;lean:Addressability.work_boards_two_paths&quot;/&gt;&lt;proof ref=&quot;lean:Addressability.work_boards_observation_and_retention&quot;/&gt;&lt;proof ref=&quot;module:proof.addressability&quot;/&gt;
+  &lt;/proofClaim&gt;
   &lt;section id=&quot;s-intake-checks&quot; title=&quot;Evidence intake checks in v0.4.8&quot;&gt;
     &lt;p&gt;Lean proves that frontier intake preserves a claim’s classification for every evidence event and every finite stream in the model. It also proves that a recorded observation carries a signed unit and that a documented counterexample addressed to an established slot is queued for verification.&lt;/p&gt;
     &lt;p&gt;Encounter checks that an experiment needs a named model, a known stage, a finite score and a finite threshold before it can advance or finish. Mixed and inconclusive findings keep both reported signals and any supplied detail for review. They receive no positive or negative sign. Even a directional finding remains a candidate for review.&lt;/p&gt;
@@ -3909,8 +3971,8 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
     &lt;p&gt;A reviewer trying the published software challenged the way it counted evidence. They sent the same observation three times. The count went from zero to three, even though they had made only one observation. The project changed the rule in v0.4.8. The count now stays at one, and the record still shows all three submissions.&lt;/p&gt;
   &lt;/section&gt;
   &lt;section id=&quot;s-qa-correction-downstream&quot; title=&quot;What changed after the challenge&quot;&gt;
-    &lt;p&gt;The original v0.4.7 release preserves the behavior the reviewer challenged. The v0.4.8 release records the maintainer’s correction. A local replay of the same input gave successive counts of 1, 2, 3 in v0.4.7 and 1, 1, 1 in both v0.4.8 and v0.4.11. In the corrected releases the second and third submissions are recorded as duplicates. The claim remained a conjecture throughout.&lt;/p&gt;
-    &lt;p&gt;The change also reached the release checks. Encounter now checks that a repeat adds nothing, and Lean checks that a recorded observation keeps its effect even after intervening submissions. Carrying an old count of three into v0.4.11 without its observation history was refused. Replaying the retained submissions rebuilt the count to one. Any decision that used the old tally would need its own review. This case documents no such decision beyond the project’s release and verification process.&lt;/p&gt;
+    &lt;p&gt;The original v0.4.7 release preserves the behavior the reviewer challenged. The v0.4.8 release records the maintainer’s correction. The replay below shows each submission, including the two now recorded as duplicates. The claim remained a conjecture throughout.&lt;/p&gt;
+    &lt;p&gt;The change also reached the release checks. Encounter now checks that a repeat adds nothing, and Lean checks that a recorded observation keeps its effect even after intervening submissions. The corrected releases refused the old count without its observation history. Replaying the retained submissions rebuilt the count to one. Any decision that used the old tally would need its own review. This case documents no such decision beyond the project’s release and verification process.&lt;/p&gt;
   &lt;/section&gt;
   &lt;section id=&quot;s-qa-correction-review&quot; title=&quot;Who can review the correction&quot;&gt;
     &lt;p&gt;To challenge a finding, identify the release and finding, supply the smallest input that reproduces the problem, and record what happened and what you expected. Attach the challenge to the original finding and identify anything that relied on it. The QA report did this for the count with a single named record sent three times.&lt;/p&gt;
@@ -3918,7 +3980,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
     &lt;p&gt;The original QA report records the challenge and the v0.4.8 release records the project’s response. The project team ran the replays for this walkthrough. Independent sign-off is still open. It requires an assigned reviewer to reproduce the result and record a signed decision.&lt;/p&gt;
   &lt;/section&gt;
   &lt;section id=&quot;s-qa-correction-replay&quot; title=&quot;Replay the original challenge&quot;&gt;
-    &lt;p&gt;Run frontier.audit from the project root with node encounter/run.mjs frontier.audit, passing a single JSON argument. Use a slots array with one record whose id is p, kind is conjecture, and support is 0. Use an evidence array with three copies of the same event: slot p, type observation, record R, sign 1. Compare each decision’s disposition and tally as well as the final slot. For the old snapshot check, set initial support to 3 and omit observation history. The corrected audit should refuse it.&lt;/p&gt;
+    &lt;p&gt;The replay input and expected decisions are in REL. To regenerate the result, run the replay tool with a shared Encounter launcher carrying the /2 frontend, followed by the paths to the v0.4.7 and v0.4.8 checkouts. The tool uses the current checkout for the third run. The shared frontend calls the same audit with list appends lowered to the shared convention and missing optional fields represented as null. The tool compares those results with the release interpreter before recording them.&lt;/p&gt;
   &lt;/section&gt;
   &lt;section id=&quot;s-disputed-care-review&quot; title=&quot;When help is disputed, who can change the record?&quot;&gt;
     &lt;p&gt;In this fictional example, Morgan takes over a set of volunteer calls. Riley says they asked to keep doing them. Morgan recorded the first finding. When the two accounts disagree, Morgan’s own assessment cannot settle it. Sam is assigned to review this case and finding.&lt;/p&gt;
@@ -4122,10 +4184,108 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 </code></pre>
 </details>
 
+<details id="source-theory/site-structure.xml">
+<summary><code>theory/site-structure.xml</code></summary>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;documents&gt;
+  &lt;document id=&quot;authoring-overview&quot; title=&quot;Make something you can still change&quot;&gt;
+    &lt;p&gt;Write down what you want to happen, who gets a say, and what should happen when something goes wrong. Then build something another person can understand, change, and run.&lt;/p&gt;
+  &lt;/document&gt;
+  &lt;document id=&quot;authoring-intro&quot; title=&quot;Introduction to Authoring&quot;&gt;
+    &lt;heading id=&quot;what-is-authoring&quot;&gt;What is authoring?&lt;/heading&gt;
+    &lt;p&gt;Imagine you run a repair café. “Book a repair” sounds simple until two people need the same bench, a part goes missing, or a volunteer has to make a decision. Authoring means making those choices explicit so someone else can understand and change the way the café works.&lt;/p&gt;
+    &lt;heading id=&quot;authoring-and-programming&quot;&gt;How does authoring differ from programming?&lt;/heading&gt;
+    &lt;p&gt;Programming specifies what a computer does. Authoring also records what the people involved mean, who can decide, and what should remain open to change. A program can carry out part of that agreement.&lt;/p&gt;
+    &lt;heading id=&quot;authoring-after-ai&quot;&gt;If AI disappears, can I continue to author?&lt;/heading&gt;
+    &lt;p&gt;&lt;t value=&quot;Try explaining one rule, changing it, rerunning the work, and recovering the earlier version without the originating AI. The camera handover shows what was rehearsed and what still needs a witnessed human trial. &quot;/&gt;&lt;a href=&quot;care-technical.html#s-church-human-trial&quot;&gt;Read what the handover still needs to show&lt;/a&gt;&lt;/p&gt;
+    &lt;heading id=&quot;authoring-practices&quot;&gt;Authoring best practices&lt;/heading&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Start with a real situation. Ask who can make a choice and who bears the cost when it goes wrong.&lt;/li&gt;
+      &lt;li&gt;Write down assumptions and permission explicitly. Include cases where someone declines, a record is missing, or the same event arrives twice.&lt;/li&gt;
+      &lt;li&gt;Give each rule an example someone else can run. Preserve the input, outcome, and earlier versions so the rule can be challenged and changed.&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p&gt;&lt;a href=&quot;method-technical.html#s-authoring&quot;&gt;Read the Lightning method in practice&lt;/a&gt;&lt;/p&gt;
+    &lt;heading id=&quot;authoring-questions&quot;&gt;Authoring Q&amp;amp;A&lt;/heading&gt;
+    &lt;p&gt;&lt;strong&gt;Do I have to start with code?&lt;/strong&gt;&lt;t value=&quot; Start with a situation and one decision people can disagree about. Put each choice and consequence in plain language before giving it a runnable form.&quot;/&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;What if someone finds a mistake?&lt;/strong&gt;&lt;t value=&quot; Keep the original result and the objection visible. Show what changed and which earlier decisions need another look. &quot;/&gt;&lt;a href=&quot;frontier-technical.html#s-qa-real-correction&quot;&gt;Follow a real correction&lt;/a&gt;&lt;/p&gt;
+  &lt;/document&gt;
+  &lt;document id=&quot;authoring-languages&quot; title=&quot;Encounter, XML, REL and Lean&quot;&gt;
+    &lt;heading id=&quot;encounter-language-guide&quot;&gt;Encounter Language Guide&lt;/heading&gt;
+    &lt;p&gt;&lt;t value=&quot;Learn the language through the Encounter guide, with chapters on execution, permissions, application declarations, a cookbook, and worked projects. Hope Is Here renders these chapters from the DocBook source bundled with the Encounter 0.1.16 standalone package. &quot;/&gt;&lt;a href=&quot;encounter-guide/docs/encounter-guide.html&quot;&gt;Open the Encounter Language Guide&lt;/a&gt;&lt;/p&gt;
+    &lt;heading id=&quot;xml-authoring&quot;&gt;XML authoring&lt;/heading&gt;
+    &lt;p&gt;&lt;t value=&quot;XML names the parts people author and read, such as a question, a section, or a walkthrough. Hope Is Here generates pages from these source documents. &quot;/&gt;&lt;a href=&quot;source.html#source-theory%2Fauthoring.xml&quot;&gt;Inspect an authored XML source&lt;/a&gt;&lt;/p&gt;
+    &lt;heading id=&quot;what-is-rel&quot;&gt;What is REL?&lt;/heading&gt;
+    &lt;p&gt;&lt;t value=&quot;REL records facts as triples. A triple can name a record, a property of that record, and the value of that property. In the correction replay, REL supplies the observation and the results the run must match. &quot;/&gt;&lt;a href=&quot;source.html#source-encounter%2Fqa%2Freplay.rel&quot;&gt;Read the replay inputs&lt;/a&gt;&lt;/p&gt;
+    &lt;heading id=&quot;lean-integration&quot;&gt;How does Lean integrate?&lt;/heading&gt;
+    &lt;p&gt;&lt;t value=&quot;Lean proves rules about a stated model. Encounter runs examples against the executable rules. The release checks compare both on supplied inputs. The proof and the comparison each have their own scope. &quot;/&gt;&lt;a href=&quot;evidence-technical.html#proof-frontier-replay&quot;&gt;See the replay proof and its limits&lt;/a&gt;&lt;/p&gt;
+    &lt;heading id=&quot;combining-formats&quot;&gt;Combining Encounter, XML, REL and Lean&lt;/heading&gt;
+    &lt;p&gt;&lt;t value=&quot;The real QA correction brings all four together. XML explains the challenge, REL holds the inputs and recorded run, Encounter evaluates the inputs, and Lean checks the rule about counting a repeat. &quot;/&gt;&lt;a href=&quot;frontier-technical.html#s-qa-correction-replay&quot;&gt;Follow the example through the four formats&lt;/a&gt;&lt;/p&gt;
+    &lt;heading id=&quot;temple&quot;&gt;Temple&lt;/heading&gt;
+    &lt;p&gt;&lt;t value=&quot;Temple3 is the project’s protocol for recording who may make a change and what a witness needs to check. Encounter expresses application rules and REL carries the declarations and records. &quot;/&gt;&lt;a href=&quot;applications-technical.html#app-temple3&quot;&gt;Open the Temple3 entry&lt;/a&gt;&lt;/p&gt;
+  &lt;/document&gt;
+  &lt;document id=&quot;authoring-suite&quot; title=&quot;Application Suite&quot;&gt;
+    &lt;p&gt;Explore places to make, run, and inspect work, then follow the catalogue to see the wider suite.&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;applications-technical.html#app-sourcery-os&quot;&gt;Sourcery OS AppDev and Workspace&lt;/a&gt;&lt;t value=&quot; · Start with the desktop and registry demonstrations.&quot;/&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;applications-technical.html#app-game-hub&quot;&gt;Game Hub&lt;/a&gt;&lt;t value=&quot; · Find games, design tools, and workbenches.&quot;/&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;heading id=&quot;sourcery-os&quot;&gt;Sourcery OS&lt;/heading&gt;
+    &lt;p&gt;&lt;t value=&quot;A native workspace for finding and using applications and capabilities in the context of the work. The reason to build an OS is to explore whether those connections can be part of the desktop itself. The retained Workspace and Registry Demo cover specific capabilities. &quot;/&gt;&lt;a href=&quot;applications-technical.html#app-sourcery-os&quot;&gt;See features and documented maturity&lt;/a&gt;&lt;/p&gt;
+    &lt;heading id=&quot;factory-kenotic-core&quot;&gt;Factory Kenotic Core (FKC) VM&lt;/heading&gt;
+    &lt;p&gt;&lt;t value=&quot;FKC explores how to give an agent a defined task and limit what it can do. It is kenotic when the machine&#39;s power serves the task, decisions stay attributable to people, and the agent can hand the work back. Start with one bounded task and inspect the qualification before relying on it more widely. &quot;/&gt;&lt;a href=&quot;applications-technical.html#app-fkc&quot;&gt;Open the FKC design and evidence&lt;/a&gt;&lt;/p&gt;
+    &lt;heading id=&quot;ground-zero-metaverse&quot;&gt;Ground Zero Metaverse&lt;/heading&gt;
+    &lt;p&gt;&lt;t value=&quot;Start with a visible need in a world and follow it into an actual piece of work. At Maya’s Repair Café, a machine, its version, a repair request, and the people doing the work can stay connected. The same approach could connect other shared spaces to the work that keeps them going. &quot;/&gt;&lt;a href=&quot;method-technical.html#s-addressability&quot;&gt;See what happens at the Repair Café&lt;/a&gt;&lt;/p&gt;
+  &lt;/document&gt;
+  &lt;document id=&quot;assurance-permission&quot; title=&quot;Permission and boundaries&quot;&gt;
+    &lt;p&gt;Can I see who agreed to a use, when it ends, and what changes when permission is withdrawn?&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;method-technical.html#s-photo-album-access&quot;&gt;Follow a photo album through viewing, download, expiry and withdrawal&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;method-technical.html#s-photo-album-live-enforcement&quot;&gt;See what a live service still has to enforce&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;method-technical.html#s-addressability-limits&quot;&gt;Check what the Repair Café examples establish&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;method-technical.html#s-cafe-binding-lifecycle&quot;&gt;Check a failed save, a retried replacement, and the old training take&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/document&gt;
+  &lt;document id=&quot;assurance-care&quot; title=&quot;Care and handover&quot;&gt;
+    &lt;p&gt;Can someone refuse help, and can they carry on after the helper steps back?&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;evidence-technical.html#proof-responsible-help&quot;&gt;See how the choices change as a child becomes more capable&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;care-technical.html#s-church-rehearsal&quot;&gt;Read the Church on the Air rehearsal&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;care-technical.html#s-church-human-trial&quot;&gt;See what still needs a witnessed human trial&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/document&gt;
+  &lt;document id=&quot;assurance-corrections&quot; title=&quot;Challenges and corrections&quot;&gt;
+    &lt;p&gt;Who can challenge a finding, who can hear it, and what changes after a correction?&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;frontier-technical.html#s-qa-real-correction&quot;&gt;Follow the real duplicate-observation correction&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;frontier-technical.html#s-qa-correction-review&quot;&gt;See why independent sign-off is still open&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;frontier-technical.html#s-disputed-care-review&quot;&gt;See how the fictional care dispute preserves both accounts&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/document&gt;
+  &lt;document id=&quot;assurance-reproduction&quot; title=&quot;Reproduction and proofs&quot;&gt;
+    &lt;p&gt;Can I rerun the check and see what follows from the inputs and assumptions?&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;verification.html&quot;&gt;Run the release checks&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;evidence-technical.html#s-proofs&quot;&gt;Read the Encounter and Lean proof catalogue&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;captures.html&quot;&gt;Browse retained application records&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;source.html&quot;&gt;Inspect the application source&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/document&gt;
+  &lt;document id=&quot;assurance-research&quot; title=&quot;Claims and research&quot;&gt;
+    &lt;p&gt;What evidence could change our minds about the broader proposal?&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;model-technical.html#s-falsification&quot;&gt;Read the test that could rule out a shared mechanism&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;evidence-technical.html#s-independent-verification&quot;&gt;See which claims still need independent verification&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;public-work.html&quot;&gt;Trace the research sources&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/document&gt;
+&lt;/documents&gt;
+</code></pre>
+</details>
+
 <details id="source-theory/theory.rel">
 <summary><code>theory/theory.rel</code></summary>
 <pre><code># Generated from theory/theory.xml, theory/authoring.xml, theory/applications.xml, theory/proofs.xml, theory/programme.xml, theory/records.xml, theory/provenance.xml, theory/walkthrough.xml, theory/evidence.xml, theory/journeys.xml, theory/entry-points.xml by tools/flatten.mjs. Do not edit; edit the XML.
-(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.12&quot;)
+(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.13&quot;)
 (&quot;admission&quot;, &quot;date&quot;, &quot;2026-12-19&quot;)
 (&quot;admission&quot;, &quot;authors&quot;, &quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot;)
 (&quot;admission&quot;, &quot;direction&quot;, &quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot;)
@@ -4713,6 +4873,8 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;modules/care.encounter&quot;, &quot;level&quot;, &quot;L4&quot;)
 (&quot;modules/sharing.encounter&quot;, &quot;a&quot;, &quot;module&quot;)
 (&quot;modules/sharing.encounter&quot;, &quot;level&quot;, &quot;L4&quot;)
+(&quot;modules/addressability.encounter&quot;, &quot;a&quot;, &quot;module&quot;)
+(&quot;modules/addressability.encounter&quot;, &quot;level&quot;, &quot;L3&quot;)
 (&quot;modules/regard.encounter&quot;, &quot;a&quot;, &quot;module&quot;)
 (&quot;modules/regard.encounter&quot;, &quot;level&quot;, &quot;L4&quot;)
 (&quot;modules/covenant.encounter&quot;, &quot;a&quot;, &quot;module&quot;)
@@ -4944,6 +5106,133 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;s-authoring&quot;, &quot;p3&quot;, &quot;Semantic lowering makes a unit executable in a stated context. A request to produce a cut can become a selected time range, a proposed change, a review decision, and a render under named grants. Keep the source meaning, the roles and authority, the target, and the evidence of the mapping together. Semantic uppering recognizes a pattern across concrete uses and gives it a stable name, defined inputs and effects, and a boundary. Start from ground capabilities, group them around use cases, and name a recurring composition when the evidence supports reuse.&quot;)
 (&quot;s-authoring&quot;, &quot;p4&quot;, &quot;The suite map keeps applications at their own semantic level. Its links name relationships such as shared capability, projection, evidence handoff, or comparison. A link carries the context needed to interpret it. Lowering takes place inside a named application or implementation choice with its own source and evidence. A fresh lowering requires its own admission before it can change an existing application, its authority, or its effects.&quot;)
 (&quot;s-authoring&quot;, &quot;p5&quot;, &quot;The engineering thesis is that, with enough representative journeys, counterexamples, and traceable records, much engineering can be lowered through a relatively small ground vocabulary, then raised into named patterns people can use again. This is a research claim. A missing journey, conflicting outcome, hidden dependency, or change of authority keeps the corresponding pattern open. The Worldwright Lightning path supplies a bounded example of this method in use.&quot;)
+(&quot;s-addressability&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-addressability&quot;, &quot;title&quot;, &quot;How do we know what we’re connecting to?&quot;)
+(&quot;s-addressability&quot;, &quot;p1&quot;, &quot;If a café replaces its coffee machine model, an older training video still needs the model it was made with. The machine can keep its name while the training video names the exact version it depends on. A file path or a link to the latest version can change under somebody’s work.&quot;)
+(&quot;s-addressability&quot;, &quot;p2&quot;, &quot;Addressability gives a thing a stable name within its context and lets a lasting connection pin an exact version. A socket declares what a place or program can accept. A plug offers a particular thing and says what it can do there. Binding records the match, who approved it, and what the connection promises. The bytes needed to reopen a version have their own custody and retention rules.&quot;)
+(&quot;s-addressability&quot;, &quot;p3&quot;, &quot;The model checks one plug at a time. The socket and plug must agree on the contract version, role and kind. Both endpoints must name an exact version. The consumer must still be on the revision in the request. Approval must name the same actor, owner, endpoints, slot and effect. An adapter would need its own admitted mapping. This model accepts exact matches.&quot;)
+(&quot;s-addressable-repair&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-addressable-repair&quot;, &quot;title&quot;, &quot;Repair Café · which machine fits this slot?&quot;)
+(&quot;s-addressable-repair&quot;, &quot;p1&quot;, &quot;The example is based on the protected Repair Café candidate on aaron-dev. Its room owner recorded a binding for the MACHINE-001 furnishing slot. The local model uses representative version labels. It asks whether the approved espresso machine can fill this exact room slot and what happens when an input changes.&quot;)
+(&quot;addressable-exact&quot;, &quot;a&quot;, &quot;addressableCase&quot;)
+(&quot;addressable-exact&quot;, &quot;title&quot;, &quot;Offer the approved machine version for this room revision&quot;)
+(&quot;addressable-exact&quot;, &quot;variant&quot;, &quot;exact&quot;)
+(&quot;addressable-exact&quot;, &quot;expected&quot;, &quot;bound&quot;)
+(&quot;addressable-exact&quot;, &quot;text&quot;, &quot;Records a retaining connection to the selected machine version.&quot;)
+(&quot;addressable-path&quot;, &quot;a&quot;, &quot;addressableCase&quot;)
+(&quot;addressable-path&quot;, &quot;title&quot;, &quot;Offer only a file path&quot;)
+(&quot;addressable-path&quot;, &quot;variant&quot;, &quot;bare-path&quot;)
+(&quot;addressable-path&quot;, &quot;expected&quot;, &quot;inexact-address&quot;)
+(&quot;addressable-path&quot;, &quot;text&quot;, &quot;The path supplies no scoped version.&quot;)
+(&quot;addressable-alias&quot;, &quot;a&quot;, &quot;addressableCase&quot;)
+(&quot;addressable-alias&quot;, &quot;title&quot;, &quot;Ask for whichever version is latest&quot;)
+(&quot;addressable-alias&quot;, &quot;variant&quot;, &quot;alias&quot;)
+(&quot;addressable-alias&quot;, &quot;expected&quot;, &quot;inexact-address&quot;)
+(&quot;addressable-alias&quot;, &quot;text&quot;, &quot;A lasting connection must first resolve to an exact version.&quot;)
+(&quot;addressable-contract&quot;, &quot;a&quot;, &quot;addressableCase&quot;)
+(&quot;addressable-contract&quot;, &quot;title&quot;, &quot;Offer a different contract version&quot;)
+(&quot;addressable-contract&quot;, &quot;variant&quot;, &quot;wrong-contract&quot;)
+(&quot;addressable-contract&quot;, &quot;expected&quot;, &quot;incompatible&quot;)
+(&quot;addressable-contract&quot;, &quot;text&quot;, &quot;Compatibility with the requested contract has not been established.&quot;)
+(&quot;addressable-role&quot;, &quot;a&quot;, &quot;addressableCase&quot;)
+(&quot;addressable-role&quot;, &quot;title&quot;, &quot;Offer the machine as a preview&quot;)
+(&quot;addressable-role&quot;, &quot;variant&quot;, &quot;wrong-role&quot;)
+(&quot;addressable-role&quot;, &quot;expected&quot;, &quot;incompatible&quot;)
+(&quot;addressable-role&quot;, &quot;text&quot;, &quot;The room slot calls for a furnishing.&quot;)
+(&quot;addressable-kind&quot;, &quot;a&quot;, &quot;addressableCase&quot;)
+(&quot;addressable-kind&quot;, &quot;title&quot;, &quot;Offer a report in the furnishing slot&quot;)
+(&quot;addressable-kind&quot;, &quot;variant&quot;, &quot;wrong-kind&quot;)
+(&quot;addressable-kind&quot;, &quot;expected&quot;, &quot;incompatible&quot;)
+(&quot;addressable-kind&quot;, &quot;text&quot;, &quot;The slot calls for an asset.&quot;)
+(&quot;addressable-replacement&quot;, &quot;a&quot;, &quot;addressableCase&quot;)
+(&quot;addressable-replacement&quot;, &quot;title&quot;, &quot;Reuse the approval for a replacement model&quot;)
+(&quot;addressable-replacement&quot;, &quot;variant&quot;, &quot;replacement&quot;)
+(&quot;addressable-replacement&quot;, &quot;expected&quot;, &quot;unauthorized&quot;)
+(&quot;addressable-replacement&quot;, &quot;text&quot;, &quot;The approval names the earlier version.&quot;)
+(&quot;addressable-owner&quot;, &quot;a&quot;, &quot;addressableCase&quot;)
+(&quot;addressable-owner&quot;, &quot;title&quot;, &quot;Bring approval from a different owner&quot;)
+(&quot;addressable-owner&quot;, &quot;variant&quot;, &quot;wrong-owner&quot;)
+(&quot;addressable-owner&quot;, &quot;expected&quot;, &quot;unauthorized&quot;)
+(&quot;addressable-owner&quot;, &quot;text&quot;, &quot;The issuer must match the declared room owner.&quot;)
+(&quot;addressable-actor&quot;, &quot;a&quot;, &quot;addressableCase&quot;)
+(&quot;addressable-actor&quot;, &quot;title&quot;, &quot;Have a different installer use the approval&quot;)
+(&quot;addressable-actor&quot;, &quot;variant&quot;, &quot;wrong-actor&quot;)
+(&quot;addressable-actor&quot;, &quot;expected&quot;, &quot;unauthorized&quot;)
+(&quot;addressable-actor&quot;, &quot;text&quot;, &quot;The approval names a specific installer.&quot;)
+(&quot;addressable-unapproved&quot;, &quot;a&quot;, &quot;addressableCase&quot;)
+(&quot;addressable-unapproved&quot;, &quot;title&quot;, &quot;Offer a compatible model without approval&quot;)
+(&quot;addressable-unapproved&quot;, &quot;variant&quot;, &quot;no-grant&quot;)
+(&quot;addressable-unapproved&quot;, &quot;expected&quot;, &quot;unauthorized&quot;)
+(&quot;addressable-unapproved&quot;, &quot;text&quot;, &quot;Fit alone supplies no authority to bind.&quot;)
+(&quot;addressable-stale&quot;, &quot;a&quot;, &quot;addressableCase&quot;)
+(&quot;addressable-stale&quot;, &quot;title&quot;, &quot;Install after the room revision changes&quot;)
+(&quot;addressable-stale&quot;, &quot;variant&quot;, &quot;stale&quot;)
+(&quot;addressable-stale&quot;, &quot;expected&quot;, &quot;stale&quot;)
+(&quot;addressable-stale&quot;, &quot;text&quot;, &quot;The request needs review against the current room.&quot;)
+(&quot;s-cafe-binding-lifecycle&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-cafe-binding-lifecycle&quot;, &quot;title&quot;, &quot;Repair Café · replace the machine without breaking the old take&quot;)
+(&quot;s-cafe-binding-lifecycle&quot;, &quot;p1&quot;, &quot;The café installs a machine model and makes a training take that needs that exact version. Later, the café wants a replacement. The room and the training take each keep their own reference, so putting a new machine in the room leaves the old take pinned to the original.&quot;)
+(&quot;s-cafe-binding-lifecycle&quot;, &quot;p2&quot;, &quot;Each save names the room, slot, current revision, operation identity and exact machine version. A successful save records the change and its receipt together. A failed save leaves both as they were. A failed attempt can be tried again. If the save succeeded but its reply was lost, submitting the same command returns the original receipt. Reusing the operation identity for a changed command is refused.&quot;)
+(&quot;cafe-life-commit&quot;, &quot;a&quot;, &quot;cafeLifecycleCase&quot;)
+(&quot;cafe-life-commit&quot;, &quot;title&quot;, &quot;Install the original machine&quot;)
+(&quot;cafe-life-commit&quot;, &quot;expected&quot;, &quot;committed&quot;)
+(&quot;cafe-life-commit&quot;, &quot;text&quot;, &quot;The room gains the original version and the journal gains its installation receipt.&quot;)
+(&quot;cafe-life-pin&quot;, &quot;a&quot;, &quot;cafeLifecycleCase&quot;)
+(&quot;cafe-life-pin&quot;, &quot;title&quot;, &quot;Save the training take&quot;)
+(&quot;cafe-life-pin&quot;, &quot;expected&quot;, &quot;committed&quot;)
+(&quot;cafe-life-pin&quot;, &quot;text&quot;, &quot;The take now requires the exact original version.&quot;)
+(&quot;cafe-life-fail&quot;, &quot;a&quot;, &quot;cafeLifecycleCase&quot;)
+(&quot;cafe-life-fail&quot;, &quot;title&quot;, &quot;The replacement save fails&quot;)
+(&quot;cafe-life-fail&quot;, &quot;expected&quot;, &quot;save-failed&quot;)
+(&quot;cafe-life-fail&quot;, &quot;text&quot;, &quot;The room, take and journal stay as they were. There is no replacement receipt.&quot;)
+(&quot;cafe-life-replace&quot;, &quot;a&quot;, &quot;cafeLifecycleCase&quot;)
+(&quot;cafe-life-replace&quot;, &quot;title&quot;, &quot;Try the replacement again&quot;)
+(&quot;cafe-life-replace&quot;, &quot;expected&quot;, &quot;committed&quot;)
+(&quot;cafe-life-replace&quot;, &quot;text&quot;, &quot;The new machine is installed. The old training take stays pinned to the original.&quot;)
+(&quot;cafe-life-replay&quot;, &quot;a&quot;, &quot;cafeLifecycleCase&quot;)
+(&quot;cafe-life-replay&quot;, &quot;title&quot;, &quot;The reply was lost. Retry the same command&quot;)
+(&quot;cafe-life-replay&quot;, &quot;expected&quot;, &quot;replayed&quot;)
+(&quot;cafe-life-replay&quot;, &quot;text&quot;, &quot;The request returns the original replacement receipt. The journal still has one replacement.&quot;)
+(&quot;cafe-life-conflict&quot;, &quot;a&quot;, &quot;cafeLifecycleCase&quot;)
+(&quot;cafe-life-conflict&quot;, &quot;title&quot;, &quot;Reuse the replacement’s operation ID for a different command&quot;)
+(&quot;cafe-life-conflict&quot;, &quot;expected&quot;, &quot;operation-conflict&quot;)
+(&quot;cafe-life-conflict&quot;, &quot;text&quot;, &quot;The journal already binds that ID to the replacement.&quot;)
+(&quot;cafe-life-stale&quot;, &quot;a&quot;, &quot;cafeLifecycleCase&quot;)
+(&quot;cafe-life-stale&quot;, &quot;title&quot;, &quot;Try to end the take from an earlier room revision&quot;)
+(&quot;cafe-life-stale&quot;, &quot;expected&quot;, &quot;stale&quot;)
+(&quot;cafe-life-stale&quot;, &quot;text&quot;, &quot;A new save must use the current revision.&quot;)
+(&quot;cafe-life-held&quot;, &quot;a&quot;, &quot;cafeLifecycleCase&quot;)
+(&quot;cafe-life-held&quot;, &quot;title&quot;, &quot;Try to unplug the original while the take needs it&quot;)
+(&quot;cafe-life-held&quot;, &quot;expected&quot;, &quot;in-use&quot;)
+(&quot;cafe-life-held&quot;, &quot;text&quot;, &quot;The active pin keeps the original available.&quot;)
+(&quot;cafe-life-release&quot;, &quot;a&quot;, &quot;cafeLifecycleCase&quot;)
+(&quot;cafe-life-release&quot;, &quot;title&quot;, &quot;End the take’s commitment&quot;)
+(&quot;cafe-life-release&quot;, &quot;expected&quot;, &quot;committed&quot;)
+(&quot;cafe-life-release&quot;, &quot;text&quot;, &quot;The take’s original reference remains in history. Its retention commitment ends.&quot;)
+(&quot;cafe-life-unapproved&quot;, &quot;a&quot;, &quot;cafeLifecycleCase&quot;)
+(&quot;cafe-life-unapproved&quot;, &quot;title&quot;, &quot;Try to unplug the original without the owner’s approval&quot;)
+(&quot;cafe-life-unapproved&quot;, &quot;expected&quot;, &quot;unauthorized&quot;)
+(&quot;cafe-life-unapproved&quot;, &quot;text&quot;, &quot;The end of the commitment supplies no authority to unplug.&quot;)
+(&quot;cafe-life-unplug&quot;, &quot;a&quot;, &quot;cafeLifecycleCase&quot;)
+(&quot;cafe-life-unplug&quot;, &quot;title&quot;, &quot;Unplug the original with approval and complete coverage&quot;)
+(&quot;cafe-life-unplug&quot;, &quot;expected&quot;, &quot;committed&quot;)
+(&quot;cafe-life-unplug&quot;, &quot;text&quot;, &quot;The original leaves the available set. Prior room and take receipts are still in the journal.&quot;)
+(&quot;cafe-life-current&quot;, &quot;a&quot;, &quot;cafeLifecycleCase&quot;)
+(&quot;cafe-life-current&quot;, &quot;title&quot;, &quot;Try to unplug the machine still in the room&quot;)
+(&quot;cafe-life-current&quot;, &quot;expected&quot;, &quot;in-use&quot;)
+(&quot;cafe-life-current&quot;, &quot;text&quot;, &quot;The active room binding keeps the replacement available.&quot;)
+(&quot;s-cafe-unplug-scope&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-cafe-unplug-scope&quot;, &quot;title&quot;, &quot;When is it safe to unplug a version?&quot;)
+(&quot;s-cafe-unplug-scope&quot;, &quot;p1&quot;, &quot;Unplug here means withdrawing one exact version from the managed set of available models. The owner needs current approval and a complete inventory for the declared scope. Any current room binding or active training pin on that version blocks the withdrawal. With incomplete coverage the same request is refused even after the take ends. Physical deletion, storage recovery and other consumers’ custody are separate decisions.&quot;)
+(&quot;s-cafe-unplug-scope&quot;, &quot;p2&quot;, &quot;Encounter and Lean compare the room revision, installed version, take status, available versions and receipts at every step. The failed save and lost reply are modeled inputs. The storage owner of a deployed service must enforce the revision check and commit the state and durable operation receipt together, then confirm the result on readback. Real unplugging additionally needs evidence that the reference inventory is complete.&quot;)
+(&quot;s-addressable-work-boards&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-addressable-work-boards&quot;, &quot;title&quot;, &quot;Work Boards · who relies on this serializer?&quot;)
+(&quot;s-addressable-work-boards&quot;, &quot;p1&quot;, &quot;This reduced graph is based on the Work Boards rendering dependency example. Harborboard has a direct path to the serializer and a second path through its contract. The WorkGarden browser observes the contract. The WorkGarden Linux surface has no path in this fixture. The examples follow incoming connections to find what needs reassessment and follow outgoing retaining connections to find what has to stay available.&quot;)
+(&quot;s-addressable-work-boards&quot;, &quot;p2&quot;, &quot;Remove the direct path and Harborboard still appears once. Remove its remaining path and Harborboard drops out. The browser remains affected through its observing connection. Starting a retention check at the browser protects only that root in this graph. Starting at Harborboard in the original graph also keeps the contract and serializer in reach.&quot;)
+(&quot;s-addressability-limits&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-addressability-limits&quot;, &quot;title&quot;, &quot;What the checks cover&quot;)
+(&quot;s-addressability-limits&quot;, &quot;p1&quot;, &quot;Lean proves the conditions for a binding and that an observing edge adds nothing in a retention step. It evaluates the Work Boards graph before and after removing the two paths. Encounter runs the positive and refusal cases and traces the same small graph. An affected result identifies what needs reassessment. Removing a path changes this report without approving a deletion or changing a downstream decision.&quot;)
+(&quot;s-addressability-limits&quot;, &quot;p2&quot;, &quot;These checks use supplied contracts, identities, grants, exact version labels and graph edges. The production owner must authenticate authority, resolve versions to immutable records, enforce the write at the current revision, persist the binding with the change, and account for missing consumers before making retention decisions. The local examples exercise neither the protected installation nor the live Work Boards graph.&quot;)
 (&quot;s-no-hidden-defaults&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-no-hidden-defaults&quot;, &quot;title&quot;, &quot;No hidden defaults&quot;)
 (&quot;s-no-hidden-defaults&quot;, &quot;p1&quot;, &quot;Show any preselected choice that changes who can see something, what someone pays, what a tool may do, or who will have to deal with the result. Show it before the action takes effect, with a practical way to change or decline it. A missing permission is a reason to stop. A missing observation stays unknown. Keep explicit values, including zero, distinct from missing values.&quot;)
@@ -5701,6 +5990,40 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;app-x-connector&quot;, &quot;related&quot;, &quot;app-ask-aster&quot;)
 (&quot;app-x-connector&quot;, &quot;related&quot;, &quot;app-environments&quot;)
 (&quot;app-x-connector&quot;, &quot;text&quot;, &quot;Separate received mentions from connection and delivery controls, giving the external communication channel an explicit boundary.&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;title&quot;, &quot;A replacement keeps the take pinned, and retry keeps the original receipt&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;scope&quot;, &quot;Lean transition theorems and Encounter replay · one managed café slot and one training take&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;text&quot;, &quot;A successful modeled save advances the revision and appends one receipt for its resulting snapshot. Failure leaves the snapshot and journal unchanged. An exact replay of an admitted command returns the original receipt without making another change, and modified reuse of its operation identity is refused. Replacing the active connection preserves the training take. A current binding, an active pin or incomplete coverage blocks logical unplugging. The final café state preserves the released take and its historical version while keeping the replacement available.&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;provedBy&quot;, &quot;lean:BindingLifecycle.save_failure_leaves_room_and_journal&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;provedBy&quot;, &quot;lean:BindingLifecycle.successful_save_adds_exactly_one_receipt&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;provedBy&quot;, &quot;lean:BindingLifecycle.exact_retry_reads_original&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;provedBy&quot;, &quot;lean:BindingLifecycle.changed_retry_conflicts&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;provedBy&quot;, &quot;lean:BindingLifecycle.replacement_preserves_take&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;provedBy&quot;, &quot;lean:BindingLifecycle.unknown_coverage_blocks_unplug&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;provedBy&quot;, &quot;lean:BindingLifecycle.active_pin_blocks_unplug&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;provedBy&quot;, &quot;lean:BindingLifecycle.current_binding_blocks_unplug&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;provedBy&quot;, &quot;lean:BindingLifecycle.clear_unplug_changes_only_availability&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;provedBy&quot;, &quot;lean:BindingLifecycle.cafe_lifecycle_verdicts&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;provedBy&quot;, &quot;lean:BindingLifecycle.cafe_unplug_preserves_history&quot;)
+(&quot;proof-cafe-binding-lifecycle&quot;, &quot;provedBy&quot;, &quot;module:proof.cafeLifecycle&quot;)
+(&quot;proof-addressable-binding&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
+(&quot;proof-addressable-binding&quot;, &quot;title&quot;, &quot;A durable binding pins an exact compatible version and requires matching approval&quot;)
+(&quot;proof-addressable-binding&quot;, &quot;scope&quot;, &quot;Lean binding theorem and Encounter refusal cases · Repair Café model&quot;)
+(&quot;proof-addressable-binding&quot;, &quot;text&quot;, &quot;A successful binding names the exact versions on both sides and carries the declared slot, contract, role, type and reference effect. It requires the supplied current consumer revision and approval for those exact coordinates. The original approval cannot be reused for another target version. Encounter checks a bare path, a latest selector, wrong contract, role or kind, a changed target, wrong issuer or actor, absent approval and a stale consumer revision.&quot;)
+(&quot;proof-addressable-binding&quot;, &quot;provedBy&quot;, &quot;lean:Addressability.bound_requires_exact_fit_current_authority&quot;)
+(&quot;proof-addressable-binding&quot;, &quot;provedBy&quot;, &quot;lean:Addressability.latest_cannot_bind&quot;)
+(&quot;proof-addressable-binding&quot;, &quot;provedBy&quot;, &quot;lean:Addressability.no_grant_cannot_bind&quot;)
+(&quot;proof-addressable-binding&quot;, &quot;provedBy&quot;, &quot;lean:Addressability.changed_version_needs_new_grant&quot;)
+(&quot;proof-addressable-binding&quot;, &quot;provedBy&quot;, &quot;lean:Addressability.repair_cafe_exact_binding&quot;)
+(&quot;proof-addressable-binding&quot;, &quot;provedBy&quot;, &quot;module:proof.addressability&quot;)
+(&quot;proof-addressable-impact&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
+(&quot;proof-addressable-impact&quot;, &quot;title&quot;, &quot;Removing one path leaves other dependencies in place&quot;)
+(&quot;proof-addressable-impact&quot;, &quot;scope&quot;, &quot;Lean finite graph results and Encounter replay · reduced Work Boards example&quot;)
+(&quot;proof-addressable-impact&quot;, &quot;text&quot;, &quot;A change to the serializer reaches Harborboard along either admitted path. Removing both removes Harborboard from the affected set. The observing WorkGarden browser still shows up in impact, but its reference does not extend retention. These results concern the declared graph. Completeness of a deployed dependency inventory requires separate evidence.&quot;)
+(&quot;proof-addressable-impact&quot;, &quot;provedBy&quot;, &quot;lean:Addressability.observing_step_preserves_retention&quot;)
+(&quot;proof-addressable-impact&quot;, &quot;provedBy&quot;, &quot;lean:Addressability.work_boards_two_paths&quot;)
+(&quot;proof-addressable-impact&quot;, &quot;provedBy&quot;, &quot;lean:Addressability.work_boards_observation_and_retention&quot;)
+(&quot;proof-addressable-impact&quot;, &quot;provedBy&quot;, &quot;module:proof.addressability&quot;)
 (&quot;s-intake-checks&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-intake-checks&quot;, &quot;title&quot;, &quot;Evidence intake checks in v0.4.8&quot;)
 (&quot;s-intake-checks&quot;, &quot;p1&quot;, &quot;Lean proves that frontier intake preserves a claim’s classification for every evidence event and every finite stream in the model. It also proves that a recorded observation carries a signed unit and that a documented counterexample addressed to an established slot is queued for verification.&quot;)
@@ -5811,8 +6134,8 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;s-qa-real-correction&quot;, &quot;p1&quot;, &quot;A reviewer trying the published software challenged the way it counted evidence. They sent the same observation three times. The count went from zero to three, even though they had made only one observation. The project changed the rule in v0.4.8. The count now stays at one, and the record still shows all three submissions.&quot;)
 (&quot;s-qa-correction-downstream&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-qa-correction-downstream&quot;, &quot;title&quot;, &quot;What changed after the challenge&quot;)
-(&quot;s-qa-correction-downstream&quot;, &quot;p1&quot;, &quot;The original v0.4.7 release preserves the behavior the reviewer challenged. The v0.4.8 release records the maintainer’s correction. A local replay of the same input gave successive counts of 1, 2, 3 in v0.4.7 and 1, 1, 1 in both v0.4.8 and v0.4.11. In the corrected releases the second and third submissions are recorded as duplicates. The claim remained a conjecture throughout.&quot;)
-(&quot;s-qa-correction-downstream&quot;, &quot;p2&quot;, &quot;The change also reached the release checks. Encounter now checks that a repeat adds nothing, and Lean checks that a recorded observation keeps its effect even after intervening submissions. Carrying an old count of three into v0.4.11 without its observation history was refused. Replaying the retained submissions rebuilt the count to one. Any decision that used the old tally would need its own review. This case documents no such decision beyond the project’s release and verification process.&quot;)
+(&quot;s-qa-correction-downstream&quot;, &quot;p1&quot;, &quot;The original v0.4.7 release preserves the behavior the reviewer challenged. The v0.4.8 release records the maintainer’s correction. The replay below shows each submission, including the two now recorded as duplicates. The claim remained a conjecture throughout.&quot;)
+(&quot;s-qa-correction-downstream&quot;, &quot;p2&quot;, &quot;The change also reached the release checks. Encounter now checks that a repeat adds nothing, and Lean checks that a recorded observation keeps its effect even after intervening submissions. The corrected releases refused the old count without its observation history. Replaying the retained submissions rebuilt the count to one. Any decision that used the old tally would need its own review. This case documents no such decision beyond the project’s release and verification process.&quot;)
 (&quot;s-qa-correction-review&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-qa-correction-review&quot;, &quot;title&quot;, &quot;Who can review the correction&quot;)
 (&quot;s-qa-correction-review&quot;, &quot;p1&quot;, &quot;To challenge a finding, identify the release and finding, supply the smallest input that reproduces the problem, and record what happened and what you expected. Attach the challenge to the original finding and identify anything that relied on it. The QA report did this for the count with a single named record sent three times.&quot;)
@@ -5820,7 +6143,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;s-qa-correction-review&quot;, &quot;p3&quot;, &quot;The original QA report records the challenge and the v0.4.8 release records the project’s response. The project team ran the replays for this walkthrough. Independent sign-off is still open. It requires an assigned reviewer to reproduce the result and record a signed decision.&quot;)
 (&quot;s-qa-correction-replay&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-qa-correction-replay&quot;, &quot;title&quot;, &quot;Replay the original challenge&quot;)
-(&quot;s-qa-correction-replay&quot;, &quot;p1&quot;, &quot;Run frontier.audit from the project root with node encounter/run.mjs frontier.audit, passing a single JSON argument. Use a slots array with one record whose id is p, kind is conjecture, and support is 0. Use an evidence array with three copies of the same event: slot p, type observation, record R, sign 1. Compare each decision’s disposition and tally as well as the final slot. For the old snapshot check, set initial support to 3 and omit observation history. The corrected audit should refuse it.&quot;)
+(&quot;s-qa-correction-replay&quot;, &quot;p1&quot;, &quot;The replay input and expected decisions are in REL. To regenerate the result, run the replay tool with a shared Encounter launcher carrying the /2 frontend, followed by the paths to the v0.4.7 and v0.4.8 checkouts. The tool uses the current checkout for the third run. The shared frontend calls the same audit with list appends lowered to the shared convention and missing optional fields represented as null. The tool compares those results with the release interpreter before recording them.&quot;)
 (&quot;s-disputed-care-review&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-disputed-care-review&quot;, &quot;title&quot;, &quot;When help is disputed, who can change the record?&quot;)
 (&quot;s-disputed-care-review&quot;, &quot;p1&quot;, &quot;In this fictional example, Morgan takes over a set of volunteer calls. Riley says they asked to keep doing them. Morgan recorded the first finding. When the two accounts disagree, Morgan’s own assessment cannot settle it. Sam is assigned to review this case and finding.&quot;)
@@ -6401,6 +6724,21 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;term-ai-care&quot;, &quot;href&quot;, &quot;care-technical.html#s-ai-care&quot;)
 (&quot;term-ai-care&quot;, &quot;linkLabel&quot;, &quot;Read the design and checks&quot;)
 (&quot;term-ai-care&quot;, &quot;text&quot;, &quot;An approach to AI help that asks what the person wants, gives them a real choice, and checks whether they are better able to carry on. The handover rules have been tested in bounded cases.&quot;)
+(&quot;term-addressability&quot;, &quot;a&quot;, &quot;glossaryEntry&quot;)
+(&quot;term-addressability&quot;, &quot;title&quot;, &quot;Addressability&quot;)
+(&quot;term-addressability&quot;, &quot;href&quot;, &quot;method-technical.html#s-addressability&quot;)
+(&quot;term-addressability&quot;, &quot;linkLabel&quot;, &quot;See the Repair Café and Work Boards examples&quot;)
+(&quot;term-addressability&quot;, &quot;text&quot;, &quot;A stable identity within a context, with a way to name the exact version a lasting connection depends on.&quot;)
+(&quot;term-typed-socket&quot;, &quot;a&quot;, &quot;glossaryEntry&quot;)
+(&quot;term-typed-socket&quot;, &quot;title&quot;, &quot;Typed socket&quot;)
+(&quot;term-typed-socket&quot;, &quot;href&quot;, &quot;method-technical.html#s-addressable-repair&quot;)
+(&quot;term-typed-socket&quot;, &quot;linkLabel&quot;, &quot;See what can fill the café slot&quot;)
+(&quot;term-typed-socket&quot;, &quot;text&quot;, &quot;A declaration of what a particular place or module accepts, including the role, type, contract version and effect of a binding.&quot;)
+(&quot;term-typed-plug&quot;, &quot;a&quot;, &quot;glossaryEntry&quot;)
+(&quot;term-typed-plug&quot;, &quot;title&quot;, &quot;Typed plug&quot;)
+(&quot;term-typed-plug&quot;, &quot;href&quot;, &quot;method-technical.html#s-addressable-repair&quot;)
+(&quot;term-typed-plug&quot;, &quot;linkLabel&quot;, &quot;See which offers pass&quot;)
+(&quot;term-typed-plug&quot;, &quot;text&quot;, &quot;An offer of a particular version for a socket, with its declared type, role and contract. Approval is a separate part of binding it.&quot;)
 (&quot;term-encounter&quot;, &quot;a&quot;, &quot;glossaryEntry&quot;)
 (&quot;term-encounter&quot;, &quot;title&quot;, &quot;Encounter&quot;)
 (&quot;term-encounter&quot;, &quot;href&quot;, &quot;method-technical.html#s-authoring&quot;)
@@ -6954,6 +7292,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;module.level&quot;, &quot;modules/trust.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/care.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/sharing.encounter&quot;, &quot;L4&quot;)
+(&quot;module.level&quot;, &quot;modules/addressability.encounter&quot;, &quot;L3&quot;)
 (&quot;module.level&quot;, &quot;modules/regard.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/covenant.encounter&quot;, &quot;L4&quot;)
 (&quot;module.level&quot;, &quot;modules/forgive.encounter&quot;, &quot;L4&quot;)
@@ -6971,7 +7310,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 &lt;!-- Hope is here: the admission theory. This file is canonical: structure and prose. The thesis is quoted as Aaron wrote it.
      tools/flatten.mjs turns it into positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
      Proofs: lean/ (the language of proof). Executable model: encounter/. Site: docs/ (generated). Seal: seal.rel. --&gt;
-&lt;theory id=&quot;admission&quot; version=&quot;0.4.12&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
+&lt;theory id=&quot;admission&quot; version=&quot;0.4.13&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
 
   &lt;section id=&quot;s-preface&quot; title=&quot;What this is&quot;&gt;
     &lt;p&gt;Admission is not a “theory of everything.” It is a theory of how any theory, including itself, earns the right to say something.&lt;/p&gt;
@@ -7166,6 +7505,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;module file=&quot;modules/trust.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/care.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/sharing.encounter&quot; level=&quot;L4&quot;/&gt;
+  &lt;module file=&quot;modules/addressability.encounter&quot; level=&quot;L3&quot;/&gt;
   &lt;module file=&quot;modules/regard.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/covenant.encounter&quot; level=&quot;L4&quot;/&gt;
   &lt;module file=&quot;modules/forgive.encounter&quot; level=&quot;L4&quot;/&gt;
@@ -7294,6 +7634,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/regard.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/care.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/sharing.encounter&quot;)
+(&quot;application&quot;, &quot;module&quot;, &quot;modules/addressability.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/org.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/discern.encounter&quot;)
 (&quot;application&quot;, &quot;module&quot;, &quot;modules/claims.encounter&quot;)
@@ -8458,6 +8799,188 @@ function format(value) {
 }
 
 export { parseModule, parseRel, Program };
+</code></pre>
+</details>
+
+<details id="source-encounter/modules/addressability.encounter">
+<summary><code>encounter/modules/addressability.encounter</code></summary>
+<pre><code>process-module &quot;temple/surface-process-module/2&quot;
+
+# A handle is scoped. Only an exact version can be used as a durable endpoint.
+process addressability.exact:
+  let a = eventInput
+  let result = and(core.named(a.scope), core.named(a.handle), core.named(a.version), a.version != &quot;latest&quot;)
+
+process addressability.address:
+  let a = eventInput
+  let result = {
+    scope = a.scope
+    handle = a.handle
+    version = a.version
+  }
+
+# This constructor carries the selected coordinates. It grants no authority.
+process addressability.connection:
+  let s = eventInput.socket
+  let p = eventInput.plug
+  let result = {
+    consumer = addressability.address(s.consumer)
+    target = addressability.address(p.target)
+    slot = s.slot
+    contract = s.contract
+    role = s.role
+    kind = s.kind
+    effect = s.effect
+  }
+
+process addressability.bind:
+  let e = eventInput
+  let s = e.socket
+  let p = e.plug
+  let g = e.grant
+  let connection = addressability.connection({
+    socket = s
+    plug = p
+  })
+  let exact = and(addressability.exact(s.consumer), addressability.exact(p.target))
+  let fits = and(core.named(s.slot), core.named(s.contract), core.named(s.role), core.named(s.kind),
+    s.contract == p.contract, s.role == p.role, s.kind == p.kind, includes([&quot;observing&quot;, &quot;retaining&quot;], s.effect))
+  let current = e.current == connection.consumer
+  let allowed = and(core.named(s.owner), core.named(e.actor), g.approved == true,
+    g.issuer == s.owner, g.actor == e.actor, g.connection == connection)
+  let verdict = if(not(exact), &quot;inexact-address&quot;, if(not(fits), &quot;incompatible&quot;, if(not(current), &quot;stale&quot;, if(allowed, &quot;bound&quot;, &quot;unauthorized&quot;))))
+  let result = {
+    verdict = verdict
+    connection = if(verdict == &quot;bound&quot;, connection, null)
+  }
+
+# Use admitted records from one declared graph. Both edge effects contribute to
+# impact. A retention query follows retaining edges only, in the other direction.
+process addressability.impact:
+  let e = eventInput
+  let seen = fold e.connections as pass using known = [e.changed]:
+    let next = fold e.connections as link using reached = known:
+      yield if(and(includes(reached, link.target), not(includes(reached, link.consumer))), append(reached, link.consumer), reached)
+    yield next
+  let result = fold seen as a using affected = []:
+    yield if(a == e.changed, affected, append(affected, a))
+
+process addressability.retained:
+  let e = eventInput
+  let result = fold e.connections as pass using known = e.roots:
+    let next = fold e.connections as link using reached = known:
+      yield if(and(link.effect == &quot;retaining&quot;, includes(reached, link.consumer), not(includes(reached, link.target))), append(reached, link.target), reached)
+    yield next
+
+# One managed slot. The room revision is both the check-before-write basis and
+# the namespace for the operation journal. Availability describes new uses.
+process addressability.lifecycleBinding:
+  let e = eventInput
+  let consumer = {
+    scope = e.state.scope
+    handle = e.state.room
+    version = concat(e.state.revision + 1)
+  }
+  let socket = {
+    consumer = consumer
+    slot = e.state.slot
+    owner = e.state.owner
+    contract = &quot;AddressableAssetSocket/1&quot;
+    role = &quot;room.furnishing&quot;
+    kind = &quot;asset&quot;
+    effect = &quot;retaining&quot;
+  }
+  let offered = addressability.connection({
+    socket = socket
+    plug = e.command.plug
+  })
+  # The caller of this helper has checked approval of the complete command.
+  let result = addressability.bind({
+    socket = socket
+    plug = e.command.plug
+    current = consumer
+    actor = e.command.actor
+    grant = {
+      approved = true
+      issuer = e.state.owner
+      actor = e.command.actor
+      connection = offered
+    }
+  })
+
+process addressability.lifecyclePlan:
+  let s = eventInput.state
+  let c = eventInput.command
+  let kind = c.kind
+  let target = c.target
+  let installing = includes([&quot;commit&quot;, &quot;replace&quot;], kind)
+  let binding = if(installing, addressability.lifecycleBinding(eventInput), null)
+  let known = and(addressability.exact(target), includes(s.available, target))
+  let installed = s.binding.target == target
+  let pinned = and(s.take.active == true, s.take.target == target)
+  let slotReady = if(kind == &quot;commit&quot;, s.binding == null, and(s.binding != null, not(installed)))
+  let pinReady = and(installed, s.take == null)
+  let unplugReady = if(s.coverage != true, &quot;coverage-unknown&quot;, if(or(installed, pinned), &quot;in-use&quot;, &quot;ready&quot;))
+  let verdict = if(not(known), &quot;unknown-version&quot;,
+    if(installing, if(and(slotReady, binding.verdict == &quot;bound&quot;, binding.connection.target == target), &quot;ready&quot;, &quot;binding-refused&quot;),
+    if(kind == &quot;pin-take&quot;, if(pinReady, &quot;ready&quot;, &quot;take-refused&quot;),
+    if(kind == &quot;release-take&quot;, if(pinned, &quot;ready&quot;, &quot;take-refused&quot;),
+    if(kind == &quot;unplug&quot;, unplugReady, &quot;unknown-command&quot;)))))
+  let take = {
+    target = target
+    active = kind == &quot;pin-take&quot;
+  }
+  let available = fold s.available as option using remaining = []:
+    yield if(option == target, remaining, append(remaining, option))
+  let result = {
+    verdict = verdict
+    binding = if(installing, binding.connection, s.binding)
+    take = if(includes([&quot;pin-take&quot;, &quot;release-take&quot;], kind), take, s.take)
+    available = if(kind == &quot;unplug&quot;, available, s.available)
+  }
+
+process addressability.saveLifecycle:
+  let e = eventInput
+  let s = e.state
+  let c = e.command
+  let prior = fold s.receipts as receipt using found = null:
+    yield if(receipt.command.id == c.id, receipt, found)
+  let actor = and(core.named(c.actor), e.actor == c.actor)
+  let forRoom = and(c.scope == s.scope, c.room == s.room, c.slot == s.slot)
+  let approved = and(core.named(c.id), core.named(s.owner), e.approval.issuer == s.owner, e.approval.command == c)
+  let basis = and(core.finiteNumber(s.revision), s.revision &gt;= 0, s.revision &lt; 9007199254740991,
+    (s.revision % 1) == 0, c.basis == s.revision)
+  let precheck = if(not(and(actor, forRoom)), &quot;unauthorized&quot;,
+    if(prior != null, if(prior.command == c, &quot;replayed&quot;, &quot;operation-conflict&quot;),
+    if(not(approved), &quot;unauthorized&quot;, if(basis, &quot;ready&quot;, &quot;stale&quot;))))
+  let plan = if(precheck == &quot;ready&quot;, addressability.lifecyclePlan({ state = s
+    command = c }), null)
+  let verdict = if(precheck != &quot;ready&quot;, precheck,
+    if(plan.verdict != &quot;ready&quot;, plan.verdict, if(e.saved == true, &quot;committed&quot;, &quot;save-failed&quot;)))
+  let receipt = {
+    command = c
+    revision = s.revision + 1
+    binding = plan.binding
+    take = plan.take
+    available = plan.available
+  }
+  let next = {
+    scope = s.scope
+    room = s.room
+    slot = s.slot
+    owner = s.owner
+    revision = receipt.revision
+    coverage = s.coverage
+    binding = receipt.binding
+    take = receipt.take
+    available = receipt.available
+    receipts = append(s.receipts, receipt)
+  }
+  let result = {
+    verdict = verdict
+    state = if(verdict == &quot;committed&quot;, next, s)
+    receipt = if(verdict == &quot;committed&quot;, receipt, if(verdict == &quot;replayed&quot;, prior, null))
+  }
 </code></pre>
 </details>
 
@@ -11122,6 +11645,172 @@ process trust.inherited:
     years = out.year
     reading = if(out.gap &gt; 0.2, &quot;consuming inherited trust&quot;, if(out.gap &lt; -0.2, &quot;lost cooperation&quot;, &quot;calibrated&quot;))
   }
+</code></pre>
+</details>
+
+<details id="source-encounter/qa/application.rel">
+<summary><code>encounter/qa/application.rel</code></summary>
+<pre><code>(&quot;application&quot;, &quot;stateProfile&quot;, &quot;hope-is-here/qa-replay/1&quot;)
+(&quot;application&quot;, &quot;module&quot;, &quot;replay.encounter&quot;)
+(&quot;application&quot;, &quot;module&quot;, &quot;core.encounter&quot;)
+(&quot;application&quot;, &quot;module&quot;, &quot;frontier.encounter&quot;)
+(&quot;application&quot;, &quot;entry&quot;, &quot;cli.main&quot;)
+(&quot;application&quot;, &quot;grant&quot;, &quot;kernel.invoke&quot;)
+(&quot;application&quot;, &quot;grant&quot;, &quot;text.trim&quot;)
+(&quot;application&quot;, &quot;grant&quot;, &quot;application.data&quot;)
+(&quot;application&quot;, &quot;grant&quot;, &quot;json.parse&quot;)
+(&quot;application&quot;, &quot;grant&quot;, &quot;json.stringify&quot;)
+(&quot;application&quot;, &quot;dataset&quot;, &quot;replay&quot;)
+(&quot;data.replay&quot;, &quot;source&quot;, &quot;replay.rel&quot;)
+(&quot;data.replay&quot;, &quot;format&quot;, &quot;rel-facts&quot;)
+</code></pre>
+</details>
+
+<details id="source-encounter/qa/replay-result.rel">
+<summary><code>encounter/qa/replay-result.rel</code></summary>
+<pre><code>(&quot;encounter/qa/application.rel&quot;, &quot;sha256&quot;, &quot;ff8a22e43b5fde6618f9f3480560a328134c2958f787ed60f47527e03e5bcd3e&quot;)
+(&quot;encounter/qa/replay.encounter&quot;, &quot;sha256&quot;, &quot;3e3269d5c060b2f9836d76a00ff668c872f60599af8643a016c466fc6fd95096&quot;)
+(&quot;encounter/qa/replay.rel&quot;, &quot;sha256&quot;, &quot;acd86d3552bc3dbdc674833321839cdbd69b9d89a7596bf888641ac21cdc761d&quot;)
+(&quot;encounter/core.encounter&quot;, &quot;sha256&quot;, &quot;489064ecdb9ae9df916de37eb55cdcc46fed72392cedf623f7ca747ea7126b68&quot;)
+(&quot;encounter/modules/frontier.encounter&quot;, &quot;sha256&quot;, &quot;1cd60c6b56dd3152335d94f85f6ec6b7f166c6d11f93652f1b0971ec7b82979e&quot;)
+(&quot;tools/qa-replay.mjs&quot;, &quot;sha256&quot;, &quot;c16d128d388e5a6fd98b1a294a6e397903448e1e7a963349a320e20c1c62f85c&quot;)
+(&quot;shared-compiler&quot;, &quot;sha256&quot;, &quot;3e5faccc37663b016ebcac8faedc5222993284564142a49d334d9f5e94db43dc&quot;)
+(&quot;v0.4.7/encounter/core.encounter&quot;, &quot;sha256&quot;, &quot;3269fc74426def544a5f38b465a50eaf1f057c49c6a2c6fa0ba4c6e9d0a49013&quot;)
+(&quot;v0.4.7/encounter/modules/frontier.encounter&quot;, &quot;sha256&quot;, &quot;b558c96d390b6477b0745dc511d3a8be7b8c5857abc417683a14d4614124f9ee&quot;)
+(&quot;v0.4.7&quot;, &quot;tallies&quot;, &quot;1,2,3&quot;)
+(&quot;v0.4.7&quot;, &quot;decisions&quot;, &quot;recorded-observation,recorded-observation,recorded-observation&quot;)
+(&quot;v0.4.8/encounter/core.encounter&quot;, &quot;sha256&quot;, &quot;489064ecdb9ae9df916de37eb55cdcc46fed72392cedf623f7ca747ea7126b68&quot;)
+(&quot;v0.4.8/encounter/modules/frontier.encounter&quot;, &quot;sha256&quot;, &quot;1cd60c6b56dd3152335d94f85f6ec6b7f166c6d11f93652f1b0971ec7b82979e&quot;)
+(&quot;v0.4.8&quot;, &quot;tallies&quot;, &quot;1,1,1&quot;)
+(&quot;v0.4.8&quot;, &quot;decisions&quot;, &quot;recorded-observation,duplicate-observation,duplicate-observation&quot;)
+(&quot;v0.4.12 baseline/encounter/core.encounter&quot;, &quot;sha256&quot;, &quot;489064ecdb9ae9df916de37eb55cdcc46fed72392cedf623f7ca747ea7126b68&quot;)
+(&quot;v0.4.12 baseline/encounter/modules/frontier.encounter&quot;, &quot;sha256&quot;, &quot;1cd60c6b56dd3152335d94f85f6ec6b7f166c6d11f93652f1b0971ec7b82979e&quot;)
+(&quot;v0.4.12 baseline&quot;, &quot;tallies&quot;, &quot;1,1,1&quot;)
+(&quot;v0.4.12 baseline&quot;, &quot;decisions&quot;, &quot;recorded-observation,duplicate-observation,duplicate-observation&quot;)
+(&quot;old-snapshot&quot;, &quot;decision&quot;, &quot;invalid-snapshot&quot;)
+</code></pre>
+</details>
+
+<details id="source-encounter/qa/replay.encounter">
+<summary><code>encounter/qa/replay.encounter</code></summary>
+<pre><code>process-module &quot;temple/surface-process-module/2&quot;
+
+process qa.field:
+  let result = fold eventInput.rows as row using value = null:
+    yield if(and(row.s == eventInput.subject, row.p == eventInput.predicate), row.o, value)
+
+process qa.slot:
+  let result = {
+    id = eventInput.id
+    kind = eventInput.kind
+    support = eventInput.support
+    claim = null
+    domain = null
+    observations = null
+    deps = null
+    owners = null
+    test = null
+    kill = null
+  }
+
+process cli.main:
+  let rows = port application.data { name = &quot;replay&quot; }
+  let id = qa.field({
+    rows = rows
+    subject = &quot;slot&quot;
+    predicate = &quot;id&quot;
+  })
+  let kind = qa.field({
+    rows = rows
+    subject = &quot;slot&quot;
+    predicate = &quot;kind&quot;
+  })
+  let initial = qa.field({
+    rows = rows
+    subject = &quot;slot&quot;
+    predicate = &quot;support&quot;
+  })
+  let type = qa.field({
+    rows = rows
+    subject = &quot;observation&quot;
+    predicate = &quot;type&quot;
+  })
+  let record = qa.field({
+    rows = rows
+    subject = &quot;observation&quot;
+    predicate = &quot;record&quot;
+  })
+  let sign = qa.field({
+    rows = rows
+    subject = &quot;observation&quot;
+    predicate = &quot;sign&quot;
+  })
+  let submissions = qa.field({
+    rows = rows
+    subject = &quot;replay&quot;
+    predicate = &quot;submissions&quot;
+  })
+  let oldCount = qa.field({
+    rows = rows
+    subject = &quot;old-snapshot&quot;
+    predicate = &quot;support&quot;
+  })
+  let support = port json.parse { text = initial }
+  let unit = port json.parse { text = sign }
+  let countToReplay = port json.parse { text = submissions }
+  let legacySupport = port json.parse { text = oldCount }
+  let observation = {
+    slot = id
+    type = type
+    record = record
+    sign = unit
+  }
+  let evidence = fold range(countToReplay) as index using events = []:
+    yield append(events, [observation])
+  let slot = qa.slot({
+    id = id
+    kind = kind
+    support = support
+  })
+  let oldSlot = qa.slot({
+    id = id
+    kind = kind
+    support = legacySupport
+  })
+  let replay = frontier.audit({
+    slots = [slot]
+    evidence = evidence
+  })
+  let oldSnapshot = frontier.audit({
+    slots = [oldSlot]
+    evidence = [observation]
+  })
+  let result = port json.stringify {
+    value = {
+      replay = replay
+      oldSnapshot = oldSnapshot
+    }
+  }
+</code></pre>
+</details>
+
+<details id="source-encounter/qa/replay.rel">
+<summary><code>encounter/qa/replay.rel</code></summary>
+<pre><code>(&quot;slot&quot;, &quot;id&quot;, &quot;p&quot;)
+(&quot;slot&quot;, &quot;kind&quot;, &quot;conjecture&quot;)
+(&quot;slot&quot;, &quot;support&quot;, &quot;0&quot;)
+(&quot;observation&quot;, &quot;type&quot;, &quot;observation&quot;)
+(&quot;observation&quot;, &quot;record&quot;, &quot;R&quot;)
+(&quot;observation&quot;, &quot;sign&quot;, &quot;1&quot;)
+(&quot;replay&quot;, &quot;submissions&quot;, &quot;3&quot;)
+(&quot;old-snapshot&quot;, &quot;support&quot;, &quot;3&quot;)
+(&quot;old-snapshot&quot;, &quot;expected&quot;, &quot;invalid-snapshot&quot;)
+(&quot;v0.4.7&quot;, &quot;expected-tallies&quot;, &quot;1,2,3&quot;)
+(&quot;v0.4.7&quot;, &quot;expected-decisions&quot;, &quot;recorded-observation,recorded-observation,recorded-observation&quot;)
+(&quot;v0.4.8&quot;, &quot;expected-tallies&quot;, &quot;1,1,1&quot;)
+(&quot;v0.4.8&quot;, &quot;expected-decisions&quot;, &quot;recorded-observation,duplicate-observation,duplicate-observation&quot;)
+(&quot;v0.4.12 baseline&quot;, &quot;expected-tallies&quot;, &quot;1,1,1&quot;)
+(&quot;v0.4.12 baseline&quot;, &quot;expected-decisions&quot;, &quot;recorded-observation,duplicate-observation,duplicate-observation&quot;)
 </code></pre>
 </details>
 
@@ -14342,6 +15031,389 @@ process proof.photoAlbumDefaults:
       otherwise &quot;only an admitted explicit choice yields an audience&quot;
     yield ok
 
+process fixture.addressableRepair:
+  let variation = eventInput.variant
+  let room = {
+    scope = &quot;repair-cafe&quot;
+    handle = &quot;room&quot;
+    version = &quot;33&quot;
+  }
+  let asset = {
+    scope = &quot;sim-warehouse&quot;
+    handle = &quot;repair-cafe.espresso&quot;
+    version = &quot;approved-glb&quot;
+  }
+  let socket = {
+    consumer = room
+    slot = &quot;MACHINE-001&quot;
+    owner = &quot;room-owner&quot;
+    contract = &quot;AddressableAssetSocket/1&quot;
+    role = &quot;room.furnishing&quot;
+    kind = &quot;asset&quot;
+    effect = &quot;retaining&quot;
+  }
+  let suppliedTarget = if(variation == &quot;alias&quot;, {
+    scope = asset.scope
+    handle = asset.handle
+    version = &quot;latest&quot;
+  },
+    if(variation == &quot;replacement&quot;, {
+      scope = asset.scope
+      handle = asset.handle
+      version = &quot;replacement-glb&quot;
+    }, asset))
+  let plug = {
+    target = suppliedTarget
+    contract = if(variation == &quot;wrong-contract&quot;, &quot;AddressableAssetSocket/2&quot;, socket.contract)
+    role = if(variation == &quot;wrong-role&quot;, &quot;room.preview&quot;, socket.role)
+    kind = if(variation == &quot;wrong-kind&quot;, &quot;report&quot;, socket.kind)
+  }
+  let approvedPlug = {
+    target = asset
+    contract = socket.contract
+    role = socket.role
+    kind = socket.kind
+  }
+  let grant = {
+    approved = true
+    actor = &quot;installer&quot;
+    issuer = if(variation == &quot;wrong-owner&quot;, &quot;other-owner&quot;, socket.owner)
+    connection = addressability.connection({
+      socket = socket
+      plug = approvedPlug
+    })
+  }
+  let result = addressability.bind({
+    socket = socket
+    plug = if(variation == &quot;bare-path&quot;, &quot;assets/machine.glb&quot;, plug)
+    grant = if(variation == &quot;no-grant&quot;, null, grant)
+    actor = if(variation == &quot;wrong-actor&quot;, &quot;other-installer&quot;, &quot;installer&quot;)
+    current = if(variation == &quot;stale&quot;, {
+      scope = room.scope
+      handle = room.handle
+      version = &quot;34&quot;
+    }, room)
+  })
+
+process fixture.addressableWorkLink:
+  let e = eventInput
+  let socket = {
+    consumer = e.consumer
+    slot = e.slot
+    owner = e.consumer.scope
+    contract = &quot;RenderDependency/1&quot;
+    role = &quot;render.requires&quot;
+    kind = e.kind
+    effect = e.effect
+  }
+  let plug = {
+    target = e.target
+    contract = socket.contract
+    role = socket.role
+    kind = e.kind
+  }
+  let binding = addressability.bind({
+    socket = socket
+    plug = plug
+    actor = &quot;build-owner&quot;
+    current = e.consumer
+    grant = {
+      approved = true
+      actor = &quot;build-owner&quot;
+      issuer = socket.owner
+      connection = addressability.connection({
+        socket = socket
+        plug = plug
+      })
+    }
+  })
+  assert binding.verdict == &quot;bound&quot;
+    otherwise &quot;the fixture uses admitted dependency records&quot;
+  let result = binding.connection
+
+process fixture.addressableWorkBoards:
+  let serializer = {
+    scope = &quot;rendering&quot;
+    handle = &quot;html.serialize&quot;
+    version = &quot;module-v1&quot;
+  }
+  let contract = {
+    scope = &quot;rendering&quot;
+    handle = &quot;html-serialize&quot;
+    version = &quot;contract-v1&quot;
+  }
+  let harbor = {
+    scope = &quot;work-boards&quot;
+    handle = &quot;Harborboard&quot;
+    version = &quot;build-1&quot;
+  }
+  let garden = {
+    scope = &quot;work-boards&quot;
+    handle = &quot;WorkGarden browser&quot;
+    version = &quot;build-1&quot;
+  }
+  let linux = {
+    scope = &quot;work-boards&quot;
+    handle = &quot;WorkGarden Linux surface&quot;
+    version = &quot;build-1&quot;
+  }
+  let tasks = [
+    {
+      consumer = harbor
+      target = contract
+      slot = &quot;serializer-contract&quot;
+      kind = &quot;contract&quot;
+      effect = &quot;retaining&quot;
+    },
+    {
+      consumer = harbor
+      target = serializer
+      slot = &quot;direct-module&quot;
+      kind = &quot;module&quot;
+      effect = &quot;retaining&quot;
+    },
+    {
+      consumer = garden
+      target = contract
+      slot = &quot;browser-review&quot;
+      kind = &quot;contract&quot;
+      effect = &quot;observing&quot;
+    },
+    {
+      consumer = contract
+      target = serializer
+      slot = &quot;implementation&quot;
+      kind = &quot;module&quot;
+      effect = &quot;retaining&quot;
+    }
+  ]
+  let links = fold tasks as task using admitted = []:
+    yield append(admitted, fixture.addressableWorkLink(task))
+  let indirect = fold links as link using remaining = []:
+    yield if(link.slot == &quot;direct-module&quot;, remaining, append(remaining, link))
+  let disconnected = fold indirect as link using remaining = []:
+    yield if(link.slot == &quot;serializer-contract&quot;, remaining, append(remaining, link))
+  let result = {
+    impact = addressability.impact({
+      changed = serializer
+      connections = links
+    })
+    withoutDirect = addressability.impact({
+      changed = serializer
+      connections = indirect
+    })
+    withoutHarborboard = addressability.impact({
+      changed = serializer
+      connections = disconnected
+    })
+    retainedByHarborboard = addressability.retained({
+      roots = [harbor]
+      connections = links
+    })
+    retainedByBrowser = addressability.retained({
+      roots = [garden]
+      connections = links
+    })
+    unrelated = linux
+  }
+
+process fixture.addressabilityWalkthrough:
+  let cases = [&quot;exact&quot;, &quot;bare-path&quot;, &quot;alias&quot;, &quot;wrong-contract&quot;, &quot;wrong-role&quot;, &quot;wrong-kind&quot;, &quot;replacement&quot;, &quot;wrong-owner&quot;, &quot;wrong-actor&quot;, &quot;no-grant&quot;, &quot;stale&quot;]
+  let repair = fold cases as variant using rows = []:
+    let decision = fixture.addressableRepair({ variant = variant })
+    yield append(rows, {
+      variant = variant
+      verdict = decision.verdict
+      connection = decision.connection
+    })
+  let result = {
+    repair = repair
+    workBoards = fixture.addressableWorkBoards({})
+  }
+
+process proof.addressability:
+  let example = fixture.addressabilityWalkthrough({})
+  let repair = example.repair
+  let work = example.workBoards
+  let verdicts = fold repair as row using seen = []:
+    yield append(seen, row.verdict)
+  assert verdicts == [&quot;bound&quot;, &quot;inexact-address&quot;, &quot;inexact-address&quot;, &quot;incompatible&quot;, &quot;incompatible&quot;, &quot;incompatible&quot;, &quot;unauthorized&quot;, &quot;unauthorized&quot;, &quot;unauthorized&quot;, &quot;unauthorized&quot;, &quot;stale&quot;]
+    otherwise &quot;only the exact compatible, current and authorized Repair Café plug binds&quot;
+  let accepted = at(repair, 0)
+  let noRefusedConnections = fold repair as row using ok = true:
+    yield and(ok, or(row.verdict == &quot;bound&quot;, row.connection == null))
+  assert and(accepted.connection.target.version == &quot;approved-glb&quot;, accepted.connection.effect == &quot;retaining&quot;, noRefusedConnections)
+    otherwise &quot;the receipt pins the approved version, and refusals issue no connection&quot;
+  let original = fold work.impact as entry using names = []:
+    yield append(names, entry.handle)
+  let alternate = fold work.withoutDirect as entry using names = []:
+    yield append(names, entry.handle)
+  let disconnected = fold work.withoutHarborboard as entry using names = []:
+    yield append(names, entry.handle)
+  assert and(original == [&quot;Harborboard&quot;, &quot;html-serialize&quot;, &quot;WorkGarden browser&quot;],
+    alternate == [&quot;html-serialize&quot;, &quot;Harborboard&quot;, &quot;WorkGarden browser&quot;],
+    disconnected == [&quot;html-serialize&quot;, &quot;WorkGarden browser&quot;], not(includes(work.impact, work.unrelated)))
+    otherwise &quot;impact follows either path and drops a consumer after its last path is removed&quot;
+  assert and(count(work.retainedByHarborboard) == 3, count(work.retainedByBrowser) == 1)
+    otherwise &quot;an observing dependency can carry impact without giving the target a retention root&quot;
+  let result = true
+
+process fixture.cafeLifecycleCommand:
+  let e = eventInput
+  let result = {
+    scope = &quot;repair-cafe&quot;
+    room = &quot;room&quot;
+    slot = &quot;MACHINE-001&quot;
+    actor = &quot;installer&quot;
+    id = e.id
+    kind = e.kind
+    basis = e.basis
+    target = e.target
+    plug = {
+      target = e.target
+      contract = &quot;AddressableAssetSocket/1&quot;
+      role = &quot;room.furnishing&quot;
+      kind = &quot;asset&quot;
+    }
+  }
+
+process fixture.cafeLifecycleSave:
+  let e = eventInput
+  let result = addressability.saveLifecycle({
+    state = e.state
+    command = e.command
+    actor = &quot;installer&quot;
+    approval = {
+      issuer = if(e.approved == false, &quot;other-owner&quot;, &quot;room-owner&quot;)
+      command = e.command
+    }
+    saved = e.saved
+  })
+
+process fixture.cafeLifecycle:
+  let old = { scope = &quot;sim-warehouse&quot;
+    handle = &quot;repair-cafe.espresso&quot;
+    version = &quot;original&quot; }
+  let new = { scope = &quot;sim-warehouse&quot;
+    handle = &quot;repair-cafe.espresso&quot;
+    version = &quot;replacement&quot; }
+  let initial = {
+    scope = &quot;repair-cafe&quot;
+    room = &quot;room&quot;
+    slot = &quot;MACHINE-001&quot;
+    owner = &quot;room-owner&quot;
+    revision = 0
+    coverage = eventInput.coverage
+    binding = null
+    take = null
+    available = [old, new]
+    receipts = []
+  }
+  let install = fixture.cafeLifecycleCommand({ id = &quot;install&quot;
+    kind = &quot;commit&quot;
+    basis = 0
+    target = old })
+  let committed = fixture.cafeLifecycleSave({ state = initial
+    command = install
+    saved = true })
+  let pin = fixture.cafeLifecycleCommand({ id = &quot;pin&quot;
+    kind = &quot;pin-take&quot;
+    basis = 1
+    target = old })
+  let pinned = fixture.cafeLifecycleSave({ state = committed.state
+    command = pin
+    saved = true })
+  let replace = fixture.cafeLifecycleCommand({ id = &quot;replace&quot;
+    kind = &quot;replace&quot;
+    basis = 2
+    target = new })
+  let failed = fixture.cafeLifecycleSave({ state = pinned.state
+    command = replace
+    saved = false })
+  let replaced = fixture.cafeLifecycleSave({ state = failed.state
+    command = replace
+    saved = true })
+  let retry = fixture.cafeLifecycleSave({ state = replaced.state
+    command = replace
+    saved = false })
+  let changed = fixture.cafeLifecycleCommand({ id = &quot;replace&quot;
+    kind = &quot;unplug&quot;
+    basis = 3
+    target = old })
+  let conflict = fixture.cafeLifecycleSave({ state = retry.state
+    command = changed
+    saved = true })
+  let stale = fixture.cafeLifecycleCommand({ id = &quot;stale&quot;
+    kind = &quot;release-take&quot;
+    basis = 2
+    target = old })
+  let staleSave = fixture.cafeLifecycleSave({ state = replaced.state
+    command = stale
+    saved = true })
+  let early = fixture.cafeLifecycleCommand({ id = &quot;unplug-early&quot;
+    kind = &quot;unplug&quot;
+    basis = 3
+    target = old })
+  let blocked = fixture.cafeLifecycleSave({ state = replaced.state
+    command = early
+    saved = true })
+  let endTake = fixture.cafeLifecycleCommand({ id = &quot;release&quot;
+    kind = &quot;release-take&quot;
+    basis = 3
+    target = old })
+  let released = fixture.cafeLifecycleSave({ state = blocked.state
+    command = endTake
+    saved = true })
+  let unplug = fixture.cafeLifecycleCommand({ id = &quot;unplug&quot;
+    kind = &quot;unplug&quot;
+    basis = 4
+    target = old })
+  let unauthorized = fixture.cafeLifecycleSave({ state = released.state
+    command = unplug
+    saved = true
+    approved = false })
+  let unplugged = fixture.cafeLifecycleSave({ state = released.state
+    command = unplug
+    saved = true })
+  let liveTarget = fixture.cafeLifecycleCommand({ id = &quot;unplug-current&quot;
+    kind = &quot;unplug&quot;
+    basis = 5
+    target = new })
+  let liveBlocked = fixture.cafeLifecycleSave({ state = unplugged.state
+    command = liveTarget
+    saved = true })
+  let result = {
+    original = old
+    replacement = new
+    rows = [committed, pinned, failed, replaced, retry, conflict, staleSave, blocked, released, unauthorized, unplugged, liveBlocked]
+  }
+
+process proof.cafeLifecycle:
+  let demo = fixture.cafeLifecycle({ coverage = true })
+  let steps = demo.rows
+  let verdicts = fold steps as step using outcomes = []:
+    yield append(outcomes, step.verdict)
+  assert verdicts == [&quot;committed&quot;, &quot;committed&quot;, &quot;save-failed&quot;, &quot;committed&quot;, &quot;replayed&quot;, &quot;operation-conflict&quot;, &quot;stale&quot;, &quot;in-use&quot;, &quot;committed&quot;, &quot;unauthorized&quot;, &quot;committed&quot;, &quot;in-use&quot;]
+    otherwise &quot;the lifecycle distinguishes refusal, failed save, retry and a committed change&quot;
+  let pinned = at(steps, 1)
+  let failed = at(steps, 2)
+  let replaced = at(steps, 3)
+  let replayed = at(steps, 4)
+  let unplugged = at(steps, 10)
+  assert and(failed.state == pinned.state, failed.receipt == null,
+    replayed.state == replaced.state, replayed.receipt == replaced.receipt)
+    otherwise &quot;failure leaves both the room and journal intact, while retry retrieves the original receipt&quot;
+  assert and(replaced.state.take == pinned.state.take, replaced.state.binding.target == demo.replacement,
+    unplugged.state.available == [demo.replacement], unplugged.state.take.target == demo.original,
+    unplugged.state.take.active == false, count(unplugged.state.receipts) == 5)
+    otherwise &quot;replacement preserves the original take pin and unplug preserves history&quot;
+  let incomplete = fixture.cafeLifecycle({ coverage = false })
+  let stopped = at(incomplete.rows, 10)
+  let before = at(incomplete.rows, 8)
+  assert and(stopped.verdict == &quot;coverage-unknown&quot;, stopped.state == before.state, stopped.receipt == null)
+    otherwise &quot;unplug is refused when the reference inventory is incomplete&quot;
+  let result = true
+
 process proof.all:
   let result = {
     science = proof.science({ run = true })
@@ -14366,6 +15438,8 @@ process proof.all:
     churchAIHelp = proof.churchAIHelp({ run = true })
     photoAlbumDefaults = proof.photoAlbumDefaults({ run = true })
     photoAlbumAccess = proof.photoAlbumAccess({ run = true })
+    addressability = proof.addressability({ run = true })
+    cafeLifecycle = proof.cafeLifecycle({ run = true })
     relational = proof.relational({ run = true })
     aster = proof.aster({ run = true })
     attest = proof.attest({ run = true })
@@ -14391,6 +15465,232 @@ process proof.all:
 </code></pre>
 </details>
 
+<details id="source-lean/Addressability.lean">
+<summary><code>lean/Addressability.lean</code></summary>
+<pre><code>import Sharing
+
+namespace Addressability
+
+structure Address where
+  scope : String
+  handle : String
+  version : String
+  deriving DecidableEq, BEq
+
+def Address.exact (a : Address) : Bool :=
+  Sharing.named a.scope &amp;&amp; Sharing.named a.handle &amp;&amp; Sharing.named a.version &amp;&amp; a.version != &quot;latest&quot;
+
+inductive Effect where
+  | observing | retaining
+  deriving DecidableEq, BEq
+
+structure Interface where
+  contract : String
+  role : String
+  kind : String
+  deriving DecidableEq, BEq
+
+structure Socket where
+  consumer : Address
+  slot : String
+  owner : String
+  signature : Interface
+  effect : Effect
+
+structure Plug where
+  target : Address
+  signature : Interface
+  deriving DecidableEq
+
+structure Connection where
+  consumer : Address
+  target : Address
+  slot : String
+  signature : Interface
+  effect : Effect
+  deriving DecidableEq, BEq
+
+structure Grant where
+  approved : Bool
+  issuer : String
+  actor : String
+  connection : Connection
+  deriving DecidableEq
+
+def connection (s : Socket) (p : Plug) : Connection :=
+  ⟨s.consumer, p.target, s.slot, s.signature, s.effect⟩
+
+def fits (s : Socket) (p : Plug) : Prop :=
+  Sharing.named s.slot = true ∧ Sharing.named s.signature.contract = true ∧
+  Sharing.named s.signature.role = true ∧ Sharing.named s.signature.kind = true ∧
+  s.signature = p.signature
+
+instance (s : Socket) (p : Plug) : Decidable (fits s p) := by
+  unfold fits
+  infer_instance
+
+def authorized (s : Socket) (p : Plug) (actor : String) (g : Option Grant) : Prop :=
+  Sharing.named s.owner = true ∧ Sharing.named actor = true ∧
+    g = some ⟨true, s.owner, actor, connection s p⟩
+
+instance (s : Socket) (p : Plug) (actor : String) (g : Option Grant) : Decidable (authorized s p actor g) := by
+  unfold authorized
+  infer_instance
+
+inductive Decision where
+  | inexact | incompatible | stale | unauthorized | bound (record : Connection)
+  deriving DecidableEq, BEq
+
+def bind (s : Socket) (p : Plug) (current : Address) (actor : String) (g : Option Grant) : Decision :=
+  if s.consumer.exact ≠ true ∨ p.target.exact ≠ true then .inexact
+  else if ¬ fits s p then .incompatible
+  else if current ≠ s.consumer then .stale
+  else if authorized s p actor g then .bound (connection s p)
+  else .unauthorized
+
+theorem bound_requires_exact_fit_current_authority (s : Socket) (p : Plug) (current : Address)
+    (actor : String) (g : Option Grant) (record : Connection)
+    (h : bind s p current actor g = .bound record) :
+    s.consumer.exact = true ∧ p.target.exact = true ∧ fits s p ∧ current = s.consumer ∧
+      authorized s p actor g ∧ record = connection s p := by
+  unfold bind at h
+  split at h
+  · cases h
+  next exactAddresses =&gt;
+    split at h
+    · cases h
+    next compatible =&gt;
+      split at h
+      · cases h
+      next fresh =&gt;
+        split at h
+        · rename_i grant
+          cases h
+          exact ⟨by simpa using fun bad =&gt; exactAddresses (Or.inl bad),
+            by simpa using fun bad =&gt; exactAddresses (Or.inr bad),
+            Decidable.byContradiction compatible, Decidable.byContradiction fresh, grant, rfl⟩
+        · cases h
+
+theorem latest_cannot_bind (s : Socket) (p : Plug) (current : Address) (actor : String)
+    (g : Option Grant) (h : p.target.version = &quot;latest&quot;) : bind s p current actor g = .inexact := by
+  simp [bind, Address.exact, h]
+
+theorem no_grant_cannot_bind (s : Socket) (p : Plug) (current : Address) (actor : String)
+    (record : Connection) : bind s p current actor none ≠ .bound record := by
+  intro h
+  have auth := (bound_requires_exact_fit_current_authority s p current actor none record h).2.2.2.2.1
+  simp [authorized] at auth
+
+theorem changed_version_needs_new_grant (s : Socket) (p replacement : Plug) (current : Address)
+    (actor : String) (record : Connection) (h : p.target.version ≠ replacement.target.version) :
+    bind s replacement current actor (some ⟨true, s.owner, actor, connection s p⟩) ≠ .bound record := by
+  intro bound
+  have auth := (bound_requires_exact_fit_current_authority s replacement current actor _ record bound).2.2.2.2.1
+  have same := congrArg (fun g : Grant =&gt; g.connection.target.version) (Option.some.inj auth.2.2)
+  exact h same
+
+def impactStep (reached : List Address) (link : Connection) : List Address :=
+  if reached.contains link.target &amp;&amp; !reached.contains link.consumer then reached ++ [link.consumer] else reached
+
+def retentionStep (reached : List Address) (link : Connection) : List Address :=
+  if link.effect = .retaining ∧ reached.contains link.consumer = true ∧ reached.contains link.target = false
+  then reached ++ [link.target] else reached
+
+def impact (connections : List Connection) (changed : Address) : List Address :=
+  let reached := connections.foldl (fun known _ =&gt; connections.foldl impactStep known) [changed]
+  reached.filter (· != changed)
+
+def retained (connections : List Connection) (roots : List Address) : List Address :=
+  connections.foldl (fun known _ =&gt; connections.foldl retentionStep known) roots
+
+theorem observing_step_preserves_retention (reached : List Address) (link : Connection)
+    (h : link.effect = .observing) : retentionStep reached link = reached := by
+  simp [retentionStep, h]
+
+def repairRoom : Address := ⟨&quot;repair-cafe&quot;, &quot;room&quot;, &quot;33&quot;⟩
+def repairAsset : Address := ⟨&quot;sim-warehouse&quot;, &quot;repair-cafe.espresso&quot;, &quot;approved-glb&quot;⟩
+def repairSocket : Socket :=
+  ⟨repairRoom, &quot;MACHINE-001&quot;, &quot;room-owner&quot;, ⟨&quot;AddressableAssetSocket/1&quot;, &quot;room.furnishing&quot;, &quot;asset&quot;⟩, .retaining⟩
+def repairPlug : Plug := ⟨repairAsset, repairSocket.signature⟩
+def repairGrant : Grant := ⟨true, &quot;room-owner&quot;, &quot;installer&quot;, connection repairSocket repairPlug⟩
+
+theorem repair_cafe_exact_binding :
+    bind repairSocket repairPlug repairRoom &quot;installer&quot; (some repairGrant) = .bound (connection repairSocket repairPlug) := by decide
+
+def serializer : Address := ⟨&quot;rendering&quot;, &quot;html.serialize&quot;, &quot;module-v1&quot;⟩
+def contract : Address := ⟨&quot;rendering&quot;, &quot;html-serialize&quot;, &quot;contract-v1&quot;⟩
+def harbor : Address := ⟨&quot;work-boards&quot;, &quot;Harborboard&quot;, &quot;build-1&quot;⟩
+def garden : Address := ⟨&quot;work-boards&quot;, &quot;WorkGarden browser&quot;, &quot;build-1&quot;⟩
+def linux : Address := ⟨&quot;work-boards&quot;, &quot;WorkGarden Linux surface&quot;, &quot;build-1&quot;⟩
+
+def workLinks : List Connection :=
+  let signature := Interface.mk &quot;RenderDependency/1&quot; &quot;render.requires&quot;
+  [⟨harbor, contract, &quot;serializer-contract&quot;, signature &quot;contract&quot;, .retaining⟩,
+   ⟨harbor, serializer, &quot;direct-module&quot;, signature &quot;module&quot;, .retaining⟩,
+   ⟨garden, contract, &quot;browser-review&quot;, signature &quot;contract&quot;, .observing⟩,
+   ⟨contract, serializer, &quot;implementation&quot;, signature &quot;module&quot;, .retaining⟩]
+
+def indirect : List Connection := workLinks.filter (fun link =&gt; link.slot != &quot;direct-module&quot;)
+def disconnected : List Connection := indirect.filter (fun link =&gt; link.slot != &quot;serializer-contract&quot;)
+
+theorem work_boards_two_paths :
+    impact workLinks serializer = [harbor, contract, garden] ∧
+    impact indirect serializer = [contract, harbor, garden] ∧
+    impact disconnected serializer = [contract, garden] := by decide
+
+theorem work_boards_observation_and_retention :
+    (impact workLinks serializer).contains linux = false ∧
+    retained workLinks [harbor] = [harbor, contract, serializer] ∧
+    retained workLinks [garden] = [garden] := by decide
+
+end Addressability
+</code></pre>
+</details>
+
+<details id="source-lean/AddressabilityParity.lean">
+<summary><code>lean/AddressabilityParity.lean</code></summary>
+<pre><code>import Addressability
+
+open Addressability
+
+def describe : Decision → String
+  | .inexact =&gt; &quot;inexact-address&quot;
+  | .incompatible =&gt; &quot;incompatible&quot;
+  | .stale =&gt; &quot;stale&quot;
+  | .unauthorized =&gt; &quot;unauthorized&quot;
+  | .bound c =&gt; String.intercalate &quot;,&quot; [&quot;bound&quot;, c.target.scope, c.target.handle, c.target.version,
+      if c.effect = .retaining then &quot;retaining&quot; else &quot;observing&quot;]
+
+def main : IO Unit := do
+  let standard := bind repairSocket
+  let grant := some repairGrant
+  let approved := standard repairPlug repairRoom &quot;installer&quot;
+  let offer := fun plug =&gt; standard plug repairRoom &quot;installer&quot; grant
+  let variants := [
+    (&quot;exact&quot;, approved grant),
+    (&quot;bare-path&quot;, offer { repairPlug with target := ⟨&quot;&quot;, &quot;&quot;, &quot;&quot;⟩ }),
+    (&quot;alias&quot;, offer { repairPlug with target := { repairAsset with version := &quot;latest&quot; } }),
+    (&quot;wrong-contract&quot;, offer { repairPlug with signature := { repairPlug.signature with contract := &quot;AddressableAssetSocket/2&quot; } }),
+    (&quot;wrong-role&quot;, offer { repairPlug with signature := { repairPlug.signature with role := &quot;room.preview&quot; } }),
+    (&quot;wrong-kind&quot;, offer { repairPlug with signature := { repairPlug.signature with kind := &quot;report&quot; } }),
+    (&quot;replacement&quot;, offer { repairPlug with target := { repairAsset with version := &quot;replacement-glb&quot; } }),
+    (&quot;wrong-owner&quot;, approved (some { repairGrant with issuer := &quot;other-owner&quot; })),
+    (&quot;wrong-actor&quot;, standard repairPlug repairRoom &quot;other-installer&quot; grant),
+    (&quot;no-grant&quot;, approved none),
+    (&quot;stale&quot;, standard repairPlug { repairRoom with version := &quot;34&quot; } &quot;installer&quot; grant)]
+  for (variant, decision) in variants do
+    IO.println s!&quot;{variant},{describe decision}&quot;
+  let work := [
+    (&quot;impact&quot;, impact workLinks serializer),
+    (&quot;withoutDirect&quot;, impact indirect serializer),
+    (&quot;withoutHarborboard&quot;, impact disconnected serializer),
+    (&quot;retainedByHarborboard&quot;, retained workLinks [harbor]),
+    (&quot;retainedByBrowser&quot;, retained workLinks [garden])]
+  for (key, addresses) in work do
+    IO.println (String.intercalate &quot;,&quot; (key :: addresses.map (·.handle)))
+</code></pre>
+</details>
+
 <details id="source-lean/Audit.lean">
 <summary><code>lean/Audit.lean</code></summary>
 <pre><code>import Formation
@@ -14399,6 +15699,8 @@ import Covenant
 import Forgiveness
 import Care
 import Sharing
+import Addressability
+import BindingLifecycle
 
 #print axioms Formation.guard_refuse_iff
 #print axioms Formation.guard_admit_all_ok
@@ -14481,6 +15783,280 @@ import Sharing
 #print axioms Sharing.stale_state_refuses_access
 #print axioms Sharing.prior_permission_refuses_access
 #print axioms Sharing.saved_copy_unchanged
+#print axioms Addressability.bound_requires_exact_fit_current_authority
+#print axioms Addressability.latest_cannot_bind
+#print axioms Addressability.no_grant_cannot_bind
+#print axioms Addressability.changed_version_needs_new_grant
+#print axioms Addressability.observing_step_preserves_retention
+#print axioms Addressability.repair_cafe_exact_binding
+#print axioms Addressability.work_boards_two_paths
+#print axioms Addressability.work_boards_observation_and_retention
+#print axioms BindingLifecycle.save_failure_leaves_room_and_journal
+#print axioms BindingLifecycle.successful_save_adds_exactly_one_receipt
+#print axioms BindingLifecycle.exact_retry_reads_original
+#print axioms BindingLifecycle.changed_retry_conflicts
+#print axioms BindingLifecycle.replacement_preserves_take
+#print axioms BindingLifecycle.unknown_coverage_blocks_unplug
+#print axioms BindingLifecycle.active_pin_blocks_unplug
+#print axioms BindingLifecycle.current_binding_blocks_unplug
+#print axioms BindingLifecycle.clear_unplug_changes_only_availability
+#print axioms BindingLifecycle.cafe_lifecycle_verdicts
+#print axioms BindingLifecycle.cafe_unplug_preserves_history
+</code></pre>
+</details>
+
+<details id="source-lean/BindingLifecycle.lean">
+<summary><code>lean/BindingLifecycle.lean</code></summary>
+<pre><code>import Addressability
+
+namespace BindingLifecycle
+open Addressability
+
+inductive Action where
+  | commit | replace | pinTake | releaseTake | unplug
+  deriving DecidableEq, BEq
+
+structure Command where
+  scope : String
+  room : String
+  slot : String
+  actor : String
+  id : String
+  action : Action
+  basis : Nat
+  target : Address
+  plug : Plug
+  deriving DecidableEq
+
+structure Take where
+  target : Address
+  active : Bool
+  deriving DecidableEq, BEq
+
+structure Snapshot where
+  binding : Option Connection
+  take : Option Take
+  available : List Address
+  deriving DecidableEq
+
+structure Receipt where
+  command : Command
+  revision : Nat
+  snapshot : Snapshot
+  deriving DecidableEq
+
+structure State where
+  scope : String
+  room : String
+  slot : String
+  owner : String
+  revision : Nat
+  coverage : Bool
+  snapshot : Snapshot
+  receipts : List Receipt
+  deriving DecidableEq
+
+structure Approval where
+  issuer : String
+  command : Command
+  deriving DecidableEq
+
+inductive Verdict where
+  | committed | replayed | saveFailed | operationConflict | stale | unauthorized
+  | unknownVersion | bindingRefused | takeRefused | coverageUnknown | inUse
+  deriving DecidableEq
+
+structure Result where
+  verdict : Verdict
+  state : State
+  receipt : Option Receipt
+  deriving DecidableEq
+
+def installed (s : State) (target : Address) : Bool :=
+  (s.snapshot.binding.map (·.target)) == some target
+
+def pinned (s : State) (target : Address) : Bool :=
+  s.snapshot.take == some ⟨target, true⟩
+
+def planUnplug (s : State) (target : Address) : Except Verdict Snapshot :=
+  if s.coverage = false then .error .coverageUnknown
+  else if installed s target || pinned s target then .error .inUse
+  else .ok { s.snapshot with available := s.snapshot.available.filter (· != target) }
+
+def proposedBinding (s : State) (c : Command) : Except Verdict Connection :=
+  let consumer : Address := ⟨s.scope, s.room, toString (s.revision + 1)⟩
+  let socket : Socket := ⟨consumer, s.slot, s.owner, ⟨&quot;AddressableAssetSocket/1&quot;, &quot;room.furnishing&quot;, &quot;asset&quot;⟩, .retaining⟩
+  let slotReady := if c.action = .commit then s.snapshot.binding.isNone
+    else s.snapshot.binding.isSome &amp;&amp; !installed s c.target
+  -- Approval of the exact command is checked before planning a write.
+  let grant : Grant := ⟨true, s.owner, c.actor, connection socket c.plug⟩
+  match bind socket c.plug consumer c.actor (some grant) with
+  | .bound conn =&gt;
+    if slotReady &amp;&amp; conn.target == c.target then .ok conn
+    else .error .bindingRefused
+  | _ =&gt; .error .bindingRefused
+
+def planBinding (s : State) (c : Command) : Except Verdict Snapshot :=
+  (proposedBinding s c).map (fun conn =&gt; { s.snapshot with binding := some conn })
+
+def plan (s : State) (c : Command) : Except Verdict Snapshot :=
+  if !(c.target.exact &amp;&amp; s.snapshot.available.contains c.target) then .error .unknownVersion
+  else match c.action with
+  | .commit | .replace =&gt; planBinding s c
+  | .pinTake =&gt;
+    if installed s c.target &amp;&amp; s.snapshot.take.isNone then
+      .ok { s.snapshot with take := some ⟨c.target, true⟩ }
+    else .error .takeRefused
+  | .releaseTake =&gt;
+    if pinned s c.target then .ok { s.snapshot with take := some ⟨c.target, false⟩ }
+    else .error .takeRefused
+  | .unplug =&gt; planUnplug s c.target
+
+def finish (s : State) (c : Command) (saved : Bool) (planned : Except Verdict Snapshot) : Result :=
+  match planned with
+  | .error reason =&gt; ⟨reason, s, none⟩
+  | .ok next =&gt;
+    if saved then
+      let receipt : Receipt := ⟨c, s.revision + 1, next⟩
+      ⟨.committed, { s with revision := receipt.revision, snapshot := next, receipts := s.receipts ++ [receipt] }, some receipt⟩
+    else ⟨.saveFailed, s, none⟩
+
+def actorAndRoom (s : State) (c : Command) (actor : String) : Prop :=
+  Sharing.named c.actor = true ∧ actor = c.actor ∧ c.scope = s.scope ∧ c.room = s.room ∧ c.slot = s.slot
+
+instance (s : State) (c : Command) (actor : String) : Decidable (actorAndRoom s c actor) := by
+  unfold actorAndRoom
+  infer_instance
+
+def run (s : State) (c : Command) (actor : String) (approval : Option Approval) (saved : Bool) : Result :=
+  if ¬ actorAndRoom s c actor then ⟨.unauthorized, s, none⟩
+  else match s.receipts.find? (fun r =&gt; r.command.id == c.id) with
+  | some r =&gt; if r.command = c then ⟨.replayed, s, some r⟩ else ⟨.operationConflict, s, none⟩
+  | none =&gt;
+    if Sharing.named c.id = false ∨ Sharing.named s.owner = false ∨ approval ≠ some ⟨s.owner, c⟩ then
+      ⟨.unauthorized, s, none⟩
+    else if c.basis ≠ s.revision ∨ s.revision ≥ 9007199254740991 then ⟨.stale, s, none⟩
+    else finish s c saved (plan s c)
+
+theorem save_failure_leaves_room_and_journal (s : State) (c : Command) (next : Snapshot) :
+    finish s c false (.ok next) = ⟨.saveFailed, s, none⟩ := rfl
+
+theorem successful_save_adds_exactly_one_receipt (s : State) (c : Command) (next : Snapshot) :
+    let out := finish s c true (.ok next)
+    let receipt : Receipt := ⟨c, s.revision + 1, next⟩
+    out.state.revision = s.revision + 1 ∧ out.state.snapshot = receipt.snapshot ∧
+      out.state.receipts = s.receipts ++ [receipt] ∧ out.receipt = some receipt := ⟨rfl, rfl, rfl, rfl⟩
+
+theorem exact_retry_reads_original (s : State) (c : Command) (actor : String)
+    (approval : Option Approval) (saved : Bool) (r : Receipt) (authority : actorAndRoom s c actor)
+    (found : s.receipts.find? (fun entry =&gt; entry.command.id == c.id) = some r) (same : r.command = c) :
+    run s c actor approval saved = ⟨.replayed, s, some r⟩ := by
+  simp [run, authority, found, same]
+
+theorem changed_retry_conflicts (s : State) (c : Command) (actor : String)
+    (approval : Option Approval) (saved : Bool) (r : Receipt) (authority : actorAndRoom s c actor)
+    (found : s.receipts.find? (fun entry =&gt; entry.command.id == c.id) = some r) (different : r.command ≠ c) :
+    run s c actor approval saved = ⟨.operationConflict, s, none⟩ := by
+  simp [run, authority, found, different]
+
+theorem replacement_preserves_take (s : State) (c : Command) (next : Snapshot)
+    (h : planBinding s c = .ok next) : next.take = s.snapshot.take := by
+  unfold planBinding at h
+  cases decision : proposedBinding s c with
+  | error reason =&gt; simp [decision, Except.map] at h
+  | ok conn =&gt;
+    simp [decision, Except.map] at h
+    cases h
+    rfl
+
+theorem unknown_coverage_blocks_unplug (s : State) (target : Address) (h : s.coverage = false) :
+    planUnplug s target = .error .coverageUnknown := by simp [planUnplug, h]
+
+theorem active_pin_blocks_unplug (s : State) (target : Address) (coverage : s.coverage = true)
+    (pin : pinned s target = true) : planUnplug s target = .error .inUse := by
+  simp [planUnplug, coverage, pin]
+
+theorem current_binding_blocks_unplug (s : State) (target : Address) (coverage : s.coverage = true)
+    (inRoom : installed s target = true) : planUnplug s target = .error .inUse := by
+  simp [planUnplug, coverage, inRoom]
+
+theorem clear_unplug_changes_only_availability (s : State) (target : Address) (coverage : s.coverage = true)
+    (outOfRoom : installed s target = false) (unpinned : pinned s target = false) :
+    planUnplug s target = .ok { s.snapshot with available := s.snapshot.available.filter (· != target) } := by
+  simp [planUnplug, coverage, outOfRoom, unpinned]
+
+def original : Address := ⟨&quot;sim-warehouse&quot;, &quot;repair-cafe.espresso&quot;, &quot;original&quot;⟩
+def replacement : Address := ⟨&quot;sim-warehouse&quot;, &quot;repair-cafe.espresso&quot;, &quot;replacement&quot;⟩
+
+def initial (coverage : Bool) : State :=
+  ⟨&quot;repair-cafe&quot;, &quot;room&quot;, &quot;MACHINE-001&quot;, &quot;room-owner&quot;, 0, coverage, ⟨none, none, [original, replacement]⟩, []⟩
+
+def command (id : String) (action : Action) (basis : Nat) (target : Address) : Command :=
+  ⟨&quot;repair-cafe&quot;, &quot;room&quot;, &quot;MACHINE-001&quot;, &quot;installer&quot;, id, action, basis, target,
+    ⟨target, ⟨&quot;AddressableAssetSocket/1&quot;, &quot;room.furnishing&quot;, &quot;asset&quot;⟩⟩⟩
+
+def save (s : State) (c : Command) (saved : Bool := true) (approved : Bool := true) : Result :=
+  run s c &quot;installer&quot; (some ⟨if approved then &quot;room-owner&quot; else &quot;other-owner&quot;, c⟩) saved
+
+def cafe (coverage : Bool) : List Result :=
+  let committed := save (initial coverage) (command &quot;install&quot; .commit 0 original)
+  let pinned := save committed.state (command &quot;pin&quot; .pinTake 1 original)
+  let change := command &quot;replace&quot; .replace 2 replacement
+  let failed := save pinned.state change false
+  let replaced := save failed.state change
+  let retry := save replaced.state change false
+  let conflict := save retry.state (command &quot;replace&quot; .unplug 3 original)
+  let stale := save replaced.state (command &quot;stale&quot; .releaseTake 2 original)
+  let blocked := save replaced.state (command &quot;unplug-early&quot; .unplug 3 original)
+  let released := save blocked.state (command &quot;release&quot; .releaseTake 3 original)
+  let unplug := command &quot;unplug&quot; .unplug 4 original
+  let unauthorized := save released.state unplug true false
+  let unplugged := save released.state unplug
+  let liveBlocked := save unplugged.state (command &quot;unplug-current&quot; .unplug 5 replacement)
+  [committed, pinned, failed, replaced, retry, conflict, stale, blocked, released, unauthorized, unplugged, liveBlocked]
+
+theorem cafe_lifecycle_verdicts :
+    (cafe true).map (·.verdict) = [.committed, .committed, .saveFailed, .committed, .replayed,
+      .operationConflict, .stale, .inUse, .committed, .unauthorized, .committed, .inUse] := by decide
+
+theorem cafe_unplug_preserves_history :
+    let state := ((cafe true)[10]&#39;(by decide)).state
+    state.snapshot.available = [replacement] ∧ state.snapshot.take = some ⟨original, false⟩ ∧
+    state.snapshot.binding.map (·.target) = some replacement ∧ state.receipts.length = 5 := by decide
+
+end BindingLifecycle
+</code></pre>
+</details>
+
+<details id="source-lean/BindingLifecycleParity.lean">
+<summary><code>lean/BindingLifecycleParity.lean</code></summary>
+<pre><code>import BindingLifecycle
+
+open BindingLifecycle
+
+def verdictText : Verdict → String
+  | .committed =&gt; &quot;committed&quot;
+  | .replayed =&gt; &quot;replayed&quot;
+  | .saveFailed =&gt; &quot;save-failed&quot;
+  | .operationConflict =&gt; &quot;operation-conflict&quot;
+  | .stale =&gt; &quot;stale&quot;
+  | .unauthorized =&gt; &quot;unauthorized&quot;
+  | .unknownVersion =&gt; &quot;unknown-version&quot;
+  | .bindingRefused =&gt; &quot;binding-refused&quot;
+  | .takeRefused =&gt; &quot;take-refused&quot;
+  | .coverageUnknown =&gt; &quot;coverage-unknown&quot;
+  | .inUse =&gt; &quot;in-use&quot;
+
+def main : IO Unit := do
+  for coverage in [true, false] do
+    for row in cafe coverage do
+      let snap := row.state.snapshot
+      IO.println (String.intercalate &quot;,&quot; [toString coverage, verdictText row.verdict, toString row.state.revision,
+        (snap.binding.map (·.target.version)).getD &quot;-&quot;,
+        (snap.take.map (fun take =&gt; s!&quot;{take.target.version}:{take.active}&quot;)).getD &quot;-&quot;,
+        String.intercalate &quot;/&quot; (snap.available.map (·.version)),
+        (row.receipt.map (fun r =&gt; s!&quot;{r.command.id}:{r.revision}&quot;)).getD &quot;-&quot;,
+        String.intercalate &quot;/&quot; (row.state.receipts.map (·.command.id))])
 </code></pre>
 </details>
 
@@ -16056,6 +17632,44 @@ def main : IO Unit := do
 (&quot;lean:Sharing.prior_permission_refuses_access&quot;, &quot;restsOn&quot;, &quot;Quot.sound&quot;)
 (&quot;lean:Sharing.saved_copy_unchanged&quot;, &quot;a&quot;, &quot;theorem&quot;)
 (&quot;lean:Sharing.saved_copy_unchanged&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:Addressability.bound_requires_exact_fit_current_authority&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Addressability.bound_requires_exact_fit_current_authority&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Addressability.latest_cannot_bind&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Addressability.latest_cannot_bind&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Addressability.no_grant_cannot_bind&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Addressability.no_grant_cannot_bind&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Addressability.changed_version_needs_new_grant&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Addressability.changed_version_needs_new_grant&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Addressability.observing_step_preserves_retention&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Addressability.observing_step_preserves_retention&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Addressability.repair_cafe_exact_binding&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Addressability.repair_cafe_exact_binding&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:Addressability.work_boards_two_paths&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Addressability.work_boards_two_paths&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:Addressability.work_boards_observation_and_retention&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Addressability.work_boards_observation_and_retention&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:BindingLifecycle.save_failure_leaves_room_and_journal&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:BindingLifecycle.save_failure_leaves_room_and_journal&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:BindingLifecycle.successful_save_adds_exactly_one_receipt&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:BindingLifecycle.successful_save_adds_exactly_one_receipt&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:BindingLifecycle.exact_retry_reads_original&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:BindingLifecycle.exact_retry_reads_original&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:BindingLifecycle.changed_retry_conflicts&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:BindingLifecycle.changed_retry_conflicts&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:BindingLifecycle.replacement_preserves_take&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:BindingLifecycle.replacement_preserves_take&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:BindingLifecycle.unknown_coverage_blocks_unplug&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:BindingLifecycle.unknown_coverage_blocks_unplug&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:BindingLifecycle.active_pin_blocks_unplug&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:BindingLifecycle.active_pin_blocks_unplug&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:BindingLifecycle.current_binding_blocks_unplug&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:BindingLifecycle.current_binding_blocks_unplug&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:BindingLifecycle.clear_unplug_changes_only_availability&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:BindingLifecycle.clear_unplug_changes_only_availability&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:BindingLifecycle.cafe_lifecycle_verdicts&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:BindingLifecycle.cafe_lifecycle_verdicts&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:BindingLifecycle.cafe_unplug_preserves_history&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:BindingLifecycle.cafe_unplug_preserves_history&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
 </code></pre>
 </details>
 </section>
@@ -16150,6 +17764,89 @@ export function checkCareParity(repo, leanRows) {
 </code></pre>
 </details>
 
+<details id="source-tools/encounter-guide.mjs">
+<summary><code>tools/encounter-guide.mjs</code></summary>
+<pre><code>import fs from &#39;node:fs&#39;;
+import path from &#39;node:path&#39;;
+import { parseXml } from &#39;./xml.mjs&#39;;
+
+const packageSite = &#39;https://appdev.sourcerytech.com.au/game/encounter-packages/&#39;;
+// These items ship with the wider toolchain, outside the bundled guide.
+const packageLinks = new Set([
+  &#39;process-source-v1.html&#39;, &#39;process-source-v2.html&#39;, &#39;std-1.0.2.html&#39;,
+  &#39;../downloads/registry-client-linux-x64.zip&#39;,
+  &#39;../downloads/encounter-packages-windows-x64-1.0.2.zip&#39;,
+  &#39;../downloads/encounter-project-inventory-import-offline.html&#39;,
+  &#39;../downloads/encounter-project-inventory-import-offline.html.sha256&#39;,
+]);
+const elements = {
+  para: &#39;p&#39;, code: &#39;code&#39;, filename: &#39;code&#39;, phrase: &#39;span&#39;, figure: &#39;figure&#39;,
+  orderedlist: &#39;ol&#39;, itemizedlist: &#39;ul&#39;, thead: &#39;thead&#39;, tbody: &#39;tbody&#39;,
+  tr: &#39;tr&#39;, th: &#39;th&#39;, td: &#39;td&#39;, variablelist: &#39;dl&#39;, varlistentry: &#39;div&#39;, term: &#39;dt&#39;,
+};
+const plain = (node) =&gt; node.content.map((part) =&gt; typeof part === &#39;string&#39; ? part : plain(part)).join(&#39;&#39;);
+
+export function readEncounterGuide(repo, escape, menu) {
+  const sourceDir = path.join(repo, &#39;docs/encounter-guide/help&#39;);
+  return fs.readdirSync(sourceDir).filter((name) =&gt; name.endsWith(&#39;.xml&#39;)).sort().map((name) =&gt; {
+    const article = parseXml(fs.readFileSync(path.join(sourceDir, name), &#39;utf8&#39;), name, { mixedContent: true });
+    if (article.tag !== &#39;article&#39;) throw new Error(`Expected DocBook article in ${name}`);
+    const info = article.children.find((child) =&gt; child.tag === &#39;info&#39;);
+    const title = plain(info.children.find((child) =&gt; child.tag === &#39;title&#39;)).trim();
+    const file = name.replace(/\.xml$/, &#39;.html&#39;);
+    const render = (node, parent = &#39;&#39;, level = 2) =&gt; {
+      const attrs = node.attrs;
+      const id = attrs[&#39;xml:id&#39;] ? ` id=&quot;${escape(attrs[&#39;xml:id&#39;])}&quot;` : &#39;&#39;;
+      const inner = node.content.map((part) =&gt;
+        typeof part === &#39;string&#39; ? escape(part) : render(part, node.tag, level + (node.tag === &#39;section&#39; ? 1 : 0))).join(&#39;&#39;);
+      if (node.tag === &#39;section&#39;) return `&lt;section${id}&gt;${inner}&lt;/section&gt;`;
+      if (node.tag === &#39;title&#39;) {
+        if (parent === &#39;figure&#39;) return `&lt;figcaption&gt;${inner}&lt;/figcaption&gt;`;
+        const heading = `h${Math.min(6, level - 1)}`;
+        return `&lt;${heading}&gt;${inner}&lt;/${heading}&gt;`;
+      }
+      if (node.tag === &#39;link&#39;) {
+        const href = attrs[&#39;xlink:href&#39;];
+        if (!/^(?:https:\/\/|#|(?:\.\.\/downloads\/)?[\w.-]+(?:#[\w.-]+)?$)/.test(href)) {
+          throw new Error(`Unsupported guide link in ${name}: ${href}`);
+        }
+        const target = packageLinks.has(href) ? new URL(href, packageSite + &#39;docs/&#39;).href : href;
+        return `&lt;a href=&quot;${escape(target)}&quot;&gt;${inner}&lt;/a&gt;`;
+      }
+      if (node.tag === &#39;listitem&#39;) {
+        const tag = parent === &#39;varlistentry&#39; ? &#39;dd&#39; : &#39;li&#39;;
+        return `&lt;${tag}&gt;${inner}&lt;/${tag}&gt;`;
+      }
+      if (node.tag === &#39;emphasis&#39;) {
+        const tag = attrs.role === &#39;bold&#39; ? &#39;strong&#39; : &#39;em&#39;;
+        return `&lt;${tag}&gt;${inner}&lt;/${tag}&gt;`;
+      }
+      if ([&#39;programlisting&#39;, &#39;screen&#39;, &#39;literallayout&#39;].includes(node.tag)) {
+        const label = attrs.language ? `${attrs.language} source` : node.tag === &#39;screen&#39; ? &#39;Example output&#39; : &#39;Example&#39;;
+        return `&lt;pre tabindex=&quot;0&quot; aria-label=&quot;${escape(label)}&quot;&gt;&lt;code&gt;${inner}&lt;/code&gt;&lt;/pre&gt;`;
+      }
+      if (node.tag === &#39;informaltable&#39;) return `&lt;div class=&quot;table&quot;&gt;&lt;table&gt;${inner}&lt;/table&gt;&lt;/div&gt;`;
+      const tag = elements[node.tag];
+      if (!tag) throw new Error(`Unsupported DocBook element in ${name}: ${node.tag}`);
+      const scope = attrs.scope ? ` scope=&quot;${escape(attrs.scope)}&quot;` : &#39;&#39;;
+      const colspan = attrs.colspan ? ` colspan=&quot;${escape(attrs.colspan)}&quot;` : &#39;&#39;;
+      return `&lt;${tag}${id}${scope}${colspan}&gt;${inner}&lt;/${tag}&gt;`;
+    };
+    const sections = article.children.filter((child) =&gt; child.tag === &#39;section&#39;);
+    const sectionLinks = sections.map((section) =&gt; [
+      &#39;#&#39; + section.attrs[&#39;xml:id&#39;], plain(section.children.find((child) =&gt; child.tag === &#39;title&#39;)).trim(),
+    ]);
+    const body = `&lt;div class=&quot;guide-chapter&quot;&gt;
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;encounter-guide.html&quot;${file === &#39;encounter-guide.html&#39; ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;Encounter Language Guide&lt;/a&gt; · &lt;a href=&quot;../help/${escape(name)}&quot; download&gt;Download chapter XML&lt;/a&gt;&lt;/p&gt;
+${menu(&#39;On this page&#39;, sectionLinks)}
+${sections.map((section) =&gt; render(section)).join(&#39;\n&#39;)}
+&lt;/div&gt;`;
+    return { file: &#39;encounter-guide/docs/&#39; + file, title, body, root: &#39;../../&#39;, navFile: &#39;authoring.html&#39; };
+  });
+}
+</code></pre>
+</details>
+
 <details id="source-tools/flatten.mjs">
 <summary><code>tools/flatten.mjs</code></summary>
 <pre><code>// theory/theory.xml -&gt; theory/theory.rel (positive s/p/o facts, ready for the Temple fact space).
@@ -16213,6 +17910,8 @@ const SCHEMA = {
   churchHelpCase: [[&#39;id&#39;, &#39;title&#39;, &#39;mode&#39;, &#39;variant&#39;, &#39;capacity&#39;, &#39;expected&#39;], []],
   albumCase: [[&#39;id&#39;, &#39;title&#39;, &#39;choice&#39;, &#39;permission&#39;, &#39;expected&#39;], [&#39;record&#39;]],
   albumAccessCase: [[&#39;id&#39;, &#39;title&#39;, &#39;state&#39;, &#39;audience&#39;, &#39;viewer&#39;, &#39;actions&#39;, &#39;action&#39;, &#39;expected&#39;], [&#39;hasLink&#39;, &#39;savedCopy&#39;]],
+  addressableCase: [[&#39;id&#39;, &#39;title&#39;, &#39;variant&#39;, &#39;expected&#39;], []],
+  cafeLifecycleCase: [[&#39;id&#39;, &#39;title&#39;, &#39;expected&#39;], []],
   readingPlace: [[&#39;id&#39;, &#39;page&#39;, &#39;anchor&#39;], []],
   readingPassage: [[&#39;id&#39;, &#39;fromPlace&#39;, &#39;toPlace&#39;, &#39;title&#39;], []],
   readerEntry: [[&#39;id&#39;, &#39;page&#39;, &#39;question&#39;, &#39;why&#39;, &#39;answer&#39;, &#39;detail&#39;, &#39;detailLabel&#39;, &#39;source&#39;, &#39;sourceLabel&#39;], [&#39;place&#39;]],
@@ -16488,7 +18187,7 @@ import { checkCareParity } from &#39;./care-parity.mjs&#39;;
 const repo = fileURLToPath(new URL(&#39;..&#39;, import.meta.url));
 const dir = path.join(repo, &#39;lean&#39;);
 const lean = process.env.LEAN || &#39;lean&#39;;
-const ORDER = [&#39;Formation&#39;, &#39;Frontier&#39;, &#39;Covenant&#39;, &#39;Forgiveness&#39;, &#39;Care&#39;, &#39;Sharing&#39;];
+const ORDER = [&#39;Formation&#39;, &#39;Frontier&#39;, &#39;Covenant&#39;, &#39;Forgiveness&#39;, &#39;Care&#39;, &#39;Sharing&#39;, &#39;Addressability&#39;, &#39;BindingLifecycle&#39;];
 
 let version;
 try { version = execFileSync(lean, [&#39;--version&#39;], { encoding: &#39;utf8&#39; }).trim(); }
@@ -16511,6 +18210,8 @@ let frontierCases;
 let careCases;
 let sharingCases;
 let albumAccessCases;
+let addressabilityCases;
+let lifecycleCases;
 try {
   for (const f of ORDER) {
     execFileSync(lean, [&#39;-o&#39;, path.join(tmp, `${f}.olean`), path.join(dir, `${f}.lean`)], { env });
@@ -16562,9 +18263,48 @@ try {
     }
   }
   albumAccessCases = accessRows.length;
+  const addressRows = execFileSync(lean, [&#39;--run&#39;, path.join(dir, &#39;AddressabilityParity.lean&#39;)], { encoding: &#39;utf8&#39;, env });
+  const addressRun = runAddressability();
+  const addressExpected = addressRows.trim().split(/\r?\n/);
+  assert.equal(addressExpected.length, 16);
+  assert.deepEqual(addressRun, addressExpected, &#39;Addressability disagrees between Encounter and Lean&#39;);
+  addressabilityCases = addressExpected.length;
+  const lifecycleRows = execFileSync(lean, [&#39;--run&#39;, path.join(dir, &#39;BindingLifecycleParity.lean&#39;)], { encoding: &#39;utf8&#39;, env });
+  const lifecycleExpected = lifecycleRows.trim().split(/\r?\n/);
+  assert.equal(lifecycleExpected.length, 24);
+  assert.deepEqual([true, false].flatMap(cafeLifecycleRows), lifecycleExpected, &#39;Binding lifecycle disagrees between Encounter and Lean&#39;);
+  lifecycleCases = lifecycleExpected.length;
 } finally {
   for (const f of ORDER) fs.rmSync(path.join(tmp, `${f}.olean`), { force: true });
   fs.rmdirSync(tmp);
+}
+
+function runAddressability() {
+  const run = spawnSync(process.execPath, [&#39;encounter/run.mjs&#39;, &#39;fixture.addressabilityWalkthrough&#39;], { cwd: repo, encoding: &#39;utf8&#39; });
+  if (run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
+  const { repair, workBoards } = JSON.parse(run.stdout.slice(run.stdout.indexOf(&#39;\n&#39;) + 1));
+  const decisions = repair.map(({ variant, verdict, connection }) =&gt; {
+    if (verdict !== &#39;bound&#39;) {
+      assert.equal(connection, null);
+      return `${variant},${verdict}`;
+    }
+    const { scope, handle, version } = connection.target;
+    return [variant, verdict, scope, handle, version, connection.effect].join(&#39;,&#39;);
+  });
+  for (const key of [&#39;impact&#39;, &#39;withoutDirect&#39;, &#39;withoutHarborboard&#39;, &#39;retainedByHarborboard&#39;, &#39;retainedByBrowser&#39;]) {
+    decisions.push([key, ...workBoards[key].map(({ handle }) =&gt; handle)].join(&#39;,&#39;));
+  }
+  return decisions;
+}
+
+function cafeLifecycleRows(coverage) {
+  const run = spawnSync(process.execPath, [&#39;encounter/run.mjs&#39;, &#39;fixture.cafeLifecycle&#39;, JSON.stringify({ coverage })],
+    { cwd: repo, encoding: &#39;utf8&#39; });
+  if (run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
+  const { rows } = JSON.parse(run.stdout.slice(run.stdout.indexOf(&#39;\n&#39;) + 1));
+  return rows.map(({ verdict, state, receipt }) =&gt; [coverage, verdict, state.revision, state.binding?.target.version ?? &#39;-&#39;,
+    state.take ? `${state.take.target.version}:${state.take.active}` : &#39;-&#39;, state.available.map(({ version }) =&gt; version).join(&#39;/&#39;),
+    receipt ? `${receipt.command.id}:${receipt.revision}` : &#39;-&#39;, state.receipts.map(({ command }) =&gt; command.id).join(&#39;/&#39;)].join(&#39;,&#39;));
 }
 
 const facts = [[&#39;lean&#39;, &#39;version&#39;, (version.match(/version ([\d.]+)/) || [, version])[1]]];
@@ -16580,7 +18320,7 @@ const target = path.join(dir, &#39;audit.rel&#39;);
 const n = facts.filter((f) =&gt; f[1] === &#39;a&#39;).length;
 if (process.argv.includes(&#39;--check&#39;)) {
   const same = fs.existsSync(target) &amp;&amp; fs.readFileSync(target, &#39;utf8&#39;) === body;
-  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? &#39;matches&#39; : &#39;DIFFERS FROM&#39;} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases.intake} intake cases and ${frontierCases.replaySteps} steps across ${frontierCases.streams} replay streams; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} proposal cases and ${albumAccessCases} access cases`);
+  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? &#39;matches&#39; : &#39;DIFFERS FROM&#39;} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases.intake} intake cases and ${frontierCases.replaySteps} steps across ${frontierCases.streams} replay streams; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} proposal cases and ${albumAccessCases} access cases; Addressability agrees in ${addressabilityCases} binding and graph checks and ${lifecycleCases} lifecycle steps`);
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(target, body);
@@ -16637,7 +18377,7 @@ console.log(`links: ${list.length} external links from ${hosts.size} hosts, ${ci
 import path from &#39;node:path&#39;;
 import { parseXml } from &#39;./xml.mjs&#39;;
 
-export const publicationSources = [&#39;legal/publication.xml&#39;, &#39;theory/reader.xml&#39;];
+export const publicationSources = [&#39;legal/publication.xml&#39;, &#39;theory/reader.xml&#39;, &#39;theory/site-structure.xml&#39;];
 
 export function readPublication(repo) {
   return publicationSources.flatMap((file) =&gt; {
@@ -16659,7 +18399,7 @@ function renderNode(node, escape) {
   if (node.tag === &#39;t&#39;) return escape(node.attrs.value);
   if (node.tag === &#39;a&#39;) {
     const { href } = node.attrs;
-    if (!/^(https:\/\/|#|[\w-]+\.html(?:#|$))/.test(href)) {
+    if (!/^(https:\/\/|#|(?:[\w-]+\/)*[\w-]+\.html(?:#|$))/.test(href)) {
       throw new Error(`Unsupported publication link ${href}`);
     }
     return `&lt;a href=&quot;${escape(href)}&quot;&gt;${escape(node.text)}&lt;/a&gt;`;
@@ -16678,6 +18418,141 @@ export function renderPublication(doc, escape) {
   const body = doc.children.map((node) =&gt; renderNode(node, escape)).join(&#39;\n&#39;);
   return `&lt;section aria-labelledby=&quot;${id}&quot;&gt;&lt;h2 id=&quot;${id}&quot;&gt;${title}&lt;/h2&gt;${body}&lt;/section&gt;`;
 }
+</code></pre>
+</details>
+
+<details id="source-tools/qa-replay.mjs">
+<summary><code>tools/qa-replay.mjs</code></summary>
+<pre><code>// Run the real correction with the shared /2 frontend and compare the release runtime.
+// Usage: node tools/qa-replay.mjs COMPILER V047_CHECKOUT V048_CHECKOUT
+import assert from &#39;node:assert/strict&#39;;
+import { spawnSync } from &#39;node:child_process&#39;;
+import { createHash } from &#39;node:crypto&#39;;
+import fs from &#39;node:fs&#39;;
+import os from &#39;node:os&#39;;
+import path from &#39;node:path&#39;;
+import { fileURLToPath } from &#39;node:url&#39;;
+import { parseRel } from &#39;../encounter/enc.mjs&#39;;
+
+const repo = fileURLToPath(new URL(&#39;../&#39;, import.meta.url));
+const qa = &#39;encounter/qa/&#39;;
+const inputFiles = [qa + &#39;application.rel&#39;, qa + &#39;replay.encounter&#39;, qa + &#39;replay.rel&#39;,
+  &#39;encounter/core.encounter&#39;, &#39;encounter/modules/frontier.encounter&#39;, &#39;tools/qa-replay.mjs&#39;];
+const versions = [&#39;v0.4.7&#39;, &#39;v0.4.8&#39;, &#39;v0.4.12 baseline&#39;];
+const read = (root, file) =&gt; fs.readFileSync(path.join(root, file), &#39;utf8&#39;);
+const digest = (text) =&gt; createHash(&#39;sha256&#39;).update(text).digest(&#39;hex&#39;);
+const lookup = (facts, subject, predicate) =&gt; {
+  const matches = facts.filter(([s, p]) =&gt; s === subject &amp;&amp; p === predicate);
+  assert.equal(matches.length, 1, `Expected one ${subject}/${predicate}`);
+  return matches[0][2];
+};
+
+export function readQaReplay() {
+  const receipt = parseRel(read(repo, qa + &#39;replay-result.rel&#39;));
+  const inputs = parseRel(read(repo, qa + &#39;replay.rel&#39;));
+  for (const file of inputFiles) {
+    assert.equal(lookup(receipt, file, &#39;sha256&#39;), digest(read(repo, file)), `Stale QA replay input ${file}`);
+  }
+  const rows = versions.map((version) =&gt; {
+    const tallies = lookup(receipt, version, &#39;tallies&#39;);
+    const decisions = lookup(receipt, version, &#39;decisions&#39;);
+    assert.equal(tallies, lookup(inputs, version, &#39;expected-tallies&#39;));
+    assert.equal(decisions, lookup(inputs, version, &#39;expected-decisions&#39;));
+    return { version, tallies, decisions };
+  });
+  const oldSnapshot = lookup(receipt, &#39;old-snapshot&#39;, &#39;decision&#39;);
+  assert.equal(oldSnapshot, lookup(inputs, &#39;old-snapshot&#39;, &#39;expected&#39;));
+  return { rows, oldSnapshot };
+}
+
+// The release interpreter appends one item. The shared frontend appends a list.
+// Lower only the known call shapes in core and frontier, and refuse new shapes.
+function sharedLists(source) {
+  const item = /append\(([^,\n]+), (\{[\s\S]*?\n\s*\}|or\(e\.evidence, &quot;none&quot;\)|[\w.]+)\)/g;
+  assert.equal([...source.matchAll(item)].length, [...source.matchAll(/\bappend\(/g)].length,
+    &#39;An append call needs an explicit translation&#39;);
+  return source.replace(item, &#39;append($1, [$2])&#39;);
+}
+
+function execute(binary, args, cwd) {
+  const run = spawnSync(binary, args, { cwd, encoding: &#39;utf8&#39;, timeout: 60000 });
+  if (run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
+  return run.stdout;
+}
+
+function capture() {
+  const [compiler, old, fixed] = process.argv.slice(2).map((entry) =&gt; path.resolve(entry));
+  assert.ok(compiler &amp;&amp; old &amp;&amp; fixed, &#39;Supply a shared compiler and the v0.4.7 and v0.4.8 checkouts&#39;);
+  const inputs = parseRel(read(repo, qa + &#39;replay.rel&#39;));
+  const get = (subject, key) =&gt; lookup(inputs, subject, key);
+  const slot = { id: get(&#39;slot&#39;, &#39;id&#39;), kind: get(&#39;slot&#39;, &#39;kind&#39;), support: Number(get(&#39;slot&#39;, &#39;support&#39;)) };
+  const observation = { slot: slot.id, type: get(&#39;observation&#39;, &#39;type&#39;), record: get(&#39;observation&#39;, &#39;record&#39;),
+    sign: Number(get(&#39;observation&#39;, &#39;sign&#39;)) };
+  const evidence = Array.from({ length: Number(get(&#39;replay&#39;, &#39;submissions&#39;)) }, () =&gt; observation);
+  const oldSlot = { ...slot, support: Number(get(&#39;old-snapshot&#39;, &#39;support&#39;)) };
+  const receipt = inputFiles.map((file) =&gt; [file, &#39;sha256&#39;, digest(read(repo, file))]);
+  receipt.push([&#39;shared-compiler&#39;, &#39;sha256&#39;, digest(fs.readFileSync(compiler))]);
+  const tempRoot = fs.realpathSync(os.tmpdir());
+  const temp = fs.mkdtempSync(path.join(tempRoot, &#39;hope-qa-&#39;));
+  assert.equal(path.dirname(fs.realpathSync(temp)), tempRoot);
+  try {
+    for (const [index, root] of [old, fixed, repo].entries()) {
+      const stage = path.join(temp, String(index));
+      fs.mkdirSync(stage);
+      for (const name of [&#39;replay.rel&#39;, &#39;replay.encounter&#39;]) {
+        fs.copyFileSync(path.join(repo, qa, name), path.join(stage, name));
+      }
+      const declaration = read(repo, qa + &#39;application.rel&#39;);
+      const dataPin = JSON.stringify(digest(read(repo, qa + &#39;replay.rel&#39;)));
+      fs.writeFileSync(path.join(stage, &#39;application.rel&#39;), declaration +
+        `\n(&quot;data.replay&quot;, &quot;sha256&quot;, ${dataPin})\n`);
+      for (const [from, to] of inputFiles.slice(3, 5).map((file) =&gt; [file, path.basename(file)])) {
+        const source = read(root, from);
+        receipt.push([versions[index] + &#39;/&#39; + from, &#39;sha256&#39;, digest(source)]);
+        fs.writeFileSync(path.join(stage, to), sharedLists(source));
+      }
+      const run = JSON.parse(execute(compiler, [&#39;run&#39;, &#39;--declaration&#39;, stage, &#39;application.rel&#39;], repo));
+      const legacy = (slots, events) =&gt; {
+        const text = execute(process.execPath,
+          [&#39;encounter/run.mjs&#39;, &#39;frontier.audit&#39;, JSON.stringify({ slots, evidence: events })], root);
+        return JSON.parse(text.slice(text.indexOf(&#39;\n&#39;) + 1));
+      };
+      const summary = ({ slots, decisions }) =&gt; ({
+        final: slots[0].support,
+        kind: slots[0].kind,
+        tallies: decisions.map((d) =&gt; d.slot?.support ?? null),
+        dispositions: decisions.map((d) =&gt; d.disposition),
+        submissions: decisions.map((d) =&gt; d.submission),
+      });
+      const observed = summary(run.replay);
+      assert.deepEqual(observed, summary(legacy([slot], evidence)));
+      assert.deepEqual(observed.submissions, evidence);
+      assert.equal(observed.kind, slot.kind);
+      assert.equal(observed.final, observed.tallies.at(-1));
+      const tallies = observed.tallies.join(&#39;,&#39;);
+      const decisions = observed.dispositions.join(&#39;,&#39;);
+      const version = versions[index];
+      assert.equal(tallies, get(version, &#39;expected-tallies&#39;));
+      assert.equal(decisions, get(version, &#39;expected-decisions&#39;));
+      receipt.push([version, &#39;tallies&#39;, tallies], [version, &#39;decisions&#39;, decisions]);
+      if (index &gt; 0) {
+        const legacySnapshot = legacy([oldSlot], [observation]);
+        assert.deepEqual(summary(run.oldSnapshot), summary(legacySnapshot));
+        assert.equal(run.oldSnapshot.verdict, &#39;refuse&#39;);
+        const decision = run.oldSnapshot.decisions[0].disposition;
+        assert.equal(decision, get(&#39;old-snapshot&#39;, &#39;expected&#39;));
+        if (index === versions.length - 1) receipt.push([&#39;old-snapshot&#39;, &#39;decision&#39;, decision]);
+      }
+      console.log(`${version}: ${tallies} · ${decisions}`);
+    }
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+  fs.writeFileSync(path.join(repo, qa, &#39;replay-result.rel&#39;), receipt.map((fact) =&gt;
+    `(${fact.map((value) =&gt; JSON.stringify(value)).join(&#39;, &#39;)})`).join(&#39;\n&#39;) + &#39;\n&#39;);
+}
+
+if (process.argv[1] &amp;&amp; path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) capture();
 </code></pre>
 </details>
 
@@ -16736,6 +18611,8 @@ import { fileURLToPath } from &#39;node:url&#39;;
 import { readTheory } from &#39;./theory.mjs&#39;;
 import { readPublication, renderPublication } from &#39;./publication.mjs&#39;;
 import { readSourceFiles, renderSourceCatalog, sourceHref } from &#39;./source.mjs&#39;;
+import { readQaReplay } from &#39;./qa-replay.mjs&#39;;
+import { readEncounterGuide } from &#39;./encounter-guide.mjs&#39;;
 
 const repo = fileURLToPath(new URL(&#39;..&#39;, import.meta.url));
 const sourceFiles = readSourceFiles(repo);
@@ -16859,6 +18736,16 @@ ${section(&#39;s-disputed-care-limits&#39;)}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence-technical.html#proof-disputed-care-correction&quot;&gt;See the Encounter checks&lt;/a&gt;&lt;/p&gt;`;
 }
 
+function renderQaReplay() {
+  const { rows, oldSnapshot } = readQaReplay();
+  return `${walkthroughTable(&#39;s-qa-correction-replay&#39;, [&#39;Release&#39;, &#39;Count after each submission&#39;, &#39;Audit decisions&#39;],
+    rows.map(({ version, tallies, decisions }) =&gt; [
+      esc(version), esc(tallies.split(&#39;,&#39;).join(&#39; → &#39;)), esc(decisions.split(&#39;,&#39;).join(&#39;, &#39;)),
+    ]))}
+&lt;p&gt;Old tally without its observation history · &lt;code&gt;${esc(oldSnapshot)}&lt;/code&gt;&lt;/p&gt;
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;${sourceHref(&#39;encounter/qa/replay.rel&#39;)}&quot;&gt;Replay inputs and expected results&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;encounter/qa/replay-result.rel&#39;)}&quot;&gt;Recorded run&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;tools/qa-replay.mjs&#39;)}&quot;&gt;Run the replay tool&lt;/a&gt;&lt;/p&gt;`;
+}
+
 function renderResponsibleHelp() {
   const cases = all(&#39;helpCase&#39;);
   const responses = new Map(all(&#39;helpResponse&#39;).map(({ attrs }) =&gt; [attrs.response, attrs.title]));
@@ -16910,6 +18797,68 @@ ${section(&#39;s-church-rehearsal&#39;)}
 ${table([&#39;Case&#39;, &#39;Encounter decision&#39;], rows)}
 ${section(&#39;s-church-human-trial&#39;)}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence.html#proof-church-ai-help&quot;&gt;Lean and Encounter proofs&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;theory/proofs.xml&#39;)}&quot;&gt;Case XML&lt;/a&gt;&lt;/p&gt;`;
+}
+
+function renderAddressability() {
+  const executed = spawnSync(process.execPath, [&#39;encounter/run.mjs&#39;, &#39;fixture.addressabilityWalkthrough&#39;],
+    { cwd: repo, encoding: &#39;utf8&#39; });
+  if (executed.status !== 0) throw new Error(executed.error?.message || executed.stderr || executed.stdout);
+  const { repair, workBoards } = JSON.parse(executed.stdout.slice(executed.stdout.indexOf(&#39;\n&#39;) + 1));
+  const cases = all(&#39;addressableCase&#39;);
+  if (cases.length !== repair.length) throw new Error(&#39;Addressable walkthrough case count differs from Encounter&#39;);
+  const repairRows = cases.map((item, index) =&gt; {
+    const decision = repair[index];
+    if (decision.variant !== item.attrs.variant || decision.verdict !== item.attrs.expected) {
+      throw new Error(`Unexpected binding decision for ${item.attrs.variant}`);
+    }
+    return [esc(item.attrs.title), decision.connection ? &#39;Bound&#39; : &#39;Refused&#39;, text(item)];
+  });
+  const handles = (rows) =&gt; rows.map(({ handle }) =&gt; esc(handle)).join(&#39;, &#39;);
+  const workRows = [
+    [&#39;Original graph&#39;, handles(workBoards.impact)],
+    [&#39;Remove Harborboard’s direct link&#39;, handles(workBoards.withoutDirect)],
+    [&#39;Remove Harborboard’s remaining path&#39;, handles(workBoards.withoutHarborboard)],
+  ];
+  return `${section(&#39;s-addressability&#39;)}
+${section(&#39;s-addressable-repair&#39;)}
+${walkthroughTable(&#39;s-addressable-repair&#39;, [&#39;Offer&#39;, &#39;Encounter decision&#39;, &#39;Reason&#39;], repairRows)}
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;#s-cafe-binding-lifecycle&quot;&gt;Follow the machine replacement and the old training take&lt;/a&gt;&lt;/p&gt;
+${section(&#39;s-addressable-work-boards&#39;)}
+${walkthroughTable(&#39;s-addressable-work-boards&#39;, [&#39;Change&#39;, &#39;What needs reassessment&#39;], workRows)}
+${section(&#39;s-addressability-limits&#39;)}
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence-technical.html#proof-addressable-binding&quot;&gt;Binding proofs&lt;/a&gt; · &lt;a href=&quot;evidence-technical.html#proof-addressable-impact&quot;&gt;Impact and retention proofs&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;encounter/modules/addressability.encounter&#39;)}&quot;&gt;Encounter rules&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;lean/Addressability.lean&#39;)}&quot;&gt;Lean source&lt;/a&gt;&lt;/p&gt;`;
+}
+
+function renderCafeBindingLifecycle() {
+  const load = (coverage) =&gt; {
+    const run = spawnSync(process.execPath, [&#39;encounter/run.mjs&#39;, &#39;fixture.cafeLifecycle&#39;, JSON.stringify({ coverage })],
+      { cwd: repo, encoding: &#39;utf8&#39; });
+    if (run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
+    return JSON.parse(run.stdout.slice(run.stdout.indexOf(&#39;\n&#39;) + 1)).rows;
+  };
+  const labels = {
+    committed: &#39;Saved&#39;, replayed: &#39;Original receipt returned&#39;, &#39;save-failed&#39;: &#39;Save failed&#39;,
+    &#39;operation-conflict&#39;: &#39;Operation ID already used&#39;, stale: &#39;Earlier revision refused&#39;, &#39;in-use&#39;: &#39;Version still in use&#39;,
+    unauthorized: &#39;Approval refused&#39;, &#39;coverage-unknown&#39;: &#39;Reference coverage incomplete&#39;,
+  };
+  const steps = load(true);
+  const cases = all(&#39;cafeLifecycleCase&#39;);
+  if (steps.length !== cases.length) throw new Error(&#39;Café lifecycle cases differ from Encounter&#39;);
+  const rows = cases.map((item, index) =&gt; {
+    const step = steps[index];
+    if (step.verdict !== item.attrs.expected) throw new Error(`Unexpected café decision for ${item.attrs.id}`);
+    const { revision, binding, take } = step.state;
+    const training = take ? `${esc(take.target.version)} (${take.active ? &#39;pinned&#39; : &#39;released&#39;})` : &#39;—&#39;;
+    return [esc(item.attrs.title), esc(labels[step.verdict]), esc(revision),
+      esc(binding?.target.version ?? &#39;—&#39;), training, text(item)];
+  });
+  const unplugIndex = cases.findIndex(({ attrs }) =&gt; attrs.id === &#39;cafe-life-unplug&#39;);
+  const incomplete = load(false)[unplugIndex];
+  if (incomplete?.verdict !== &#39;coverage-unknown&#39;) throw new Error(&#39;Café unplug needs complete reference coverage&#39;);
+  return `${section(&#39;s-cafe-binding-lifecycle&#39;)}
+${walkthroughTable(&#39;s-cafe-binding-lifecycle&#39;, [&#39;Request&#39;, &#39;Encounter decision&#39;, &#39;Saved revision&#39;, &#39;In the room&#39;, &#39;Training take&#39;, &#39;What happened&#39;], rows)}
+${section(&#39;s-cafe-unplug-scope&#39;)}
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence-technical.html#proof-cafe-binding-lifecycle&quot;&gt;Lifecycle proofs&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;lean/BindingLifecycle.lean&#39;)}&quot;&gt;Lean source&lt;/a&gt;&lt;/p&gt;`;
 }
 
 function renderPhotoAlbum() {
@@ -17260,6 +19209,7 @@ ${section(&#39;s-qa-real-correction&#39;)}
 ${section(&#39;s-qa-correction-downstream&#39;)}
 ${section(&#39;s-qa-correction-review&#39;)}
 ${section(&#39;s-qa-correction-replay&#39;)}
+${renderQaReplay()}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;${REPO}/commit/ac46d5e25387a8d4c877521f8fc18ddd7cdeb31453d752e622b927b38a6b744a&quot;&gt;Original v0.4.7 source&lt;/a&gt; · &lt;a href=&quot;${REPO}/releases/tag/v0.4.8&quot;&gt;v0.4.8 correction&lt;/a&gt; · &lt;a href=&quot;evidence-technical.html#proof-frontier-replay&quot;&gt;Encounter and Lean checks&lt;/a&gt;&lt;/p&gt;
 ${renderDisputedCareReview()}
 
@@ -17293,6 +19243,9 @@ ${readingLinks(&#39;place-applications&#39;)}
   { file: &#39;method.html&#39;, title: &#39;Encounter and the Lightning Method&#39;, body: `
 
 ${section(&#39;s-authoring&#39;)}
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;#s-addressable-repair&quot;&gt;Repair Café binding&lt;/a&gt; · &lt;a href=&quot;#s-cafe-binding-lifecycle&quot;&gt;Machine replacement and the old training take&lt;/a&gt; · &lt;a href=&quot;#s-addressable-work-boards&quot;&gt;Work Boards dependency check&lt;/a&gt;&lt;/p&gt;
+${renderAddressability()}
+${renderCafeBindingLifecycle()}
 ${section(&#39;s-no-hidden-defaults&#39;)}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;${sourceHref(&#39;encounter/modules/aster.encounter&#39;)}&quot;&gt;Check for permission to use a tool&lt;/a&gt; · &lt;a href=&quot;care.html#s-church-ai-handover&quot;&gt;Task-specific permission in the Church on the Air case&lt;/a&gt;&lt;/p&gt;
 ${renderPhotoAlbum()}
@@ -17308,6 +19261,16 @@ ${all(&#39;caseStudy&#39;).map((example) =&gt; `&lt;article class=&quot;case-stu
 ${publicationSection(&#39;compiler-guide&#39;)}
 ${readingLinks(&#39;place-authoring&#39;)}
 ` },
+  { file: &#39;authoring.html&#39;, title: &#39;Authoring&#39;, body: `
+${publicationSection(&#39;authoring-overview&#39;)}
+${pageMenu(&#39;Authoring sections&#39;, [
+  [&#39;authoring-introduction.html&#39;, &#39;Introduction to Authoring&#39;],
+  [&#39;authoring-languages.html&#39;, &#39;Encounter, XML, REL and Lean&#39;],
+  [&#39;applications.html&#39;, &#39;Application Suite&#39;],
+])}
+` },
+  { file: &#39;authoring-introduction.html&#39;, title: &#39;Introduction to Authoring&#39;, body: publicationSection(&#39;authoring-intro&#39;) },
+  { file: &#39;authoring-languages.html&#39;, title: &#39;Encounter, XML, REL and Lean&#39;, body: publicationSection(&#39;authoring-languages&#39;) },
   { file: &#39;applications.html&#39;, title: &#39;Application Catalogue&#39;, body: `
 
 ${section(&#39;s-applications&#39;)}
@@ -17358,7 +19321,19 @@ ${section(&#39;s-public-evidence&#39;)}
 &lt;p&gt;${linkTotal.toLocaleString(&#39;en&#39;)} external links from ${hostCount.size} hosts, harvested from ${esc(citedIn)} into &lt;a href=&quot;${sourceHref(&#39;theory/links.rel&#39;)}&quot;&gt;theory/links.rel&lt;/a&gt;. The most cited hosts:&lt;/p&gt;
 &lt;div class=&quot;hosts&quot;&gt;${[...hostCount].sort((a, b) =&gt; b[1] - a[1] || (a[0] &lt; b[0] ? -1 : 1)).slice(0, 30).map(([h, n]) =&gt; `&lt;div&gt;&lt;span&gt;${esc(h)}&lt;/span&gt; ${n}&lt;/div&gt;`).join(&#39;&#39;)}&lt;/div&gt;
 ` },
+  { file: &#39;assurance.html&#39;, title: &#39;Assurance&#39;, body: `
+${pageMenu(&#39;What can I check?&#39;, [
+  [&#39;#assurance-permission&#39;, &#39;Permission and boundaries&#39;],
+  [&#39;#assurance-care&#39;, &#39;Care and handover&#39;],
+  [&#39;#assurance-corrections&#39;, &#39;Challenges and corrections&#39;],
+  [&#39;#assurance-reproduction&#39;, &#39;Reproduction and proofs&#39;],
+  [&#39;#assurance-research&#39;, &#39;Claims and research&#39;],
+])}
+${[&#39;permission&#39;, &#39;care&#39;, &#39;corrections&#39;, &#39;reproduction&#39;, &#39;research&#39;].map(
+  (topic) =&gt; publicationSection(&#39;assurance-&#39; + topic)).join(&#39;\n&#39;)}
+` },
   { file: &#39;evidence.html&#39;, title: &#39;Proofs and Verification&#39;, body: `
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;assurance.html#assurance-reproduction&quot;&gt;Assurance overview and ways to check&lt;/a&gt;&lt;/p&gt;
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;#proof-church-ai-help&quot;&gt;Church on the Air handover proofs&lt;/a&gt; · &lt;a href=&quot;care.html#s-church-human-trial&quot;&gt;Witnessed human trial still needed&lt;/a&gt;&lt;/p&gt;
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;#proof-responsible-help&quot;&gt;Parent–child case proofs&lt;/a&gt; · &lt;a href=&quot;care.html#s-responsible-help-judgement&quot;&gt;What still needs human judgement&lt;/a&gt;&lt;/p&gt;
 ${section(&#39;s-intake-checks&#39;)}
@@ -17415,9 +19390,12 @@ const pages = authoredPages.flatMap((page) =&gt; {
     basic.body = `${theoryOverview()}${readerBody(entry, { showQuestion: true })}`;
   }
   if (page.file === &#39;evidence.html&#39;) {
+    basic.body = `&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;assurance.html&quot;&gt;Explore Assurance by what you want to check&lt;/a&gt;&lt;/p&gt;${basic.body}`;
     basic.body += pageMenu(&#39;Worked examples and verification&#39;, [
       [&#39;method-technical.html#s-photo-album-access&#39;, &#39;v0.4.10 photo album walkthrough&#39;],
       [&#39;method-technical.html#s-photo-album-live-enforcement&#39;, &#39;What a live photo service still needs to enforce&#39;],
+      [&#39;method-technical.html#s-addressability&#39;, &#39;How the Repair Café and Work Boards connect things&#39;],
+      [&#39;method-technical.html#s-cafe-binding-lifecycle&#39;, &#39;What happens to the old machine and training take&#39;],
       [&#39;frontier-technical.html#s-qa-real-correction&#39;, &#39;A real correction from the v0.4.7 review&#39;],
       [&#39;frontier-technical.html#s-disputed-care-review&#39;, &#39;v0.4.9 disputed-care walkthrough&#39;],
       [&#39;frontier-technical.html#s-disputed-care-limits&#39;, &#39;What the case still needs verified&#39;],
@@ -17425,8 +19403,18 @@ const pages = authoredPages.flatMap((page) =&gt; {
       [&#39;evidence-technical.html#s-independent-verification&#39;, &#39;What still needs independent verification&#39;],
     ]);
   }
+  if (page.file === &#39;applications.html&#39;) {
+    basic.title = &#39;Application Suite&#39;;
+    basic.body = `${publicationSection(&#39;authoring-suite&#39;)}
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;applications-technical.html#s-applications&quot;&gt;Browse the full application catalogue&lt;/a&gt; · &lt;a href=&quot;walkthrough.html&quot;&gt;Walk through how the applications fit together&lt;/a&gt;&lt;/p&gt;
+${basic.body}`;
+  }
   if (page.file === &#39;method.html&#39;) {
     basic.body += pageMenu(&#39;Photo album walkthrough&#39;, [[&#39;method-technical.html#s-photo-album-access&#39;, &#39;See what happens at expiry or after withdrawal&#39;]]);
+    basic.body += pageMenu(&#39;Connecting things people rely on&#39;, [
+      [&#39;method-technical.html#s-addressability&#39;, &#39;See how the café keeps the right machine version&#39;],
+      [&#39;method-technical.html#s-cafe-binding-lifecycle&#39;, &#39;Follow the machine replacement and the old training take&#39;],
+    ]);
   }
   if (page.file === &#39;frontier.html&#39;) {
     basic.body += `${section(&#39;s-qa-real-correction&#39;)}
@@ -17462,15 +19450,28 @@ const movedTargets = (page) =&gt; {
   return redirects;
 };
 const legacyTargets = new Map(pages.map((page) =&gt; [page.file, movedTargets(page)]));
-const movedAnchors = (page) =&gt; [...legacyTargets.get(page.file)].map(([id, target]) =&gt;
+const movedAnchors = (page) =&gt; [...(legacyTargets.get(page.file) ?? [])].map(([id, target]) =&gt;
   `&lt;p class=&quot;moved-anchor&quot; id=&quot;${id}&quot;&gt;&lt;a href=&quot;${esc(target.href)}&quot;&gt;Continue in ${esc(target.title)}&lt;/a&gt;&lt;/p&gt;`
 ).join(&#39;&#39;);
 const navigation = [
-  [&#39;Questions&#39;, &#39;index.html&#39;, &#39;#questions&#39;], [&#39;Theory&#39;, &#39;theory.html&#39;], [&#39;Applications&#39;, &#39;applications.html&#39;],
-  [&#39;Evidence&#39;, &#39;evidence.html&#39;], [&#39;About&#39;, &#39;why.html&#39;],
+  [&#39;Questions&#39;, &#39;index.html&#39;, &#39;#questions&#39;], [&#39;Theory&#39;, &#39;theory.html&#39;], [&#39;Authoring&#39;, &#39;authoring.html&#39;],
+  [&#39;Assurance&#39;, &#39;assurance.html&#39;], [&#39;About&#39;, &#39;why.html&#39;],
 ];
-const siteNav = (current, group) =&gt; navigation.map(([label, file, fragment = &#39;&#39;]) =&gt;
-  `&lt;li&gt;&lt;a href=&quot;${file === current &amp;&amp; fragment ? fragment : file + fragment}&quot;${file === current ? &#39; aria-current=&quot;page&quot;&#39; : file === group ? &#39; class=&quot;nav-section&quot;&#39; : &#39;&#39;}&gt;${label}&lt;/a&gt;&lt;/li&gt;`
+const authoringPages = new Set([&#39;authoring-introduction.html&#39;, &#39;authoring-languages.html&#39;,
+  &#39;applications.html&#39;, &#39;applications-technical.html&#39;, &#39;method.html&#39;, &#39;method-technical.html&#39;,
+  &#39;walkthrough.html&#39;, &#39;walkthrough-technical.html&#39;]);
+const assurancePages = new Set([&#39;evidence.html&#39;, &#39;evidence-technical.html&#39;, &#39;verification.html&#39;,
+  &#39;captures.html&#39;, &#39;public-work.html&#39;, &#39;public-work-technical.html&#39;]);
+const navParent = (page) =&gt; authoringPages.has(page.file) ? &#39;authoring.html&#39;
+  : assurancePages.has(page.file) ? &#39;assurance.html&#39; : page.navFile;
+const authoringMenu = (page) =&gt; authoringPages.has(page.file) || page.root ? pageMenu(&#39;Authoring sections&#39;, [
+  [&#39;authoring.html&#39;, &#39;Authoring overview&#39;],
+  [&#39;authoring-introduction.html&#39;, &#39;Introduction to Authoring&#39;],
+  [&#39;authoring-languages.html&#39;, &#39;Encounter, XML, REL and Lean&#39;],
+  [&#39;applications.html&#39;, &#39;Application Suite&#39;],
+].map(([file, label]) =&gt; [(page.root ?? &#39;&#39;) + file, label]), page.file) : &#39;&#39;;
+const siteNav = (current, group, root = &#39;&#39;) =&gt; navigation.map(([label, file, fragment = &#39;&#39;]) =&gt;
+  `&lt;li&gt;&lt;a href=&quot;${file === current &amp;&amp; fragment ? fragment : root + file + fragment}&quot;${file === current ? &#39; aria-current=&quot;page&quot;&#39; : file === group ? &#39; class=&quot;nav-section&quot;&#39; : &#39;&#39;}&gt;${label}&lt;/a&gt;&lt;/li&gt;`
 ).join(&#39;&#39;);
 const renderPage = (page) =&gt; `&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -17495,8 +19496,8 @@ const renderPage = (page) =&gt; `&lt;!DOCTYPE html&gt;
 &lt;meta name=&quot;twitter:image&quot; content=&quot;${BASE}social.jpg&quot;&gt;
 &lt;link rel=&quot;canonical&quot; href=&quot;${BASE}${page.file === &#39;index.html&#39; ? &#39;&#39; : page.file}&quot;&gt;
 &lt;style&gt;
-@font-face{font-family:Allura;src:url(&quot;fonts/Allura-Regular.ttf&quot;) format(&quot;truetype&quot;);font-weight:400;font-display:swap}
-@font-face{font-family:Cinzel;src:url(&quot;fonts/Cinzel-Variable.ttf&quot;) format(&quot;truetype&quot;);font-weight:400 900;font-display:swap}
+@font-face{font-family:Allura;src:url(&quot;${page.root ?? &#39;&#39;}fonts/Allura-Regular.ttf&quot;) format(&quot;truetype&quot;);font-weight:400;font-display:swap}
+@font-face{font-family:Cinzel;src:url(&quot;${page.root ?? &#39;&#39;}fonts/Cinzel-Variable.ttf&quot;) format(&quot;truetype&quot;);font-weight:400 900;font-display:swap}
 :root{--night:#070d22;--deep:#0d1838;--ink:#e9ecf5;--dim:#a9b3cf;--gold:#e7c46b;--gold2:#b8913a;--line:rgba(231,196,107,.22);--card:rgba(255,255,255,.035)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -17635,19 +19636,26 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
   .walkthrough-label{display:block;margin-top:7px;color:var(--dim);font:600 12px/1.4 system-ui,sans-serif}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+${page.root ? `.guide-chapter figure{margin:1rem 0}
+.guide-chapter pre{margin:1rem 0;padding:14px;overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:.85rem;line-height:1.5}
+.guide-chapter pre code{overflow-wrap:normal}
+.guide-chapter figcaption,.guide-chapter pre+figcaption{color:var(--dim)}
+.guide-chapter dt{font-weight:600;margin-top:.6rem}
+.guide-chapter dd{margin-inline-start:1rem}` : &#39;&#39;}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;a class=&quot;skip-link&quot; href=&quot;#main-content&quot;&gt;Skip to content&lt;/a&gt;
 &lt;nav class=&quot;toc&quot; aria-label=&quot;Main navigation&quot;&gt;&lt;ul&gt;
-${siteNav(page.file, page.navFile)}
+${siteNav(page.file, navParent(page), page.root)}
 &lt;/ul&gt;&lt;/nav&gt;
 ${page.file === &#39;index.html&#39; ? hero : `&lt;header class=&quot;lead&quot;&gt;&lt;h1 class=&quot;paper-title&quot;&gt;${esc(page.title)}&lt;/h1&gt;&lt;/header&gt;`}
 &lt;main id=&quot;main-content&quot; tabindex=&quot;-1&quot;&gt;
+${authoringMenu(page)}
 ${page.body}
 ${movedAnchors(page)}
 &lt;/main&gt;
-&lt;footer&gt;Hope is here · &lt;a href=&quot;glossary.html&quot;&gt;Glossary&lt;/a&gt; · &lt;a href=&quot;stewardship.html&quot;&gt;Credits and licence&lt;/a&gt; · &lt;a href=&quot;source.html&quot;&gt;Application source&lt;/a&gt; · &lt;a href=&quot;${REPO}&quot;&gt;Repository&lt;/a&gt; · &lt;a href=&quot;https://x.com/TanksAaron&quot;&gt;@TanksAaron&lt;/a&gt;&lt;/footer&gt;
+&lt;footer&gt;Hope is here · &lt;a href=&quot;${page.root ?? &#39;&#39;}glossary.html&quot;&gt;Glossary&lt;/a&gt; · &lt;a href=&quot;${page.root ?? &#39;&#39;}stewardship.html&quot;&gt;Credits and licence&lt;/a&gt; · &lt;a href=&quot;${page.root ?? &#39;&#39;}source.html&quot;&gt;Application source&lt;/a&gt; · &lt;a href=&quot;${REPO}&quot;&gt;Repository&lt;/a&gt; · &lt;a href=&quot;https://x.com/TanksAaron&quot;&gt;@TanksAaron&lt;/a&gt;&lt;/footer&gt;
 &lt;script&gt;
 function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));
@@ -17676,6 +19684,7 @@ const directLinks = (html) =&gt; html.replace(/\bhref=&quot;([a-z-]+\.html)#([\w
   });
 const outputs = [
   ...pages.map((page) =&gt; [`docs/${page.file}`, directLinks(renderPage(page))]),
+  ...readEncounterGuide(repo, esc, pageMenu).map((page) =&gt; [`docs/${page.file}`, renderPage(page)]),
   [&#39;docs/source.html&#39;, renderSourceCatalog(sourceFiles)],
 ];
 const pageIds = new Map(outputs.map(([file, contents]) =&gt; {
@@ -18012,7 +20021,7 @@ process.exit(failed ? 1 : 0);
 
 <details id="source-tools/xml.mjs">
 <summary><code>tools/xml.mjs</code></summary>
-<pre><code>// A strict parser for the XML subset the theory uses: elements, attributes in double quotes,
+<pre><code>// A strict parser for the XML subset the project uses: elements, quoted attributes,
 // text, comments and the XML declaration. No DTDs, no CDATA, no entities beyond the five standard ones.
 // Every node keeps its line so errors can name file and line.
 
@@ -18023,7 +20032,7 @@ export class XmlError extends Error {
   constructor(msg, file, line) { super(`${file}:${line}: ${msg}`); this.file = file; this.line = line; }
 }
 
-export function parseXml(src, file = &#39;theory.xml&#39;) {
+export function parseXml(src, file = &#39;theory.xml&#39;, { mixedContent = false } = {}) {
   let i = 0, line = 1;
   const err = (m) =&gt; { throw new XmlError(m, file, line); };
   const adv = (n) =&gt; { for (let k = 0; k &lt; n; k++) if (src[i + k] === &#39;\n&#39;) line++; i += n; };
@@ -18039,18 +20048,24 @@ export function parseXml(src, file = &#39;theory.xml&#39;) {
       adv(m[0].length); continue;
     }
     if (src[i] === &#39;&lt;&#39;) {
-      const m = /^&lt;([A-Za-z][\w.-]*)((?:\s+[A-Za-z][\w.:-]*\s*=\s*&quot;[^&quot;]*&quot;)*)\s*(\/?)&gt;/.exec(src.slice(i));
+      const m = /^&lt;([A-Za-z][\w.-]*)((?:\s+[A-Za-z][\w.:-]*\s*=\s*(?:&quot;[^&quot;]*&quot;|&#39;[^&#39;]*&#39;))*)\s*(\/?)&gt;/.exec(src.slice(i));
       if (!m) err(&#39;malformed tag&#39;);
       const node = { tag: m[1], attrs: {}, children: [], text: &#39;&#39;, line, file };
-      const re = /([A-Za-z][\w.:-]*)\s*=\s*&quot;([^&quot;]*)&quot;/g; let a;
-      while ((a = re.exec(m[2]))) { if (a[1] in node.attrs) err(`attribute ${a[1]} given twice`); node.attrs[a[1]] = unescape(a[2]); }
-      stack[stack.length - 1].children.push(node);
+      const re = /([A-Za-z][\w.:-]*)\s*=\s*(?:&quot;([^&quot;]*)&quot;|&#39;([^&#39;]*)&#39;)/g; let a;
+      while ((a = re.exec(m[2]))) { if (a[1] in node.attrs) err(`attribute ${a[1]} given twice`); node.attrs[a[1]] = unescape(a[2] ?? a[3]); }
+      const parent = stack.at(-1);
+      parent.children.push(node);
+      if (mixedContent) {
+        node.content = [];
+        parent.content?.push(node);
+      }
       adv(m[0].length);
       if (!m[3]) stack.push(node);
       continue;
     }
     const j = src.indexOf(&#39;&lt;&#39;, i); const end = j &lt; 0 ? src.length : j;
     const t = src.slice(i, end);
+    if (mixedContent) stack.at(-1).content?.push(unescape(t));
     if (t.trim()) { if (stack.length === 1) err(&#39;text outside the root element&#39;); stack[stack.length - 1].text += unescape(t); }
     adv(end - i);
   }

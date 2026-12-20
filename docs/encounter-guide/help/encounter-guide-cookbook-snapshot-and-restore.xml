@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Snapshot and restore</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Restore an immutable snapshot and replay its ordered tail.</para>
+    <para>The snapshot carries a revision and a projection version. Replay requires consecutive revisions. A version mismatch needs an explicit migration.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A durable snapshot and event reader</td>
+          <td>Pin the stream identity, revision, and projection version. Verify the snapshot and apply only its ordered tail.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let restored = view.restore({
+    snapshot = {
+      version = 1
+      revision = 2
+      total = 7
+    }
+    tail = [{ revision = 3
+      delta = 5
+    }]
+  })
+  let refusal = ""
+  try:
+    let ignored = view.restore({
+      snapshot = { version = 2 }
+      tail = []
+    })
+  catch fault:
+    let refusal = fault.message
+  assert and(eq(restored.revision, 3), eq(restored.total, 12), eq(refusal, "Snapshot version mismatch."))
+    otherwise "Restore did not enforce its contract."
+  let result = f"revision={restored.revision} | total={restored.total} | wrong version refused"
+
+process view.restore:
+  let input = eventInput
+  assert input.snapshot.version == 1
+    otherwise "Snapshot version mismatch."
+  let result = fold input.tail as event using state = input.snapshot:
+    assert event.revision == (state.revision + 1)
+      otherwise "Event revision gap."
+    yield {
+      version = state.version
+      revision = event.revision
+      total = state.total + event.delta
+    }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-snapshot-and-restore/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">revision=3 | total=12 | wrong version refused</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-event-sourcing.html">Event sourcing and replay</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

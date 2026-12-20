@@ -1,0 +1,617 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Encounter Cookbook by Programming Paradigm</title>
+    <releaseinfo>Encounter Language Guide · Cookbook · First edition</releaseinfo>
+  </info>
+  <section xml:id="browse">
+    <title>Browse by programming paradigm</title>
+    <para>The first edition contains 70 recipes. A recipe can appear under several paradigms. These groups connect familiar ideas to runnable Encounter examples and the host capabilities each pattern needs.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Browse by category</link> Find each recipe in its primary category.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="procedural" role="recipe-paradigm">
+    <title>Procedural and structured</title>
+    <para>Explicit execution order, conditionals, and scoped state transitions.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-record-validation.html">Record validation</link> Check a record’s shape and accumulate field errors.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-state-machines.html">State machines</link> Validate repair transitions and refuse illegal events.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-job-cancellation.html">Job cancellation</link> Distinguish a cancellation request from a confirmed cancellation.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-graceful-shutdown.html">Graceful shutdown</link> Stop admitting work, drain until a fixed deadline, and leave unfinished jobs recoverable.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-partition-rows.html">Partition accepted and rejected rows</link> Keep valid rows and diagnostics in one traversal.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-extract-a-process.html">Extract a reusable process</link> Give a repeated calculation one named implementation.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-cross-field-invariants.html">Check cross-field invariants</link> Validate relationships between fields after checking their individual types.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-structured-outcomes.html">Use structured outcome records</link> Represent expected business refusals with a stable outcome code.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-cli-arguments.html">Build a CLI with arguments</link> Separate argument interpretation from reporting.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-http-request.html">Handle an HTTP request</link> Route a request record to a validated response contract.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-file-import-export.html">Import and export files</link> Decode bounded CSV text and emit a normalized export value.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-table-driven-tests.html">Write table-driven tests</link> Run one decision against a table of named expectations.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-startup-validation.html">Validate startup configuration</link> Check required configuration before admitting traffic.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-structured-diagnostics.html">Emit structured diagnostics</link> Keep stable reason codes and attributable context in a diagnostic record.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="functional" role="recipe-paradigm">
+    <title>Functional and collection-oriented</title>
+    <para>Transform immutable inputs, compose decisions, and accumulate results.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-record-validation.html">Record validation</link> Check a record’s shape and accumulate field errors.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-collection-pipelines.html">Collection pipelines</link> Filter, map, and fold a collection into a report.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-joining-two-lists.html">Joining two lists</link> Enrich rows by key while retaining unmatched rows.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-event-sourcing.html">Event sourcing and replay</link> Rebuild a projection from ordered events and inspect an earlier revision.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retry-backoff.html">Retry backoff with jitter</link> Schedule bounded exponential retries with a supplied random sample.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-graceful-degradation.html">Graceful degradation</link> Serve a marked cached or basic response when optional details are unavailable.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-group-and-aggregate.html">Group and aggregate</link> Build one accumulator per repair status.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-compose-transformations.html">Compose transformations</link> Connect processes through explicit record contracts.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-partition-rows.html">Partition accepted and rejected rows</link> Keep valid rows and diagnostics in one traversal.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-sort-deterministically.html">Sort deterministically</link> Define a tie-breaker for rows that share a sort key.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-tagged-records.html">Model alternatives with tagged records</link> Let a tag identify which payload shape a process handles.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-snapshot-and-restore.html">Snapshot and restore</link> Restore an immutable snapshot and replay its ordered tail.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-migrate-a-record.html">Migrate a versioned record</link> Upgrade a legacy record while preserving its identity.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-reconcile-records.html">Reconcile divergent records</link> Compare two edits against their common base.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-fan-out-and-gather.html">Fan out and gather</link> Gather independent results by child id under a partial-failure policy.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-file-import-export.html">Import and export files</link> Decode bounded CSV text and emit a normalized export value.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-inject-time-and-randomness.html">Inject time and randomness</link> Supply the clock reading and sample as ordinary inputs.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-port-test-doubles.html">Use port test doubles</link> Exercise application behavior with a supplied capability outcome.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-invariant-fixtures.html">Check invariants over bounded fixtures</link> Check a rule across a small explicit range of inputs.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="object-oriented" role="recipe-paradigm">
+    <title>Object-oriented and domain modelling</title>
+    <para>Use records for entity state and identity, and processes for behavior and lifecycle.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-record-validation.html">Record validation</link> Check a record’s shape and accumulate field errors.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-state-machines.html">State machines</link> Validate repair transitions and refuse illegal events.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-async-jobs.html">Async jobs</link> Separate acceptance, execution, and status.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-weak-map.html">Weak-map alternatives</link> Use explicit identity, revision, and expiry for a derived-data cache.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-job-cancellation.html">Job cancellation</link> Distinguish a cancellation request from a confirmed cancellation.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-adapt-an-interface.html">Adapt an older interface</link> Translate a legacy record at the edge of a new process.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-tagged-records.html">Model alternatives with tagged records</link> Let a tag identify which payload shape a process handles.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-relationships-by-id.html">Model relationships by stable ID</link> Store a related entity’s id and resolve it at the boundary that needs the relationship.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-migrate-a-record.html">Migrate a versioned record</link> Upgrade a legacy record while preserving its identity.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-external-service-adapter.html">Adapt an external service</link> Translate provider responses into stable application values and error codes.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-authorize-a-command.html">Authorize a command</link> Check trusted caller context before accepting a state change.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-untrusted-input-boundary.html">Validate untrusted input at the boundary</link> Validate the action and pass an allowlisted record to the next process.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-tenant-state.html">Partition state by tenant</link> Resolve the same record id within the authenticated tenant partition.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="relational" role="recipe-paradigm">
+    <title>Relational and data-oriented</title>
+    <para>Join rows by key and build projections for consumers.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-collection-pipelines.html">Collection pipelines</link> Filter, map, and fold a collection into a report.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-joining-two-lists.html">Joining two lists</link> Enrich rows by key while retaining unmatched rows.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-cqrs.html">CQRS</link> Separate command validation and read projection with a revision check.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-event-sourcing.html">Event sourcing and replay</link> Rebuild a projection from ordered events and inspect an earlier revision.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-group-and-aggregate.html">Group and aggregate</link> Build one accumulator per repair status.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-build-an-index.html">Build an index</link> Index rows by stable id for repeat lookups.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-sort-deterministically.html">Sort deterministically</link> Define a tie-breaker for rows that share a sort key.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-rel-configuration.html">Inject configuration with REL</link> Read a declared settings dataset and check required values.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-relationships-by-id.html">Model relationships by stable ID</link> Store a related entity’s id and resolve it at the boundary that needs the relationship.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-snapshot-and-restore.html">Snapshot and restore</link> Restore an immutable snapshot and replay its ordered tail.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-reconcile-records.html">Reconcile divergent records</link> Compare two edits against their common base.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-file-import-export.html">Import and export files</link> Decode bounded CSV text and emit a normalized export value.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="rules" role="recipe-paradigm">
+    <title>Declarative and rule-based</title>
+    <para>Represent outcomes as data and evaluate rules against observations.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-record-validation.html">Record validation</link> Check a record’s shape and accumulate field errors.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-state-machines.html">State machines</link> Validate repair transitions and refuse illegal events.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-rate-limiting.html">Rate limiting</link> Spend and replenish tokens with a bounded burst.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-load-shedding.html">Load shedding</link> Refuse low-priority work early and enforce a hard ceiling.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-health-checks.html">Health checks</link> Aggregate required and optional dependency observations with freshness limits.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-probes.html">Readiness and liveness probes</link> Separate traffic admission, progress, and startup signals.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-decision-table.html">Dispatch with a decision table</link> Select a named rule from an ordered table.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-cross-field-invariants.html">Check cross-field invariants</link> Validate relationships between fields after checking their individual types.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-structured-outcomes.html">Use structured outcome records</link> Represent expected business refusals with a stable outcome code.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-rel-configuration.html">Inject configuration with REL</link> Read a declared settings dataset and check required values.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-batch-size-and-age.html">Batch by size and age</link> Flush when enough items are ready or the oldest has waited long enough.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-weighted-admission.html">Admit work by weighted cost</link> Charge a bounded capacity budget by work estimate instead of request count.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-external-service-adapter.html">Adapt an external service</link> Translate provider responses into stable application values and error codes.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-startup-validation.html">Validate startup configuration</link> Check required configuration before admitting traffic.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-invariant-fixtures.html">Check invariants over bounded fixtures</link> Check a rule across a small explicit range of inputs.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-authorize-a-command.html">Authorize a command</link> Check trusted caller context before accepting a state change.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-minimum-grants.html">Declare minimum grants</link> Grant only the admitted capability the program uses.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-untrusted-input-boundary.html">Validate untrusted input at the boundary</link> Validate the action and pass an allowlisted record to the next process.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="message-driven" role="recipe-paradigm">
+    <title>Message-driven and actor-style</title>
+    <para>Send explicit envelopes and hand work to independent execution turns when the host provides them.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-messages.html">Message passing</link> Send a typed envelope to a receiver and correlate its reply.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-async-jobs.html">Async jobs</link> Separate acceptance, execution, and status.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-worker-queues.html">Worker queues</link> Claim, expire, redeliver, and acknowledge jobs.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-dead-letter-queues.html">Dead-letter queues</link> Bound retries and preserve jobs that need review.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-job-cancellation.html">Job cancellation</link> Distinguish a cancellation request from a confirmed cancellation.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-request-reply-correlation.html">Request and reply with correlation IDs</link> Accept a response only for the matching outstanding request.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-fan-out-and-gather.html">Fan out and gather</link> Gather independent results by child id under a partial-failure policy.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-ordered-partitions.html">Preserve order within a partition</link> Track the next sequence separately for each partition.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-recurring-work.html">Schedule recurring work</link> Choose one policy for intervals missed while the service was offline.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-transactional-outbox.html">Transactional outbox</link> Return one proposed write containing state and a pending notification.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-carry-correlation.html">Carry correlation across process and port calls</link> Forward a small correlation context and a capability-specific payload.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-audit-privileged-actions.html">Audit privileged actions</link> Bind the actor, action, target, and durable operation receipt.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="event-driven" role="recipe-paradigm">
+    <title>Event-driven and reactive</title>
+    <para>Route events, build projections, and react to downstream pressure.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-pubsub.html">Publish/subscribe</link> Fan out by topic and check subscriber ordering.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-event-sourcing.html">Event sourcing and replay</link> Rebuild a projection from ordered events and inspect an earlier revision.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-cqrs.html">CQRS</link> Separate command validation and read projection with a revision check.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-backpressure.html">Backpressure</link> Bound outstanding work and return an explicit busy response.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-snapshot-and-restore.html">Snapshot and restore</link> Restore an immutable snapshot and replay its ordered tail.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-transactional-outbox.html">Transactional outbox</link> Return one proposed write containing state and a pending notification.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-recurring-work.html">Schedule recurring work</link> Choose one policy for intervals missed while the service was offline.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-ordered-partitions.html">Preserve order within a partition</link> Track the next sequence separately for each partition.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-metrics-and-receipts.html">Emit metrics and receipts</link> Separate attempts, accepted commits, and repeated observations.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-audit-privileged-actions.html">Audit privileged actions</link> Bind the actor, action, target, and durable operation receipt.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="distributed" role="recipe-paradigm">
+    <title>Concurrent and distributed systems</title>
+    <para>Protect shared work and dependency calls under races, failure, and load.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retries.html">Idempotent retries with optimistic concurrency</link> Return the prior receipt for an exact retry and distinguish conflicts from stale writes.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-timeouts.html">Timeouts and deadlines</link> Classify results against a caller’s fixed deadline.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retry-backoff.html">Retry backoff with jitter</link> Schedule bounded exponential retries with a supplied random sample.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-rate-limiting.html">Rate limiting</link> Spend and replenish tokens with a bounded burst.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-circuit-breakers.html">Circuit breakers</link> Stop calls during cooldown and admit a single recovery probe.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-bulkheads.html">Bulkheads</link> Give each workload its own reserved capacity.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-load-shedding.html">Load shedding</link> Refuse low-priority work early and enforce a hard ceiling.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-graceful-degradation.html">Graceful degradation</link> Serve a marked cached or basic response when optional details are unavailable.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-worker-queues.html">Worker queues</link> Claim, expire, redeliver, and acknowledge jobs.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-request-reply-correlation.html">Request and reply with correlation IDs</link> Accept a response only for the matching outstanding request.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-shared-retry-budget.html">Budget retries across a request chain</link> Pass the remaining retry budget across dependency boundaries.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-coalesce-requests.html">Coalesce identical requests</link> Share one in-flight read among callers with an equivalent request key.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-per-tenant-fairness.html">Enforce per-tenant fairness</link> Rotate admission among eligible tenant queues.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-weighted-admission.html">Admit work by weighted cost</link> Charge a bounded capacity budget by work estimate instead of request count.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-carry-correlation.html">Carry correlation across process and port calls</link> Forward a small correlation context and a capability-specific payload.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-tenant-state.html">Partition state by tenant</link> Resolve the same record id within the authenticated tenant partition.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-metrics-and-receipts.html">Emit metrics and receipts</link> Separate attempts, accepted commits, and repeated observations.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="resource" role="recipe-paradigm">
+    <title>Systems and resource-oriented</title>
+    <para>Manage resource budgets, lifecycle signals, and observability at the host boundary.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-weak-map.html">Weak-map alternatives</link> Use explicit identity, revision, and expiry for a derived-data cache.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-backpressure.html">Backpressure</link> Bound outstanding work and return an explicit busy response.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-bulkheads.html">Bulkheads</link> Give each workload its own reserved capacity.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-health-checks.html">Health checks</link> Aggregate required and optional dependency observations with freshness limits.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-probes.html">Readiness and liveness probes</link> Separate traffic admission, progress, and startup signals.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-graceful-shutdown.html">Graceful shutdown</link> Stop admitting work, drain until a fixed deadline, and leave unfinished jobs recoverable.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-shared-retry-budget.html">Budget retries across a request chain</link> Pass the remaining retry budget across dependency boundaries.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-per-tenant-fairness.html">Enforce per-tenant fairness</link> Rotate admission among eligible tenant queues.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-batch-size-and-age.html">Batch by size and age</link> Flush when enough items are ready or the oldest has waited long enough.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-http-request.html">Handle an HTTP request</link> Route a request record to a validated response contract.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-startup-validation.html">Validate startup configuration</link> Check required configuration before admitting traffic.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-minimum-grants.html">Declare minimum grants</link> Grant only the admitted capability the program uses.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-structured-diagnostics.html">Emit structured diagnostics</link> Keep stable reason codes and attributable context in a diagnostic record.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-audit-privileged-actions.html">Audit privileged actions</link> Bind the actor, action, target, and durable operation receipt.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="generic" role="recipe-paradigm">
+    <title>Generic programming and reuse</title>
+    <para>Parameterize reusable processes with records and compose them through declared modules.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-extract-a-process.html">Extract a reusable process</link> Give a repeated calculation one named implementation.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-compose-transformations.html">Compose transformations</link> Connect processes through explicit record contracts.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-adapt-an-interface.html">Adapt an older interface</link> Translate a legacy record at the edge of a new process.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-package-a-library.html">Package a reusable library</link> Separate a stable exported process from its consumers.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-version-compatibility.html">Verify Encounter /1 and /2 compatibility</link> Link an original /1 module from a /2 entry.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-port-test-doubles.html">Use port test doubles</link> Exercise application behavior with a supplied capability outcome.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

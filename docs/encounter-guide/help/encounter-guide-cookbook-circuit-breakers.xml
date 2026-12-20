@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Circuit breakers</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>A circuit breaker tracks a dependency’s health. Closed allows normal calls. A failure threshold opens the circuit for a cooldown. After that interval, one admitted trial puts it in half-open state. A successful trial closes the circuit and a failed trial opens it again.</para>
+    <para>The fixture opens on two consecutive failures, refuses calls during the cooldown, admits one trial, refuses a second trial and a stale observation, reopens after trial failure, and closes after a later trial succeeds.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Runs admission and observation decisions with explicit time and probe tokens. The fixture supplies success or failure outcomes.</td>
+        </tr>
+        <tr>
+          <th scope="row">Shared circuit state</th>
+          <td>An atomic per-dependency state store and a trusted clock</td>
+          <td>Record state transitions, cooldown deadlines, and the live probe token. Admit only the intended trial claims across concurrent callers.</td>
+        </tr>
+        <tr>
+          <th scope="row">Dependency calls</th>
+          <td>A timeout-aware host adapter and a failure classification policy</td>
+          <td>Call the dependency only after admission and report the outcome. Expire a lost probe through a host timeout or lease, so half-open state can recover.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let closed = {
+    phase = "closed"
+    failures = 0
+  }
+  let first = breaker.observe({
+    breaker = closed
+    ok = false
+    now = 0
+  })
+  let opened = breaker.observe({
+    breaker = first
+    ok = false
+    now = 1
+  })
+  assert and(eq(first.phase, "closed"), eq(opened.phase, "open"), eq(opened.until, 6))
+    otherwise "Expected the circuit to open after two failures."
+  let cooldown = breaker.admit({
+    breaker = opened
+    now = 5
+    token = "early"
+  })
+  let trial = breaker.admit({
+    breaker = opened
+    now = 6
+    token = "probe-1"
+  })
+  let duplicate = breaker.admit({
+    breaker = trial.breaker
+    now = 6
+    token = "extra"
+  })
+  assert and(eq(cooldown.status, "blocked"), eq(trial.status, "probe"), eq(duplicate.status, "blocked"))
+    otherwise "Expected one trial after cooldown."
+  let reopened = breaker.observe({
+    breaker = trial.breaker
+    token = "probe-1"
+    ok = false
+    now = 7
+  })
+  let recovery = breaker.admit({
+    breaker = reopened
+    now = 12
+    token = "probe-2"
+  })
+  let refusal = "missing refusal"
+  try:
+    let unexpected = breaker.observe({
+      breaker = recovery.breaker
+      token = "probe-1"
+      ok = true
+      now = 12
+    })
+  catch fault:
+    let refusal = fault.message
+  let reset = breaker.observe({
+    breaker = recovery.breaker
+    token = "probe-2"
+    ok = true
+    now = 12
+  })
+  assert and(eq(reopened.phase, "open"), eq(reopened.until, 12), eq(refusal, "Stale probe."), eq(reset.phase, "closed"), eq(reset.failures, 0))
+    otherwise "Expected failure to reopen and the current successful probe to close."
+  let normal = breaker.admit({
+    breaker = reset
+    now = 13
+    token = "normal"
+  })
+  assert normal.status == "allowed"
+    otherwise "Expected normal traffic after recovery."
+  let result = f"{opened.phase} | cooldown={cooldown.status} | {trial.breaker.phase} | extra={duplicate.status} | {reopened.phase} again | stale refused | {reset.phase}"
+
+process breaker.admit:
+  let input = eventInput
+  let breaker = input.breaker
+  let result = {
+    status = if(breaker.phase == "closed", "allowed", "blocked")
+    breaker = breaker
+  }
+  when breaker.phase == "open":
+    when input.now &gt;= breaker.until:
+      let result = {
+        status = "probe"
+        breaker = {
+          phase = "half-open"
+          failures = breaker.failures
+          token = input.token
+        }
+      }
+
+process breaker.observe:
+  let input = eventInput
+  let breaker = input.breaker
+  assert includes(["closed", "half-open"], breaker.phase)
+    otherwise "The circuit did not admit this outcome."
+  when breaker.phase == "half-open":
+    assert eq(input.token, breaker.token)
+      otherwise "Stale probe."
+  let failures = if(input.ok, 0, breaker.failures + 1)
+  let result = {
+    phase = "closed"
+    failures = failures
+  }
+  when and(not(input.ok), or(eq(breaker.phase, "half-open"), failures &gt;= 2)):
+    let result = {
+      phase = "open"
+      failures = failures
+      until = input.now + 5
+    }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-circuit-breakers/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">open | cooldown=blocked | half-open | extra=blocked | open again | stale refused | closed</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>This is a single-dependency, consecutive-failure policy. Count dependency failures according to your policy and keep caller validation errors out of that count. A normal successful observation resets the failure streak. The fixture performs no dependency I/O.</para>
+    <para>In a concurrent host, commit admission and state transitions atomically. Associate outcomes with the admitted call or breaker generation so delayed results from an older state cannot change the current breaker. Expose state and refusal metrics, and choose cooldowns separately from individual call deadlines.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-timeouts.html">Timeouts and deadlines</link> Bound each dependency call and recover a lost trial.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retry-backoff.html">Retry backoff with jitter</link> Space out retryable attempts within the caller’s budget.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

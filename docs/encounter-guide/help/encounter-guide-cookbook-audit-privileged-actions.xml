@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Audit privileged actions</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Bind the actor, action, target, and durable operation receipt.</para>
+    <para>A committed result must include the operation identity and revision. A denied request can carry a separate audit outcome without a commit receipt. This fixture constructs records in memory.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>Authenticated identity, a commit boundary, and a protected audit sink</td>
+          <td>Atomically bind the audit record to the committed operation where supported, or use a durable outbox. Restrict access and avoid copying secrets or submitted payloads into the audit trail.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let committed = audit.build({
+    actor = "ada"
+    action = "close"
+    target = "r-7"
+    outcome = "committed"
+    receipt = {
+      operation = "op-7"
+      revision = 3
+    }
+  })
+  let denied = audit.build({
+    actor = "lin"
+    action = "close"
+    target = "r-7"
+    outcome = "denied"
+    receipt = null
+  })
+  assert and(eq(committed.actor, "ada"), eq(committed.operation, "op-7"), eq(committed.revision, 3), eq(denied.outcome, "denied"), eq(denied.operation, null))
+    otherwise "Audit event lost attribution or commit status."
+  let result = f"{committed.actor}/{committed.action}/{committed.operation} | {denied.actor}/{denied.outcome}"
+
+process audit.build:
+  let input = eventInput
+  assert and(input.actor, input.action, input.target, includes(["committed", "denied"], input.outcome))
+    otherwise "Invalid audit identity or outcome."
+  let committed = input.outcome == "committed"
+  when committed:
+    assert and(input.receipt, at(input.receipt, "operation"), at(input.receipt, "revision"))
+      otherwise "Commit receipt required."
+  let result = {
+    actor = input.actor
+    action = input.action
+    target = input.target
+    outcome = input.outcome
+    operation = if(committed, input.receipt.operation, null)
+    revision = if(committed, input.receipt.revision, null)
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-audit-privileged-actions/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">ada/close/op-7 | lin/denied</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-transactional-outbox.html">Transactional outbox</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-metrics-and-receipts.html">Emit metrics and receipts</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

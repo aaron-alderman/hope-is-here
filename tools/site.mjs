@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { readTheory } from './theory.mjs';
 import { readPublication, renderPublication } from './publication.mjs';
 import { readSourceFiles, renderSourceCatalog, sourceHref } from './source.mjs';
+import { readQaReplay } from './qa-replay.mjs';
+import { readEncounterGuide } from './encounter-guide.mjs';
 
 const repo = fileURLToPath(new URL('..', import.meta.url));
 const sourceFiles = readSourceFiles(repo);
@@ -131,6 +133,16 @@ ${section('s-disputed-care-limits')}
 <p class="src2"><a href="evidence-technical.html#proof-disputed-care-correction">See the Encounter checks</a></p>`;
 }
 
+function renderQaReplay() {
+  const { rows, oldSnapshot } = readQaReplay();
+  return `${walkthroughTable('s-qa-correction-replay', ['Release', 'Count after each submission', 'Audit decisions'],
+    rows.map(({ version, tallies, decisions }) => [
+      esc(version), esc(tallies.split(',').join(' → ')), esc(decisions.split(',').join(', ')),
+    ]))}
+<p>Old tally without its observation history · <code>${esc(oldSnapshot)}</code></p>
+<p class="src2"><a href="${sourceHref('encounter/qa/replay.rel')}">Replay inputs and expected results</a> · <a href="${sourceHref('encounter/qa/replay-result.rel')}">Recorded run</a> · <a href="${sourceHref('tools/qa-replay.mjs')}">Run the replay tool</a></p>`;
+}
+
 function renderResponsibleHelp() {
   const cases = all('helpCase');
   const responses = new Map(all('helpResponse').map(({ attrs }) => [attrs.response, attrs.title]));
@@ -182,6 +194,68 @@ ${section('s-church-rehearsal')}
 ${table(['Case', 'Encounter decision'], rows)}
 ${section('s-church-human-trial')}
 <p class="src2"><a href="evidence.html#proof-church-ai-help">Lean and Encounter proofs</a> · <a href="${sourceHref('theory/proofs.xml')}">Case XML</a></p>`;
+}
+
+function renderAddressability() {
+  const executed = spawnSync(process.execPath, ['encounter/run.mjs', 'fixture.addressabilityWalkthrough'],
+    { cwd: repo, encoding: 'utf8' });
+  if (executed.status !== 0) throw new Error(executed.error?.message || executed.stderr || executed.stdout);
+  const { repair, workBoards } = JSON.parse(executed.stdout.slice(executed.stdout.indexOf('\n') + 1));
+  const cases = all('addressableCase');
+  if (cases.length !== repair.length) throw new Error('Addressable walkthrough case count differs from Encounter');
+  const repairRows = cases.map((item, index) => {
+    const decision = repair[index];
+    if (decision.variant !== item.attrs.variant || decision.verdict !== item.attrs.expected) {
+      throw new Error(`Unexpected binding decision for ${item.attrs.variant}`);
+    }
+    return [esc(item.attrs.title), decision.connection ? 'Bound' : 'Refused', text(item)];
+  });
+  const handles = (rows) => rows.map(({ handle }) => esc(handle)).join(', ');
+  const workRows = [
+    ['Original graph', handles(workBoards.impact)],
+    ['Remove Harborboard’s direct link', handles(workBoards.withoutDirect)],
+    ['Remove Harborboard’s remaining path', handles(workBoards.withoutHarborboard)],
+  ];
+  return `${section('s-addressability')}
+${section('s-addressable-repair')}
+${walkthroughTable('s-addressable-repair', ['Offer', 'Encounter decision', 'Reason'], repairRows)}
+<p class="src2"><a href="#s-cafe-binding-lifecycle">Follow the machine replacement and the old training take</a></p>
+${section('s-addressable-work-boards')}
+${walkthroughTable('s-addressable-work-boards', ['Change', 'What needs reassessment'], workRows)}
+${section('s-addressability-limits')}
+<p class="src2"><a href="evidence-technical.html#proof-addressable-binding">Binding proofs</a> · <a href="evidence-technical.html#proof-addressable-impact">Impact and retention proofs</a> · <a href="${sourceHref('encounter/modules/addressability.encounter')}">Encounter rules</a> · <a href="${sourceHref('lean/Addressability.lean')}">Lean source</a></p>`;
+}
+
+function renderCafeBindingLifecycle() {
+  const load = (coverage) => {
+    const run = spawnSync(process.execPath, ['encounter/run.mjs', 'fixture.cafeLifecycle', JSON.stringify({ coverage })],
+      { cwd: repo, encoding: 'utf8' });
+    if (run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
+    return JSON.parse(run.stdout.slice(run.stdout.indexOf('\n') + 1)).rows;
+  };
+  const labels = {
+    committed: 'Saved', replayed: 'Original receipt returned', 'save-failed': 'Save failed',
+    'operation-conflict': 'Operation ID already used', stale: 'Earlier revision refused', 'in-use': 'Version still in use',
+    unauthorized: 'Approval refused', 'coverage-unknown': 'Reference coverage incomplete',
+  };
+  const steps = load(true);
+  const cases = all('cafeLifecycleCase');
+  if (steps.length !== cases.length) throw new Error('Café lifecycle cases differ from Encounter');
+  const rows = cases.map((item, index) => {
+    const step = steps[index];
+    if (step.verdict !== item.attrs.expected) throw new Error(`Unexpected café decision for ${item.attrs.id}`);
+    const { revision, binding, take } = step.state;
+    const training = take ? `${esc(take.target.version)} (${take.active ? 'pinned' : 'released'})` : '—';
+    return [esc(item.attrs.title), esc(labels[step.verdict]), esc(revision),
+      esc(binding?.target.version ?? '—'), training, text(item)];
+  });
+  const unplugIndex = cases.findIndex(({ attrs }) => attrs.id === 'cafe-life-unplug');
+  const incomplete = load(false)[unplugIndex];
+  if (incomplete?.verdict !== 'coverage-unknown') throw new Error('Café unplug needs complete reference coverage');
+  return `${section('s-cafe-binding-lifecycle')}
+${walkthroughTable('s-cafe-binding-lifecycle', ['Request', 'Encounter decision', 'Saved revision', 'In the room', 'Training take', 'What happened'], rows)}
+${section('s-cafe-unplug-scope')}
+<p class="src2"><a href="evidence-technical.html#proof-cafe-binding-lifecycle">Lifecycle proofs</a> · <a href="${sourceHref('lean/BindingLifecycle.lean')}">Lean source</a></p>`;
 }
 
 function renderPhotoAlbum() {
@@ -532,6 +606,7 @@ ${section('s-qa-real-correction')}
 ${section('s-qa-correction-downstream')}
 ${section('s-qa-correction-review')}
 ${section('s-qa-correction-replay')}
+${renderQaReplay()}
 <p class="src2"><a href="${REPO}/commit/ac46d5e25387a8d4c877521f8fc18ddd7cdeb31453d752e622b927b38a6b744a">Original v0.4.7 source</a> · <a href="${REPO}/releases/tag/v0.4.8">v0.4.8 correction</a> · <a href="evidence-technical.html#proof-frontier-replay">Encounter and Lean checks</a></p>
 ${renderDisputedCareReview()}
 
@@ -565,6 +640,9 @@ ${readingLinks('place-applications')}
   { file: 'method.html', title: 'Encounter and the Lightning Method', body: `
 
 ${section('s-authoring')}
+<p class="src2"><a href="#s-addressable-repair">Repair Café binding</a> · <a href="#s-cafe-binding-lifecycle">Machine replacement and the old training take</a> · <a href="#s-addressable-work-boards">Work Boards dependency check</a></p>
+${renderAddressability()}
+${renderCafeBindingLifecycle()}
 ${section('s-no-hidden-defaults')}
 <p class="src2"><a href="${sourceHref('encounter/modules/aster.encounter')}">Check for permission to use a tool</a> · <a href="care.html#s-church-ai-handover">Task-specific permission in the Church on the Air case</a></p>
 ${renderPhotoAlbum()}
@@ -580,6 +658,16 @@ ${all('caseStudy').map((example) => `<article class="case-study" id="${esc(examp
 ${publicationSection('compiler-guide')}
 ${readingLinks('place-authoring')}
 ` },
+  { file: 'authoring.html', title: 'Authoring', body: `
+${publicationSection('authoring-overview')}
+${pageMenu('Authoring sections', [
+  ['authoring-introduction.html', 'Introduction to Authoring'],
+  ['authoring-languages.html', 'Encounter, XML, REL and Lean'],
+  ['applications.html', 'Application Suite'],
+])}
+` },
+  { file: 'authoring-introduction.html', title: 'Introduction to Authoring', body: publicationSection('authoring-intro') },
+  { file: 'authoring-languages.html', title: 'Encounter, XML, REL and Lean', body: publicationSection('authoring-languages') },
   { file: 'applications.html', title: 'Application Catalogue', body: `
 
 ${section('s-applications')}
@@ -630,7 +718,19 @@ ${section('s-public-evidence')}
 <p>${linkTotal.toLocaleString('en')} external links from ${hostCount.size} hosts, harvested from ${esc(citedIn)} into <a href="${sourceHref('theory/links.rel')}">theory/links.rel</a>. The most cited hosts:</p>
 <div class="hosts">${[...hostCount].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 30).map(([h, n]) => `<div><span>${esc(h)}</span> ${n}</div>`).join('')}</div>
 ` },
+  { file: 'assurance.html', title: 'Assurance', body: `
+${pageMenu('What can I check?', [
+  ['#assurance-permission', 'Permission and boundaries'],
+  ['#assurance-care', 'Care and handover'],
+  ['#assurance-corrections', 'Challenges and corrections'],
+  ['#assurance-reproduction', 'Reproduction and proofs'],
+  ['#assurance-research', 'Claims and research'],
+])}
+${['permission', 'care', 'corrections', 'reproduction', 'research'].map(
+  (topic) => publicationSection('assurance-' + topic)).join('\n')}
+` },
   { file: 'evidence.html', title: 'Proofs and Verification', body: `
+<p class="src2"><a href="assurance.html#assurance-reproduction">Assurance overview and ways to check</a></p>
 <p class="src2"><a href="#proof-church-ai-help">Church on the Air handover proofs</a> · <a href="care.html#s-church-human-trial">Witnessed human trial still needed</a></p>
 <p class="src2"><a href="#proof-responsible-help">Parent–child case proofs</a> · <a href="care.html#s-responsible-help-judgement">What still needs human judgement</a></p>
 ${section('s-intake-checks')}
@@ -687,9 +787,12 @@ const pages = authoredPages.flatMap((page) => {
     basic.body = `${theoryOverview()}${readerBody(entry, { showQuestion: true })}`;
   }
   if (page.file === 'evidence.html') {
+    basic.body = `<p class="src2"><a href="assurance.html">Explore Assurance by what you want to check</a></p>${basic.body}`;
     basic.body += pageMenu('Worked examples and verification', [
       ['method-technical.html#s-photo-album-access', 'v0.4.10 photo album walkthrough'],
       ['method-technical.html#s-photo-album-live-enforcement', 'What a live photo service still needs to enforce'],
+      ['method-technical.html#s-addressability', 'How the Repair Café and Work Boards connect things'],
+      ['method-technical.html#s-cafe-binding-lifecycle', 'What happens to the old machine and training take'],
       ['frontier-technical.html#s-qa-real-correction', 'A real correction from the v0.4.7 review'],
       ['frontier-technical.html#s-disputed-care-review', 'v0.4.9 disputed-care walkthrough'],
       ['frontier-technical.html#s-disputed-care-limits', 'What the case still needs verified'],
@@ -697,8 +800,18 @@ const pages = authoredPages.flatMap((page) => {
       ['evidence-technical.html#s-independent-verification', 'What still needs independent verification'],
     ]);
   }
+  if (page.file === 'applications.html') {
+    basic.title = 'Application Suite';
+    basic.body = `${publicationSection('authoring-suite')}
+<p class="src2"><a href="applications-technical.html#s-applications">Browse the full application catalogue</a> · <a href="walkthrough.html">Walk through how the applications fit together</a></p>
+${basic.body}`;
+  }
   if (page.file === 'method.html') {
     basic.body += pageMenu('Photo album walkthrough', [['method-technical.html#s-photo-album-access', 'See what happens at expiry or after withdrawal']]);
+    basic.body += pageMenu('Connecting things people rely on', [
+      ['method-technical.html#s-addressability', 'See how the café keeps the right machine version'],
+      ['method-technical.html#s-cafe-binding-lifecycle', 'Follow the machine replacement and the old training take'],
+    ]);
   }
   if (page.file === 'frontier.html') {
     basic.body += `${section('s-qa-real-correction')}
@@ -734,15 +847,28 @@ const movedTargets = (page) => {
   return redirects;
 };
 const legacyTargets = new Map(pages.map((page) => [page.file, movedTargets(page)]));
-const movedAnchors = (page) => [...legacyTargets.get(page.file)].map(([id, target]) =>
+const movedAnchors = (page) => [...(legacyTargets.get(page.file) ?? [])].map(([id, target]) =>
   `<p class="moved-anchor" id="${id}"><a href="${esc(target.href)}">Continue in ${esc(target.title)}</a></p>`
 ).join('');
 const navigation = [
-  ['Questions', 'index.html', '#questions'], ['Theory', 'theory.html'], ['Applications', 'applications.html'],
-  ['Evidence', 'evidence.html'], ['About', 'why.html'],
+  ['Questions', 'index.html', '#questions'], ['Theory', 'theory.html'], ['Authoring', 'authoring.html'],
+  ['Assurance', 'assurance.html'], ['About', 'why.html'],
 ];
-const siteNav = (current, group) => navigation.map(([label, file, fragment = '']) =>
-  `<li><a href="${file === current && fragment ? fragment : file + fragment}"${file === current ? ' aria-current="page"' : file === group ? ' class="nav-section"' : ''}>${label}</a></li>`
+const authoringPages = new Set(['authoring-introduction.html', 'authoring-languages.html',
+  'applications.html', 'applications-technical.html', 'method.html', 'method-technical.html',
+  'walkthrough.html', 'walkthrough-technical.html']);
+const assurancePages = new Set(['evidence.html', 'evidence-technical.html', 'verification.html',
+  'captures.html', 'public-work.html', 'public-work-technical.html']);
+const navParent = (page) => authoringPages.has(page.file) ? 'authoring.html'
+  : assurancePages.has(page.file) ? 'assurance.html' : page.navFile;
+const authoringMenu = (page) => authoringPages.has(page.file) || page.root ? pageMenu('Authoring sections', [
+  ['authoring.html', 'Authoring overview'],
+  ['authoring-introduction.html', 'Introduction to Authoring'],
+  ['authoring-languages.html', 'Encounter, XML, REL and Lean'],
+  ['applications.html', 'Application Suite'],
+].map(([file, label]) => [(page.root ?? '') + file, label]), page.file) : '';
+const siteNav = (current, group, root = '') => navigation.map(([label, file, fragment = '']) =>
+  `<li><a href="${file === current && fragment ? fragment : root + file + fragment}"${file === current ? ' aria-current="page"' : file === group ? ' class="nav-section"' : ''}>${label}</a></li>`
 ).join('');
 const renderPage = (page) => `<!DOCTYPE html>
 <html lang="en">
@@ -767,8 +893,8 @@ const renderPage = (page) => `<!DOCTYPE html>
 <meta name="twitter:image" content="${BASE}social.jpg">
 <link rel="canonical" href="${BASE}${page.file === 'index.html' ? '' : page.file}">
 <style>
-@font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:Cinzel;src:url("fonts/Cinzel-Variable.ttf") format("truetype");font-weight:400 900;font-display:swap}
+@font-face{font-family:Allura;src:url("${page.root ?? ''}fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Cinzel;src:url("${page.root ?? ''}fonts/Cinzel-Variable.ttf") format("truetype");font-weight:400 900;font-display:swap}
 :root{--night:#070d22;--deep:#0d1838;--ink:#e9ecf5;--dim:#a9b3cf;--gold:#e7c46b;--gold2:#b8913a;--line:rgba(231,196,107,.22);--card:rgba(255,255,255,.035)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -907,19 +1033,26 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
   .walkthrough-label{display:block;margin-top:7px;color:var(--dim);font:600 12px/1.4 system-ui,sans-serif}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+${page.root ? `.guide-chapter figure{margin:1rem 0}
+.guide-chapter pre{margin:1rem 0;padding:14px;overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:.85rem;line-height:1.5}
+.guide-chapter pre code{overflow-wrap:normal}
+.guide-chapter figcaption,.guide-chapter pre+figcaption{color:var(--dim)}
+.guide-chapter dt{font-weight:600;margin-top:.6rem}
+.guide-chapter dd{margin-inline-start:1rem}` : ''}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <nav class="toc" aria-label="Main navigation"><ul>
-${siteNav(page.file, page.navFile)}
+${siteNav(page.file, navParent(page), page.root)}
 </ul></nav>
 ${page.file === 'index.html' ? hero : `<header class="lead"><h1 class="paper-title">${esc(page.title)}</h1></header>`}
 <main id="main-content" tabindex="-1">
+${authoringMenu(page)}
 ${page.body}
 ${movedAnchors(page)}
 </main>
-<footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="${REPO}">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<footer>Hope is here · <a href="${page.root ?? ''}glossary.html">Glossary</a> · <a href="${page.root ?? ''}stewardship.html">Credits and licence</a> · <a href="${page.root ?? ''}source.html">Application source</a> · <a href="${REPO}">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
 function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));
@@ -948,6 +1081,7 @@ const directLinks = (html) => html.replace(/\bhref="([a-z-]+\.html)#([\w.-]+)"/g
   });
 const outputs = [
   ...pages.map((page) => [`docs/${page.file}`, directLinks(renderPage(page))]),
+  ...readEncounterGuide(repo, esc, pageMenu).map((page) => [`docs/${page.file}`, renderPage(page)]),
   ['docs/source.html', renderSourceCatalog(sourceFiles)],
 ];
 const pageIds = new Map(outputs.map(([file, contents]) => {

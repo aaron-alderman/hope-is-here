@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Record validation</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Validate shape before reading fields. Check field types before coercion, report field errors in a predictable order, and return a normalized value only for accepted input.</para>
+    <para>The example checks a valid record with a zero quantity, a record with a blank identifier and text quantity, a missing identifier, and a list supplied where a record is expected.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>value.describe</code>, <code>text.trim</code>, <code>number.isNatural</code></td>
+          <td>Invokes validation, inspects value shape and type, trims text, and checks for an unsigned integer. These operations are local.</td>
+        </tr>
+        <tr>
+          <th scope="row">Application boundary</th>
+          <td>A host decoder and input size limit</td>
+          <td>Decode the transport to values and enforce size and nesting bounds before validation. Apply authorization and domain checks separately.</td>
+        </tr>
+        <tr>
+          <th scope="row">Returning validation errors</th>
+          <td>A host response adapter</td>
+          <td>Translate the result into the caller’s error format and expose only the field identifiers and diagnostic detail the caller needs.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let valid = repair.validate({
+    id = "  r-7 "
+    quantity = 0
+  })
+  let invalid = repair.validate({
+    id = " "
+    quantity = "2"
+  })
+  let missing = repair.validate({ quantity = 2 })
+  let listInput = repair.validate([])
+  assert and(valid.ok, eq(valid.value.id, "r-7"), eq(valid.value.quantity, 0))
+    otherwise "Expected a normalized id and preserved zero quantity."
+  assert and(not(invalid.ok), eq(invalid.value, null), eq(invalid.errors, ["id:empty", "quantity:natural-required"]))
+    otherwise "Expected both field errors in declaration order."
+  assert and(eq(missing.errors, ["id:text-required"]), eq(listInput.errors, ["record:required"]))
+    otherwise "Expected missing-field and shape errors."
+  let result = f"valid={valid.value.id}/{valid.value.quantity} | invalid={at(invalid.errors, 0)},{at(invalid.errors, 1)} | shape={at(listInput.errors, 0)}"
+
+process repair.validate:
+  let input = eventInput
+  let shape = port value.describe { value = input }
+  let result = {
+    ok = false
+    value = null
+    errors = ["record:required"]
+  }
+  when shape.plain:
+    let id = at(input, "id")
+    let quantity = at(input, "quantity")
+    let idType = port value.describe { value = id }
+    let natural = port number.isNatural { value = quantity }
+    let trimmed = ""
+    when idType.type == "string":
+      let trimmed = port text.trim { value = id }
+    let idErrors = if(idType.type == "string", if(trimmed, [], ["id:empty"]), ["id:text-required"])
+    let errors = append(idErrors, if(natural, [], ["quantity:natural-required"]))
+    let ok = count(errors) == 0
+    let result = {
+      ok = ok
+      value = if(ok, {
+        id = trimmed
+        quantity = quantity
+      }, null)
+      errors = errors
+    }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-record-validation/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "value.describe")
+("application", "grant", "text.trim")
+("application", "grant", "number.isNatural")</programlisting>
+    <screen role="expected-stdout">valid=r-7/0 | invalid=id:empty,quantity:natural-required | shape=record:required</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>Decide whether extra fields are accepted, rejected, or projected away. This example projects only id and quantity into its accepted value. Check ranges and cross-field invariants after shape and type have been established.</para>
+    <para>Use a structured error when several independent checks can fail together. Keep normalized values off the success path until every required check passes.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-state-machines.html">State machines</link> Check state-dependent invariants after input validation.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

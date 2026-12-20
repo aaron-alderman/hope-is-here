@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Validate startup configuration</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Check required configuration before admitting traffic.</para>
+    <para>Normalize configuration at startup and return an explicit readiness result. This fixture checks a valid worker count, a missing count, and a zero count.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke, number.isNatural, number.calculate</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A trusted configuration source and a startup supervisor</td>
+          <td>Load approved settings, validate them before opening the listener, and expose readiness only after required resources are available.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let good = startup.check({ workers = 2 })
+  let missing = startup.check({})
+  let zero = startup.check({ workers = 0 })
+  assert and(good.ready, eq(good.workers, 2), eq(missing.reason, "workers-required"), eq(zero.reason, "workers-positive"))
+    otherwise "Startup admitted invalid configuration."
+  let result = f"ready workers={good.workers} | {missing.reason} | {zero.reason}"
+
+process startup.check:
+  let workers = at(eventInput, "workers")
+  let natural = port number.isNatural { value = workers }
+  let ready = and(natural, workers &gt; 0)
+  let result = {
+    ready = ready
+    workers = if(ready, workers, null)
+    reason = if(natural, if(ready, null, "workers-positive"), "workers-required")
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-startup-validation/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.isNatural")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">ready workers=2 | workers-required | workers-positive</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-probes.html">Readiness and liveness probes</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

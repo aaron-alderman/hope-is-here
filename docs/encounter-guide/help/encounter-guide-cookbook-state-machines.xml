@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>State machines</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Represent the current state and the requested event as data. A transition process checks whether the pair is allowed and returns a receipt containing the previous and next states. Keep the transition separate from I/O so you can exercise the same rules from a CLI, HTTP handler, or worker.</para>
+    <para>This repair workflow moves from open to assigned to done. The example checks a valid sequence and refuses both an early completion and an unknown event.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code></td>
+          <td>Calls the linked transition process. The state, action, and receipt are ordinary records.</td>
+        </tr>
+        <tr>
+          <th scope="row">Persistent workflow</th>
+          <td>A bound revision store with <code>storage.snapshot</code> and <code>storage.cas</code></td>
+          <td>Read the current state and commit the accepted transition atomically against its revision.</td>
+        </tr>
+        <tr>
+          <th scope="row">External notification</th>
+          <td>A host delivery adapter or a durable outbox and worker</td>
+          <td>Deliver the notification after the transition has been committed. Use a stable event identity when delivery can be retried.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let assigned = repair.transition({
+    state = "open"
+    action = "assign"
+  })
+  let done = repair.transition({
+    state = assigned.next
+    action = "complete"
+  })
+  assert eq(assigned.previous, "open")
+    otherwise "Expected an open repair."
+  assert eq(done.next, "done")
+    otherwise "Expected a completed repair."
+  let early = "missing refusal"
+  try:
+    let unexpected = repair.transition({
+      state = "open"
+      action = "complete"
+    })
+  catch fault:
+    let early = fault.message
+  let unknown = "missing refusal"
+  try:
+    let unexpected = repair.transition({
+      state = "assigned"
+      action = "reopen"
+    })
+  catch fault:
+    let unknown = fault.message
+  assert and(eq(early, "Invalid transition."), eq(unknown, "Invalid transition."))
+    otherwise "Expected invalid transitions to be refused."
+  let result = f"{assigned.previous} to {assigned.next} to {done.next} | both invalid transitions refused"
+
+process repair.transition:
+  let input = eventInput
+  let transitions = {
+    open = { assign = "assigned" }
+    assigned = { complete = "done" }
+    done = {}
+  }
+  let actions = or(at(transitions, input.state), {})
+  let next = at(actions, input.action)
+  assert next
+    otherwise "Invalid transition."
+  let result = {
+    previous = input.state
+    action = input.action
+    next = next
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-state-machines/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">open to assigned to done | both invalid transitions refused</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>Treat an invalid transition as a command refusal and keep the previous state. Choose explicitly whether cancellation, reopening, and repeated actions are accepted in each state. Store any state-dependent invariants and their tests alongside the transition table.</para>
+    <para>For a hosted workflow, a transition result is a proposal until the store commits it. Use optimistic concurrency to reject a change computed from a stale state. Put reliable external work in a durable outbox committed with the transition when the host supports that transaction boundary.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-cqrs.html">CQRS</link> Use a state transition behind a command entry.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retries.html">Idempotent retries with optimistic concurrency</link> Commit against the expected revision.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Partition accepted and rejected rows</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Keep valid rows and diagnostics in one traversal.</para>
+    <para>Advance the source position on both paths. This fixture accepts positive quantities from an already decoded list of records and reports one-based positions for rejected rows.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A decoder and a diagnostic sink</td>
+          <td>Preserve input ordering and source offsets. Bound the amount of rejected data retained in reports.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let partition = rows.partition([{ quantity = 2 }, { quantity = 0 }, { quantity = 9 }])
+  assert and(eq(partition.accepted, [2, 9]), eq(partition.rejected, [2]), eq(partition.position, 3))
+    otherwise "Partition lost its input position or order."
+  let result = f"accepted={count(partition.accepted)} | rejected row={at(partition.rejected, 0)}"
+
+process rows.partition:
+  let result = fold eventInput as row using state = {
+    accepted = []
+    rejected = []
+    position = 0
+  }:
+    let position = state.position + 1
+    let valid = row.quantity &gt; 0
+    yield {
+      accepted = if(valid, append(state.accepted, [row.quantity]), state.accepted)
+      rejected = if(valid, state.rejected, append(state.rejected, [position]))
+      position = position
+    }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-partition-rows/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">accepted=2 | rejected row=2</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-record-validation.html">Record validation</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

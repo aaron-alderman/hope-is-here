@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>CQRS: commands and queries</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Give commands and queries separate process entries. The command checks a revision and returns the next state. The query builds a read view from a supplied snapshot without changing it. Both can operate on the same underlying state model.</para>
+    <para>This example previews an open repair, closes it, checks the retained snapshot, and rejects a command based on the old revision.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code></td>
+          <td>Invokes distinct command and query processes. The state and its revision live in ordinary records. The caller explicitly passes each snapshot.</td>
+        </tr>
+        <tr>
+          <th scope="row">Store-backed command</th>
+          <td>Hosted <code>storage.cas</code> grant and a bound revision store</td>
+          <td>Apply an atomic append at the expected base revision. Use operationId and the store’s binding fields to identify retries and check conflicts.</td>
+        </tr>
+        <tr>
+          <th scope="row">Store-backed query</th>
+          <td>Hosted <code>storage.snapshot</code> grant and a bound revision store</td>
+          <td>Read a Current or Exact snapshot, then compute the query projection. Grant <code>storage.operation</code> separately if the application looks up a prior operation receipt.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let snapshot = {
+    revision = 0
+    repair = {
+      id = "r-7"
+      status = "open"
+    }
+  }
+  let before = query.open(snapshot)
+  let next = command.close({
+    snapshot = snapshot
+    base = 0
+    id = "r-7"
+  })
+  let after = query.open(next)
+  assert eq(before, ["r-7"])
+    otherwise "Expected one open repair."
+  assert and(eq(after, []), eq(next.revision, 1))
+    otherwise "Expected a closed repair at revision one."
+  assert eq(snapshot.repair.status, "open")
+    otherwise "The original snapshot changed."
+  let refusal = "missing refusal"
+  try:
+    let unexpected = command.close({
+      snapshot = next
+      base = 0
+      id = "r-7"
+    })
+  catch fault:
+    let refusal = fault.message
+  assert refusal == "Stale revision."
+    otherwise "Expected a stale revision refusal."
+  let result = f"open {count(before)} to {count(after)} | revision {next.revision} | {refusal}"
+
+process command.close:
+  let command = eventInput
+  let snapshot = command.snapshot
+  assert command.base == snapshot.revision
+    otherwise "Stale revision."
+  assert and(eq(command.id, snapshot.repair.id), eq(snapshot.repair.status, "open"))
+    otherwise "Expected an open repair with that id."
+  let result = {
+    revision = snapshot.revision + 1
+    repair = {
+      id = command.id
+      status = "closed"
+    }
+  }
+
+process query.open:
+  let repair = eventInput.repair
+  let result = if(repair.status == "open", [repair.id], [])</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-cqrs/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">open 1 to 0 | revision 1 | Stale revision.</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>The in-memory revision assertion illustrates the command contract. For concurrent writers, put the revision check at the store’s atomic write boundary with storage.cas. Its contract also requires the operation binding and document inputs. Grant queries only the read operations they use.</para>
+    <para>Choose whether a projection is computed on each read or built from events and stored independently. An asynchronous projection can lag a command receipt. Return the revision the query actually read so callers can compare it with the command’s revision.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-execution.html">Execution model</link> See the distinction between process evaluation and host effects.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

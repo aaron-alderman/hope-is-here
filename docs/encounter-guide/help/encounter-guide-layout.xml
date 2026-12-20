@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article xmlns="http://docbook.org/ns/docbook" version="5.2" xml:lang="en">
+  <info>
+    <title>Lexical syntax and layout</title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="lines">
+    <title>Physical lines and logical statements</title>
+    <para>The module header occupies one physical line. Blank lines and whole-line <code>#</code> comments are ignored. Quoted strings close on the physical line. A logical statement can continue across several physical lines while an expression delimiter stays open.</para>
+    <figure xml:id="layout-indentation" role="layout-diagram">
+      <title>Indentation opens and closes a suite</title>
+      <orderedlist role="layout-flow">
+        <listitem>
+          <para><emphasis role="bold">0 spaces · Process header</emphasis></para>
+          <para><code>process cli.main:</code></para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">2 spaces · Open a conditional suite</emphasis></para>
+          <para><code>when job.minutes &gt; 0:</code></para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">4 spaces · Inside the suite</emphasis></para>
+          <para><code>let result = job.name</code></para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">2 spaces · Back in the process body</emphasis></para>
+          <para><code>let result = concat(</code></para>
+        </listitem>
+      </orderedlist>
+    </figure>
+    <para>The diagram excerpts the <code>/2</code> example below. Use two ASCII spaces per suite level. Returning to the process body's indentation ends the <code>when</code> suite, so the final formatting assignment runs after the conditional.</para>
+    <figure xml:id="layout-continuation" role="layout-diagram">
+      <title>Three physical lines form one statement</title>
+      <orderedlist role="layout-flow">
+        <listitem>
+          <para><emphasis role="bold">Start · Open the call</emphasis></para>
+          <para><code>let result = concat(</code></para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Continue · Supply the arguments</emphasis></para>
+          <para><code>result, ": ", job.minutes</code></para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Close · Complete the assignment</emphasis></para>
+          <para><code>)</code></para>
+        </listitem>
+      </orderedlist>
+    </figure>
+    <para>The open parenthesis keeps the assignment going. Indentation within that continuation helps readers see the arguments. A statement such as <code>when</code> uses a colon and a new indentation level to introduce a suite.</para>
+  </section>
+  <section xml:id="tokens">
+    <title>Tokens that matter</title>
+    <para>In /1 write <code>$name</code> and use named operator calls. In /2 write <code>name</code> and use commas between list members. /2 identifiers begin with an ASCII letter or underscore and continue with ASCII letters, digits, or underscores. Both versions use double-quoted strings with JSON escapes.</para>
+    <figure xml:id="layout-record-fields" role="layout-diagram layout-record-fields">
+      <title>Record fields in /1 and /2</title>
+      <itemizedlist role="layout-record-forms">
+        <listitem>
+          <para><emphasis role="bold">/1 · Semicolon separates fields</emphasis></para>
+          <literallayout class="monospaced">let job = {
+  name = "lamp";
+  minutes = 10
+}</literallayout>
+          <para>The physical newline continues the record. The semicolon after <code>"lamp"</code> separates the fields.</para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">/2 · Physical newline separates fields</emphasis></para>
+          <literallayout class="monospaced">let job = {
+  name = "lamp"
+  minutes = 10
+}</literallayout>
+          <para>The newline after <code>"lamp"</code> separates the fields. A single-field record can fit on one line.</para>
+        </listitem>
+      </itemizedlist>
+    </figure>
+    <figure xml:id="layout-rules" role="layout-diagram layout-rules">
+      <title>Accepted and rejected layout forms</title>
+      <informaltable>
+        <thead>
+          <tr>
+            <th scope="col">Case</th>
+            <th scope="col">Accepted form</th>
+            <th scope="col">Rejected form</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Whole-line comment</th>
+            <td>Start the line with <code>#</code> after optional spaces.</td>
+            <td>A trailing <code>#</code> comment after a statement.</td>
+          </tr>
+          <tr>
+            <th scope="row">Suite indentation</th>
+            <td>Two spaces per suite level.</td>
+            <td>A tab in place of the required indentation.</td>
+          </tr>
+          <tr>
+            <th scope="row">/2 record separators</th>
+            <td>A physical newline between fields.</td>
+            <td><code>{ name = "lamp"; minutes = 10 }</code></td>
+          </tr>
+          <tr>
+            <th scope="row">/2 expression grouping</th>
+            <td><code>(b * 10) + 25</code></td>
+            <td><code>b * 10 + 25</code></td>
+          </tr>
+        </tbody>
+      </informaltable>
+    </figure>
+  </section>
+  <section xml:id="layout-v1">
+    <title>Run the /1 layout example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory with the /1 compiler.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  let job = {
+    name = "lamp";
+    minutes = 10
+  }
+  let result = "empty"
+  when $job.minutes:
+    let result = $job.name
+  let result = concat(
+    $result, ": ", $job.minutes
+  )</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/layout-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">lamp: 10</screen>
+  </section>
+  <section xml:id="layout-v2">
+    <title>Run the /2 layout example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory with the /2 compiler.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let job = {
+    name = "lamp"
+    minutes = 10
+  }
+  let result = "empty"
+  when job.minutes &gt; 0:
+    let result = job.name
+  let result = concat(
+    result, ": ", job.minutes
+  )</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/layout-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">lamp: 10</screen>
+  </section>
+</article>

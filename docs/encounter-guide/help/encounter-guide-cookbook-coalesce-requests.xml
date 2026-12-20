@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Coalesce identical requests</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Share one in-flight read among callers with an equivalent request key.</para>
+    <para>The first caller owns the work. A matching caller joins its waiter list. An unrelated key gets its own owner. The key includes the authority scope.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke, record.put</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>An atomic in-flight registry and a notification channel</td>
+          <td>Reserve the owner atomically and deliver completion or refusal to waiters. Bound waiter count and handle owner timeout and cancellation.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let owner = flight.enter({
+    active = {}
+    key = "tenant-a/r-7"
+    caller = "one"
+  })
+  let join = flight.enter({
+    active = owner.active
+    key = "tenant-a/r-7"
+    caller = "two"
+  })
+  let separate = flight.enter({
+    active = join.active
+    key = "tenant-b/r-7"
+    caller = "three"
+  })
+  let waiters = at(separate.active, "tenant-a/r-7")
+  assert and(eq(owner.role, "owner"), eq(join.role, "waiter"), eq(separate.role, "owner"), eq(waiters, ["one", "two"]))
+    otherwise "Bad owner or waiter allocation."
+  let result = f"first={owner.role} | duplicate={join.role} | other tenant={separate.role}"
+
+process flight.enter:
+  let input = eventInput
+  let prior = at(input.active, input.key)
+  let next = port record.put {
+    record = input.active
+    key = input.key
+    value = append(or(prior, []), [input.caller])
+  }
+  let result = {
+    role = if(prior, "waiter", "owner")
+    active = next
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-coalesce-requests/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "record.put")</programlisting>
+    <screen role="expected-stdout">first=owner | duplicate=waiter | other tenant=owner</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-timeouts.html">Timeouts and deadlines</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

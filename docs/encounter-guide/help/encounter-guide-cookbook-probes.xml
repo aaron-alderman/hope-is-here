@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Readiness and liveness probes</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Readiness asks whether an instance should receive new traffic. Liveness asks whether the running instance is able to make progress. A startup signal can tell the supervisor when to begin normal probing. Give the three signals separate outputs so a dependency outage can remove traffic without prompting a restart.</para>
+    <para>The fixture tests starting, ready, dependency failure, draining, and a stalled heartbeat. Readiness combines startup, dependency availability, drain state, and progress. Liveness uses only recent local progress.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Classifies supplied startup, dependency, drain, and heartbeat observations. The fixture records decisions and does not serve HTTP.</td>
+        </tr>
+        <tr>
+          <th scope="row">Readiness routing</th>
+          <td>A host endpoint or supervisor integration and a traffic controller</td>
+          <td>Expose readiness separately and stop routing new work when it fails. The drain signal should feed the same check.</td>
+        </tr>
+        <tr>
+          <th scope="row">Liveness and startup</th>
+          <td>A trusted clock, a local progress signal, and a supervisor</td>
+          <td>Record progress from the work loop being monitored. Configure startup grace and failure thresholds in the supervisor. Let that supervisor decide when a persistent liveness failure triggers restart.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let starting = probes.evaluate({
+    initialized = false
+    dependency = true
+    draining = false
+    heartbeat = 9
+    now = 10
+  })
+  let ready = probes.evaluate({
+    initialized = true
+    dependency = true
+    draining = false
+    heartbeat = 9
+    now = 10
+  })
+  let impaired = probes.evaluate({
+    initialized = true
+    dependency = false
+    draining = false
+    heartbeat = 9
+    now = 10
+  })
+  let draining = probes.evaluate({
+    initialized = true
+    dependency = true
+    draining = true
+    heartbeat = 9
+    now = 10
+  })
+  let stalled = probes.evaluate({
+    initialized = true
+    dependency = true
+    draining = false
+    heartbeat = 4
+    now = 10
+  })
+  assert and(not(starting.startup), not(starting.ready), ready.startup, ready.ready, ready.live)
+    otherwise "Startup must gate readiness."
+  assert and(not(impaired.ready), impaired.live, not(draining.ready), draining.live)
+    otherwise "Dependency failure and draining should remove traffic while the instance remains live."
+  assert and(not(stalled.ready), not(stalled.live))
+    otherwise "Stalled work should fail both probes."
+  let result = f"startup={starting.startup} | ready={ready.ready} | dependency live={impaired.live} | draining ready={draining.ready} | stalled live={stalled.live}"
+
+process probes.evaluate:
+  let input = eventInput
+  let age = input.now - input.heartbeat
+  let live = and(age &gt;= 0, age &lt;= 5)
+  let result = {
+    startup = input.initialized
+    ready = and(input.initialized, input.dependency, not(input.draining), live)
+    live = live
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-probes/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">startup=false | ready=true | dependency live=true | draining ready=false | stalled live=false</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>The fixture begins with a known heartbeat and treats a heartbeat age above five ticks as stalled. A host should define how it treats a missing heartbeat during startup. Use a signal from the service loop whose progress matters; a separate timer can keep firing while the service loop is stuck.</para>
+    <para>Keep probe endpoints cheap. Use precomputed dependency observations for readiness and avoid calling remote services from liveness. The host can map each Boolean to a separate endpoint response and apply its failure threshold before changing routing or restarting the process.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-health-checks.html">Health checks</link> Collect the dependency observations that feed readiness.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-graceful-shutdown.html">Graceful shutdown</link> Turn readiness off as draining begins.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

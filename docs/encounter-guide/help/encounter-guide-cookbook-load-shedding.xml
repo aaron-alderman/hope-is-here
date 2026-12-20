@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Load shedding</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Refuse some work early when pressure threatens response time or capacity. This priority policy stops accepting optional work at the low threshold and stops accepting all new work at the hard ceiling. A refusal never takes a slot.</para>
+    <para>The fixture starts with two jobs in flight. It sheds an optional request, admits a critical request into the last slot, refuses another critical request at the hard limit, then admits a fresh request after load falls.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>number.calculate</code></td>
+          <td>Checks a supplied in-flight count against two thresholds and returns an admission decision and updated count.</td>
+        </tr>
+        <tr>
+          <th scope="row">Live pressure signal</th>
+          <td>A trusted host counter or queue measurement and atomic admission</td>
+          <td>Classify the work before expensive processing. Reserve each accepted slot and release it exactly once when the work leaves the protected boundary.</td>
+        </tr>
+        <tr>
+          <th scope="row">Refusal path</th>
+          <td>An inexpensive host response channel and metrics</td>
+          <td>Return overload promptly. For HTTP, map service overload to the host’s temporary-unavailability response, and keep refusal metrics by class.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let optional = shed.offer({
+    inFlight = 2
+    class = "optional"
+  })
+  let critical = shed.offer({
+    inFlight = optional.inFlight
+    class = "critical"
+  })
+  let hardLimit = shed.offer({
+    inFlight = critical.inFlight
+    class = "critical"
+  })
+  let afterRecovery = shed.offer({
+    inFlight = 1
+    class = "optional"
+  })
+  assert and(eq(optional.status, "shed"), eq(optional.reason, "reserve"), eq(optional.inFlight, 2))
+    otherwise "Expected optional work to be shed before the last slot."
+  assert and(eq(critical.status, "accepted"), eq(critical.inFlight, 3))
+    otherwise "Expected critical work to use the final slot."
+  assert and(eq(hardLimit.status, "shed"), eq(hardLimit.reason, "ceiling"), eq(hardLimit.inFlight, 3))
+    otherwise "The hard ceiling must apply to critical work."
+  assert and(eq(afterRecovery.status, "accepted"), eq(afterRecovery.inFlight, 2))
+    otherwise "Expected admission after load falls."
+  let result = f"optional={optional.reason} | critical={critical.status} | full={hardLimit.reason} | recovery={afterRecovery.status}"
+
+process shed.offer:
+  let input = eventInput
+  assert includes(["optional", "critical"], input.class)
+    otherwise "Unknown work class."
+  let full = input.inFlight &gt;= 3
+  let reserve = and(input.class == "optional", input.inFlight &gt;= 2)
+  let refused = or(full, reserve)
+  let result = {
+    status = if(refused, "shed", "accepted")
+    reason = if(full, "ceiling", if(reserve, "reserve", null))
+    inFlight = if(refused, input.inFlight, input.inFlight + 1)
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-load-shedding/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "number.calculate")</programlisting>
+    <screen role="expected-stdout">optional=reserve | critical=accepted | full=ceiling | recovery=accepted</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>An overload signal can come from in-flight count, queue age, or a measured resource ceiling. Keep the admission path cheap and derive priority from policy or trusted identity. Observe actual pressure before adjusting thresholds.</para>
+    <para>Backpressure asks producers to respect a capacity signal. Load shedding makes an immediate refusal when accepting would exceed policy. Avoid automatic retries that overwhelm the service again. A retry budget with jitter helps callers spread fresh attempts.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-backpressure.html">Backpressure</link> Feed a capacity signal back to producers.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retry-backoff.html">Retry backoff with jitter</link> Space out eligible retries.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-graceful-degradation.html">Graceful degradation</link> Offer a reduced result when useful work can still be served.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

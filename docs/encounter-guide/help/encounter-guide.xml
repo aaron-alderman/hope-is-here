@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Encounter Language Guide</title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="start">
+    <title>Start here</title>
+    <para><link xlink:href="../downloads/encounter-language-guide.zip">Download full Language Guide (ZIP)</link></para>
+    <para>Read the version comparison for the quickest introduction. Use the reference for exact syntax, or follow the execution walkthrough to understand what happens when a program runs.</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-versions.html">Encounter /1 and /2</link> Original language and human-friendly source forms side by side.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-execution.html">Execution model</link> Modules, entry points, process scope, and granted effects.</para>
+      </listitem>
+      <listitem>
+        <para><link xlink:href="encounter-guide-ports-and-grants.html">Ports and grants</link> Follow a REL grant to a port call and test a missing grant.</para>
+      </listitem>
+      <listitem>
+        <para><link xlink:href="encounter-guide-application-declarations.html">Application declarations and entry points</link> Connect REL modules, entries, datasets, and grants.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-layout.html">Lexical syntax and layout</link> Tokens, indentation, continuations, and record fields.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-grammar.html">Grammar</link> Complete native /1 and /2 EBNF in one place.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="reference">
+    <title>Construct reference</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-keywords.html">Keyword and source-form index</link> Contextual words, literals, and execution bindings.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-operators.html">Built-in operator index</link> Every named native built-in, with runnable examples.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="process-source-v1.html">Encounter /1 Language Spec</link> Complete native /1 reference and operator catalogue.</para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="process-source-v2.html">Encounter /2 Language Spec</link> Complete native /2 reference, including infix operators.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="cookbook">
+    <title>Cookbook</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Encounter Cookbook</link> Message passing, publish/subscribe, CQRS, and weak-map alternatives.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="worked-projects">
+    <title>Worked projects</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-projects.html">Encounter worked projects</link> Download the invoice CLI, inventory import, HTTP status endpoint, and Repair Café.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+  <section xml:id="minicrypt">
+    <title>Minicrypt</title>
+    <para><link xlink:href="encounter-guide-minicrypt.html">Minicrypt Survival Guide</link> Read the training stories, recorded Encounter replays, and institutional evidence checks.</para>
+  </section>
+</article>

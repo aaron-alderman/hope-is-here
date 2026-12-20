@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Inventory import</title>
+    <releaseinfo>Encounter Language Guide · Worked projects</releaseinfo>
+  </info>
+  <section xml:id="what-you-will-build">
+    <title>What you’ll build and learn</title>
+    <para>Import a small stock list and see how Encounter turns CSV into validated inventory. Follow csv.read from its REL grant to the parsed rows, then watch a fold build the inventory one accepted row at a time.</para>
+    <para>Start with the sample to see two items and seven units. Try the duplicate-SKU scenario next. The importer reports line 3. The offline example lets you reproduce the refusal in your browser.</para>
+  </section>
+  <section xml:id="start">
+    <title>Download the source</title>
+    <para><link xlink:href="../downloads/encounter-project-inventory-import.zip">Download source ZIP</link> · <link xlink:href="../downloads/encounter-project-inventory-import.zip.sha256">SHA-256</link></para>
+    <para>The archive contains main.encounter, application.rel, and the pinned inventory.rel sample. Use the Encounter /2 compiler from the catalogue and run the commands from the unpacked directory.</para>
+  </section>
+  <section xml:id="offline">
+    <title>Run in a browser offline</title>
+    <para><link xlink:href="../downloads/encounter-project-inventory-import-offline.html">Download offline HTML</link> · <link xlink:href="../downloads/encounter-project-inventory-import-offline.html.sha256">Offline HTML SHA-256</link></para>
+    <para>Save the HTML file and open it in a browser. The evaluator, Encounter source, REL declaration, and initial fixture are embedded in the file. Edit the CSV, run the import, or load the duplicate-SKU example. The browser runs the same Encounter process as the CLI. The demo needs no server, network requests, or installed Encounter executable.</para>
+  </section>
+  <section xml:id="run">
+    <title>Run and test the project</title>
+    <para>
+      <code>encounter-v2 run --declaration . application.rel</code> returns <code>Imported 2 items, 7 units.</code>.</para>
+    <para>
+      <code>encounter-v2 test --declaration . application.rel</code> returns <code>passing test.rows and test.reject results</code>.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Host capabilities</title>
+    <para>The /2 CLI host supplies the declared application.data dataset. The parser and checks use csv.read, text.trim, number.parse, number.isNatural, and number.calculate. kernel.invoke links the importer and its tests. A production file picker or store writer would require its own adapter and grant.</para>
+  </section>
+  <section xml:id="design">
+    <title>How the project works</title>
+    <para>The REL dataset supplies CSV source text. The importer verifies the header and column count, normalizes SKUs, rejects duplicates, and accumulates validated rows and units. Row errors carry the original CSV line number.</para>
+    <para>The declaration pins the fixture bytes. If you change inventory.rel for another example, update its SHA-256 in the declaration. This project reports an in-memory import proposal; committing it to inventory belongs at an explicitly granted store boundary.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related material</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-projects.html">Worked projects index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-file-import-export.html">File import and export</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-record-validation.html">Record validation</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

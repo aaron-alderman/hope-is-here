@@ -1,0 +1,5825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minicrypt Formation training · Hope is here</title>
+<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hope is here">
+<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/encounter-guide/docs/encounter-guide-minicrypt-training.html">
+<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TanksAaron">
+<meta name="twitter:creator" content="@TanksAaron">
+<meta name="twitter:title" content="Hope is here">
+<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/encounter-guide/docs/encounter-guide-minicrypt-training.html">
+<style>
+@font-face{font-family:Allura;src:url("../../fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Cinzel;src:url("../../fonts/Cinzel-Variable.ttf") format("truetype");font-weight:400 900;font-display:swap}
+:root{--night:#070d22;--deep:#0d1838;--ink:#e9ecf5;--dim:#a9b3cf;--gold:#e7c46b;--gold2:#b8913a;--line:rgba(231,196,107,.22);--card:rgba(255,255,255,.035)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}a:hover{color:#fff}
+code{overflow-wrap:anywhere}
+.skip-link{position:fixed;inset-block-start:8px;inset-inline-start:12px;z-index:10;padding:10px 14px;background:var(--night);border:1px solid var(--gold);border-radius:6px;transform:translateY(calc(-100% - 10px))}
+.skip-link:focus{transform:none}
+.hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
+.hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
+.hero-wordmark{margin:0;padding:26px 16px 12px;display:grid;text-align:center;color:#ffe9ae;text-shadow:0 3px 18px #050c21,0 1px 2px #050c21}
+.hero-wordmark .script{font:400 clamp(88px,12vw,157px)/.78 Allura,"Segoe Script",cursive}
+.hero-wordmark .roman{font:650 clamp(27px,4.5vw,58px)/1.1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.17em;padding-left:.17em}
+header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
+header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
+nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
+nav.toc>ul{list-style:none;margin:0 auto;padding:2px 12px;display:flex;flex-wrap:wrap;gap:0 clamp(0px,2vw,18px);justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
+nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 8px}
+.page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
+.home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
+.home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
+.reading-links ul{margin:16px 0 21px;padding:0;list-style:none}
+.reading-links li{margin:6px 0}
+.reading-links a{display:inline-block;padding:4px 0;text-underline-offset:3px}
+.reader-intro{max-width:64ch;margin:28px 0 22px}
+.reader-intro h2{margin:20px 0 6px;border:0;padding:0;font-size:21px}
+.reader-scene{border-top:1px solid var(--line);padding-top:8px}
+.reader-scene h3{margin:16px 0 4px;color:var(--ink);font-size:17px}
+.home-principles h2,.home-reading h2{margin:18px 0 3px;padding:0;border:0;font-size:18px}
+.home-principles p{max-width:65ch;margin:0 0 12px}
+.home-reading{border-top:1px solid var(--line);margin-top:10px}
+.home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
+.home-credit{margin:16px 0 12px}
+.home-opening{max-width:66ch;margin:25px 0 20px}
+.home-opening h2,.home-paths h2,.home-connection h2{border:0;margin:0 0 12px;padding:0;font-size:clamp(24px,4vw,34px);line-height:1.2;text-wrap:balance}
+.home-opening h2{color:var(--gold)}
+.home-paths{margin:26px 0}
+.home-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.home-path-grid article{border-top:1px solid var(--line);padding-top:12px}
+.home-path-grid h3{margin:0 0 6px;color:var(--ink);font-size:21px;line-height:1.25}
+.home-path-grid p{margin-bottom:10px}
+.home-path-grid .page-menu ul{margin:0}
+.home-connection{max-width:66ch;margin:26px 0 32px;padding-inline-start:16px;border-inline-start:2px solid var(--line)}
+.glossary{max-width:66ch;margin:8px 0}
+.glossary>div{border-top:1px solid var(--line);padding:14px 0}
+.glossary dt{font-size:20px;font-weight:600;color:var(--ink)}
+.glossary dd{margin:3px 0 0}
+.glossary p{margin:0 0 4px}
+.theory-overview ul{list-style:none;padding:0;margin:0;max-width:68ch}
+.theory-overview li{border-top:1px solid var(--line);padding:11px 0}
+.theory-overview a{font-size:20px;text-underline-offset:3px}
+.theory-overview p{margin:2px 0 0}
+.theory-overview+.reader-intro{border-top:1px solid var(--line);padding-top:12px}
+.question-index h2{border:0;margin:12px 0 13px;padding:0;font-size:clamp(24px,4vw,34px)}
+.question-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 38px}
+.question-groups section{border-top:1px solid var(--line);padding-top:12px}
+.question-groups h3{margin:0 0 5px;color:var(--dim);font:600 14px/1.5 system-ui,sans-serif}
+.question-groups ul{list-style:none;margin:0;padding:0}
+.question-groups a{display:block;padding:5px 0;line-height:1.45;text-underline-offset:3px}
+#s-shared-ground{border-top:1px solid var(--line);margin-top:28px}
+nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
+h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
+h3{font-size:19px;margin:26px 0 6px;color:var(--gold)}
+p{margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:17px;color:#fff}
+.card .id{font:600 12px/1 system-ui,sans-serif;color:var(--gold);letter-spacing:.08em}
+.card p{font-size:15.5px;color:#d4d9e8;margin:8px 0 0}
+.kind{display:inline-block;font:600 10.5px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+.k-norm{color:#8fb8ff}.k-established{color:#7fe0a8}.k-result{color:#7fd6e0}.k-conjecture{color:var(--gold)}.k-analogy{color:#d7a6ff}.k-obstruction{color:#ff9a8a}.k-assumption{color:#c8c8c8}.k-indeterminate{color:#9aa3bd}.k-conditional{color:#ffd28a}
+.src2{font:500 12.5px/1.4 system-ui,sans-serif;color:var(--dim);margin-top:8px}
+.proofs{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.proof{font:500 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(127,224,168,.1);color:#9be8bb;text-decoration:none;border:1px solid rgba(127,224,168,.25)}
+.proof:hover{color:#fff}
+.table{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+.walkthrough-label{display:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
+th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
+.walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
+tr:last-child td{border-bottom:0}
+.care-comparison{table-layout:fixed}
+.care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
+.care-comparison th,.care-comparison td{overflow-wrap:anywhere}
+.care-comparison tbody th{background:none}
+.care-note{display:block;margin-top:5px;font:400 12px/1.45 system-ui,sans-serif;color:var(--dim)}
+.care-refusals{margin:7px 0 0;padding-left:16px;font:400 12px/1.45 system-ui,sans-serif}
+.care-comparison .kind{margin-left:0}
+.loop{font:500 14px/1.7 system-ui,sans-serif;color:var(--gold);text-align:center;padding:14px;border:1px dashed var(--line);border-radius:10px;margin:14px 0}
+.choir{font-style:italic;color:var(--gold)}
+.refs{list-style:none;padding:0;margin:10px 0}
+.refs li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.refs li b{font-weight:600}
+.refs .u{font:500 12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);word-break:break-all}
+.hosts{columns:3 180px;font:500 13.5px/1.7 system-ui,sans-serif;color:var(--dim);margin:8px 0 0}
+.hosts span{color:var(--ink)}
+.facts{font:500 14px/1.8 ui-monospace,Menlo,Consolas,monospace;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;white-space:pre}
+.method-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0;padding:0;list-style-position:inside}
+.method-steps li{padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.method-steps li::marker{color:var(--gold);font-weight:600}
+.method-steps strong{color:var(--gold);margin-left:.35em}
+.method-steps p{margin:6px 0 0;font-size:15px}
+.app-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start;gap:8px 12px}
+.app{border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.app:target{border-color:var(--gold)}
+.app summary{padding:10px 13px;cursor:pointer}
+.app summary span{margin-left:.45em;color:var(--dim);font:500 12px/1.4 system-ui,sans-serif}
+.app-body{padding:0 13px 8px}
+.app-body p{margin-bottom:8px}
+.walkthrough-link a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:8px}
+.case-study{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.case-study h3{margin-top:0}
+.case-study dl{display:grid;grid-template-columns:minmax(94px,auto) 1fr;gap:6px 14px;margin:10px 0}
+.case-study dt{font-weight:600;color:var(--gold)}
+.case-study dd{margin:0}
+.proof-claim .scope{margin-top:0;color:var(--dim)}
+.stewardship{margin-top:54px;padding:22px 25px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.stewardship h2{border:0;margin-top:0;padding-top:0}
+.stewardship li{margin-bottom:5px}
+[id]{scroll-margin-top:64px}
+.moved-anchor:not(:target){display:none}
+nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
+footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:480px){
+  .walkthrough-table{overflow:visible}
+  .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
+  .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .walkthrough-table tbody tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .walkthrough-table tbody tr:last-child{border-bottom:0}
+  .walkthrough-table tbody th,.walkthrough-table td{padding:0;border:0;overflow-wrap:anywhere}
+  .walkthrough-table tbody th{font-weight:600}
+  .walkthrough-label{display:block;margin-top:7px;color:var(--dim);font:600 12px/1.4 system-ui,sans-serif}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.guide-chapter figure{margin:1rem 0}
+.guide-chapter pre{margin:1rem 0;padding:14px;overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:.85rem;line-height:1.5}
+.guide-chapter pre code{overflow-wrap:normal}
+.guide-chapter figcaption,.guide-chapter pre+figcaption{color:var(--dim)}
+.guide-chapter dt{font-weight:600;margin-top:.6rem}
+.guide-chapter dd{margin-inline-start:1rem}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="toc" aria-label="Main navigation"><ul>
+<li><a href="../../index.html#questions">Questions</a></li><li><a href="../../theory.html">Theory</a></li><li><a href="../../authoring.html" class="nav-section">Authoring</a></li><li><a href="../../assurance.html">Assurance</a></li><li><a href="../../why.html">About</a></li>
+</ul></nav>
+<header class="lead"><h1 class="paper-title">Minicrypt Formation training</h1></header>
+<main id="main-content" tabindex="-1">
+<nav class="page-menu" aria-label="Authoring sections"><ul><li><a href="../../authoring.html">Authoring overview</a></li><li><a href="../../authoring-introduction.html">Introduction to Authoring</a></li><li><a href="../../authoring-languages.html">Encounter, XML, REL and Lean</a></li><li><a href="../../applications.html">Application Suite</a></li></ul></nav>
+<div class="guide-chapter">
+<p class="src2"><a href="encounter-guide.html">Encounter Language Guide</a> · <a href="../help/encounter-guide-minicrypt-training.xml" download>Download chapter XML</a></p>
+<nav class="page-menu" aria-label="On this page"><ul><li><a href="#situations">Everyday situations</a></li><li><a href="#first-visit">First visit to a new site</a></li><li><a href="#rehearsals">Recorded rehearsals</a></li><li><a href="#related">Related pages</a></li><li><a href="#formation-process">Formation replay in Encounter</a></li><li><a href="#first-visit-process">First-visit replay in Encounter</a></li></ul></nav>
+<section id="situations">
+    <h2>Everyday situations</h2>
+    <p>Choose an everyday situation. Follow the story, make a decision, and open the technical details when you want them.</p>
+    <ul>
+      <li>
+        <p>
+          <a href="#situation-first-visit">Visit a new website</a>
+        </p>
+      </li>
+      <li>
+        <p>
+          <a href="#situation-broker">Open my library account</a>
+        </p>
+      </li>
+      <li>
+        <p>
+          <a href="#situation-pairing">Connect a new phone to my messaging device</a>
+        </p>
+      </li>
+      <li>
+        <p>
+          <a href="#situation-recovery">Secure my messages after losing a phone</a>
+        </p>
+      </li>
+      <li>
+        <p>
+          <a href="#situation-group">Remove someone from a private group</a>
+        </p>
+      </li>
+      <li>
+        <p>
+          <a href="#situation-signer">Install a router update</a>
+        </p>
+      </li>
+      <li>
+        <p>
+          <a href="#situation-bank">Get back into banking after losing a device</a>
+        </p>
+      </li>
+      <li>
+        <p>
+          <a href="#situation-custody">Hand over a sealed package</a>
+        </p>
+      </li>
+    </ul>
+    <section id="situation-first-visit">
+      <h3>Visit a new website</h3>
+      <p>Mira opens the library website to check its hours. She wants to know whether the library really published what she’s reading.</p>
+      <p>Would you trust a copy that your browser can’t verify?</p>
+      <p>Mira reads the verified copy. Someone watching the connection can still see which public page she asked for. When a copy fails the check, Mira discards it and tries again.</p>
+      <p>A publisher signature binds the site, path, digest and expiry. The browser checks these against a verification key it already trusts. This gives authenticity and integrity to the public response. A pre-shared key can protect a later connection after enrollment.</p>
+      <p>
+        <a href="#rehearsal-tls">Read the rehearsal</a>
+      </p>
+      <p>
+        <a href="#first-visit">Follow the full first-visit story</a>
+      </p>
+    </section>
+    <section id="situation-broker">
+      <h3>Open my library account</h3>
+      <p>Mira wants to see her loans. She asks an access service she already trusts for a temporary pass to her library account.</p>
+      <p>What are you trusting the access service with, and what should happen if the library rejects the pass?</p>
+      <p>The service sees who Mira is, which site she wants, and when she asks. It also has the secret that protects this visit. If access is denied, Mira gets permission first. If the pass expires, she gets a fresh one before sending account information.</p>
+      <p>The broker checks the service grant and sends Mira a short-lived session secret and a ticket sealed for the library. The library checks the ticket and proves it has the same secret. Ordinary observers see the endpoint, timing and traffic sizes. A broker that retains the secret can decrypt a captured session with its handshake transcript.</p>
+      <p>
+        <a href="#rehearsal-broker">Read the rehearsal</a>
+      </p>
+      <p>
+        <a href="encounter-guide-minicrypt-institutions.html#brokers">Related institution design</a>
+      </p>
+    </section>
+    <section id="situation-pairing">
+      <h3>Connect a new phone to my messaging device</h3>
+      <p>Sam wants to use the same messaging account on a new phone. The two devices show a confirmation to compare.</p>
+      <p>Would you approve the connection if the confirmations differ?</p>
+      <p>Sam stops, checks that both devices are the ones intended, and starts again before approving.</p>
+      <p>Pairing evidence binds both device identities to the intended enrollment. An independent identity check can authorize initial enrollment where policy requires it. Comparing confirmations checks this particular pairing.</p>
+      <p>
+        <a href="#rehearsal-pairing">Read the rehearsal</a>
+      </p>
+      <p>
+        <a href="encounter-guide-minicrypt-institutions.html#identity">Related institution design</a>
+      </p>
+    </section>
+    <section id="situation-recovery">
+      <h3>Secure my messages after losing a phone</h3>
+      <p>Lee loses a phone and wants to use messaging again without leaving the old phone connected.</p>
+      <p>What needs to happen to the old phone’s access before bringing the replacement online?</p>
+      <p>Lee proves they can recover the account, disables the old access, and sets up the replacement once the service accepts the evidence. Revoking access can’t erase copies already on the phone.</p>
+      <p>Recovery evidence supports revocation and a fresh enrollment. Replace compromised session or device material according to policy. Recovery can involve an independent identity check.</p>
+      <p>
+        <a href="#rehearsal-recovery">Read the rehearsal</a>
+      </p>
+      <p>
+        <a href="encounter-guide-minicrypt-institutions.html#identity">Related institution design</a>
+      </p>
+    </section>
+    <section id="situation-group">
+      <h3>Remove someone from a private group</h3>
+      <p>A volunteer group needs to remove a former member before sharing next week’s plans.</p>
+      <p>Is removing their name from the list enough to keep the next message private?</p>
+      <p>The group updates its access before sharing the next message. The former member may still have copies of messages they already received.</p>
+      <p>Bind the approved roster to the new key epoch and distribute fresh group material to the remaining members. A distribution service can help where the group’s design delegates that responsibility.</p>
+      <p>
+        <a href="#rehearsal-group">Read the rehearsal</a>
+      </p>
+      <p>
+        <a href="encounter-guide-minicrypt-institutions.html#brokers">Related institution design</a>
+      </p>
+    </section>
+    <section id="situation-signer">
+      <h3>Install a router update</h3>
+      <p>Alex’s router offers an update. The router needs to check that it came from the maker, and the maker needs evidence that the update was issued safely.</p>
+      <p>Should the maker release the update while it is unsure whether its signing records are current?</p>
+      <p>The maker holds the release until a safe signing state is established. The router checks the maker’s signature before accepting the update.</p>
+      <p>The update signature binds its contents to the publisher. Stateful signers must avoid reuse of one-time indices, including after a crash or restoration. Device provisioning and signing-state management have separate evidence gates.</p>
+      <p>
+        <a href="#rehearsal-signer">Read the rehearsal</a>
+      </p>
+      <p>
+        <a href="encounter-guide-minicrypt-institutions.html#ceremonies">Related institution design</a>
+      </p>
+      <p>
+        <a href="encounter-guide-minicrypt-institutions.html#signing-state">Related institution design</a>
+      </p>
+    </section>
+    <section id="situation-bank">
+      <h3>Get back into banking after losing a device</h3>
+      <p>Jordan loses the device used for banking. The bank needs to confirm who is asking before it authorizes another device.</p>
+      <p>Should the bank activate the replacement while the identity check is incomplete?</p>
+      <p>The bank waits for approved evidence, then issues replacement access under its recovery policy.</p>
+      <p>Device recovery binds the claimant, the revocation record, and the new credential to an approved case. Oversight defines who can approve a case and how a customer can challenge it. Key supply between facilities, including QKD where deployed, is a separate infrastructure decision.</p>
+      <p>
+        <a href="#rehearsal-bank">Read the rehearsal</a>
+      </p>
+      <p>
+        <a href="encounter-guide-minicrypt-institutions.html#oversight">Related institution design</a>
+      </p>
+      <p>
+        <a href="encounter-guide-minicrypt-institutions.html#qkd">Related institution design</a>
+      </p>
+    </section>
+    <section id="situation-custody">
+      <h3>Hand over a sealed package</h3>
+      <p>A receiver is expecting a sealed package. The seal number differs from the number in the handoff record.</p>
+      <p>Would you accept the package or set it aside for checking?</p>
+      <p>The receiver sets the package aside and checks the earlier handoffs. A replacement can be arranged if the team can’t account for the seal.</p>
+      <p>The package contains sensitive key material. The custody process checks the identifiers and acknowledgments of each transfer. Suspected exposure requires quarantine and a decision about revocation and replacement.</p>
+      <p>
+        <a href="#rehearsal-custody">Read the rehearsal</a>
+      </p>
+      <p>
+        <a href="encounter-guide-minicrypt-institutions.html#couriers">Related institution design</a>
+      </p>
+    </section>
+  </section>
+<section id="first-visit">
+    <h2>First visit to a new site</h2>
+    <p>Mira visits library.example for the first time. She already trusts a publisher directory and has a separate relationship with her broker. All records and checks here are simulated.</p>
+    <section id="visit-fetch">
+      <h3>Fetch the signed public page</h3>
+      <p>Mira asks for the library catalogue. Anyone watching her connection can see the page she asks for.</p>
+      <p>Mira requests the public catalogue over HTTP. The response includes a signed manifest binding the site, path, content digest and expiry. Anyone observing the link can see the requested URL and public response. The broker is uninvolved.</p>
+      <section id="visit-fetch-result">
+        <h4>Observed result</h4>
+        <dl>
+          <div>
+            <dt>status</dt>
+            <dd>
+              <p>
+                <code>public</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>manifest</dt>
+            <dd>
+              <dl>
+                <div>
+                  <dt>site</dt>
+                  <dd>
+                    <p>
+                      <code>library.example</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>path</dt>
+                  <dd>
+                    <p>
+                      <code>/catalogue</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>digest</dt>
+                  <dd>
+                    <p>
+                      <code>demo:catalogue-v3</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>expires</dt>
+                  <dd>
+                    <p>
+                      <code>2030-01-01T10:15Z</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>publisher</dt>
+                  <dd>
+                    <p>
+                      <code>library-signing-07</code>
+                    </p>
+                  </dd>
+                </div>
+              </dl>
+            </dd>
+          </div>
+          <div>
+            <dt>observer</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>GET /catalogue</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>signed response</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+          <div>
+            <dt>broker</dt>
+            <dd>
+              <p>
+                <code>None</code>
+              </p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </section>
+    <section id="visit-verify">
+      <h3>Verify the publisher and page</h3>
+      <p>The browser checks who put the page out and whether anyone changed it. If the check fails, Mira gets another copy before relying on it.</p>
+      <p>Mira looks up the publisher key using a directory she already trusts. She checks the signature, site, path, digest and expiry. Try comparing the verified response with the tampered response. The browser blocks the latter and requires a fresh, verifiable copy. Both fetches remain visible on the network.</p>
+      <section id="visit-verify-result">
+        <h4>Observed result</h4>
+        <dl>
+          <div>
+            <dt>status</dt>
+            <dd>
+              <p>
+                <code>verified</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>checks</dt>
+            <dd>
+              <dl>
+                <div>
+                  <dt>publisher</dt>
+                  <dd>
+                    <p>
+                      <code>true</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>signature</dt>
+                  <dd>
+                    <p>
+                      <code>true</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>site</dt>
+                  <dd>
+                    <p>
+                      <code>true</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>path</dt>
+                  <dd>
+                    <p>
+                      <code>true</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>digest</dt>
+                  <dd>
+                    <p>
+                      <code>true</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>freshness</dt>
+                  <dd>
+                    <p>
+                      <code>true</code>
+                    </p>
+                  </dd>
+                </div>
+              </dl>
+            </dd>
+          </div>
+          <div>
+            <dt>observedDigest</dt>
+            <dd>
+              <p>
+                <code>demo:catalogue-v3</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>recovery</dt>
+            <dd>
+              <p>
+                <code>None</code>
+              </p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="visit-verify-failure">
+        <h4>Failed check and recovery</h4>
+        <div class="table"><table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>input / digest</td>
+              <td>
+                <code>demo:altered</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / signature</td>
+              <td>
+                <code>valid</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / grant</td>
+              <td>
+                <code>approved</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / ticketCheck</td>
+              <td>
+                <code>fresh-bound-unused</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / keyProof</td>
+              <td>
+                <code>valid</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / trustedPublisher</td>
+              <td>
+                <code>library-signing-07</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / requestedSite</td>
+              <td>
+                <code>library.example</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / requestedPath</td>
+              <td>
+                <code>/catalogue</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / manifestCheck</td>
+              <td>
+                <code>unexpired</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / status</td>
+              <td>
+                <code>public</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / site</td>
+              <td>
+                <code>library.example</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / path</td>
+              <td>
+                <code>/catalogue</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / digest</td>
+              <td>
+                <code>demo:catalogue-v3</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / expires</td>
+              <td>
+                <code>2030-01-01T10:15Z</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / publisher</td>
+              <td>
+                <code>library-signing-07</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / observer / 1</td>
+              <td>
+                <code>GET /catalogue</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / observer / 2</td>
+              <td>
+                <code>signed response</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / broker</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / status</td>
+              <td>
+                <code>blocked</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / publisher</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / signature</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / site</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / path</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / digest</td>
+              <td>
+                <code>false</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / freshness</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / observedDigest</td>
+              <td>
+                <code>demo:altered</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / recovery</td>
+              <td>
+                <code>Fetch a fresh copy and verify it with the trusted publisher key.</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / status</td>
+              <td>
+                <code>skipped</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / broker</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / recovery</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / status</td>
+              <td>
+                <code>skipped</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / record</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / broker</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / status</td>
+              <td>
+                <code>skipped</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / network</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / site</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / brokerOnPath</td>
+              <td>
+                <code>false</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / brokerCanDecryptCapturedSession</td>
+              <td>
+                <code>false</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / recovery</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+          </tbody>
+        </table></div>
+      </section>
+    </section>
+    <section id="visit-request">
+      <h3>Ask the broker for private access</h3>
+      <p>The access service checks whether Mira is allowed to open her account. It can see her name, the site she wants, and when she asks. If it says no, she needs permission before trying again.</p>
+      <p>For an account session, Mira contacts the broker over a pre-shared-key channel. The broker sees her member ID, the target site, the requested scope and timing. It checks its service registry and Mira’s grant. A denied request stops here until the grant is independently approved.</p>
+      <section id="visit-request-result">
+        <h4>Observed result</h4>
+        <dl>
+          <div>
+            <dt>status</dt>
+            <dd>
+              <p>
+                <code>approved</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>broker</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>mira-017</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>library.example</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>account:read</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>2030-01-01T10:00Z</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+          <div>
+            <dt>recovery</dt>
+            <dd>
+              <p>
+                <code>None</code>
+              </p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="visit-request-failure">
+        <h4>Failed check and recovery</h4>
+        <div class="table"><table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>input / digest</td>
+              <td>
+                <code>demo:catalogue-v3</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / signature</td>
+              <td>
+                <code>valid</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / grant</td>
+              <td>
+                <code>denied</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / ticketCheck</td>
+              <td>
+                <code>fresh-bound-unused</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / keyProof</td>
+              <td>
+                <code>valid</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / trustedPublisher</td>
+              <td>
+                <code>library-signing-07</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / requestedSite</td>
+              <td>
+                <code>library.example</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / requestedPath</td>
+              <td>
+                <code>/catalogue</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / manifestCheck</td>
+              <td>
+                <code>unexpired</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / status</td>
+              <td>
+                <code>public</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / site</td>
+              <td>
+                <code>library.example</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / path</td>
+              <td>
+                <code>/catalogue</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / digest</td>
+              <td>
+                <code>demo:catalogue-v3</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / expires</td>
+              <td>
+                <code>2030-01-01T10:15Z</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / publisher</td>
+              <td>
+                <code>library-signing-07</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / observer / 1</td>
+              <td>
+                <code>GET /catalogue</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / observer / 2</td>
+              <td>
+                <code>signed response</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / broker</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / status</td>
+              <td>
+                <code>verified</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / publisher</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / signature</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / site</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / path</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / digest</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / freshness</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / observedDigest</td>
+              <td>
+                <code>demo:catalogue-v3</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / recovery</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / status</td>
+              <td>
+                <code>denied</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / broker / 1</td>
+              <td>
+                <code>mira-017</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / broker / 2</td>
+              <td>
+                <code>library.example</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / broker / 3</td>
+              <td>
+                <code>account:read</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / broker / 4</td>
+              <td>
+                <code>2030-01-01T10:00Z</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / recovery</td>
+              <td>
+                <code>Obtain an approved service grant before requesting a new ticket.</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / status</td>
+              <td>
+                <code>skipped</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / record</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / broker</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / status</td>
+              <td>
+                <code>skipped</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / network</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / site</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / brokerOnPath</td>
+              <td>
+                <code>false</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / brokerCanDecryptCapturedSession</td>
+              <td>
+                <code>false</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / recovery</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+          </tbody>
+        </table></div>
+      </section>
+    </section>
+    <section id="visit-ticket">
+      <h3>Issue a scoped session ticket</h3>
+      <p>The service gives Mira a pass that only works for this library account and expires soon. It also knows the secret that will protect this visit.</p>
+      <p>The broker issues a short-lived session secret. It sends Mira her copy through their protected channel and gives her a ticket sealed under the broker’s existing key with the site. The ticket binds the member, site, scope and expiry. The broker knows the session secret in this design.</p>
+      <section id="visit-ticket-result">
+        <h4>Observed result</h4>
+        <dl>
+          <div>
+            <dt>status</dt>
+            <dd>
+              <p>
+                <code>issued</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>record</dt>
+            <dd>
+              <dl>
+                <div>
+                  <dt>id</dt>
+                  <dd>
+                    <p>
+                      <code>ticket-042</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>member</dt>
+                  <dd>
+                    <p>
+                      <code>mira-017</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>audience</dt>
+                  <dd>
+                    <p>
+                      <code>library.example</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>scope</dt>
+                  <dd>
+                    <p>
+                      <code>account:read</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>expires</dt>
+                  <dd>
+                    <p>
+                      <code>2030-01-01T10:05Z</code>
+                    </p>
+                  </dd>
+                </div>
+                <div>
+                  <dt>sealedFor</dt>
+                  <dd>
+                    <p>
+                      <code>library-broker-key-02</code>
+                    </p>
+                  </dd>
+                </div>
+              </dl>
+            </dd>
+          </div>
+          <div>
+            <dt>broker</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>ticket-042</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>simulated session secret</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </section>
+    <section id="visit-connect">
+      <h3>Open the private connection</h3>
+      <p>The library checks the pass before opening the account. An expired pass means Mira must ask for a new one. Other people watching the connection can see the library was contacted. The access service could read a recorded session if it still has the secret.</p>
+      <p>Mira presents the ticket. The site checks its binding, expiry and unused ticket ID and proves possession of the session secret in a simulated PSK handshake. The application request is encrypted from ordinary network observers. The site sees its contents. The broker is outside the data path but could decrypt captured traffic given the handshake transcript and session secret, or impersonate either endpoint in this design.</p>
+      <section id="visit-connect-result">
+        <h4>Observed result</h4>
+        <dl>
+          <div>
+            <dt>status</dt>
+            <dd>
+              <p>
+                <code>private-session</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>network</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>site endpoint</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>timing</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>traffic size</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>encrypted application request</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+          <div>
+            <dt>site</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>mira-017</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>GET /account/loans</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+          <div>
+            <dt>brokerOnPath</dt>
+            <dd>
+              <p>
+                <code>false</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>brokerCanDecryptCapturedSession</dt>
+            <dd>
+              <p>
+                <code>true</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>recovery</dt>
+            <dd>
+              <p>
+                <code>None</code>
+              </p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="visit-connect-failure">
+        <h4>Failed check and recovery</h4>
+        <div class="table"><table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>input / digest</td>
+              <td>
+                <code>demo:catalogue-v3</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / signature</td>
+              <td>
+                <code>valid</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / grant</td>
+              <td>
+                <code>approved</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / ticketCheck</td>
+              <td>
+                <code>expired</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / keyProof</td>
+              <td>
+                <code>valid</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / trustedPublisher</td>
+              <td>
+                <code>library-signing-07</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / requestedSite</td>
+              <td>
+                <code>library.example</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / requestedPath</td>
+              <td>
+                <code>/catalogue</code>
+              </td>
+            </tr>
+            <tr>
+              <td>input / manifestCheck</td>
+              <td>
+                <code>unexpired</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / status</td>
+              <td>
+                <code>public</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / site</td>
+              <td>
+                <code>library.example</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / path</td>
+              <td>
+                <code>/catalogue</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / digest</td>
+              <td>
+                <code>demo:catalogue-v3</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / expires</td>
+              <td>
+                <code>2030-01-01T10:15Z</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / manifest / publisher</td>
+              <td>
+                <code>library-signing-07</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / observer / 1</td>
+              <td>
+                <code>GET /catalogue</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / observer / 2</td>
+              <td>
+                <code>signed response</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / fetch / broker</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / status</td>
+              <td>
+                <code>verified</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / publisher</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / signature</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / site</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / path</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / digest</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / checks / freshness</td>
+              <td>
+                <code>true</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / observedDigest</td>
+              <td>
+                <code>demo:catalogue-v3</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / verify / recovery</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / status</td>
+              <td>
+                <code>approved</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / broker / 1</td>
+              <td>
+                <code>mira-017</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / broker / 2</td>
+              <td>
+                <code>library.example</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / broker / 3</td>
+              <td>
+                <code>account:read</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / broker / 4</td>
+              <td>
+                <code>2030-01-01T10:00Z</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / request / recovery</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / status</td>
+              <td>
+                <code>issued</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / record / id</td>
+              <td>
+                <code>ticket-042</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / record / member</td>
+              <td>
+                <code>mira-017</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / record / audience</td>
+              <td>
+                <code>library.example</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / record / scope</td>
+              <td>
+                <code>account:read</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / record / expires</td>
+              <td>
+                <code>2030-01-01T10:05Z</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / record / sealedFor</td>
+              <td>
+                <code>library-broker-key-02</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / broker / 1</td>
+              <td>
+                <code>ticket-042</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / ticket / broker / 2</td>
+              <td>
+                <code>simulated session secret</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / status</td>
+              <td>
+                <code>blocked</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / network</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / site</td>
+              <td>
+                <code>None</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / brokerOnPath</td>
+              <td>
+                <code>false</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / brokerCanDecryptCapturedSession</td>
+              <td>
+                <code>false</code>
+              </td>
+            </tr>
+            <tr>
+              <td>result / connect / recovery</td>
+              <td>
+                <code>Reject the ticket or key proof. Restart with a fresh scoped ticket and verified handshake.</code>
+              </td>
+            </tr>
+          </tbody>
+        </table></div>
+      </section>
+    </section>
+    <section id="first-visit-input">
+      <h3>Replay input</h3>
+      <div class="table"><table>
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>digest</td>
+            <td>
+              <code>demo:catalogue-v3</code>
+            </td>
+          </tr>
+          <tr>
+            <td>signature</td>
+            <td>
+              <code>valid</code>
+            </td>
+          </tr>
+          <tr>
+            <td>grant</td>
+            <td>
+              <code>approved</code>
+            </td>
+          </tr>
+          <tr>
+            <td>ticketCheck</td>
+            <td>
+              <code>fresh-bound-unused</code>
+            </td>
+          </tr>
+          <tr>
+            <td>keyProof</td>
+            <td>
+              <code>valid</code>
+            </td>
+          </tr>
+          <tr>
+            <td>trustedPublisher</td>
+            <td>
+              <code>library-signing-07</code>
+            </td>
+          </tr>
+          <tr>
+            <td>requestedSite</td>
+            <td>
+              <code>library.example</code>
+            </td>
+          </tr>
+          <tr>
+            <td>requestedPath</td>
+            <td>
+              <code>/catalogue</code>
+            </td>
+          </tr>
+          <tr>
+            <td>manifestCheck</td>
+            <td>
+              <code>unexpired</code>
+            </td>
+          </tr>
+        </tbody>
+      </table></div>
+    </section>
+  </section>
+<section id="rehearsals">
+    <h2>Recorded rehearsals</h2>
+    <p>Predict which evidence clears each step. Explain why a failed step must recover before it can advance.</p>
+    <p>The training process refuses confirmation while blocked. Recovery keeps the active step number, and confirmation then advances it once.</p>
+    <section id="rehearsal-tls">
+      <h3>Enroll for private web access</h3>
+      <p>The receipts disagree after enrollment. Decide whether private access can start and which party can reconcile the receipts.</p>
+      <p>Explain the gap between signing a public page and establishing a secret for a private session.</p>
+      <section id="tls-input">
+        <h4>Replay input</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>tls</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>actions</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="tls-result">
+        <h4>Observed result and evidence</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>tls</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>observations</dt>
+            <dd>
+              <ol>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>4</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              </ol>
+            </dd>
+          </div>
+          <div>
+            <dt>confirmed</dt>
+            <dd>
+              <p>
+                <code>3</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>evidence</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>Step 1 · Failed · Identity mismatch. Hold enrollment.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Recovered · Corrected enrollment attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Confirmed · Both identities verified.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Failed · Receipts disagree. Keep private access closed.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Recovered · Withdrawal and replacement authorization recorded.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Confirmed · Both enrollment receipts match.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Failed · Access failed or credential is revoked.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Recovered · Replacement eligibility attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Confirmed · Access passed and credential is current.</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </section>
+    <section id="rehearsal-broker">
+      <h3>Issue a brokered session ticket</h3>
+      <p>The broker sees a registered client and an unapproved service grant. Decide what to withhold and what authorization has to change.</p>
+      <p>Identify where trust moves when a broker handles session material.</p>
+      <p>For an onion from A through B and C to Z, A needs a distinct layer key with each node that peels a layer. A wraps the Z layer in the C layer, then wraps both in the B layer. Each relay removes its own layer and forwards the remainder. If A only shares keys with B and Z, B can remove the outer wrapper, and the other relays can forward the opaque Z ciphertext. Adjacent relay keys protect their links but do not establish a separate A–Z secret.</p>
+      <section id="broker-input">
+        <h4>Replay input</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>broker</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>actions</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="broker-result">
+        <h4>Observed result and evidence</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>broker</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>observations</dt>
+            <dd>
+              <ol>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>4</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              </ol>
+            </dd>
+          </div>
+          <div>
+            <dt>confirmed</dt>
+            <dd>
+              <p>
+                <code>3</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>evidence</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>Step 1 · Failed · Enrollment or access grant missing. Withhold ticket.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Recovered · Corrected grant attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Confirmed · Both enrollments and the service grant verified.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Failed · Scope or expiry differs. Quarantine ticket.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Recovered · Cancellation and corrected scope recorded.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Confirmed · Ticket scope and expiry recorded.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Failed · Service refused or audit receipt is missing.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Recovered · Service reconciliation attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Confirmed · Service accepted and recorded the audit receipt.</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </section>
+    <section id="rehearsal-signer">
+      <h3>Release a signed firmware update</h3>
+      <p>The signing authority cannot establish that its state is current. Decide whether to hold release and who can attest to a safe replacement.</p>
+      <p>Explain what the receipt must establish before a stateful signer can continue.</p>
+      <section id="signer-input">
+        <h4>Replay input</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>signer</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>actions</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="signer-result">
+        <h4>Observed result and evidence</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>signer</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>observations</dt>
+            <dd>
+              <ol>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>4</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              </ol>
+            </dd>
+          </div>
+          <div>
+            <dt>confirmed</dt>
+            <dd>
+              <p>
+                <code>3</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>evidence</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>Step 1 · Failed · Approval or verifier support missing. Hold release.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Recovered · Approval and compatibility attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Confirmed · Release and verifier checks passed.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Failed · Signing state is uncertain. Quarantine signer.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Recovered · Safe signing state attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Confirmed · Signer readiness and reservation recorded.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Failed · Verification failed. Hold release.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Recovered · Replacement candidate and signing receipt recorded.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Confirmed · Artifact and signature verified.</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </section>
+    <section id="rehearsal-pairing">
+      <h3>Pair two messaging devices</h3>
+      <p>The participants recognize each other, but one confirms a different device. Decide what to discard and which part of the handoff needs repeating.</p>
+      <p>Identify the independent channel that supports the confirmation.</p>
+      <section id="pairing-input">
+        <h4>Replay input</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>pairing</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>actions</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="pairing-result">
+        <h4>Observed result and evidence</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>pairing</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>observations</dt>
+            <dd>
+              <ol>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>4</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              </ol>
+            </dd>
+          </div>
+          <div>
+            <dt>confirmed</dt>
+            <dd>
+              <p>
+                <code>3</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>evidence</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>Step 1 · Failed · Peer or device mismatch. Stop pairing.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Recovered · Both participants attest the corrected match.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Confirmed · Both participants confirm the match.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Failed · Handoff failed to establish matching state.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Recovered · Discard and new handoff recorded.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Confirmed · Both devices attest the handoff.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Failed · Pairing unconfirmed. Keep private sending disabled.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Recovered · New provisional pairing attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Confirmed · Both participants confirm pairing.</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </section>
+    <section id="rehearsal-recovery">
+      <h3>Recover messaging after compromise</h3>
+      <p>The devices are back online, but the proposed provisioning still relies on compromised state. Decide whether to resume private sends.</p>
+      <p>Explain why an attested recovery reopens the step and why a new confirmation is still required.</p>
+      <section id="recovery-input">
+        <h4>Replay input</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>recovery</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>actions</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="recovery-result">
+        <h4>Observed result and evidence</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>recovery</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>observations</dt>
+            <dd>
+              <ol>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>4</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              </ol>
+            </dd>
+          </div>
+          <div>
+            <dt>confirmed</dt>
+            <dd>
+              <p>
+                <code>3</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>evidence</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>Step 1 · Failed · Incident scope uncertain. Keep the case open.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Recovered · Scope and suspension attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Confirmed · Affected devices and suspended state recorded.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Failed · Device or provisioning channel is untrusted.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Recovered · Trustworthy replacement and channel attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Confirmed · Replacement and provisioning verified.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Failed · Confirmation missing. Keep private sends suspended.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Recovered · Revocation and participant reconciliation recorded.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Confirmed · Revocation and new pairing confirmed.</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </section>
+    <section id="rehearsal-group">
+      <h3>Change a private group roster</h3>
+      <p>A removed member received material for the pending epoch. Decide whether to activate that epoch and how to confirm a replacement.</p>
+      <p>Explain which roster and receipt set the steward must reconcile.</p>
+      <section id="group-input">
+        <h4>Replay input</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>group</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>actions</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="group-result">
+        <h4>Observed result and evidence</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>group</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>observations</dt>
+            <dd>
+              <ol>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>4</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              </ol>
+            </dd>
+          </div>
+          <div>
+            <dt>confirmed</dt>
+            <dd>
+              <p>
+                <code>3</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>evidence</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>Step 1 · Failed · Roster disagrees with approval. Freeze transition.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Recovered · Corrected roster attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Confirmed · Steward approved the exact roster.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Failed · Delivery is incomplete or included an outsider.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Recovered · Pending epoch retired and channels checked.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Confirmed · Distribution matches the approved roster.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Failed · Receipt or retirement failed. Pause sensitive sends.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Recovered · Confirmations and retirement attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Confirmed · Members confirmed and previous epoch retired.</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </section>
+    <section id="rehearsal-bank">
+      <h3>Replace a lost banking device</h3>
+      <p>The account holder can name the device, but independent identity verification failed. Decide what the bank can authorize.</p>
+      <p>Identify who can attest to a verified recovery channel.</p>
+      <section id="bank-input">
+        <h4>Replay input</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>bank</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>actions</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="bank-result">
+        <h4>Observed result and evidence</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>bank</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>observations</dt>
+            <dd>
+              <ol>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>4</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              </ol>
+            </dd>
+          </div>
+          <div>
+            <dt>confirmed</dt>
+            <dd>
+              <p>
+                <code>3</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>evidence</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>Step 1 · Failed · Lost credential unresolved. Hold replacement access.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Recovered · Bank attests suspension.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Confirmed · Bank records suspension.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Failed · Identity verification failed. Keep access suspended.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Recovered · Recovery desk attests identity verification.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Confirmed · Independent identity check recorded.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Failed · Access check failed. Keep the replacement inactive.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Recovered · Withdrawal and eligibility confirmed.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Confirmed · Replacement access check passed.</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </section>
+    <section id="rehearsal-custody">
+      <h3>Transfer a key between facilities</h3>
+      <p>The recipient confirms delivery, but the custody record disagrees. Decide whether to activate the delivery and which approvals would resolve it.</p>
+      <p>Identify when a reconciled custody receipt is insufficient and fresh material must be arranged.</p>
+      <section id="custody-input">
+        <h4>Replay input</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>custody</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>actions</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>fail</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>recover</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>confirm</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="custody-result">
+        <h4>Observed result and evidence</h4>
+        <dl>
+          <div>
+            <dt>workflow</dt>
+            <dd>
+              <p>
+                <code>custody</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>observations</dt>
+            <dd>
+              <ol>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>1</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>2</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>fail</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>blocked</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>refused</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>recover</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>reopened</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>3</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <div>
+                      <dt>action</dt>
+                      <dd>
+                        <p>
+                          <code>confirm</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        <p>
+                          <code>advanced</code>
+                        </p>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>step</dt>
+                      <dd>
+                        <p>
+                          <code>4</code>
+                        </p>
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              </ol>
+            </dd>
+          </div>
+          <div>
+            <dt>confirmed</dt>
+            <dd>
+              <p>
+                <code>3</code>
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>evidence</dt>
+            <dd>
+              <ol>
+                <li>
+                  <p>
+                    <code>Step 1 · Failed · Transfer outside authorization. Hold dispatch.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Recovered · Corrected authorization attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 1 · Confirmed · Both parties and the approved scope recorded.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Failed · Custody is inconsistent. Quarantine the delivery.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Recovered · Reconciled or replacement delivery attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 2 · Confirmed · Receiving custodians confirm intact custody.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Failed · Acceptance or scope missing. Keep delivery inactive.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Recovered · Receipt and scope attested.</code>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <code>Step 3 · Confirmed · Both custodians recorded scoped acceptance.</code>
+                  </p>
+                </li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </section>
+  </section>
+<section id="related">
+    <h2>Related pages</h2>
+    <ul>
+      <li>
+        <p>
+          <a href="encounter-guide-minicrypt.html">Minicrypt</a>
+        </p>
+      </li>
+      <li>
+        <p>
+          <a href="encounter-guide-minicrypt-institutions.html">Institution designs</a>
+        </p>
+      </li>
+    </ul>
+  </section>
+<section id="formation-process">
+    <h2>Formation replay in Encounter</h2>
+    <p>
+      <code>process-module &quot;temple/surface-process-module/1&quot;</code>
+    </p>
+    <p>
+      <code>profile &quot;usewords/process/1&quot;</code>
+    </p>
+    <p>
+      <code>process training.rehearse:</code>
+    </p>
+    <p>
+      <code>  let spec = $eventInput</code>
+    </p>
+    <p>
+      <code>  let request = { state = {}; command = concat(&quot;open-&quot;, $spec.workflow, &quot;-0&quot;) }</code>
+    </p>
+    <p>
+      <code>  call minicrypt.transition</code>
+    </p>
+    <p>
+      <code>  assert at($result, &quot;state&quot;)</code>
+    </p>
+    <p>
+      <code>    otherwise &quot;Choose a listed Minicrypt workflow.&quot;</code>
+    </p>
+    <p>
+      <code>  let initial = { state = $result.state; observations = list() }</code>
+    </p>
+    <p>
+      <code>  fold $spec.actions as action; replay starts $initial:</code>
+    </p>
+    <p>
+      <code>    let before = $replay.state</code>
+    </p>
+    <p>
+      <code>    let request = { state = $before; command = concat($action, &quot;-&quot;, $before.revision) }</code>
+    </p>
+    <p>
+      <code>    call minicrypt.transition</code>
+    </p>
+    <p>
+      <code>    let state = at($result, &quot;state&quot;)</code>
+    </p>
+    <p>
+      <code>    let status = &quot;refused&quot;</code>
+    </p>
+    <p>
+      <code>    let after = $before</code>
+    </p>
+    <p>
+      <code>    when $state:</code>
+    </p>
+    <p>
+      <code>      let status = if($state.blocked, &quot;blocked&quot;, if(eq($state.index, $before.index), &quot;reopened&quot;, &quot;advanced&quot;))</code>
+    </p>
+    <p>
+      <code>      let after = $state</code>
+    </p>
+    <p>
+      <code>    let observation = { action = $action; status = $status; step = add($after.index, 1) }</code>
+    </p>
+    <p>
+      <code>    yield { state = $after; observations = append($replay.observations, list($observation)) } → replayed</code>
+    </p>
+    <p>
+      <code>  let result = { workflow = $spec.workflow; observations = $replayed.observations; confirmed = $replayed.state.index; evidence = $replayed.state.history }</code>
+    </p>
+  </section>
+<section id="first-visit-process">
+    <h2>First-visit replay in Encounter</h2>
+    <p>
+      <code>process-module &quot;temple/surface-process-module/1&quot;</code>
+    </p>
+    <p>
+      <code>profile &quot;usewords/process/1&quot;</code>
+    </p>
+    <p>
+      <code>process training.firstVisit:</code>
+    </p>
+    <p>
+      <code>  let fixture = $eventInput</code>
+    </p>
+    <p>
+      <code>  let manifest = { site = &quot;library.example&quot;; path = &quot;/catalogue&quot;; digest = &quot;demo:catalogue-v3&quot;; expires = &quot;2030-01-01T10:15Z&quot;; publisher = &quot;library-signing-07&quot; }</code>
+    </p>
+    <p>
+      <code>  let checks = {</code>
+    </p>
+    <p>
+      <code>    publisher = eq($fixture.trustedPublisher, $manifest.publisher);</code>
+    </p>
+    <p>
+      <code>    signature = eq($fixture.signature, &quot;valid&quot;);</code>
+    </p>
+    <p>
+      <code>    site = eq($fixture.requestedSite, $manifest.site);</code>
+    </p>
+    <p>
+      <code>    path = eq($fixture.requestedPath, $manifest.path);</code>
+    </p>
+    <p>
+      <code>    digest = eq($fixture.digest, $manifest.digest);</code>
+    </p>
+    <p>
+      <code>    freshness = eq($fixture.manifestCheck, &quot;unexpired&quot;)</code>
+    </p>
+    <p>
+      <code>  }</code>
+    </p>
+    <p>
+      <code>  let valid = and($checks.publisher, $checks.signature, $checks.site, $checks.path, $checks.digest, $checks.freshness)</code>
+    </p>
+    <p>
+      <code>  let grant = and($valid, eq($fixture.grant, &quot;approved&quot;))</code>
+    </p>
+    <p>
+      <code>  let ticket = if($grant, { id = &quot;ticket-042&quot;; member = &quot;mira-017&quot;; audience = &quot;library.example&quot;; scope = &quot;account:read&quot;; expires = &quot;2030-01-01T10:05Z&quot;; sealedFor = &quot;library-broker-key-02&quot; }, null)</code>
+    </p>
+    <p>
+      <code>  let connected = and($grant, eq($fixture.ticketCheck, &quot;fresh-bound-unused&quot;), eq($fixture.keyProof, &quot;valid&quot;))</code>
+    </p>
+    <p>
+      <code>  let result = {</code>
+    </p>
+    <p>
+      <code>    fetch = { status = &quot;public&quot;; manifest = $manifest; observer = list(&quot;GET /catalogue&quot;, &quot;signed response&quot;); broker = list() };</code>
+    </p>
+    <p>
+      <code>    verify = { status = if($valid, &quot;verified&quot;, &quot;blocked&quot;); checks = $checks; observedDigest = $fixture.digest; recovery = if($valid, null, &quot;Fetch a fresh copy and verify it with the trusted publisher key.&quot;) };</code>
+    </p>
+    <p>
+      <code>    request = { status = if($valid, if($grant, &quot;approved&quot;, &quot;denied&quot;), &quot;skipped&quot;); broker = if($valid, list(&quot;mira-017&quot;, &quot;library.example&quot;, &quot;account:read&quot;, &quot;2030-01-01T10:00Z&quot;), list()); recovery = if(and($valid, not($grant)), &quot;Obtain an approved service grant before requesting a new ticket.&quot;, null) };</code>
+    </p>
+    <p>
+      <code>    ticket = { status = if($grant, &quot;issued&quot;, &quot;skipped&quot;); record = $ticket; broker = if($grant, list(&quot;ticket-042&quot;, &quot;simulated session secret&quot;), list()) };</code>
+    </p>
+    <p>
+      <code>    connect = { status = if($grant, if($connected, &quot;private-session&quot;, &quot;blocked&quot;), &quot;skipped&quot;); network = if($connected, list(&quot;site endpoint&quot;, &quot;timing&quot;, &quot;traffic size&quot;, &quot;encrypted application request&quot;), list()); site = if($connected, list(&quot;mira-017&quot;, &quot;GET /account/loans&quot;), list()); brokerOnPath = false; brokerCanDecryptCapturedSession = $connected; recovery = if(and($grant, not($connected)), &quot;Reject the ticket or key proof. Restart with a fresh scoped ticket and verified handshake.&quot;, null) }</code>
+    </p>
+    <p>
+      <code>  }</code>
+    </p>
+  </section>
+</div>
+
+</main>
+<footer>Hope is here · <a href="../../glossary.html">Glossary</a> · <a href="../../stewardship.html">Credits and licence</a> · <a href="../../source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<script>
+function openLinkedSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.classList.contains('moved-anchor')) {
+    location.replace(target.querySelector('a').href);
+    return;
+  }
+  const disclosure = target?.closest('details.app, details.home-reading');
+  if (disclosure && !disclosure.open) {
+    disclosure.open = true;
+    if (disclosure !== target) target.scrollIntoView();
+  }
+}
+openLinkedSection();
+window.addEventListener('hashchange', openLinkedSection);
+</script>
+</body>
+</html>

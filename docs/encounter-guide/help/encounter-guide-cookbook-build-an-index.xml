@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Build an index</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Index rows by stable id for repeat lookups.</para>
+    <para>This index refuses duplicate keys. Use validated nonempty text ids. An absent key returns an absent value from at; convert that boundary to an explicit outcome when exposing it to callers.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code>, <code>record.put</code></td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>A data source and an index lifetime policy</td>
+          <td>Load a bounded snapshot. A shared index needs its own revision or invalidation policy.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let rows = [{ id = "r-7" }, { id = "r-8" }]
+  let index = row.index(rows)
+  let match = at(index, "r-8")
+  let refusal = ""
+  try:
+    let unexpected = row.index(append(rows, rows))
+  catch fault:
+    let refusal = fault.message
+  assert and(eq(match.id, "r-8"), not(at(index, "r-9")), eq(refusal, "Duplicate id."))
+    otherwise "Unexpected lookup or duplicate behavior."
+  let result = f"{match.id} found | missing key | {refusal}"
+
+process row.index:
+  let result = fold eventInput as row using index = {}:
+    assert not(at(index, row.id))
+      otherwise "Duplicate id."
+    let next = port record.put {
+      record = index
+      key = row.id
+      value = row
+    }
+    yield next</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-build-an-index/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")
+("application", "grant", "record.put")</programlisting>
+    <screen role="expected-stdout">r-8 found | missing key | Duplicate id.</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-joining-two-lists.html">Joining two lists</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

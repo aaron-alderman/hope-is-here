@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Built-in: <code>fold(...)</code></title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="usage">
+    <title>Usage</title>
+    <para>Evaluate body per item with the current item and accumulator bound locally. Return the last accumulated value, or initial for an empty list. The binding names must differ.</para>
+    <para>The two binding-name arguments are text. In /1 read them with $. In /2 use bare reads. The related <code>fold</code> statement accommodates a multi-step body.</para>
+    <para>
+      <code>fold(list, item-name-text, accumulator-name-text, initial, body)</code>
+    </para>
+  </section>
+  <section xml:id="example-v1">
+    <title>Run the /1 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  assert eq(fold(list(1, 2), "x", "total", 0, add($total, $x)), 3)
+    otherwise "Unexpected value."
+  let result = "passed"</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/operator-fold-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">passed</screen>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the /2 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  assert eq(fold(list(1, 2), "x", "total", 0, add(total, x)), 3)
+    otherwise "Unexpected value."
+  let result = "passed"</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/operator-fold-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">passed</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related reference</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-operators.html">Built-in operator index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-keyword-fold.html"><code>fold</code> statement</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

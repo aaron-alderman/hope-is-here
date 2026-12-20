@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Transactional outbox</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Return one proposed write containing state and a pending notification.</para>
+    <para>Give the pending event a stable id. The fixture tests the proposal and a stale base refusal. A transaction in the host owns the atomic commit; this example uses records in memory.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>An atomic store and an outbox worker</td>
+          <td>Commit the state and outbox entry together, for example through a bound storage.cas adapter that can include both documents. Deliver after commit and deduplicate by event id.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let state = { revision = 3 }
+  let proposal = repair.plan({
+    state = state
+    base = 3
+    id = "r-7"
+  })
+  let event = at(proposal.outbox, 0)
+  let refusal = ""
+  try:
+    let ignored = repair.plan({
+      state = state
+      base = 2
+      id = "r-7"
+    })
+  catch fault:
+    let refusal = fault.message
+  assert and(eq(proposal.state.revision, 4), eq(proposal.state.status, "closed"), eq(event.id, "r-7/4"), eq(refusal, "Stale base."))
+    otherwise "Expected one commit proposal and a stale refusal."
+  let result = f"revision={proposal.state.revision} | event={event.id} | stale refused"
+
+process repair.plan:
+  let input = eventInput
+  assert input.base == input.state.revision
+    otherwise "Stale base."
+  let revision = input.base + 1
+  let result = {
+    state = {
+      revision = revision
+      status = "closed"
+    }
+    outbox = [{
+      id = f"{input.id}/{revision}"
+      kind = "repair.closed"
+    }]
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-transactional-outbox/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">revision=4 | event=r-7/4 | stale refused</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-retries.html">Idempotent retries with optimistic concurrency</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-pubsub.html">Publish/subscribe</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

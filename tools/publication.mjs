@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseXml } from './xml.mjs';
 
-export const publicationSources = ['legal/publication.xml', 'theory/reader.xml'];
+export const publicationSources = ['legal/publication.xml', 'theory/reader.xml', 'theory/site-structure.xml'];
 
 export function readPublication(repo) {
   return publicationSources.flatMap((file) => {
@@ -24,7 +24,7 @@ function renderNode(node, escape) {
   if (node.tag === 't') return escape(node.attrs.value);
   if (node.tag === 'a') {
     const { href } = node.attrs;
-    if (!/^(https:\/\/|#|[\w-]+\.html(?:#|$))/.test(href)) {
+    if (!/^(https:\/\/|#|(?:[\w-]+\/)*[\w-]+\.html(?:#|$))/.test(href)) {
       throw new Error(`Unsupported publication link ${href}`);
     }
     return `<a href="${escape(href)}">${escape(node.text)}</a>`;

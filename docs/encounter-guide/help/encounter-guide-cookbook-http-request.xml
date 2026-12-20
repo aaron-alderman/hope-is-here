@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Handle an HTTP request</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Route a request record to a validated response contract.</para>
+    <para>The example passes request records directly to the handler and checks OK, unsupported method, and unknown path responses. The fixture runs without a listener.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td>kernel.invoke</td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>An HTTP listener and response adapter</td>
+          <td>Map method, path, and trusted caller context into the entry input. Apply request size limits, auth, and response serialization at the host boundary.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as main.encounter and the second as application.rel. Run encounter run --declaration . application.rel in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let ok = app.handle({
+    method = "GET"
+    path = "/status"
+  })
+  let method = app.handle({
+    method = "POST"
+    path = "/status"
+  })
+  let missing = app.handle({
+    method = "GET"
+    path = "/missing"
+  })
+  assert and(eq(ok.status, 200), eq(ok.body, "ready"), eq(method.status, 405), eq(method.allow, "GET"), eq(missing.status, 404))
+    otherwise "Unexpected routing contract."
+  let result = f"GET={ok.status} | POST={method.status} | missing={missing.status}"
+
+process app.handle:
+  let request = eventInput
+  let result = if(request.path != "/status", { status = 404 }, if(request.method != "GET", {
+    status = 405
+    allow = "GET"
+  }, {
+    status = 200
+    body = "ready"
+  }))</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-http-request/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">GET=200 | POST=405 | missing=404</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-probes.html">Readiness and liveness probes</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Keyword and source form: <code>each</code></title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="usage">
+    <title>Usage</title>
+    <para>Evaluate a list and visit its members in order. Each iteration gets a local item binding and local copies of the surrounding bindings.</para>
+  </section>
+  <section xml:id="versions">
+    <title>Version differences</title>
+    <para>The item name follows as in both versions. A rebind inside the loop stays local, while port effects can persist. Use <code>fold</code> when the loop must return a value.</para>
+  </section>
+  <section xml:id="each-v1">
+    <title>Run the /1 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/1"
+
+process cli.main:
+  let name = "outer"
+  each list("Ada", "Lin") as name:
+    assert count($name)
+      otherwise "Expected a name."
+  let result = $name</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/each-v1")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">outer</screen>
+  </section>
+  <section xml:id="each-v2">
+    <title>Run the /2 example</title>
+    <para>Save the source as <code>main.encounter</code> and the declaration as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The last block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let name = "outer"
+  each ["Ada", "Lin"] as name:
+    assert count(name)
+      otherwise "Expected a name."
+  let result = name</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/each-v2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")</programlisting>
+    <screen role="expected-stdout">outer</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related reference</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-keywords.html">Keyword index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-keyword-fold.html">Fold keyword</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

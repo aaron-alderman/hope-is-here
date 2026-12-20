@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Message passing</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Use a record as a message envelope. A kind selects the handler contract, an id correlates the response, and a payload carries the data. Validate the envelope at the receiving process so the sender and receiver can evolve independently.</para>
+    <para>This example delivers a message directly to a named process and gets an acknowledgement in the same call. It also checks that a different message kind is refused.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code></td>
+          <td>The static /2 call delivers the input envelope to the linked receiver and returns its acknowledgement.</td>
+        </tr>
+        <tr>
+          <th scope="row">Asynchronous worker</th>
+          <td>A host transport or queue adapter</td>
+          <td>Accept an envelope for delivery, dispatch it later, and expose completion or failure. Declare whichever concrete port or service your chosen host implements.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let message = {
+    kind = "repair.assign"
+    id = "job-7"
+    payload = { item = "lamp" }
+  }
+  let ack = worker.receive(message)
+  assert ack.id == message.id
+    otherwise "Wrong acknowledgement id."
+  assert ack.outcome == "accepted"
+    otherwise "Message was not accepted."
+  let refusal = "missing refusal"
+  try:
+    let unexpected = worker.receive({
+      kind = "unknown"
+      id = "job-8"
+      payload = {}
+    })
+  catch fault:
+    let refusal = fault.message
+  assert refusal == "Unsupported message kind."
+    otherwise "Unexpected refusal."
+  let result = f"{ack.id}: {ack.outcome} {ack.item} | {refusal}"
+
+process worker.receive:
+  let message = eventInput
+  assert message.kind == "repair.assign"
+    otherwise "Unsupported message kind."
+  assert and(message.id, message.payload.item)
+    otherwise "A message id and item are required."
+  let result = {
+    id = message.id
+    outcome = "accepted"
+    item = message.payload.item
+  }</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-messages/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">job-7: accepted lamp | Unsupported message kind.</screen>
+  </section>
+  <section xml:id="deployment">
+    <title>Taking it beyond the example</title>
+    <para>Keep the envelope when you add a queue. The producer can return the correlation id after enqueue, and a consumer can invoke the same receiving process later. Separate acceptance into the queue from completion by the worker.</para>
+    <para>For a durable queue, document how acknowledgement, retry, ordering, and duplicate delivery work. Use the event or operation id to deduplicate work if the adapter can deliver it more than once. The direct-call example has no queue, persistent delivery state, or independent worker.</para>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-pubsub.html">Publish/subscribe</link> Fan out one event to many subscriber processes.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

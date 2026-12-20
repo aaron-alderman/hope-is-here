@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Dispatch with a decision table</title>
+    <releaseinfo>Encounter Language Guide · Cookbook</releaseinfo>
+  </info>
+  <section xml:id="pattern">
+    <title>Pattern</title>
+    <para>Select a named rule from an ordered table.</para>
+    <para>This table uses first-match priority. Return the rule id with the decision. The example puts the urgent exception first and uses a final default that always matches.</para>
+  </section>
+  <section xml:id="capabilities">
+    <title>Required host capabilities</title>
+    <informaltable>
+      <thead>
+        <tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Required capability</th>
+          <th scope="col">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runnable example</th>
+          <td><code>kernel.invoke</code></td>
+          <td>Run the source and declaration using the linked Encounter /2 compiler. The declaration lists the grants exercised by this example.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hosted use</th>
+          <td>Trusted policy configuration</td>
+          <td>Version the rule order and qualify it before admission. If consequences require effects, dispatch only through explicitly admitted process targets.</td>
+        </tr>
+      </tbody>
+    </informaltable>
+  </section>
+  <section xml:id="example-v2">
+    <title>Run the Encounter /2 example</title>
+    <para>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</para>
+    <programlisting language="encounter" xml:space="preserve">process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let urgent = desk.decide({
+    urgent = true
+    kind = "repair"
+  })
+  let ordinary = desk.decide({
+    urgent = false
+    kind = "repair"
+  })
+  let default = desk.decide({
+    urgent = false
+    kind = "other"
+  })
+  assert and(eq(urgent.rule, "priority"), eq(ordinary.rule, "workshop"), eq(default.rule, "default"))
+    otherwise "Rule order or default changed."
+  let result = f"{urgent.rule}/{urgent.queue} | {ordinary.rule}/{ordinary.queue} | {default.rule}/{default.queue}"
+
+process desk.decide:
+  let input = eventInput
+  let rules = [{
+    rule = "priority"
+    queue = "fast"
+    matches = input.urgent
+  }, {
+    rule = "workshop"
+    queue = "repair"
+    matches = input.kind == "repair"
+  }, {
+    rule = "default"
+    queue = "triage"
+    matches = true
+  }]
+  let result = at(filter(rules, "rule", rule.matches), 0)</programlisting>
+    <programlisting language="rel" xml:space="preserve">("application", "stateProfile", "encounter/guide/cookbook-decision-table/2")
+("application", "module", "main.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "kernel.invoke")</programlisting>
+    <screen role="expected-stdout">priority/fast | workshop/repair | default/triage</screen>
+  </section>
+  <section xml:id="related">
+    <title>Related recipes</title>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook.html">Cookbook index</link>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <link xlink:href="encounter-guide-cookbook-state-machines.html">State machines</link>
+        </para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>

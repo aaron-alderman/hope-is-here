@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+  <info>
+    <title>Execution model</title>
+    <releaseinfo>Encounter Language Guide</releaseinfo>
+  </info>
+  <section xml:id="admission">
+    <title>From source to a running process</title>
+    <para>An application declaration names source modules, exposed entries, and grants. The native compiler parses reachable processes, links statically resolved calls, and checks required capabilities. The host chooses an admitted entry and supplies <code>eventInput</code>. A process produces its <code>result</code> binding or propagates an error.</para>
+    <figure xml:id="admission-swimlane" role="admission-swimlane">
+      <title>Admission and execution swimlane</title>
+      <informaltable>
+        <thead>
+          <tr>
+            <th scope="col">Application</th>
+            <th scope="col">Encounter runtime</th>
+            <th scope="col">Host capability</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="2"><phrase role="flow-right">Load modules and REL declaration</phrase></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><phrase role="flow-step">Parse, link, and check grants</phrase></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td colspan="2"><phrase role="flow-branch">If admission fails</phrase><phrase role="flow-left">Return admission error</phrase></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td colspan="2"><phrase role="flow-branch">If admitted</phrase><phrase role="flow-right">Invoke entry with <code>eventInput</code></phrase></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td colspan="2"><phrase role="flow-branch">If the process invokes a granted port</phrase><phrase role="flow-right">Send port arguments</phrase></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td colspan="2"><phrase role="flow-left">Return reply or error</phrase></td>
+          </tr>
+          <tr>
+            <td colspan="2"><phrase role="flow-left">Return <code>result</code> or propagate an error</phrase></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </informaltable>
+    </figure>
+    <para>Read the rows from top to bottom. The application submits source and its declaration to the runtime. On admission failure, the sequence ends with an error. On success, the runtime can execute the entry and call a granted host capability when the process requests it.</para>
+    <para><link xlink:href="encounter-guide-ports-and-grants.html">Ports and grants</link> includes runnable calls and admission refusals for both language versions.</para>
+  </section>
+  <section xml:id="scope">
+    <title>Where bindings live</title>
+    <para>A taken <code>when</code> block shares the current scope. Each iteration of <code>each</code> or <code>fold</code> gets a local scope. A <code>fold</code> writes its final accumulator to the named output. A process call may have effects while it runs. A caught failure leaves earlier effects and bindings in place.</para>
+    <figure xml:id="fold-scope" role="fold-scope">
+      <title>Scope across a fold</title>
+      <orderedlist role="scope-flow">
+        <listitem>
+          <para><emphasis role="bold">Outer scope</emphasis></para>
+          <para><code>jobs = [10, 25]</code>, initial accumulator <code>0</code></para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Iteration 1 · local scope</emphasis></para>
+          <para><code>minutes = 10</code>, <code>tally = 0</code></para>
+          <para><phrase role="scope-transfer"><code>yield 10</code></phrase></para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Iteration 2 · local scope</emphasis></para>
+          <para><code>minutes = 25</code>, <code>tally = 10</code></para>
+          <para><phrase role="scope-transfer"><code>yield 35</code></phrase></para>
+        </listitem>
+        <listitem>
+          <para><emphasis role="bold">Outer scope</emphasis></para>
+          <para><code>jobs = [10, 25]</code>, <code>total = 35</code></para>
+        </listitem>
+      </orderedlist>
+    </figure>
+    <figure xml:id="fold-steps" role="fold-steps">
+      <title>Fold step table</title>
+      <informaltable>
+        <thead>
+          <tr>
+            <th scope="col">Iteration</th>
+            <th scope="col"><code>minutes</code></th>
+            <th scope="col"><code>tally</code> on entry</th>
+            <th scope="col">Value yielded</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1</th>
+            <td>10</td>
+            <td>0</td>
+            <td>10</td>
+          </tr>
+          <tr>
+            <th scope="row">2</th>
+            <td>25</td>
+            <td>10</td>
+            <td>35</td>
+          </tr>
+        </tbody>
+      </informaltable>
+    </figure>
+    <para>The last yielded value becomes <code>total</code>. The iteration-local <code>minutes</code> and <code>tally</code> bindings stay inside the <code>fold</code>.</para>
+    <itemizedlist>
+      <listitem>
+        <para><link xlink:href="encounter-guide-keyword-fold.html"><code>fold</code> keyword</link></para>
+      </listitem>
+      <listitem>
+        <para><link xlink:href="encounter-guide-versions.html">Version differences</link></para>
+      </listitem>
+    </itemizedlist>
+  </section>
+</article>
