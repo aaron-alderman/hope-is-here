@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model and Predictions · Hope is here</title>
+<meta name="description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hope is here">
+<meta property="og:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/model-technical.html">
+<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TanksAaron">
+<meta name="twitter:creator" content="@TanksAaron">
+<meta name="twitter:title" content="Hope is here">
+<meta name="twitter:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/model-technical.html">
+<style>
+@font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Cinzel;src:url("fonts/Cinzel-Variable.ttf") format("truetype");font-weight:400 900;font-display:swap}
+:root{--night:#070d22;--deep:#0d1838;--ink:#e9ecf5;--dim:#a9b3cf;--gold:#e7c46b;--gold2:#b8913a;--line:rgba(231,196,107,.22);--card:rgba(255,255,255,.035)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}a:hover{color:#fff}
+.hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
+.hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
+.hero-wordmark{margin:0;padding:26px 16px 12px;display:grid;text-align:center;color:#ffe9ae;text-shadow:0 3px 18px #050c21,0 1px 2px #050c21}
+.hero-wordmark .script{font:400 clamp(88px,12vw,157px)/.78 Allura,"Segoe Script",cursive}
+.hero-wordmark .roman{font:650 clamp(27px,4.5vw,58px)/1.1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.17em;padding-left:.17em}
+header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
+header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
+nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
+nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
+.nav-group{position:relative}
+.nav-group summary{cursor:pointer;color:var(--ink)}
+.nav-group summary.current-group{color:var(--gold)}
+.nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
+.nav-group li a{display:block;padding:6px 8px}
+.page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
+.home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
+.home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
+.reading-links ul{margin:16px 0 21px;padding:0;list-style:none}
+.reading-links li{margin:6px 0}
+.reading-links a{display:inline-block;padding:4px 0;text-underline-offset:3px}
+.reader-intro{max-width:64ch;margin:28px 0 22px}
+.reader-intro h2{margin:20px 0 6px;border:0;padding:0;font-size:21px}
+.reader-scene{border-top:1px solid var(--line);padding-top:8px}
+.reader-scene h3{margin:16px 0 4px;color:var(--ink);font-size:17px}
+.home-principles h2,.home-reading h2{margin:18px 0 3px;padding:0;border:0;font-size:18px}
+.home-principles p{max-width:65ch;margin:0 0 12px}
+.home-reading{border-top:1px solid var(--line);margin-top:10px}
+.home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
+.home-credit{margin-top:22px}
+nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
+h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
+h3{font-size:19px;margin:26px 0 6px;color:var(--gold)}
+p{margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:17px;color:#fff}
+.card .id{font:600 12px/1 system-ui,sans-serif;color:var(--gold);letter-spacing:.08em}
+.card p{font-size:15.5px;color:#d4d9e8;margin:8px 0 0}
+.kind{display:inline-block;font:600 10.5px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+.k-norm{color:#8fb8ff}.k-established{color:#7fe0a8}.k-result{color:#7fd6e0}.k-conjecture{color:var(--gold)}.k-analogy{color:#d7a6ff}.k-obstruction{color:#ff9a8a}.k-assumption{color:#c8c8c8}.k-indeterminate{color:#9aa3bd}.k-conditional{color:#ffd28a}
+.src2{font:500 12.5px/1.4 system-ui,sans-serif;color:var(--dim);margin-top:8px}
+.proofs{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.proof{font:500 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(127,224,168,.1);color:#9be8bb;text-decoration:none;border:1px solid rgba(127,224,168,.25)}
+.proof:hover{color:#fff}
+.table{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
+th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
+tr:last-child td{border-bottom:0}
+.care-comparison{table-layout:fixed}
+.care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
+.care-comparison th,.care-comparison td{overflow-wrap:anywhere}
+.care-comparison tbody th{background:none}
+.care-note{display:block;margin-top:5px;font:400 12px/1.45 system-ui,sans-serif;color:var(--dim)}
+.care-refusals{margin:7px 0 0;padding-left:16px;font:400 12px/1.45 system-ui,sans-serif}
+.care-comparison .kind{margin-left:0}
+.loop{font:500 14px/1.7 system-ui,sans-serif;color:var(--gold);text-align:center;padding:14px;border:1px dashed var(--line);border-radius:10px;margin:14px 0}
+.choir{font-style:italic;color:var(--gold)}
+.refs{list-style:none;padding:0;margin:10px 0}
+.refs li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.refs li b{font-weight:600}
+.refs .u{font:500 12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);word-break:break-all}
+.hosts{columns:3 180px;font:500 13.5px/1.7 system-ui,sans-serif;color:var(--dim);margin:8px 0 0}
+.hosts span{color:var(--ink)}
+.facts{font:500 14px/1.8 ui-monospace,Menlo,Consolas,monospace;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;white-space:pre}
+.method-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0;padding:0;list-style-position:inside}
+.method-steps li{padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.method-steps li::marker{color:var(--gold);font-weight:600}
+.method-steps strong{color:var(--gold);margin-left:.35em}
+.method-steps p{margin:6px 0 0;font-size:15px}
+.app-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start;gap:8px 12px}
+.app{border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.app:target{border-color:var(--gold)}
+.app summary{padding:10px 13px;cursor:pointer}
+.app summary span{margin-left:.45em;color:var(--dim);font:500 12px/1.4 system-ui,sans-serif}
+.app-body{padding:0 13px 8px}
+.app-body p{margin-bottom:8px}
+.walkthrough-link a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:8px}
+.case-study{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.case-study h3{margin-top:0}
+.case-study dl{display:grid;grid-template-columns:minmax(94px,auto) 1fr;gap:6px 14px;margin:10px 0}
+.case-study dt{font-weight:600;color:var(--gold)}
+.case-study dd{margin:0}
+.proof-claim .scope{margin-top:0;color:var(--dim)}
+.stewardship{margin-top:54px;padding:22px 25px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.stewardship h2{border:0;margin-top:0;padding-top:0}
+.stewardship li{margin-bottom:5px}
+[id]{scroll-margin-top:64px}
+.moved-anchor:not(:target){display:none}
+nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
+footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="lead"><h1 class="paper-title">Model and Predictions</h1></header>
+<nav class="toc" aria-label="Reading paths"><ul>
+<li><a href="index.html">Home</a></li><li><a href="walkthrough.html">Walkthrough</a></li><li><a href="applications.html">Applications</a></li><li><details class="nav-group"><summary class="current-group">Research</summary>
+<ul><li><a href="theory.html">Who gets a say?</a></li><li><a href="model.html" aria-current="page">What would change our minds?</a></li><li><a href="method.html">How we approach a problem</a></li><li><a href="care.html">Working with AI</a></li><li><a href="frontier.html">How we handle mistakes</a></li><li><a href="corrections.html">Putting things right</a></li></ul></details></li><li><details class="nav-group"><summary>Evidence</summary>
+<ul><li><a href="evidence.html">What we checked</a></li><li><a href="public-work.html">Where the work started</a></li></ul></details></li><li><details class="nav-group"><summary>About</summary>
+<ul><li><a href="why.html">Where the hope comes from</a></li><li><a href="stewardship.html">Authorship and permission to reuse</a></li><li><a href="source.html">Application source</a></li></ul></details></li>
+</ul></nav><main>
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="model.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Ftheory.xml">Inspect the predictions and conditions for rejecting them</a></li></ul></nav>
+<h2 id="s-candidate">Part II: the first lightning strike</h2><p>The maintained-admission conjecture associates persistence with admission, maintenance against loss and a record. The scales below supply proposed mappings, with a test needed to tell whether the mappings share a mechanism.</p>
+<h2 id="s-burden-accounting">Burden accounting and its limits</h2><p>The original thesis proposes that sacrifice only moves. Treat that as an open claim. A ledger can track a transfer where the unit and the system boundary are fixed. In a service queue, for example, staff minutes moved from one task to another can be counted in the same unit and time window. The formation budget theorem applies to its own defined ledger.</p><p>For a chosen burden and interval, B(t+1) = B(t) + created − removed + imported − exported. Internal transfers cancel in a closed total with comparable units. Cooperation may remove work, escalation may create work, and prevention changes the burden relative to a stated counterfactual. Time, risk and experienced distress need separate measures unless a published conversion rule can be defended. The publication supplies no validated scale for total sacrifice across people.</p><p>Voluntary cost-bearing is an ethical commitment with conditions. A meaningful refusal needs viable alternatives and freedom from retaliation. Silence can protect safety or confidentiality. Direct encounter can help, harm or leave judgement unchanged. Forgiveness can coexist with separation. Local care and enforceable institutional protections can each help preserve the ability to refuse.</p>
+<h2 id="s-falsification">A test that could rule out a shared mechanism</h2><p>Before collecting outcomes, fix the eligible classes of system, the persistence horizon, and what measurements constitute admission, maintenance and a record. Specify which conditions are necessary, what would count as their absence, and which interventions can vary a condition independently. Have a reviewer check the coding without access to the outcomes. Hold out an entire setting when fitting or choosing the rules.</p><p>Compare a single cross-setting rule with ordinary persistence baselines and models fitted separately to each setting. The necessity claim fails if a predesignated eligible case persists through the fixed horizon after a stipulated necessary condition is independently shown absent. This judgement uses the original definitions. If the common rule adds no preregistered out-of-setting predictive value against the alternatives, report that the study supports a shared vocabulary at most.</p><p>A local prediction can fail while this necessity claim remains open. For P2, compare elapsed time against alternatives based on exposure quality, prior history and opportunities for reflection. Define accuracy against observed outcomes and measure harmful, helpful and neutral contact separately. The simulation implements its starting assumptions. An empirical test would need independent design, preregistration and observations collected with consent.</p>
+<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="evidence-technical.html#s-independent-verification">What evidence would put the claims on firmer ground?</a></li></ul></nav>
+<div class="table"><table><thead><tr><th>Scale</th><th>Admission</th><th>Maintenance against loss</th><th>Record</th></tr></thead><tbody><tr><td>physics</td><td>which states coexist (Jordan admission, in Spin23)</td><td>dynamics that conserve (Noether)</td><td>detection, decoherence</td></tr><tr><td>computation</td><td>types and capability grants</td><td>metering; conservation of budget</td><td>logs, digests, attestation</td></tr><tr><td>life</td><td>membranes, receptors</td><td>metabolism</td><td>genome, immune memory</td></tr><tr><td>mind</td><td>attention</td><td>encounter, which keeps proxies open</td><td>memory, habit</td></tr><tr><td>society</td><td>rules of membership and power</td><td>care, which regenerates trust; covenant, which holds commitment across time</td><td>institutions, law, reputation, covenant signs</td></tr><tr><td>meaning</td><td>orientation</td><td>practice, discernment</td><td>tradition, scripture, story</td></tr></tbody></table></div>
+<div class="grid">
+<div class="card" id="P1"><div class="id">P1<span class="kind k-conjecture">conjecture</span></div><h3>Hidden depletion</h3><p>Lower oversight may let measured reliance lag independently assessed reliability. Ordinary delays in the discovery or reporting of failures could produce the same pattern.</p><div class="src2"><b>Test:</b> Preregister oversight strata, a minimum lag and effect size, and compare reliance to reliability scored by an external audit<br><b>Kill:</b> No preregistered excess lag relative to a reporting-delay baseline</div></div>
+<div class="card" id="P2"><div class="id">P2<span class="kind k-conjecture">conjecture</span></div><h3>Ossification without encounter</h3><p>Longer absence may make some proxy judgements harder to revise. Contact quality, reflection during absence and the quality of earlier records are competing explanations.</p><div class="src2"><b>Test:</b> Compare held-out judgement accuracy and revision after consensual contact against elapsed-time, exposure-quality and prior-history alternatives<br><b>Kill:</b> The admission model adds no preregistered predictive gain, or later contact revises judgement as readily as earlier contact under matched conditions</div></div>
+<div class="card" id="P3"><div class="id">P3<span class="kind k-conjecture">conjecture</span></div><h3>Leader-exchange symmetry predicts lower abuse</h3><p>Continuity across a change of leader may predict reduced misconduct. A correlation would leave direction of causation and differences in reporting open.</p><div class="src2"><b>Test:</b> Measure continuity before succession and compare misconduct outcomes against a baseline accounting for sector, prior incidents and detection coverage<br><b>Kill:</b> Continuity adds no preregistered predictive value after accounting for those factors</div></div>
+<div class="card" id="P4"><div class="id">P4<span class="kind k-conjecture">conjecture</span></div><h3>Admission before motion, in physics</h3><p>Where rival mechanisms give the same record, a detector that preserves the erased distinction separates them.</p><div class="src2"><b>Test:</b> the Spin23 detector bundles<br><b>Kill:</b> the distinction cannot be restored without changing the admitted state space</div></div>
+<div class="card" id="P5"><div class="id">P5<span class="kind k-conjecture">conjecture</span></div><h3>Bounded institutional ledgers</h3><p>A rule that reconciles committed and remaining capacity may limit overcommitment in a bounded programme. This prediction concerns an accountable quantity inside a specified ledger.</p><div class="src2"><b>Test:</b> Compare matched programmes with a fixed accounting unit and budget boundary, measuring the rate of commitments beyond authorized capacity<br><b>Kill:</b> The ledger rule gives no preregistered reduction relative to the comparison programmes</div></div>
+<div class="card" id="P6"><div class="id">P6<span class="kind k-conjecture">conjecture</span></div><h3>Observed commitments and formation</h3><p>Observed conduct may help predict how children come to approach commitments. Prior context, selection and measurement can also explain an association.</p><div class="src2"><b>Test:</b> In an independently designed longitudinal study, compare predictive value of observed commitments against stated values and a baseline that includes family context<br><b>Kill:</b> Observed commitments add no preregistered predictive value to the baseline</div></div>
+</div>
+
+<h2 id="s-remainder">The remainder</h2><p>What the candidate does not explain, by its own count.</p>
+<ul><li>Why there is an admission rule at all, rather than nothing: the ground (M10).</li><li>The values of the physical constants: indeterminate inputs.</li><li>Consciousness: the decomposition describes attention, not experience.</li><li>Whether maintained admission is one thing across scales or a family resemblance. It is a conjecture and could be demoted to an analogy.</li></ul>
+
+<h2 id="s-levels">Levels</h2><p>Nine levels, named after the nine choirs. A process may call only processes at its own level or below; the Encounter host refuses any other call.</p>
+<p class="src2">The naming is an anchor of meaning, not a claim about angels. Source: Pseudo-Dionysius, The Celestial Hierarchy, c. 500.</p>
+<div class="table"><table><thead><tr><th>Level</th><th>Choir</th><th>Name</th><th>What it is</th></tr></thead><tbody><tr><td>L0</td><td><span class="choir">seraphim</span></td><td>ground</td><td>What everything rests on; named, not proved.</td></tr><tr><td>L1</td><td><span class="choir">cherubim</span></td><td>admission</td><td>The meta-theory: kinds, guards, promotion, the frontier, judgement, the limits of self-proof. The cherubim keep the gate (Genesis 3:24).</td></tr><tr><td>L2</td><td><span class="choir">thrones</span></td><td>substrate</td><td>SourceryOS: every capability a grant; attestation; metered compute; temple channels; aster.</td></tr><tr><td>L3</td><td><span class="choir">dominions</span></td><td>programme algebra</td><td>The compositional grammar every programme shares: lifecycles, rule change, lenses, incentive clearing.</td></tr><tr><td>L4</td><td><span class="choir">virtues</span></td><td>profiles</td><td>Symmetry breaks of the programme algebra: science, Claimipedia, relational, org, superCRM.</td></tr><tr><td>L5</td><td><span class="choir">powers</span></td><td>engagements</td><td>Profiles applied under enforcement to a particular question.</td></tr><tr><td>L6</td><td><span class="choir">principalities</span></td><td>institutions</td><td>A particular organisation or community. Declared; no module yet.</td></tr><tr><td>L7</td><td><span class="choir">archangels</span></td><td>messages</td><td>Published claims and records carried between temples. Declared; no module yet.</td></tr><tr><td>L8</td><td><span class="choir">angels</span></td><td>persons</td><td>One person or agent: their seat, their covenant, their turn. Declared; no module yet.</td></tr></tbody></table></div>
+<h3>Four faces at every level</h3>
+<div class="table"><table><thead><tr><th>Level</th><th>Update</th><th>Composition</th><th>Observation</th><th>Integrity</th></tr></thead><tbody><tr><td>L1</td><td>promotion, one rung at a time</td><td>claims with kinds; checks into guards</td><td>verdicts; the frontier's kinds</td><td>no self-certification; analogies never promote</td></tr><tr><td>L2</td><td>metered steps; spawning</td><td>grants; channels hop by hop</td><td>attestation digests</td><td>conservation of budget; nothing runs ungranted</td></tr><tr><td>L3</td><td>stage transitions; the standard lifecycle</td><td>parallel streams and dependencies</td><td>lenses: Gantt, calendar, dashboard</td><td>conservation of shares in the clearinghouse</td></tr><tr><td>science</td><td>a run climbs the fidelity ladder</td><td>the six-field packet</td><td>the evidence source each rung yields</td><td>record a prior-rule declaration and declared dependencies for external verification</td></tr><tr><td>claimipedia</td><td>claims admitted and revised</td><td>claim, source, citation digest</td><td>the published register</td><td>an identity names its source; a hypothesis names its test</td></tr><tr><td>relational</td><td>trust and regard updates</td><td>directed edges</td><td>power, calibration, affectedness</td><td>covenant commitment independent of trust; forgiveness keeps the record</td></tr><tr><td>org</td><td>promotions of decisions</td><td>units nested for subsidiarity</td><td>health signs</td><td>leader-exchange symmetry; power serves</td></tr><tr><td>L5</td><td>business models step through the ladder</td><td>engagements built from profiles</td><td>verified delta, cost, attention, disputes, trust in baseline</td><td>each model's kill criterion, written first</td></tr></tbody></table></div>
+<h3>Where the systems sit</h3>
+<div class="table"><table><thead><tr><th>System</th><th>Level</th><th>Role</th></tr></thead><tbody><tr><td>Temple</td><td>L1</td><td>the fact space and its admissibility guards</td></tr><tr><td>SourceryOS</td><td>L2</td><td>implements admission as grants</td></tr><tr><td>Encounter</td><td>L1</td><td>the language every level is written in</td></tr><tr><td>Worldwright</td><td>L3</td><td>the lens algebra</td></tr><tr><td>Rehearsal Computer</td><td>L3</td><td>where programmes are simulated before they act</td></tr><tr><td>Church on the Air</td><td>L1</td><td>the making-of record; the anti-cheat audit</td></tr><tr><td>HarborBoard</td><td>L3</td><td>the job market for agents, cleared on L3</td></tr><tr><td>aster</td><td>L2</td><td>LLM access, metered</td></tr><tr><td>Ground Zero</td><td>L6</td><td>an instance that hosts the others</td></tr><tr><td>Maya's repair shop</td><td>L6</td><td>the kitchen-sink instance</td></tr><tr><td>Sim Warehouse</td><td>L2</td><td>asset admission</td></tr></tbody></table></div>
+<h3>E8</h3>
+<p>Promoting the E8 relation from analogy to conjecture needs a typed map from profiles and their compositions to roots and root sums, in which composition matches root addition, and a test that an arbitrary relabelling would fail. Until then the E8 relation stays an analogy. The standard is one object with several proved readings, not matching numbers.</p>
+
+<h2 id="s-covenants">Covenants</h2><p>Each biblical covenant is a typed reading (assumption, reviewed; rival readings exist), instanced from one of three shapes. Marriage is a norm whose exceptions are owned by each tradition: some name none, some name infidelity, some also name abandonment. Reconciliation is always open; release needs a named exception and a choice; the exception permits release and never forces it.</p>
+<div class="table"><table><thead><tr><th>Covenant</th><th>Terms</th><th>Breach</th><th>Sign</th><th>Text</th></tr></thead><tbody><tr><td>noahic</td><td>unconditional<span class="kind k-assumption">assumption</span></td><td>the promise stands</td><td>the bow in the cloud</td><td>Genesis 9:8-17</td></tr><tr><td>abrahamic</td><td>unconditional<span class="kind k-assumption">assumption</span></td><td>the promise stands</td><td>circumcision</td><td>Genesis 12; 15; 17</td></tr><tr><td>sinai</td><td>conditional<span class="kind k-assumption">assumption</span></td><td>the stated consequences</td><td>the sabbath</td><td>Exodus 19-24; Deuteronomy 28</td></tr><tr><td>davidic</td><td>disciplined<span class="kind k-assumption">assumption</span></td><td>correction, never dissolution</td><td>the throne established for ever</td><td>2 Samuel 7; Psalm 89</td></tr><tr><td>new</td><td>unconditional<span class="kind k-assumption">assumption</span></td><td>the promise stands</td><td>the bread and the cup</td><td>Jeremiah 31:31-34; Luke 22:20; Hebrews 8</td></tr><tr><td>marriage</td><td>disciplined<span class="kind k-norm">norm</span></td><td>correction, never dissolution</td><td>the vows and the ring</td><td>Matthew 19:9</td></tr></tbody></table></div>
+
+
+</main>
+<footer>Hope is here · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<script>
+function openLinkedSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.classList.contains('moved-anchor')) {
+    location.replace(target.querySelector('a').href);
+    return;
+  }
+  const disclosure = target?.closest('details.app, details.home-reading');
+  if (disclosure && !disclosure.open) {
+    disclosure.open = true;
+    if (disclosure !== target) target.scrollIntoView();
+  }
+}
+openLinkedSection();
+window.addEventListener('hashchange', openLinkedSection);
+const navGroups = [...document.querySelectorAll('.nav-group')];
+document.addEventListener('click', (event) => {
+  navGroups.filter((group) => !group.contains(event.target)).forEach((group) => { group.open = false; });
+});
+document.addEventListener('keydown', (event) => {
+  const active = document.activeElement?.closest('.nav-group[open]');
+  if (event.key === 'Escape' && active) {
+    active.open = false;
+    active.querySelector('summary').focus();
+  }
+});
+</script>
+</body>
+</html>

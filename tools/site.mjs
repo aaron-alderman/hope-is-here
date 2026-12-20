@@ -154,6 +154,51 @@ const applications = all('application');
 const suitePaths = all('suitePath');
 const pageMenu = (label, items) => `<nav class="page-menu" aria-label="${esc(label)}"><ul>${items.map(([href, name]) =>
   `<li><a href="${esc(href)}">${esc(name)}</a></li>`).join('')}</ul></nav>`;
+const readerEntries = all('readerEntry');
+const readerByPage = new Map(readerEntries.map((entry) => [entry.attrs.page, entry]));
+const readerScenes = all('readerScene');
+const technicalFile = (file) => file.replace(/\.html$/, '-technical.html');
+const readingPassages = all('readingPassage');
+const readingLinks = (place, label = 'Continue exploring') =>
+  `<nav class="reading-links" aria-label="${esc(label)}"><ul>${readingPassages
+    .filter(({ attrs }) => attrs.fromPlace === place)
+    .map(({ attrs }) => {
+      const { page, anchor } = byId[attrs.toPlace].attrs;
+      const entry = readerByPage.get(page);
+      const isScene = readerScenes.some((scene) => scene.attrs.id === anchor && scene.attrs.entry === entry?.attrs.id);
+      const destination = entry && entry.attrs.id !== anchor && !isScene && page !== 'index.html' ? technicalFile(page) : page;
+      return `<li><a href="${esc(destination)}#${esc(anchor)}">${esc(attrs.title)}</a></li>`;
+    }).join('')}</ul></nav>`;
+const entrySource = (entry) => {
+  const { source } = entry.attrs;
+  if (source === 'verification.html') return source;
+  if (!sourceByPath.has(source)) throw new Error(`Missing specification for ${entry.attrs.page}: ${source}`);
+  return sourceHref(source);
+};
+const depthLinks = (entry, technical = false) => {
+  const { page, detail, detailLabel, sourceLabel } = entry.attrs;
+  return pageMenu('Reading depth', [
+    technical ? [page, 'Back to the plain-language overview'] : [detail, detailLabel],
+    [entrySource(entry), sourceLabel],
+  ]);
+};
+const readerBody = (entry, isHome = false) =>
+  `<article class="reader-intro" id="${esc(entry.attrs.id)}">
+${isHome ? `<h2>${esc(entry.attrs.question)}</h2>` : ''}
+${paras(entry)}
+<h2>Why do we care?</h2>
+<p>${esc(entry.attrs.why)}</p>
+</article>
+${entry.attrs.place ? readingLinks(entry.attrs.place, isHome ? 'Choose where to begin' : 'Read a related story') : ''}
+${depthLinks(entry)}
+${readerScenes.filter((scene) => scene.attrs.entry === entry.attrs.id).map((scene) =>
+  `<article class="reader-intro reader-scene" id="${esc(scene.attrs.id)}">
+<h2>${esc(scene.attrs.question)}</h2>
+${paras(scene)}
+<h3>Why do we care?</h3>
+<p>${esc(scene.attrs.why)}</p>
+${depthLinks(scene)}
+</article>`).join('')}`;
 const renderApplication = (app) => {
   const { id, title, stage, evidence, related, url } = app.attrs;
   const links = related ? related.split(/\s+/).map((appId) => applicationLink(appId)).join(' · ') : '';
@@ -173,27 +218,43 @@ const hero = `<div class="hero-frame">
   <img class="hero" src="hero.jpg" alt="${esc(byId.hero.attrs.alt)}">
   <h1 class="hero-wordmark" aria-label="Hope is here"><span class="script" aria-hidden="true">Hope</span><span class="roman" aria-hidden="true">is here</span></h1>
 </div>
-<header class="lead">
-  <h2 class="paper-title">${esc(t.title)}</h2>
-  <p class="by">${esc(t.authors)}</p>
-  <p class="direction">${esc(t.direction)}</p>
-  <p class="edition">Version ${esc(t.version)} · ${esc(t.date)}</p>
-</header>`;
+`;
 
-const pages = [
+const authoredPages = [
   { file: 'index.html', title: 'Home', body: `
-<p class="walkthrough-link"><a href="care.html#s-church-ai-handover">Church on the Air · Can the operator carry on without the AI?</a></p>
-<p class="walkthrough-link"><a href="care.html#s-responsible-help">Parent–child case · How responsible help changes with capacity</a></p>
-<section class="thesis" id="key1">
-  <h2>${esc(thesis.attrs.title)}</h2>
-  <div class="src">${esc(thesis.attrs.author)} · <a href="${esc(thesis.attrs.url)}">${esc(thesis.attrs.date)}, on X</a> ${badge(thesis.attrs.kind)}</div>
-  ${paras(thesis)}
+<section id="s-shared-ground" aria-label="${esc(byId['s-shared-ground'].attrs.title)}">
+  ${readerBody(readerByPage.get('index.html'), true)}
 </section>
-<p class="src2">The text above preserves the original conjecture. Read the current <a href="model.html#s-burden-accounting">burden-accounting qualification</a> and <a href="model.html#s-falsification">test of a shared mechanism</a>.</p>
+<p class="src2 home-credit">A Christian project directed by Aaron Alderman. Everyone is welcome to explore.</p>
+` },
+  { file: 'why.html', title: 'Where the Hope Comes From', body: `
+<section class="home-purpose" id="s-ancient-hope" aria-label="${esc(byId['s-ancient-hope'].attrs.title)}">
+  ${paras(byId['s-ancient-hope'])}
+</section>
+<div class="home-principles">
+${section('s-home-confession')}
+${section('s-home-design')}
+${section('s-home-evidence')}
+</div>
+${readingLinks('place-hope')}
 
-${section('s-preface')}
-<p class="walkthrough-link"><a href="walkthrough.html">Explore how the applications fit together →</a></p>
-<p class="src2"><a href="evidence.html#s-intake-checks">What v0.4.2 verifies and what still needs independent verification</a></p>
+<details class="home-reading" id="s-home-synthesis">
+  <summary>${esc(byId['s-home-synthesis'].attrs.title)}</summary>
+  ${paras(byId['s-home-synthesis'])}
+  ${table(['Ancient proposition', 'Contemporary expression'], all('synthesisEntry').map(({ attrs }) =>
+    [esc(attrs.proposition), esc(attrs.expression)]))}
+  ${section('s-home-witness')}
+</details>
+<details class="home-reading" id="key1">
+  <summary>Original relational conjecture</summary>
+  <h2>${esc(thesis.attrs.title)}</h2>
+  <p class="src2">${esc(thesis.attrs.author)} · <a href="${esc(thesis.attrs.url)}">${esc(thesis.attrs.date)}, on X</a> ${badge(thesis.attrs.kind)}</p>
+  ${paras(thesis)}
+  <p class="src2"><a href="model.html#s-burden-accounting">Burden-accounting qualification</a> · <a href="model.html#s-falsification">Test of a shared mechanism</a></p>
+  ${section('s-preface')}
+  <p>${esc(t.direction)}</p>
+</details>
+<p class="src2 home-credit">${esc(t.authors)} · Version ${esc(t.version)} · <a href="stewardship.html">Authorship and stewardship</a></p>
 ` },
   { file: 'theory.html', title: 'Theory', body: `
 ${section('s-programme')}
@@ -231,6 +292,7 @@ ${pageMenu('Continue reading', [['model.html', 'Model, predictions and levels'],
 ${section('s-candidate')}
 ${section('s-burden-accounting')}
 ${section('s-falsification')}
+${readingLinks('place-theory-test')}
 ${table(['Scale', 'Admission', 'Maintenance against loss', 'Record'], all('scale').map((s) => [esc(s.attrs.name), esc(s.attrs.admission), esc(s.attrs.maintenance), esc(s.attrs.record)]))}
 <div class="grid">
 ${all('prediction').map((p) => `<div class="card" id="${esc(p.attrs.id)}"><div class="id">${esc(p.attrs.id)}${badge(p.attrs.kind)}</div><h3>${esc(p.attrs.title)}</h3><p>${text(p)}</p><div class="src2"><b>Test:</b> ${esc(p.attrs.test)}<br><b>Kill:</b> ${esc(p.attrs.kill)}</div></div>`).join('\n')}
@@ -256,6 +318,7 @@ ${table(['Covenant', 'Terms', 'Breach', 'Sign', 'Text'], all('covenant').map((c)
 ${section('s-frontier')}
 ${table(['Evidence', 'What it can do', 'Proved by'], all('evidence').map((e) => [esc(e.attrs.id.replace('e-', '')), esc(e.attrs.does), proofs(e)]))}
 ${section('s-l1-correction')}
+${readingLinks('place-frontier')}
 
 ${section('s-distributed-admission')}
 
@@ -281,11 +344,14 @@ ${suitePaths.map((route) => {
 <dl><dt>What carries forward</dt><dd>${esc(handoff)}</dd><dt>Evidence and scope</dt><dd>${esc(status)}</dd></dl>
 <p class="src2">${appIds.split(/\s+/).map((appId) => applicationLink(appId, 'applications.html')).join(' · ')}</p></article>`;
 }).join('')}
-${pageMenu('Continue exploring', [['applications.html', 'Browse the catalogue'], ['method.html', 'Read the authoring method'], ['evidence.html', 'Inspect the proofs']])}
+${readingLinks('place-applications')}
+<p class="src2"><a href="applications.html">Full application catalogue</a></p>
 ` },
   { file: 'method.html', title: 'Encounter and the Lightning Method', body: `
 
 ${section('s-authoring')}
+${section('s-no-hidden-defaults')}
+<p class="src2"><a href="${sourceHref('encounter/modules/aster.encounter')}">Check for permission to use a tool</a> · <a href="care.html#s-church-ai-handover">Task-specific permission in the Church on the Air case</a></p>
 <ol class="method-steps">${all('methodStep').map((step) =>
   `<li id="${esc(step.attrs.id)}"><strong>${esc(step.attrs.title)}</strong><p>${text(step)}</p></li>`).join('')}</ol>
 <h3>Worked applications</h3>
@@ -295,6 +361,7 @@ ${all('caseStudy').map((example) => `<article class="case-study" id="${esc(examp
 <dt>Composition</dt><dd>${esc(example.attrs.composition)}</dd>
 </dl><p class="src2">${applicationLink(example.attrs.application, 'applications.html')} · ${esc(example.attrs.evidence)}</p></article>`).join('')}
 ${publicationSection('compiler-guide')}
+${readingLinks('place-authoring')}
 ` },
   { file: 'applications.html', title: 'Application Catalogue', body: `
 
@@ -307,11 +374,13 @@ ${all('appGroup').map(renderFamily).join('')}
 ${section('s-ai-care')}
 <p class="src2"><a href="#s-church-ai-handover">Church on the Air handover</a></p>
 ${renderChurchAIHelp()}
+${readingLinks('place-church')}
 <p class="src2"><a href="#s-care-comparison">Compare the two Encounter cases</a> · <a href="theory.html#s-organizational-care">The general principle of organizational care</a></p>
 ${renderCareComparison()}
 ${section('s-functional-care')}
 <p class="src2"><a href="${esc(byId['ref-shared-hundred-agents'].attrs.url)}">The hundred-agent thought experiment</a> · <a href="${esc(byId['ref-shared-care-model'].attrs.url)}">The relational care and trust discussion</a></p>
 ${renderResponsibleHelp()}
+${readingLinks('place-parent')}
 
 ${section('s-kingdom')}
 <p><a href="${esc(byId['ref-1-samuel-8'].attrs.url)}">Read 1 Samuel 8</a> ·
@@ -348,12 +417,13 @@ ${section('s-public-evidence')}
 <p class="src2"><a href="#proof-responsible-help">Parent–child case proofs</a> · <a href="care.html#s-responsible-help-judgement">What still needs human judgement</a></p>
 ${section('s-intake-checks')}
 ${section('s-independent-verification')}
-<p class="src2"><a href="frontier.html#s-frontier">Inspect the frontier rules</a> · <a href="model.html#s-falsification">Read the proposed test of a shared mechanism</a></p>
+${readingLinks('place-verification')}
 ${section('s-proofs')}
 <div class="grid">${all('proofClaim').map((claim) => `<article class="card proof-claim" id="${esc(claim.attrs.id)}">
 <h3>${esc(claim.attrs.title)}</h3><p class="src2 scope">${esc(claim.attrs.scope)}</p>
-<p>${text(claim)}</p>${proofs(claim)}</article>`).join('')}</div>
-
+<p>${text(claim)}</p>${proofs(claim)}${claim.attrs.id === 'proof-church-ai-help' ? readingLinks('place-proof') : ''}</article>`).join('')}</div>
+` },
+  { file: 'verification.html', title: 'Verification specification', body: `
 ${section('s-check')}
 <div class="facts">theory/theory.xml  → ${factCount} positive facts (theory/theory.rel)
 theory.rel sha256  ${relDigest}
@@ -380,20 +450,55 @@ const movedFrom = {
   'theory.html': ['model.html'],
   'frontier.html': ['corrections.html'],
   'applications.html': ['walkthrough.html', 'method.html', 'care.html'],
-  'evidence.html': ['captures.html', 'public-work.html', 'stewardship.html'],
+  'evidence.html': ['captures.html', 'public-work.html', 'stewardship.html', 'verification.html'],
 };
-const movedAnchors = (from) => pages.filter(({ file }) =>
-  from === 'index.html' ? file !== from : movedFrom[from]?.includes(file)
-).flatMap(({ file, title, body }) =>
-  [...body.matchAll(/\bid="([\w.-]+)"/g)].map(([, id]) =>
-    `<p class="moved-anchor" id="${id}"><a href="${file}#${id}">Continue in ${esc(title)}</a></p>`)
+if (readerByPage.size !== readerEntries.length ||
+    readerEntries.some(({ attrs }) => !authoredPages.some(({ file }) => file === attrs.page))) {
+  throw new Error('Each reader entry must name a unique site page');
+}
+const pages = authoredPages.flatMap((page) => {
+  const entry = readerByPage.get(page.file);
+  if (!entry || page.file === 'index.html') return [page];
+  const basic = { ...page, title: entry.attrs.question, body: readerBody(entry) };
+  if (page.file === 'captures.html') {
+    return [{ ...basic, body: `<section id="s-application-evidence">${basic.body}</section>` }];
+  }
+  return [basic, {
+    file: technicalFile(page.file),
+    navFile: page.file,
+    title: page.title,
+    body: depthLinks(entry, true) + page.body,
+  }];
+});
+const idsIn = (body) => [...body.matchAll(/\bid="([\w.-]+)"/g)].map(([, id]) => id);
+const movedTargets = (page) => {
+  const from = page.file;
+  const legacy = movedFrom[from] ?? [];
+  const destinations = new Set([technicalFile(from),
+    ...legacy.flatMap((file) => [file, technicalFile(file)])]);
+  if (from === 'evidence-technical.html') destinations.add('verification.html');
+  const seen = new Set(idsIn(page.body));
+  const redirects = new Map();
+  for (const target of pages) {
+    if (target.file === from || (from !== 'index.html' && !destinations.has(target.file))) continue;
+    for (const id of idsIn(target.body)) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+      redirects.set(id, { href: `${target.file}#${id}`, title: target.title });
+    }
+  }
+  return redirects;
+};
+const legacyTargets = new Map(pages.map((page) => [page.file, movedTargets(page)]));
+const movedAnchors = (page) => [...legacyTargets.get(page.file)].map(([id, target]) =>
+  `<p class="moved-anchor" id="${id}"><a href="${esc(target.href)}">Continue in ${esc(target.title)}</a></p>`
 ).join('');
 const navigation = [
   ['Home', 'index.html'], ['Walkthrough', 'walkthrough.html'], ['Applications', 'applications.html'],
-  ['Research', [['Theory', 'theory.html'], ['Model and predictions', 'model.html'], ['Encounter and Lightning', 'method.html'],
-    ['Care, Kingdom and The Field', 'care.html'], ['Frontier', 'frontier.html'], ['Corrections', 'corrections.html']]],
-  ['Evidence', [['Proofs and verification', 'evidence.html'], ['Public trail and references', 'public-work.html']]],
-  ['About', [['Stewardship and authorship', 'stewardship.html'], ['Application source', 'source.html']]],
+  ['Research', [['Who gets a say?', 'theory.html'], ['What would change our minds?', 'model.html'], ['How we approach a problem', 'method.html'],
+    ['Working with AI', 'care.html'], ['How we handle mistakes', 'frontier.html'], ['Putting things right', 'corrections.html']]],
+  ['Evidence', [['What we checked', 'evidence.html'], ['Where the work started', 'public-work.html']]],
+  ['About', [['Where the hope comes from', 'why.html'], ['Authorship and permission to reuse', 'stewardship.html'], ['Application source', 'source.html']]],
 ];
 const siteNav = (current) => {
   const link = (label, file) => `<a href="${file}"${file === current ? ' aria-current="page"' : ''}>${label}</a>`;
@@ -432,17 +537,14 @@ const renderPage = (page) => `<!DOCTYPE html>
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}a:hover{color:#fff}
-.hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(300px,51vw,680px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
 .hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
 .hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
 .hero-wordmark{margin:0;padding:26px 16px 12px;display:grid;text-align:center;color:#ffe9ae;text-shadow:0 3px 18px #050c21,0 1px 2px #050c21}
-.hero-wordmark .script{font:400 clamp(107px,16vw,224px)/.78 Allura,"Segoe Script",cursive}
-.hero-wordmark .roman{font:650 clamp(33px,6.4vw,88px)/1.1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.17em;padding-left:.17em}
+.hero-wordmark .script{font:400 clamp(88px,12vw,157px)/.78 Allura,"Segoe Script",cursive}
+.hero-wordmark .roman{font:650 clamp(27px,4.5vw,58px)/1.1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.17em;padding-left:.17em}
 header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
 header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
-header.lead .by{color:var(--ink);font-size:16px;margin-bottom:8px}
-header.lead .direction{max-width:620px;margin:0 auto 8px;color:var(--dim);font-size:15px}
-header.lead .edition{margin:0;color:var(--dim);font:500 12px/1.5 system-ui,sans-serif}
 nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
 nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
 .nav-group{position:relative}
@@ -451,15 +553,25 @@ nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wra
 .nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
 .nav-group li a{display:block;padding:6px 8px}
 .page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
+.home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
+.home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
+.reading-links ul{margin:16px 0 21px;padding:0;list-style:none}
+.reading-links li{margin:6px 0}
+.reading-links a{display:inline-block;padding:4px 0;text-underline-offset:3px}
+.reader-intro{max-width:64ch;margin:28px 0 22px}
+.reader-intro h2{margin:20px 0 6px;border:0;padding:0;font-size:21px}
+.reader-scene{border-top:1px solid var(--line);padding-top:8px}
+.reader-scene h3{margin:16px 0 4px;color:var(--ink);font-size:17px}
+.home-principles h2,.home-reading h2{margin:18px 0 3px;padding:0;border:0;font-size:18px}
+.home-principles p{max-width:65ch;margin:0 0 12px}
+.home-reading{border-top:1px solid var(--line);margin-top:10px}
+.home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
+.home-credit{margin-top:22px}
 nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
 main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
 h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
 h3{font-size:19px;margin:26px 0 6px;color:var(--gold)}
 p{margin:0 0 14px}
-.thesis{margin:30px 0 10px;padding:28px 30px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(231,196,107,.08),rgba(231,196,107,.02))}
-.thesis h2{border:0;margin:0 0 6px;padding:0;font-size:25px}
-.thesis .src{font:500 13px/1.4 system-ui,sans-serif;color:var(--dim);margin-bottom:16px}
-.thesis p:last-of-type{font-size:21px;color:var(--gold);margin-top:18px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:12px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .card h3{margin:0 0 6px;font-size:17px;color:#fff}
@@ -518,30 +630,34 @@ tr:last-child td{border-bottom:0}
 .moved-anchor:not(:target){display:none}
 nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
-@media (max-width:600px){body{font-size:16px}.thesis{padding:20px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 ${page.file === 'index.html' ? hero : `<header class="lead"><h1 class="paper-title">${esc(page.title)}</h1></header>`}
 <nav class="toc" aria-label="Reading paths"><ul>
-${siteNav(page.file)}
+${siteNav(page.navFile ?? page.file)}
 </ul></nav><main>
 ${page.body}
-${movedAnchors(page.file)}
+${movedAnchors(page)}
 </main>
 <footer>Hope is here · <a href="source.html">Application source</a> · <a href="${REPO}">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
-function openLinkedApplication() {
+function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.classList.contains('moved-anchor')) {
     location.replace(target.querySelector('a').href);
     return;
   }
-  if (target instanceof HTMLDetailsElement && target.classList.contains('app')) target.open = true;
+  const disclosure = target?.closest('details.app, details.home-reading');
+  if (disclosure && !disclosure.open) {
+    disclosure.open = true;
+    if (disclosure !== target) target.scrollIntoView();
+  }
 }
-openLinkedApplication();
-window.addEventListener('hashchange', openLinkedApplication);
+openLinkedSection();
+window.addEventListener('hashchange', openLinkedSection);
 const navGroups = [...document.querySelectorAll('.nav-group')];
 document.addEventListener('click', (event) => {
   navGroups.filter((group) => !group.contains(event.target)).forEach((group) => { group.open = false; });
@@ -558,8 +674,14 @@ document.addEventListener('keydown', (event) => {
 </html>
 `;
 
+// Follow current destinations in authored links while retaining old URL fragments.
+const directLinks = (html) => html.replace(/\bhref="([a-z-]+\.html)#([\w.-]+)"/g,
+  (original, file, id) => {
+    const target = legacyTargets.get(file)?.get(id);
+    return target ? `href="${esc(target.href)}"` : original;
+  });
 const outputs = [
-  ...pages.map((page) => [`docs/${page.file}`, renderPage(page)]),
+  ...pages.map((page) => [`docs/${page.file}`, directLinks(renderPage(page))]),
   ['docs/source.html', renderSourceCatalog(sourceFiles)],
 ];
 const pageIds = new Map(outputs.map(([file, contents]) => {

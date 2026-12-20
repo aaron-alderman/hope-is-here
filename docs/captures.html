@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Application Evidence · Hope is here</title>
+<title>Can I see what was actually tried? · Hope is here</title>
 <meta name="description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hope is here">
@@ -28,17 +28,14 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}a:hover{color:#fff}
-.hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(300px,51vw,680px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
 .hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
 .hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
 .hero-wordmark{margin:0;padding:26px 16px 12px;display:grid;text-align:center;color:#ffe9ae;text-shadow:0 3px 18px #050c21,0 1px 2px #050c21}
-.hero-wordmark .script{font:400 clamp(107px,16vw,224px)/.78 Allura,"Segoe Script",cursive}
-.hero-wordmark .roman{font:650 clamp(33px,6.4vw,88px)/1.1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.17em;padding-left:.17em}
+.hero-wordmark .script{font:400 clamp(88px,12vw,157px)/.78 Allura,"Segoe Script",cursive}
+.hero-wordmark .roman{font:650 clamp(27px,4.5vw,58px)/1.1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.17em;padding-left:.17em}
 header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
 header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
-header.lead .by{color:var(--ink);font-size:16px;margin-bottom:8px}
-header.lead .direction{max-width:620px;margin:0 auto 8px;color:var(--dim);font-size:15px}
-header.lead .edition{margin:0;color:var(--dim);font:500 12px/1.5 system-ui,sans-serif}
 nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
 nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
 .nav-group{position:relative}
@@ -47,15 +44,25 @@ nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wra
 .nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
 .nav-group li a{display:block;padding:6px 8px}
 .page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
+.home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
+.home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
+.reading-links ul{margin:16px 0 21px;padding:0;list-style:none}
+.reading-links li{margin:6px 0}
+.reading-links a{display:inline-block;padding:4px 0;text-underline-offset:3px}
+.reader-intro{max-width:64ch;margin:28px 0 22px}
+.reader-intro h2{margin:20px 0 6px;border:0;padding:0;font-size:21px}
+.reader-scene{border-top:1px solid var(--line);padding-top:8px}
+.reader-scene h3{margin:16px 0 4px;color:var(--ink);font-size:17px}
+.home-principles h2,.home-reading h2{margin:18px 0 3px;padding:0;border:0;font-size:18px}
+.home-principles p{max-width:65ch;margin:0 0 12px}
+.home-reading{border-top:1px solid var(--line);margin-top:10px}
+.home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
+.home-credit{margin-top:22px}
 nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
 main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
 h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
 h3{font-size:19px;margin:26px 0 6px;color:var(--gold)}
 p{margin:0 0 14px}
-.thesis{margin:30px 0 10px;padding:28px 30px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(231,196,107,.08),rgba(231,196,107,.02))}
-.thesis h2{border:0;margin:0 0 6px;padding:0;font-size:25px}
-.thesis .src{font:500 13px/1.4 system-ui,sans-serif;color:var(--dim);margin-bottom:16px}
-.thesis p:last-of-type{font-size:21px;color:var(--gold);margin-top:18px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:12px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .card h3{margin:0 0 6px;font-size:17px;color:#fff}
@@ -114,36 +121,45 @@ tr:last-child td{border-bottom:0}
 .moved-anchor:not(:target){display:none}
 nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
-@media (max-width:600px){body{font-size:16px}.thesis{padding:20px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="lead"><h1 class="paper-title">Application Evidence</h1></header>
+<header class="lead"><h1 class="paper-title">Can I see what was actually tried?</h1></header>
 <nav class="toc" aria-label="Reading paths"><ul>
 <li><a href="index.html">Home</a></li><li><a href="walkthrough.html">Walkthrough</a></li><li><a href="applications.html">Applications</a></li><li><details class="nav-group"><summary>Research</summary>
-<ul><li><a href="theory.html">Theory</a></li><li><a href="model.html">Model and predictions</a></li><li><a href="method.html">Encounter and Lightning</a></li><li><a href="care.html">Care, Kingdom and The Field</a></li><li><a href="frontier.html">Frontier</a></li><li><a href="corrections.html">Corrections</a></li></ul></details></li><li><details class="nav-group"><summary>Evidence</summary>
-<ul><li><a href="evidence.html">Proofs and verification</a></li><li><a href="public-work.html">Public trail and references</a></li></ul></details></li><li><details class="nav-group"><summary>About</summary>
-<ul><li><a href="stewardship.html">Stewardship and authorship</a></li><li><a href="source.html">Application source</a></li></ul></details></li>
+<ul><li><a href="theory.html">Who gets a say?</a></li><li><a href="model.html">What would change our minds?</a></li><li><a href="method.html">How we approach a problem</a></li><li><a href="care.html">Working with AI</a></li><li><a href="frontier.html">How we handle mistakes</a></li><li><a href="corrections.html">Putting things right</a></li></ul></details></li><li><details class="nav-group"><summary>Evidence</summary>
+<ul><li><a href="evidence.html">What we checked</a></li><li><a href="public-work.html">Where the work started</a></li></ul></details></li><li><details class="nav-group"><summary>About</summary>
+<ul><li><a href="why.html">Where the hope comes from</a></li><li><a href="stewardship.html">Authorship and permission to reuse</a></li><li><a href="source.html">Application source</a></li></ul></details></li>
 </ul></nav><main>
+<section id="s-application-evidence"><article class="reader-intro" id="reader-captures">
 
-<h2 id="s-application-evidence">Explore the applications</h2>
-<p><a href="walkthrough.html">See how the applications fit together</a> or <a href="evidence.html">inspect the proofs and verification</a>.</p>
+<p>A shop posts a picture of its entrance to show the step is gone. The owner took the picture from the flat landing right in front of the door. When you arrive with a pram, you find another set of steps between the pavement and that landing.</p>
+<h2>Why do we care?</h2>
+<p>The photograph helped the owner show what they’d done. You still bore the cost of finding out whether you could get inside. A useful demo shows the route someone actually needs to take, including where they got stuck.</p>
+</article>
 
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="walkthrough-technical.html#s-walkthrough">See the worked examples and what was tested</a></li><li><a href="source.html#source-theory%2Fproofs.xml">Inspect the descriptions of the tests</a></li></ul></nav>
+</section>
 
 </main>
 <footer>Hope is here · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
-function openLinkedApplication() {
+function openLinkedSection() {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.classList.contains('moved-anchor')) {
     location.replace(target.querySelector('a').href);
     return;
   }
-  if (target instanceof HTMLDetailsElement && target.classList.contains('app')) target.open = true;
+  const disclosure = target?.closest('details.app, details.home-reading');
+  if (disclosure && !disclosure.open) {
+    disclosure.open = true;
+    if (disclosure !== target) target.scrollIntoView();
+  }
 }
-openLinkedApplication();
-window.addEventListener('hashchange', openLinkedApplication);
+openLinkedSection();
+window.addEventListener('hashchange', openLinkedSection);
 const navGroups = [...document.querySelectorAll('.nav-group')];
 document.addEventListener('click', (event) => {
   navGroups.filter((group) => !group.contains(event.target)).forEach((group) => { group.open = false; });

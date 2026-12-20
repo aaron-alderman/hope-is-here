@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<supplement>
+  <readerEntry id="reader-home" page="index.html" place="place-home"
+      question="How do we know when we’re helping?"
+      why="The people who made the change may only hear from people who got the message. If nobody hears from the neighbour outside the door, it can look like everything went fine."
+      detail="walkthrough-technical.html" detailLabel="See how the tools work together"
+      source="theory/journeys.xml" sourceLabel="Inspect how the reading paths are defined">
+    <p>A parcel goes missing, so the people who look after your building change the door code. They post the new code in the group chat and see a row of thumbs-ups. Your neighbour, who isn’t in the chat, gets home late and stands outside ringing doorbells.</p>
+  </readerEntry>
+  <readerEntry id="reader-hope" page="why.html"
+      question="What if the people who talk about hope let you down?"
+      why="If the person who was hurt has to stay quiet to keep being welcome, they carry the cost of everyone else getting back to normal. What the group does next tells them more than another promise would."
+      detail="why-technical.html#s-ancient-hope" detailLabel="Read where the hope comes from"
+      source="theory/programme.xml" sourceLabel="Read the commitments in the source">
+    <p>You tell someone at church that something said about you in front of the group hurt. They say, “I’m sure they didn’t mean it. Let’s move on.” To them, it may feel like they’ve helped keep the peace. You still have to walk into the same room next week and wonder whether anyone will listen if it happens again.</p>
+    <p>Hope Is Here starts with Aaron’s Christian faith. He names Jesus as the source of a hope that was here long before this project. For the people doing the work, part of living it out is facing what happened when someone says they were hurt.</p>
+  </readerEntry>
+  <readerEntry id="reader-theory" page="theory.html" place="place-theory-start"
+      question="Who gets a say when a decision affects them?"
+      why="If the new hours mean you’ll have to pay someone to collect your child, that cost belongs in the decision even if it never appears on the manager’s timetable. You need a way to raise it before your only option is to turn down the work."
+      detail="theory-technical.html#s-programme" detailLabel="Read the principles about power and care"
+      source="theory/theory.xml" sourceLabel="Inspect the principles and supporting references">
+    <p>Your manager moves the last shift back half an hour so there are enough people to close. At home, half an hour is the difference between collecting your child and arriving after the doors are locked.</p>
+    <p>From the manager’s desk, there’s a real staffing gap. From where you stand, a shift you could work has become one you might have to give up. There may be someone who would happily start and finish later. Nobody asked before the new timetable went out.</p>
+  </readerEntry>
+  <readerEntry id="reader-model" page="model.html"
+      question="What would make us change our minds?"
+      why="If the shop only times the people who get through the tills, it can miss the customers who wait for help or leave. Before calling the change a success, decide whose time to count and what would make you reconsider."
+      detail="model-technical.html#s-falsification" detailLabel="See what would count against the theory"
+      source="theory/theory.xml" sourceLabel="Inspect the predictions and conditions for rejecting them">
+    <p>A supermarket adds more self-checkouts and says shopping is faster. It is for a customer with a sandwich and a drink. Another customer’s groceries keep setting off the scale. The one worker covering the tills is helping someone else, so the second customer stands there waiting.</p>
+    <p>The shop manager sees more customers getting through. The second customer and the worker see time spent clearing errors. Both observations matter if the claim is that shopping got easier.</p>
+  </readerEntry>
+  <readerEntry id="reader-frontier" page="frontier.html" place="place-frontier-start"
+      question="What happens when someone finds a mistake?"
+      why="A reader shouldn’t have to double-check the meaning of every label before using the site. Once we knew our label could mislead people, it was our job to change the rule and say which claims still needed checking."
+      detail="frontier-technical.html#s-l1-correction" detailLabel="See how we fixed the evidence check"
+      source="encounter/modules/frontier.encounter" sourceLabel="Inspect the evidence checks in the code">
+    <p>When you read “proved”, you’d expect someone to have checked the proof. A reviewer tried an earlier version of our software and found it would mark an obviously wrong equation as proved if the person submitting it simply called their submission a proof.</p>
+    <p>A reader would have seen the result of a check that never happened. We changed the software so a submission can wait for review without changing what the reader is told has been established.</p>
+  </readerEntry>
+  <readerEntry id="reader-corrections" page="corrections.html"
+      question="Why am I still being charged after I cancelled?"
+      why="Even if you get a refund, you’ve spent time fixing a mistake you didn’t make. Anyone else affected still has to find out and ask for themselves. Once the company knows cancellation can fail this way, why should the next person have to complain before it checks their bill?"
+      detail="corrections-technical.html#s-duty-to-remedy" detailLabel="See how the repair process is meant to work"
+      source="encounter/modules/records.encounter" sourceLabel="Inspect the rules for following up and recording repair">
+    <p>You followed the company’s instructions and kept the confirmation. A month later, you’re charged again. You think you cancelled. The support worker sees an active account and may have no way to tell where the cancellation failed. The people who built the process may have left years ago.</p>
+    <p>The company already has your money. You have to notice the charge, dig out the email and spend time asking for it back. If you miss it or can’t face another call, the company may never look into it. The same thing can happen to the next person.</p>
+  </readerEntry>
+  <readerEntry id="reader-walkthrough" page="walkthrough.html"
+      question="Why do I have to explain the same thing again?"
+      why="A summary can make a plan easy to read by dropping the one thing everybody needed to know. Keeping “I can if…” attached to the plan lets people see what’s still up in the air before someone is left waiting."
+      detail="walkthrough-technical.html#s-walkthrough" detailLabel="See what moves between the applications"
+      source="theory/walkthrough.xml" sourceLabel="Inspect the application relationships in XML">
+    <p>Your sister thinks you’re picking up Mum because the summary of the family chat says you agreed. You said you might be able to if you could leave work early. Your sister stopped looking for a ride. You’re still at work. Mum is waiting.</p>
+    <p>Your sister thought she was passing along a plan. You thought you’d left her a question. Now you have to explain it again, at the point when you both have fewer options.</p>
+  </readerEntry>
+  <readerEntry id="reader-method" page="method.html"
+      question="How do you solve a problem before you agree what it is?"
+      why="The person who bought the headphones can tick the job off while you and the people calling still have to get through a noisy conversation. Agreeing on what needs to be possible gives you both a way to tell whether the fix worked."
+      detail="method-technical.html#s-authoring" detailLabel="See how we go from a request to something testable"
+      source="theory/authoring.xml" sourceLabel="Inspect how the method and cases are defined">
+    <p>You ask for a quieter place to work. Your manager buys you headphones, thinking you need to hear callers better. They do help you hear. The callers still can’t hear you over the noise in the office, so you use the corridor whenever the phone rings.</p>
+  </readerEntry>
+  <readerScene id="reader-hidden-defaults" entry="reader-method"
+      question="When did I agree that anyone could see this?"
+      why="A setting that saves one click can make the choice for you and for everyone in the photos. You should be able to see who can open the album before you share it, while you can still change your mind."
+      detail="method-technical.html#s-no-hidden-defaults" detailLabel="See which settings should be shown before anything happens"
+      source="encounter/modules/aster.encounter" sourceLabel="Inspect the permission checks in the code">
+    <p>You send a link to a family photo album to two friends. You think those are the two people you’ve invited. The app is set to let anyone with the link open it, so a friend forwards it and people you’ve never met can see the photos.</p>
+    <p>The app’s designers may have wanted people to open albums without getting stuck signing in. Your friend thought forwarding the link was harmless. The people in the photos are the ones who lose a say in who gets to see them.</p>
+  </readerScene>
+  <readerEntry id="reader-applications" page="applications.html"
+      question="What are these tools for?"
+      why="A completed ticket can make the job look finished to one person while everyone using the stairs still feels their way in the dark. The tool that records a visit has done its job. Somebody still needs to check the light."
+      detail="applications-technical.html#s-applications" detailLabel="Browse the applications by what they do"
+      source="theory/applications.xml" sourceLabel="Inspect the application records and relationships">
+    <p>You report a broken stair light in your building. The caretaker logs it, an electrician visits, and the building manager gets a note that says “job completed”. That evening you come home and the light is still out.</p>
+    <p>Each step needs something different. One tool can keep your original report, another can track what the electrician tried, and another can record whether the light works afterward. This catalogue explains what the project’s tools are for and what people have tried with them.</p>
+  </readerEntry>
+  <readerEntry id="reader-care" page="care.html"
+      question="If AI helps me make something, can I still change it myself?"
+      why="Figuring out what you mean is part of writing the message. Starting with a polished answer can make it easy to skip that part. If your friend asks what you’re actually sorry for, you still have to answer."
+      detail="care-technical.html#s-church-rehearsal" detailLabel="See how we tested whether someone could take over"
+      source="encounter/modules/care.encounter" sourceLabel="Inspect the rules for AI help and handover">
+    <p>You’ve had an argument with a friend. You ask AI to help you write a text. It suggests, “I’m sorry for how things went.” Then you ask yourself: am I sorry I brought it up, or am I sorry I snapped? Those are two different messages.</p>
+    <p>AI can help you find the words. Can you spot the sentence that doesn’t sound like you and say what you’d put in its place? And if a child can ask for a reply every time a conversation gets awkward, when do they get to practise working out what to say?</p>
+  </readerEntry>
+  <readerScene id="reader-help-without-debt" entry="reader-care"
+      question="Can I ask you again without feeling like I owe you?"
+      why="Doing things for each other is part of being close. When the same person always has to ask, even a small favour can start to feel like a debt. If they stop asking, you might think they’ve worked it out when they’ve actually given up."
+      detail="care-technical.html#s-responsible-help" detailLabel="See how help can change as someone learns"
+      source="encounter/modules/care.encounter" sourceLabel="Read the rules for choosing how to help">
+    <p>Your dad wants to send someone a photo. Last time, you sent it for him. You thought he just wanted it sent. He was grateful, but remembers how busy you looked. This time the photo stays on his phone because he doesn’t want to ask again. You might never know he wanted to send it.</p>
+    <p>“Want me to show you so you can send the next one whenever you like? And if you’d rather I do it today, that’s fine.” That gives him another way to do it and leaves him free to ask for help.</p>
+  </readerScene>
+  <readerEntry id="reader-captures" page="captures.html"
+      question="Can I see what was actually tried?"
+      why="The photograph helped the owner show what they’d done. You still bore the cost of finding out whether you could get inside. A useful demo shows the route someone actually needs to take, including where they got stuck."
+      detail="walkthrough-technical.html#s-walkthrough" detailLabel="See the worked examples and what was tested"
+      source="theory/proofs.xml" sourceLabel="Inspect the descriptions of the tests">
+    <p>A shop posts a picture of its entrance to show the step is gone. The owner took the picture from the flat landing right in front of the door. When you arrive with a pram, you find another set of steps between the pavement and that landing.</p>
+  </readerEntry>
+  <readerEntry id="reader-public-work" page="public-work.html"
+      question="Where did this work come from?"
+      why="The person who forwarded the picture thought they were helping. Anyone who relies on it risks going to the wrong place. The original, its date, and any later correction belong together so people can see what changed."
+      detail="public-work-technical.html#s-public-evidence" detailLabel="Follow the earlier writing and references"
+      source="theory/evidence.xml" sourceLabel="Inspect the records behind the links">
+    <p>A friend forwards a screenshot showing where everyone is meeting. You head there, then find out the organiser posted a new address after the screenshot was taken. Your friend saw the plan they were given. You spent half an hour getting to the wrong place.</p>
+    <p>Some of this project’s ideas first appeared in public posts. This trail lets you find the earlier wording and see when the work moved on.</p>
+  </readerEntry>
+  <readerEntry id="reader-evidence" page="evidence.html"
+      question="How can I tell what actually works?"
+      why="A scan tells you an action was recorded. It takes something else to show a parcel reached the person who needed it. If those are treated as the same thing, the person still waiting gets stuck trying to prove what they don’t have."
+      detail="evidence-technical.html#s-proofs" detailLabel="Read what the project checked and what remains open"
+      source="verification.html" sourceLabel="Inspect the checks and how to run them">
+    <p>Your parcel says “delivered”, but it isn’t at your door. The support worker can see the driver’s scan. You can see an empty doorstep. A photo showing the wrong front door would help both of you understand what happened in a way another status update wouldn’t.</p>
+  </readerEntry>
+  <readerEntry id="reader-stewardship" page="stewardship.html"
+      question="Who made this, and can I use it?"
+      why="The next person shouldn’t have to guess whether they can reuse a piece of work or who to credit. The people who made it shouldn’t have to chase it around to set the record straight."
+      detail="stewardship-technical.html#license" detailLabel="Read the authorship, covenant and permissions"
+      source="legal/publication.xml" sourceLabel="Read the publication and licence records">
+    <p>A friend shares a handout you made with their class. Later someone wants to adapt it for another group. Your friend thought they were sharing something useful. The next person has a copy, but can’t tell who made it or what they were happy to share.</p>
+    <p>Aaron Alderman directs Hope Is Here with contributions from several AI assistants. The project’s records explain who contributed and the terms on which the work is shared.</p>
+  </readerEntry>
+</supplement>

@@ -1,5 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <supplement>
+  <section id="s-ancient-hope" title="An ancient hope in the languages of the present">
+    <p>Hope is Here is an attempt to articulate an ancient hope in the languages of the present, to examine its consequences honestly, and to build things through which people might encounter it again.</p>
+  </section>
+  <section id="s-home-confession" title="Christian confession">
+    <p>Aaron names Jesus Christ as the ground of this hope. Everyone is welcome to use, question and test the work.</p>
+  </section>
+  <section id="s-home-design" title="Design commitments">
+    <p>Unconditional love, with boundaries, where power serves.</p>
+  </section>
+  <section id="s-home-evidence" title="Evidence">
+    <p>Proofs check stated rules. Rehearsals show what happened in a specific trial. Claims about what people experience or what institutions do need independent evidence.</p>
+  </section>
+  <section id="s-home-synthesis" title="A modern synthesis">
+    <p>The hope precedes this project. People now meet much of the world through proxies. Institutions can exercise power far from those affected, commercial systems shape attention, and AI can produce a coherent account whose accuracy remains untested. These correspondences guide what the project builds under those conditions.</p>
+  </section>
+  <synthesisEntry id="synthesis-neighbour" proposition="Love your neighbour" expression="Recognise the intrinsic standing of every affected person."/>
+  <synthesisEntry id="synthesis-enemies" proposition="Love your enemies" expression="Preserve unconditional regard across adversarial relationships."/>
+  <synthesisEntry id="synthesis-burdens" proposition="Bear one another’s burdens" expression="Bear costs voluntarily where doing so helps."/>
+  <synthesisEntry id="synthesis-load" proposition="Each shall carry their own load" expression="Preserve agency, responsibility and boundaries."/>
+  <synthesisEntry id="synthesis-service" proposition="The greatest shall be your servant" expression="Constrain power by its duty to serve."/>
+  <synthesisEntry id="synthesis-fruits" proposition="You shall know them by their fruits" expression="Look for observable outcomes and hold people accountable for their effects."/>
+  <synthesisEntry id="synthesis-test" proposition="Test everything" expression="Require evidence for admission and independent verification where the claim calls for it."/>
+  <synthesisEntry id="synthesis-idols" proposition="Beware of idols" expression="Keep checking proxies against what they represent and correct them when they fail."/>
+  <synthesisEntry id="synthesis-sabbath" proposition="Sabbath" expression="Make room for limits, rest and relinquishing indispensability."/>
+  <synthesisEntry id="synthesis-kenosis" proposition="Kenosis" expression="Give up privilege and self-exemption voluntarily."/>
+  <synthesisEntry id="synthesis-grace" proposition="Grace" expression="Offer a gift before its recipient has qualified for it."/>
+  <section id="s-home-witness" title="Faithful witness">
+    <p>Grace gives grounds for welcome before someone qualifies for a role. Admission governs the authority that role carries. Rest and handover belong together when someone else can carry on with the support they need.</p>
+    <p>When institutions conceal harm or pass the cost of repair to those they harmed, distrust can be a reasonable response to what people have experienced. Concealment, restitution and protection of critics are matters of conduct that people can examine.</p>
+  </section>
   <section id="s-programme" title="Seven commitments and claims">
     <p>This programme begins with a question about power. Who bears the effects of an action, who can refuse it, and who can correct it when it goes wrong? We give each claim a scope, say what would count as evidence, and keep open the possibility that the architecture itself needs correction.</p>
     <p>Care means attending to what people say they need, preserving meaningful choices and refusal wherever people can exercise it, assigning responsibility for consequences, and following through on repair. Where lawful authority can compel a person, the duty to give reasons, to hear those affected and to provide independent review grows stronger.</p>

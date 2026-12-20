@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<supplement>
+  <section id="s-shared-ground" title="A place to begin">
+    <p>What we do can help or hurt other people, sometimes without us knowing.</p>
+    <p>What would help us notice the difference and put things right?</p>
+  </section>
+
+  <readingPlace id="place-home" page="index.html" anchor="s-shared-ground"/>
+  <readingPlace id="place-care-start" page="care.html" anchor="reader-care"/>
+  <readingPlace id="place-frontier-start" page="frontier.html" anchor="reader-frontier"/>
+  <readingPlace id="place-repair-start" page="corrections.html" anchor="reader-corrections"/>
+  <readingPlace id="place-applications-start" page="walkthrough.html" anchor="reader-walkthrough"/>
+  <readingPlace id="place-hope-start" page="why.html" anchor="reader-hope"/>
+  <readingPlace id="place-theory-start" page="theory.html" anchor="reader-theory"/>
+  <readingPlace id="place-defaults-start" page="method.html" anchor="reader-hidden-defaults"/>
+  <readingPlace id="place-hope" page="why.html" anchor="s-ancient-hope"/>
+  <readingPlace id="place-church" page="care.html" anchor="s-church-ai-handover"/>
+  <readingPlace id="place-frontier" page="frontier.html" anchor="s-l1-correction"/>
+  <readingPlace id="place-applications" page="walkthrough.html" anchor="s-walkthrough"/>
+  <readingPlace id="place-parent" page="care.html" anchor="s-responsible-help"/>
+  <readingPlace id="place-authoring" page="method.html" anchor="s-authoring"/>
+  <readingPlace id="place-proof" page="evidence.html" anchor="proof-church-ai-help"/>
+  <readingPlace id="place-verification" page="evidence.html" anchor="s-independent-verification"/>
+  <readingPlace id="place-theory-test" page="model.html" anchor="s-falsification"/>
+
+  <readingPassage id="passage-home-church" fromPlace="place-home" toPlace="place-care-start" title="If AI helps me make something, can I still change it myself?"/>
+  <readingPassage id="passage-home-frontier" fromPlace="place-home" toPlace="place-frontier-start" title="What happens when someone finds a mistake?"/>
+  <readingPassage id="passage-home-applications" fromPlace="place-home" toPlace="place-applications-start" title="Why do I have to explain the same thing again?"/>
+  <readingPassage id="passage-home-defaults" fromPlace="place-home" toPlace="place-defaults-start" title="When did I agree that anyone could see this?"/>
+  <readingPassage id="passage-home-hope" fromPlace="place-home" toPlace="place-hope-start" title="What if the people who talk about hope let you down?"/>
+  <readingPassage id="passage-frontier-repair" fromPlace="place-frontier-start" toPlace="place-repair-start" title="Why should you have to complain before someone fixes it?"/>
+  <readingPassage id="passage-theory-defaults" fromPlace="place-theory-start" toPlace="place-defaults-start" title="When did I agree that anyone could see this?"/>
+
+  <readingPassage id="passage-church-proof" fromPlace="place-church" toPlace="place-proof" title="What can the handover rules actually prove?"/>
+  <readingPassage id="passage-church-parent" fromPlace="place-church" toPlace="place-parent" title="How does help change as someone learns?"/>
+  <readingPassage id="passage-proof-church" fromPlace="place-proof" toPlace="place-church" title="What did the rehearsal observe?"/>
+  <readingPassage id="passage-proof-verification" fromPlace="place-proof" toPlace="place-verification" title="What still needs an independent check?"/>
+  <readingPassage id="passage-frontier-verification" fromPlace="place-frontier" toPlace="place-verification" title="Which claims still need independent verification?"/>
+  <readingPassage id="passage-frontier-theory" fromPlace="place-frontier" toPlace="place-theory-test" title="What would count against the wider theory?"/>
+  <readingPassage id="passage-hope-parent" fromPlace="place-hope" toPlace="place-parent" title="What do love and boundaries look like in practice?"/>
+  <readingPassage id="passage-parent-church" fromPlace="place-parent" toPlace="place-church" title="How does the same idea apply when AI helps?"/>
+  <readingPassage id="passage-applications-authoring" fromPlace="place-applications" toPlace="place-authoring" title="How do you author an application this way?"/>
+  <readingPassage id="passage-applications-church" fromPlace="place-applications" toPlace="place-church" title="Follow one handover from rehearsal to review"/>
+  <readingPassage id="passage-authoring-frontier" fromPlace="place-authoring" toPlace="place-frontier" title="How does the project handle a failure in its own rules?"/>
+  <readingPassage id="passage-theory-test-verification" fromPlace="place-theory-test" toPlace="place-verification" title="What evidence would put the claims on firmer ground?"/>
+  <readingPassage id="passage-verification-proof" fromPlace="place-verification" toPlace="place-proof" title="Inspect one proof and its limits"/>
+</supplement>

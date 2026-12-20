@@ -12,6 +12,8 @@ export const theorySources = [
   'theory/provenance.xml',
   'theory/walkthrough.xml',
   'theory/evidence.xml',
+  'theory/journeys.xml',
+  'theory/entry-points.xml',
 ];
 
 export function readTheory(repo) {

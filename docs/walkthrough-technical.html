@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkthrough · Hope is here</title>
+<meta name="description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hope is here">
+<meta property="og:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/walkthrough-technical.html">
+<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TanksAaron">
+<meta name="twitter:creator" content="@TanksAaron">
+<meta name="twitter:title" content="Hope is here">
+<meta name="twitter:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/walkthrough-technical.html">
+<style>
+@font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Cinzel;src:url("fonts/Cinzel-Variable.ttf") format("truetype");font-weight:400 900;font-display:swap}
+:root{--night:#070d22;--deep:#0d1838;--ink:#e9ecf5;--dim:#a9b3cf;--gold:#e7c46b;--gold2:#b8913a;--line:rgba(231,196,107,.22);--card:rgba(255,255,255,.035)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}a:hover{color:#fff}
+.hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
+.hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
+.hero-wordmark{margin:0;padding:26px 16px 12px;display:grid;text-align:center;color:#ffe9ae;text-shadow:0 3px 18px #050c21,0 1px 2px #050c21}
+.hero-wordmark .script{font:400 clamp(88px,12vw,157px)/.78 Allura,"Segoe Script",cursive}
+.hero-wordmark .roman{font:650 clamp(27px,4.5vw,58px)/1.1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.17em;padding-left:.17em}
+header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
+header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
+nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
+nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
+.nav-group{position:relative}
+.nav-group summary{cursor:pointer;color:var(--ink)}
+.nav-group summary.current-group{color:var(--gold)}
+.nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
+.nav-group li a{display:block;padding:6px 8px}
+.page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
+.home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
+.home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
+.reading-links ul{margin:16px 0 21px;padding:0;list-style:none}
+.reading-links li{margin:6px 0}
+.reading-links a{display:inline-block;padding:4px 0;text-underline-offset:3px}
+.reader-intro{max-width:64ch;margin:28px 0 22px}
+.reader-intro h2{margin:20px 0 6px;border:0;padding:0;font-size:21px}
+.reader-scene{border-top:1px solid var(--line);padding-top:8px}
+.reader-scene h3{margin:16px 0 4px;color:var(--ink);font-size:17px}
+.home-principles h2,.home-reading h2{margin:18px 0 3px;padding:0;border:0;font-size:18px}
+.home-principles p{max-width:65ch;margin:0 0 12px}
+.home-reading{border-top:1px solid var(--line);margin-top:10px}
+.home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
+.home-credit{margin-top:22px}
+nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
+h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
+h3{font-size:19px;margin:26px 0 6px;color:var(--gold)}
+p{margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:17px;color:#fff}
+.card .id{font:600 12px/1 system-ui,sans-serif;color:var(--gold);letter-spacing:.08em}
+.card p{font-size:15.5px;color:#d4d9e8;margin:8px 0 0}
+.kind{display:inline-block;font:600 10.5px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+.k-norm{color:#8fb8ff}.k-established{color:#7fe0a8}.k-result{color:#7fd6e0}.k-conjecture{color:var(--gold)}.k-analogy{color:#d7a6ff}.k-obstruction{color:#ff9a8a}.k-assumption{color:#c8c8c8}.k-indeterminate{color:#9aa3bd}.k-conditional{color:#ffd28a}
+.src2{font:500 12.5px/1.4 system-ui,sans-serif;color:var(--dim);margin-top:8px}
+.proofs{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.proof{font:500 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(127,224,168,.1);color:#9be8bb;text-decoration:none;border:1px solid rgba(127,224,168,.25)}
+.proof:hover{color:#fff}
+.table{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
+th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
+tr:last-child td{border-bottom:0}
+.care-comparison{table-layout:fixed}
+.care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
+.care-comparison th,.care-comparison td{overflow-wrap:anywhere}
+.care-comparison tbody th{background:none}
+.care-note{display:block;margin-top:5px;font:400 12px/1.45 system-ui,sans-serif;color:var(--dim)}
+.care-refusals{margin:7px 0 0;padding-left:16px;font:400 12px/1.45 system-ui,sans-serif}
+.care-comparison .kind{margin-left:0}
+.loop{font:500 14px/1.7 system-ui,sans-serif;color:var(--gold);text-align:center;padding:14px;border:1px dashed var(--line);border-radius:10px;margin:14px 0}
+.choir{font-style:italic;color:var(--gold)}
+.refs{list-style:none;padding:0;margin:10px 0}
+.refs li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.refs li b{font-weight:600}
+.refs .u{font:500 12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);word-break:break-all}
+.hosts{columns:3 180px;font:500 13.5px/1.7 system-ui,sans-serif;color:var(--dim);margin:8px 0 0}
+.hosts span{color:var(--ink)}
+.facts{font:500 14px/1.8 ui-monospace,Menlo,Consolas,monospace;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;white-space:pre}
+.method-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0;padding:0;list-style-position:inside}
+.method-steps li{padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.method-steps li::marker{color:var(--gold);font-weight:600}
+.method-steps strong{color:var(--gold);margin-left:.35em}
+.method-steps p{margin:6px 0 0;font-size:15px}
+.app-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start;gap:8px 12px}
+.app{border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.app:target{border-color:var(--gold)}
+.app summary{padding:10px 13px;cursor:pointer}
+.app summary span{margin-left:.45em;color:var(--dim);font:500 12px/1.4 system-ui,sans-serif}
+.app-body{padding:0 13px 8px}
+.app-body p{margin-bottom:8px}
+.walkthrough-link a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:8px}
+.case-study{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.case-study h3{margin-top:0}
+.case-study dl{display:grid;grid-template-columns:minmax(94px,auto) 1fr;gap:6px 14px;margin:10px 0}
+.case-study dt{font-weight:600;color:var(--gold)}
+.case-study dd{margin:0}
+.proof-claim .scope{margin-top:0;color:var(--dim)}
+.stewardship{margin-top:54px;padding:22px 25px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.stewardship h2{border:0;margin-top:0;padding-top:0}
+.stewardship li{margin-bottom:5px}
+[id]{scroll-margin-top:64px}
+.moved-anchor:not(:target){display:none}
+nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
+footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="lead"><h1 class="paper-title">Walkthrough</h1></header>
+<nav class="toc" aria-label="Reading paths"><ul>
+<li><a href="index.html">Home</a></li><li><a href="walkthrough.html" aria-current="page">Walkthrough</a></li><li><a href="applications.html">Applications</a></li><li><details class="nav-group"><summary>Research</summary>
+<ul><li><a href="theory.html">Who gets a say?</a></li><li><a href="model.html">What would change our minds?</a></li><li><a href="method.html">How we approach a problem</a></li><li><a href="care.html">Working with AI</a></li><li><a href="frontier.html">How we handle mistakes</a></li><li><a href="corrections.html">Putting things right</a></li></ul></details></li><li><details class="nav-group"><summary>Evidence</summary>
+<ul><li><a href="evidence.html">What we checked</a></li><li><a href="public-work.html">Where the work started</a></li></ul></details></li><li><details class="nav-group"><summary>About</summary>
+<ul><li><a href="why.html">Where the hope comes from</a></li><li><a href="stewardship.html">Authorship and permission to reuse</a></li><li><a href="source.html">Application source</a></li></ul></details></li>
+</ul></nav><main>
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="walkthrough.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Fwalkthrough.xml">Inspect the application relationships in XML</a></li></ul></nav>
+<h2 id="s-walkthrough">How the applications fit together</h2><p>Begin with a situation, an outcome someone needs, and the people who can act on it. The method asks what must carry forward when work moves to another application. An asset can keep its identity across two views. A proposed change can carry its source and reviewer into a production decision. The authority to act still comes from the receiving context.</p>
+<nav class="page-menu" aria-label="Explore the application relationships"><ul><li><a href="#suite-authoring">From an intention to an inspectable change</a></li><li><a href="#suite-worlds">From a place to an asset to a production decision</a></li><li><a href="#suite-service">From a service request to a decision someone owns</a></li><li><a href="#suite-care">From an offer of help to a result someone can check</a></li></ul></nav>
+<article class="case-study" id="suite-authoring"><h3>From an intention to an inspectable change</h3><p>Usewords scopes a matter and checks a proposal against its brief. Encounter Authoring makes the source change explicit and reviewable. The Semantic Compiler gives a reviewer a way to inspect how a named operation reaches a target in a particular context.</p>
+<dl><dt>What carries forward</dt><dd>The scoped proposal, source revision, declared effects and anyone entitled to accept them.</dd><dt>Evidence and scope</dt><dd>Encounter Authoring and Usewords have bounded examples of review and revision. The compiler catalogue records routes, contracts and coverage.</dd></dl>
+<p class="src2"><a href="applications-technical.html#app-usewords-lightning">Usewords · First Lightning</a> · <a href="applications-technical.html#app-encounter">Encounter Authoring</a> · <a href="applications-technical.html#app-semantic-compiler">Semantic Compiler</a></p></article><article class="case-study" id="suite-worlds"><h3>From a place to an asset to a production decision</h3><p>Ground Zero gives someone a place to begin. Sim Warehouse puts assets and simulations into an inspectable context. Church on the Air uses named material and review decisions in production. Worldwright explores how named places, relationships and features can be composed into a world.</p>
+<dl><dt>What carries forward</dt><dd>The place or asset identity, the context that gives it meaning, and the decision the receiving application must make.</dd><dt>Evidence and scope</dt><dd>The case studies give the scope of the retained checks, including the limits of the rendering and production paths.</dd></dl>
+<p class="src2"><a href="applications-technical.html#app-ground-zero">Ground Zero</a> · <a href="applications-technical.html#app-sim-warehouse">Sim Warehouse</a> · <a href="applications-technical.html#app-church-on-the-air">Church on the Air</a> · <a href="applications-technical.html#app-worldwright">Worldwright Unified</a></p></article><article class="case-study" id="suite-service"><h3>From a service request to a decision someone owns</h3><p>Alyv connects a referral to its local service policy. Harborboard gives the work a place to be assigned and followed. A steward handover asks what another person would need to inspect the record, act on it, and recover if something goes wrong.</p>
+<dl><dt>What carries forward</dt><dd>The request, the relevant source, the person responsible for deciding, and any question that remains open.</dd><dt>Evidence and scope</dt><dd>The Alyv case study records a referral routing question that remained open for someone with authority to answer.</dd></dl>
+<p class="src2"><a href="applications-technical.html#app-super-crm">Alyv (SuperCRM)</a> · <a href="applications-technical.html#app-harborboard">Harborboard</a> · <a href="applications-technical.html#app-steward-handover">Steward handover</a></p></article><article class="case-study" id="suite-care"><h3>From an offer of help to a result someone can check</h3><p>Temple3 supplies witnessed transitions. FKC explores how that discipline can bound agent work, and AI Care asks whether the person receiving help retains a meaningful choice. Claimipedia makes claims and their grounds available for inspection. The Field and Kingdom explore how those questions arise in households and communities.</p>
+<dl><dt>What carries forward</dt><dd>The granted scope, the witnessed effect, any refusal, and the evidence people need to correct the record.</dd><dt>Evidence and scope</dt><dd>The proofs cover specific rules for credit, witness independence and handover. Wider safety and flourishing claims remain open to testing.</dd></dl>
+<p class="src2"><a href="applications-technical.html#app-temple3">Temple3</a> · <a href="applications-technical.html#app-fkc">FKC</a> · <a href="applications-technical.html#app-ai-care">AI Care</a> · <a href="applications-technical.html#app-claimipedia">Claimipedia</a> · <a href="applications-technical.html#app-the-field">The Field</a> · <a href="applications-technical.html#app-kingdom">Kingdom</a></p></article>
+<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="method-technical.html#s-authoring">How do you author an application this way?</a></li><li><a href="care-technical.html#s-church-ai-handover">Follow one handover from rehearsal to review</a></li></ul></nav>
+<p class="src2"><a href="applications.html">Full application catalogue</a></p>
+
+
+</main>
+<footer>Hope is here · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<script>
+function openLinkedSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.classList.contains('moved-anchor')) {
+    location.replace(target.querySelector('a').href);
+    return;
+  }
+  const disclosure = target?.closest('details.app, details.home-reading');
+  if (disclosure && !disclosure.open) {
+    disclosure.open = true;
+    if (disclosure !== target) target.scrollIntoView();
+  }
+}
+openLinkedSection();
+window.addEventListener('hashchange', openLinkedSection);
+const navGroups = [...document.querySelectorAll('.nav-group')];
+document.addEventListener('click', (event) => {
+  navGroups.filter((group) => !group.contains(event.target)).forEach((group) => { group.open = false; });
+});
+document.addEventListener('keydown', (event) => {
+  const active = document.activeElement?.closest('.nav-group[open]');
+  if (event.key === 'Escape' && active) {
+    active.open = false;
+    active.querySelector('summary').focus();
+  }
+});
+</script>
+</body>
+</html>

@@ -22,6 +22,7 @@ const SCHEMA = {
   distinction: [['id', 'of', 'from'], ['kind']],
   bridge: [['id', 'from', 'to', 'kind'], ['source', 'test', 'kill']],
   correspondence: [['id', 'principle', 'norm'], []],
+  synthesisEntry: [['id', 'proposition', 'expression'], []],
   claim: [['id', 'kind', 'title'], ['test', 'kill', 'source', 'owners']],
   scale: [['id', 'name', 'admission', 'maintenance', 'record'], []],
   prediction: [['id', 'kind', 'title', 'test', 'kill'], []],
@@ -56,14 +57,18 @@ const SCHEMA = {
   helpCase: [['id', 'title', 'capacity', 'burden', 'expected'], []],
   helpResponse: [['id', 'title', 'response'], []],
   churchHelpCase: [['id', 'title', 'mode', 'variant', 'capacity', 'expected'], []],
+  readingPlace: [['id', 'page', 'anchor'], []],
+  readingPassage: [['id', 'fromPlace', 'toPlace', 'title'], []],
+  readerEntry: [['id', 'page', 'question', 'why', 'detail', 'detailLabel', 'source', 'sourceLabel'], ['place']],
+  readerScene: [['id', 'entry', 'question', 'why', 'detail', 'detailLabel', 'source', 'sourceLabel'], []],
 };
 const NESTED = ['p', 'proof', 'carried'];
 const CHILDREN = {
   theory: Object.keys(SCHEMA).filter((t) => t !== 'theory' && !NESTED.includes(t)),
   section: ['p'], thesis: ['p'], principle: ['proof'], distinction: ['proof'], evidence: ['proof'], covenant: ['proof'],
-  claim: ['proof'], proofClaim: ['proof'], profile: ['carried'], instance: ['carried'],
+  claim: ['proof'], proofClaim: ['proof'], profile: ['carried'], instance: ['carried'], readerEntry: ['p'], readerScene: ['p'],
 };
-const REFS = { level: ['level'], of: ['level', 'profile', 'principle'], like: ['pattern'], uses: ['profile'], kind: ['kind'], related: ['application'], application: ['application'], applications: ['application'], reference: ['reference'], artifact: ['reference', 'proofClaim'] };
+const REFS = { level: ['level'], of: ['level', 'profile', 'principle'], like: ['pattern'], uses: ['profile'], kind: ['kind'], related: ['application'], application: ['application'], applications: ['application'], reference: ['reference'], artifact: ['reference', 'proofClaim'], fromPlace: ['readingPlace'], toPlace: ['readingPlace'], entry: ['readerEntry'] };
 const FREE_OF = new Set(['promotion']);  // promotion.of names a link subject, not an element
 
 const errs = [];
@@ -100,6 +105,25 @@ const check = (node) => {
   if (node.tag === 'carried' && !ids.has(node.attrs.module)) fail(node, `carried module ${node.attrs.module} is not declared as a <module>`);
   if (node.tag === 'module' && !fs.existsSync(path.join(repo, 'encounter', node.attrs.file))) fail(node, `module file encounter/${node.attrs.file} does not exist`);
   if (node.tag === 'image' && !fs.existsSync(path.join(repo, node.attrs.file))) fail(node, `image ${node.attrs.file} does not exist`);
+  if (node.tag === 'readingPlace' &&
+      (!/^[a-z][a-z-]*\.html$/.test(node.attrs.page ?? '') || !ids.has(node.attrs.anchor))) {
+    fail(node, 'a reading place needs a local page and a declared anchor');
+  }
+  if (node.tag === 'readingPassage' &&
+      (!ids.has(node.attrs.fromPlace) || !ids.has(node.attrs.toPlace) || !node.attrs.title?.trim())) {
+    fail(node, 'a reading passage needs two named places and a reader-facing label');
+  }
+  if (node.tag === 'readerEntry' &&
+      (!/^[a-z][a-z-]*\.html$/.test(node.attrs.page ?? '') ||
+       (node.attrs.place && ids.get(node.attrs.place)?.tag !== 'readingPlace') ||
+       !node.children.some((child) => child.tag === 'p' && child.text.trim()))) {
+    fail(node, 'a reader entry needs a local page, an opening paragraph, and a valid reading place when supplied');
+  }
+  if (node.tag === 'readerScene' &&
+      (ids.get(node.attrs.entry)?.tag !== 'readerEntry' ||
+       !node.children.some((child) => child.tag === 'p' && child.text.trim()))) {
+    fail(node, 'a reader scene needs one reader entry and a story');
+  }
   if (node.attrs.url && !/^https:\/\//.test(node.attrs.url)) fail(node, `url must be https: ${node.attrs.url}`);
   if (node.tag === 'application' && ids.get(node.attrs.group)?.tag !== 'appGroup') {
     fail(node, `group="${node.attrs.group}" does not name an application group`);

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encounter and the Lightning Method · Hope is here</title>
+<meta name="description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hope is here">
+<meta property="og:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/method-technical.html">
+<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TanksAaron">
+<meta name="twitter:creator" content="@TanksAaron">
+<meta name="twitter:title" content="Hope is here">
+<meta name="twitter:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/method-technical.html">
+<style>
+@font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Cinzel;src:url("fonts/Cinzel-Variable.ttf") format("truetype");font-weight:400 900;font-display:swap}
+:root{--night:#070d22;--deep:#0d1838;--ink:#e9ecf5;--dim:#a9b3cf;--gold:#e7c46b;--gold2:#b8913a;--line:rgba(231,196,107,.22);--card:rgba(255,255,255,.035)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}a:hover{color:#fff}
+.hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
+.hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
+.hero-wordmark{margin:0;padding:26px 16px 12px;display:grid;text-align:center;color:#ffe9ae;text-shadow:0 3px 18px #050c21,0 1px 2px #050c21}
+.hero-wordmark .script{font:400 clamp(88px,12vw,157px)/.78 Allura,"Segoe Script",cursive}
+.hero-wordmark .roman{font:650 clamp(27px,4.5vw,58px)/1.1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.17em;padding-left:.17em}
+header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
+header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
+nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
+nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
+.nav-group{position:relative}
+.nav-group summary{cursor:pointer;color:var(--ink)}
+.nav-group summary.current-group{color:var(--gold)}
+.nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
+.nav-group li a{display:block;padding:6px 8px}
+.page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
+.home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
+.home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
+.reading-links ul{margin:16px 0 21px;padding:0;list-style:none}
+.reading-links li{margin:6px 0}
+.reading-links a{display:inline-block;padding:4px 0;text-underline-offset:3px}
+.reader-intro{max-width:64ch;margin:28px 0 22px}
+.reader-intro h2{margin:20px 0 6px;border:0;padding:0;font-size:21px}
+.reader-scene{border-top:1px solid var(--line);padding-top:8px}
+.reader-scene h3{margin:16px 0 4px;color:var(--ink);font-size:17px}
+.home-principles h2,.home-reading h2{margin:18px 0 3px;padding:0;border:0;font-size:18px}
+.home-principles p{max-width:65ch;margin:0 0 12px}
+.home-reading{border-top:1px solid var(--line);margin-top:10px}
+.home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
+.home-credit{margin-top:22px}
+nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
+h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
+h3{font-size:19px;margin:26px 0 6px;color:var(--gold)}
+p{margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:17px;color:#fff}
+.card .id{font:600 12px/1 system-ui,sans-serif;color:var(--gold);letter-spacing:.08em}
+.card p{font-size:15.5px;color:#d4d9e8;margin:8px 0 0}
+.kind{display:inline-block;font:600 10.5px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+.k-norm{color:#8fb8ff}.k-established{color:#7fe0a8}.k-result{color:#7fd6e0}.k-conjecture{color:var(--gold)}.k-analogy{color:#d7a6ff}.k-obstruction{color:#ff9a8a}.k-assumption{color:#c8c8c8}.k-indeterminate{color:#9aa3bd}.k-conditional{color:#ffd28a}
+.src2{font:500 12.5px/1.4 system-ui,sans-serif;color:var(--dim);margin-top:8px}
+.proofs{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.proof{font:500 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(127,224,168,.1);color:#9be8bb;text-decoration:none;border:1px solid rgba(127,224,168,.25)}
+.proof:hover{color:#fff}
+.table{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
+th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
+tr:last-child td{border-bottom:0}
+.care-comparison{table-layout:fixed}
+.care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
+.care-comparison th,.care-comparison td{overflow-wrap:anywhere}
+.care-comparison tbody th{background:none}
+.care-note{display:block;margin-top:5px;font:400 12px/1.45 system-ui,sans-serif;color:var(--dim)}
+.care-refusals{margin:7px 0 0;padding-left:16px;font:400 12px/1.45 system-ui,sans-serif}
+.care-comparison .kind{margin-left:0}
+.loop{font:500 14px/1.7 system-ui,sans-serif;color:var(--gold);text-align:center;padding:14px;border:1px dashed var(--line);border-radius:10px;margin:14px 0}
+.choir{font-style:italic;color:var(--gold)}
+.refs{list-style:none;padding:0;margin:10px 0}
+.refs li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.refs li b{font-weight:600}
+.refs .u{font:500 12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);word-break:break-all}
+.hosts{columns:3 180px;font:500 13.5px/1.7 system-ui,sans-serif;color:var(--dim);margin:8px 0 0}
+.hosts span{color:var(--ink)}
+.facts{font:500 14px/1.8 ui-monospace,Menlo,Consolas,monospace;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;white-space:pre}
+.method-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0;padding:0;list-style-position:inside}
+.method-steps li{padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.method-steps li::marker{color:var(--gold);font-weight:600}
+.method-steps strong{color:var(--gold);margin-left:.35em}
+.method-steps p{margin:6px 0 0;font-size:15px}
+.app-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start;gap:8px 12px}
+.app{border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.app:target{border-color:var(--gold)}
+.app summary{padding:10px 13px;cursor:pointer}
+.app summary span{margin-left:.45em;color:var(--dim);font:500 12px/1.4 system-ui,sans-serif}
+.app-body{padding:0 13px 8px}
+.app-body p{margin-bottom:8px}
+.walkthrough-link a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:8px}
+.case-study{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.case-study h3{margin-top:0}
+.case-study dl{display:grid;grid-template-columns:minmax(94px,auto) 1fr;gap:6px 14px;margin:10px 0}
+.case-study dt{font-weight:600;color:var(--gold)}
+.case-study dd{margin:0}
+.proof-claim .scope{margin-top:0;color:var(--dim)}
+.stewardship{margin-top:54px;padding:22px 25px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.stewardship h2{border:0;margin-top:0;padding-top:0}
+.stewardship li{margin-bottom:5px}
+[id]{scroll-margin-top:64px}
+.moved-anchor:not(:target){display:none}
+nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
+footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="lead"><h1 class="paper-title">Encounter and the Lightning Method</h1></header>
+<nav class="toc" aria-label="Reading paths"><ul>
+<li><a href="index.html">Home</a></li><li><a href="walkthrough.html">Walkthrough</a></li><li><a href="applications.html">Applications</a></li><li><details class="nav-group"><summary class="current-group">Research</summary>
+<ul><li><a href="theory.html">Who gets a say?</a></li><li><a href="model.html">What would change our minds?</a></li><li><a href="method.html" aria-current="page">How we approach a problem</a></li><li><a href="care.html">Working with AI</a></li><li><a href="frontier.html">How we handle mistakes</a></li><li><a href="corrections.html">Putting things right</a></li></ul></details></li><li><details class="nav-group"><summary>Evidence</summary>
+<ul><li><a href="evidence.html">What we checked</a></li><li><a href="public-work.html">Where the work started</a></li></ul></details></li><li><details class="nav-group"><summary>About</summary>
+<ul><li><a href="why.html">Where the hope comes from</a></li><li><a href="stewardship.html">Authorship and permission to reuse</a></li><li><a href="source.html">Application source</a></li></ul></details></li>
+</ul></nav><main>
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="method.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Fauthoring.xml">Inspect how the method and cases are defined</a></li></ul></nav>
+
+<h2 id="s-authoring">Encounter authoring and the Lightning method</h2><p>Encounter authoring is Aaron’s template for approaching a problem and developing an application. Begin with the outcome someone needs in a particular situation. Map the people and things involved, the relationships among them, the decisions each role is entitled to make, and the evidence that an outcome occurred. The application’s source carries that meaning. A screen, an agent action, and a compiled target can each present or execute part of it through an explicit relationship.</p><p>The Lightning method works backward from a bounded promise and asks what must be true at every link. Use MECE analysis to make cases mutually exclusive and collectively exhaustive for one declared question and scope. Record gaps, refusals, and unknowns. A person, action, or event can still participate in several contexts. Preserve those relationships when mapping another question. Test a symmetry by changing what ought to be interchangeable. Where the outcome changes, name the distinction, the context that warrants it, and the evidence for it.</p><p>Semantic lowering makes a unit executable in a stated context. A request to produce a cut can become a selected time range, a proposed change, a review decision, and a render under named grants. Keep the source meaning, the roles and authority, the target, and the evidence of the mapping together. Semantic uppering recognizes a pattern across concrete uses and gives it a stable name, defined inputs and effects, and a boundary. Start from ground capabilities, group them around use cases, and name a recurring composition when the evidence supports reuse.</p><p>The suite map keeps applications at their own semantic level. Its links name relationships such as shared capability, projection, evidence handoff, or comparison. A link carries the context needed to interpret it. Lowering takes place inside a named application or implementation choice with its own source and evidence. A fresh lowering requires its own admission before it can change an existing application, its authority, or its effects.</p><p>The engineering thesis is that, with enough representative journeys, counterexamples, and traceable records, much engineering can be lowered through a relatively small ground vocabulary, then raised into named patterns people can use again. This is a research claim. A missing journey, conflicting outcome, hidden dependency, or change of authority keeps the corresponding pattern open. The Worldwright Lightning path supplies a bounded example of this method in use.</p>
+<h2 id="s-no-hidden-defaults">No hidden defaults</h2><p>Show any preselected choice that changes who can see something, what someone pays, what a tool may do, or who will have to deal with the result. Show it before the action takes effect, with a practical way to change or decline it. A missing permission is a reason to stop. A missing observation stays unknown. Keep explicit values, including zero, distinct from missing values.</p><p>The selected Temple3 laboratory formation contract already rejects hidden defaults and omitted policy rows in its declared registry. This release has narrower, inspectable examples: the Aster tool check requires permission for the named tool, the Church handover check requires permission for the named task, and the relationship test preserves an explicitly supplied zero. These checks cover their own rules. Other choices, including settings people see in an interface, need their own review.</p>
+<p class="src2"><a href="source.html#source-encounter%2Fmodules%2Faster.encounter">Check for permission to use a tool</a> · <a href="care-technical.html#s-church-ai-handover">Task-specific permission in the Church on the Air case</a></p>
+<ol class="method-steps"><li id="method-strike"><strong>Strike</strong><p>State the terminal promise in terms of an observable outcome that matters to someone. Work backward to the necessary links.</p></li><li id="method-bound"><strong>Bound</strong><p>Name the situation, actors, effects, targets, and evidence in scope. Define what would break the promise and carry the remaining questions forward.</p></li><li id="method-differentiate"><strong>Differentiate</strong><p>Make the cases MECE for the current question. Exchange names, roles, order, or targets where they should be interchangeable. Record which differences matter and why.</p></li><li id="method-relate"><strong>Relate</strong><p>Give each link a type. A grant authorizes an effect, a witness records it, a projection exposes it, and an analogy can suggest a further test.</p></li><li id="method-project"><strong>Project</strong><p>Choose how the same meaning appears or runs in the selected context. Lower it to declared capabilities with explicit inputs, effects, ownership, and refusal conditions.</p></li><li id="method-test"><strong>Test</strong><p>Collect independent evidence for each link. Test the intended journey, a neighboring case that should fail, and what survives a change of context.</p></li><li id="method-recompose"><strong>Recompose</strong><p>Upper repeated, tested capability groups into a named unit. Keep its required context and use only the capabilities a new composition actually needs.</p></li><li id="method-correct"><strong>Correct</strong><p>Reopen the earliest affected link when evidence changes. Revise the source, regenerate its projections, and keep the earlier record and useful branches available.</p></li></ol>
+<h3>Worked applications</h3>
+<article class="case-study" id="case-ground-zero">
+<h3>Ground Zero</h3><p>Ground Zero names the hosting composition. An application reached through it keeps its own purpose and authority.</p><dl>
+<dt>Context</dt><dd>A playable place that gives someone an orientation and a way into the application suite</dd><dt>Capabilities</dt><dd>Movement and place identity, Aster orientation, catalogue discovery, process exchange, and location-preserving handoffs</dd>
+<dt>Composition</dt><dd>A shared grounds and office scene where the same door can be inspected or used, and leaving restores the outdoor position</dd>
+</dl><p class="src2"><a href="applications-technical.html#app-ground-zero">Ground Zero</a> · Ground Zero scene declaration and desktop/phone checks. A joined Repair Café scene carries a bicycle repair into separate staffing, business, and production contexts.</p></article><article class="case-study" id="case-sim-warehouse">
+<h3>Sim Warehouse</h3><p>The warehouse identity organizes reusable asset and rendering capabilities around a simulation use case.</p><dl>
+<dt>Context</dt><dd>An authored warehouse scene with a pinned camera input</dd><dt>Capabilities</dt><dd>Asset admission, mesh and frame preparation, buffer export, and rendering</dd>
+<dt>Composition</dt><dd>Scene source becomes a frame through an inspectable rendering path</dd>
+</dl><p class="src2"><a href="applications-technical.html#app-sim-warehouse">Sim Warehouse</a> · A Direct3D 11 pilot rendered the pinned frame on Windows and matched the earlier Encounter export. The receipt leaves full Workstation launch and interaction open.</p></article><article class="case-study" id="case-church-on-the-air">
+<h3>Church on the Air</h3><p>A useful media application can retain its identity while its browser and native execution paths earn evidence separately.</p><dl>
+<dt>Context</dt><dd>A producer preparing a captioned media cut</dd><dt>Capabilities</dt><dd>Named ranges, caption proposals, explicit review, rendering, and decoded-output checks</dd>
+<dt>Composition</dt><dd>A reviewed production journey with separately checked interaction channels and targets</dd>
+</dl><p class="src2"><a href="applications-technical.html#app-church-on-the-air">Church on the Air</a> · The capability matrix records the bounded journey and a source-closure refusal for the inspected demo’s application-owned adapters.</p></article><article class="case-study" id="case-encounter">
+<h3>Encounter Authoring</h3><p>The authoring workspace gives the method a repeatable form. Changing the source and displaying its result are distinct steps.</p><dl>
+<dt>Context</dt><dd>An author changing a rule or field in a local authoring workspace</dd><dt>Capabilities</dt><dd>Typed command selection, source change, review, durable revision, and projection</dd>
+<dt>Composition</dt><dd>An accepted source revision updates its views while keeping inspection, history, and correction available</dd>
+</dl><p class="src2"><a href="applications-technical.html#app-encounter">Encounter Authoring</a> · The Authoring restart documents the bounded intent-to-revision loop and the ownership of policy, source, and host effects.</p></article><article class="case-study" id="case-usewords">
+<h3>Usewords Lightning</h3><p>The shared proposal and review pattern becomes a tool for work on words without making an AI suggestion a decision.</p><dl>
+<dt>Context</dt><dd>A matter with participants, source material, and a decision under review</dd><dt>Capabilities</dt><dd>Scoped briefing, proposal validation, review, explicit acceptance, and replay</dd>
+<dt>Composition</dt><dd>A matter carries its agreed material, competing proposals, and revisions through one recorded history</dd>
+</dl><p class="src2"><a href="applications-technical.html#app-usewords-lightning">Usewords · First Lightning</a> · The bounded local implementation checks a suggestion against its brief and source revision before it can enter review.</p></article><article class="case-study" id="case-alyv">
+<h3>Alyv (SuperCRM)</h3><p>Alyv gives SuperCRM a concrete test. A reusable referral pattern needs to preserve the local service policy, the people authorized to decide, and the questions still awaiting an answer.</p><dl>
+<dt>Context</dt><dd>A service team deciding what may happen after a referral and who can authorize it</dd><dt>Capabilities</dt><dd>Source capture, relationship records, triage, assigned responsibility, evidence, review and restricted sharing</dd>
+<dt>Composition</dt><dd>A handbook instruction becomes a traceable workflow with a source, an owner and an explicit point for review</dd>
+</dl><p class="src2"><a href="applications-technical.html#app-super-crm">Alyv (SuperCRM)</a> · The retained SuperCRM comes alyv Mission Control rehearsal tracks an unresolved referral routing question through evidence review, marks it as blocked and asks the client for direction.</p></article><article class="case-study" id="case-the-field">
+<h3>The Field</h3><p>The household case distinguishes changing circumstances from changing values, and keeps the possibility of correction observable.</p><dl>
+<dt>Context</dt><dd>An inspectable synthetic case about household commitments and changing capacity</dd><dt>Capabilities</dt><dd>Directed relationships, resource constraints, requests, response records, and revisable commitments</dd>
+<dt>Composition</dt><dd>A household explorer that compares declared assumptions and tests role exchange</dd>
+</dl><p class="src2"><a href="applications-technical.html#app-the-field">The Field</a> · The finite symmetry audit found 72 exchange-equivalent and 28 order-sensitive cases across 100 authored combinations. The explorer remains uncalibrated.</p></article>
+<section aria-labelledby="compiler-guide"><h2 id="compiler-guide">Encounter implementation</h2><p>Hope Is Here runs its application, proofs and publication gate with the Encounter <code>/2</code> interpreter in <a href="source.html#source-encounter%2Fenc.mjs">enc.mjs</a>. It is maintained here from the project owner's Encounter Studio implementation for the application’s command-line proof runner. The application carries the interpreter, its REL declarations and the modules it executes.</p>
+<p>The native Encounter 0.1.16 standalone package is a separate candidate. Its production Linux and Windows seeds were reproduced at revision <code>48ceb7582d009ba7d9d5d83a422e6f7336a89522</code>. Its historical seed evidence covers a different source revision.</p>
+<p>The reviewed native source includes stewardship checks in <code>src/hosted_admission_governance.encounter</code> and binds a stewardship manifest digest to the release in <code>src/hosted_release_identity.encounter</code>. Hope applies the same principle at the application boundary. Its own publisher presents the source, terms and recorded rights as evidence before Pages can deploy.</p>
+<p>On Windows, the production seed required a separately installed <code>/2</code> frontend. The native packages kit ran a minimal <code>/2</code> program. It rejected this application's REL comment syntax and, after changing the comment markers in a disposable copy, rejected the two-argument <code>math.pow</code> call. A native port needs the full <code>proof.all</code> and release gate to pass against a pinned frontend.</p>
+<p>See <a href="stewardship-technical.html#provenance">provenance and terms</a> for the Studio extraction and the status of a separate native compiler distribution.</p></section>
+<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="frontier-technical.html#s-l1-correction">How does the project handle a failure in its own rules?</a></li></ul></nav>
+
+
+</main>
+<footer>Hope is here · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<script>
+function openLinkedSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.classList.contains('moved-anchor')) {
+    location.replace(target.querySelector('a').href);
+    return;
+  }
+  const disclosure = target?.closest('details.app, details.home-reading');
+  if (disclosure && !disclosure.open) {
+    disclosure.open = true;
+    if (disclosure !== target) target.scrollIntoView();
+  }
+}
+openLinkedSection();
+window.addEventListener('hashchange', openLinkedSection);
+const navGroups = [...document.querySelectorAll('.nav-group')];
+document.addEventListener('click', (event) => {
+  navGroups.filter((group) => !group.contains(event.target)).forEach((group) => { group.open = false; });
+});
+document.addEventListener('keydown', (event) => {
+  const active = document.activeElement?.closest('.nav-group[open]');
+  if (event.key === 'Escape' && active) {
+    active.open = false;
+    active.querySelector('summary').focus();
+  }
+});
+</script>
+</body>
+</html>

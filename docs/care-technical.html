@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Care, Kingdom and The Field · Hope is here</title>
+<meta name="description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hope is here">
+<meta property="og:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/care-technical.html">
+<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TanksAaron">
+<meta name="twitter:creator" content="@TanksAaron">
+<meta name="twitter:title" content="Hope is here">
+<meta name="twitter:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/care-technical.html">
+<style>
+@font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Cinzel;src:url("fonts/Cinzel-Variable.ttf") format("truetype");font-weight:400 900;font-display:swap}
+:root{--night:#070d22;--deep:#0d1838;--ink:#e9ecf5;--dim:#a9b3cf;--gold:#e7c46b;--gold2:#b8913a;--line:rgba(231,196,107,.22);--card:rgba(255,255,255,.035)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}a:hover{color:#fff}
+.hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
+.hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
+.hero-wordmark{margin:0;padding:26px 16px 12px;display:grid;text-align:center;color:#ffe9ae;text-shadow:0 3px 18px #050c21,0 1px 2px #050c21}
+.hero-wordmark .script{font:400 clamp(88px,12vw,157px)/.78 Allura,"Segoe Script",cursive}
+.hero-wordmark .roman{font:650 clamp(27px,4.5vw,58px)/1.1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.17em;padding-left:.17em}
+header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
+header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
+nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
+nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
+.nav-group{position:relative}
+.nav-group summary{cursor:pointer;color:var(--ink)}
+.nav-group summary.current-group{color:var(--gold)}
+.nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
+.nav-group li a{display:block;padding:6px 8px}
+.page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
+.home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
+.home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
+.reading-links ul{margin:16px 0 21px;padding:0;list-style:none}
+.reading-links li{margin:6px 0}
+.reading-links a{display:inline-block;padding:4px 0;text-underline-offset:3px}
+.reader-intro{max-width:64ch;margin:28px 0 22px}
+.reader-intro h2{margin:20px 0 6px;border:0;padding:0;font-size:21px}
+.reader-scene{border-top:1px solid var(--line);padding-top:8px}
+.reader-scene h3{margin:16px 0 4px;color:var(--ink);font-size:17px}
+.home-principles h2,.home-reading h2{margin:18px 0 3px;padding:0;border:0;font-size:18px}
+.home-principles p{max-width:65ch;margin:0 0 12px}
+.home-reading{border-top:1px solid var(--line);margin-top:10px}
+.home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
+.home-credit{margin-top:22px}
+nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
+h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
+h3{font-size:19px;margin:26px 0 6px;color:var(--gold)}
+p{margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:17px;color:#fff}
+.card .id{font:600 12px/1 system-ui,sans-serif;color:var(--gold);letter-spacing:.08em}
+.card p{font-size:15.5px;color:#d4d9e8;margin:8px 0 0}
+.kind{display:inline-block;font:600 10.5px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+.k-norm{color:#8fb8ff}.k-established{color:#7fe0a8}.k-result{color:#7fd6e0}.k-conjecture{color:var(--gold)}.k-analogy{color:#d7a6ff}.k-obstruction{color:#ff9a8a}.k-assumption{color:#c8c8c8}.k-indeterminate{color:#9aa3bd}.k-conditional{color:#ffd28a}
+.src2{font:500 12.5px/1.4 system-ui,sans-serif;color:var(--dim);margin-top:8px}
+.proofs{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.proof{font:500 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(127,224,168,.1);color:#9be8bb;text-decoration:none;border:1px solid rgba(127,224,168,.25)}
+.proof:hover{color:#fff}
+.table{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
+th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
+tr:last-child td{border-bottom:0}
+.care-comparison{table-layout:fixed}
+.care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
+.care-comparison th,.care-comparison td{overflow-wrap:anywhere}
+.care-comparison tbody th{background:none}
+.care-note{display:block;margin-top:5px;font:400 12px/1.45 system-ui,sans-serif;color:var(--dim)}
+.care-refusals{margin:7px 0 0;padding-left:16px;font:400 12px/1.45 system-ui,sans-serif}
+.care-comparison .kind{margin-left:0}
+.loop{font:500 14px/1.7 system-ui,sans-serif;color:var(--gold);text-align:center;padding:14px;border:1px dashed var(--line);border-radius:10px;margin:14px 0}
+.choir{font-style:italic;color:var(--gold)}
+.refs{list-style:none;padding:0;margin:10px 0}
+.refs li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.refs li b{font-weight:600}
+.refs .u{font:500 12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);word-break:break-all}
+.hosts{columns:3 180px;font:500 13.5px/1.7 system-ui,sans-serif;color:var(--dim);margin:8px 0 0}
+.hosts span{color:var(--ink)}
+.facts{font:500 14px/1.8 ui-monospace,Menlo,Consolas,monospace;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;white-space:pre}
+.method-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0;padding:0;list-style-position:inside}
+.method-steps li{padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.method-steps li::marker{color:var(--gold);font-weight:600}
+.method-steps strong{color:var(--gold);margin-left:.35em}
+.method-steps p{margin:6px 0 0;font-size:15px}
+.app-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start;gap:8px 12px}
+.app{border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.app:target{border-color:var(--gold)}
+.app summary{padding:10px 13px;cursor:pointer}
+.app summary span{margin-left:.45em;color:var(--dim);font:500 12px/1.4 system-ui,sans-serif}
+.app-body{padding:0 13px 8px}
+.app-body p{margin-bottom:8px}
+.walkthrough-link a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:8px}
+.case-study{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.case-study h3{margin-top:0}
+.case-study dl{display:grid;grid-template-columns:minmax(94px,auto) 1fr;gap:6px 14px;margin:10px 0}
+.case-study dt{font-weight:600;color:var(--gold)}
+.case-study dd{margin:0}
+.proof-claim .scope{margin-top:0;color:var(--dim)}
+.stewardship{margin-top:54px;padding:22px 25px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.stewardship h2{border:0;margin-top:0;padding-top:0}
+.stewardship li{margin-bottom:5px}
+[id]{scroll-margin-top:64px}
+.moved-anchor:not(:target){display:none}
+nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
+footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="lead"><h1 class="paper-title">Care, Kingdom and The Field</h1></header>
+<nav class="toc" aria-label="Reading paths"><ul>
+<li><a href="index.html">Home</a></li><li><a href="walkthrough.html">Walkthrough</a></li><li><a href="applications.html">Applications</a></li><li><details class="nav-group"><summary class="current-group">Research</summary>
+<ul><li><a href="theory.html">Who gets a say?</a></li><li><a href="model.html">What would change our minds?</a></li><li><a href="method.html">How we approach a problem</a></li><li><a href="care.html" aria-current="page">Working with AI</a></li><li><a href="frontier.html">How we handle mistakes</a></li><li><a href="corrections.html">Putting things right</a></li></ul></details></li><li><details class="nav-group"><summary>Evidence</summary>
+<ul><li><a href="evidence.html">What we checked</a></li><li><a href="public-work.html">Where the work started</a></li></ul></details></li><li><details class="nav-group"><summary>About</summary>
+<ul><li><a href="why.html">Where the hope comes from</a></li><li><a href="stewardship.html">Authorship and permission to reuse</a></li><li><a href="source.html">Application source</a></li></ul></details></li>
+</ul></nav><main>
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="care.html">Back to the plain-language overview</a></li><li><a href="source.html#source-encounter%2Fmodules%2Fcare.encounter">Inspect the rules for AI help and handover</a></li></ul></nav>
+
+<h2 id="s-ai-care">FKC and AI Care</h2><p>FKC is the project’s proposed way to limit what an AI can do, name the person responsible for its actions, and have someone else check the result. The First Factory experiment puts that proposal to work on a software build. An AI starts the build within agreed limits, then a separate evaluator compares a rebuild and inspects the result. The development records cover parts of that design. Complete independent self-rebuild and safety across deployments remain research claims.</p><p>The FKC qualification records give two concrete examples of independent checks. A BIOS fixture ran a small nested payload across three cases, and two pinned Encounter compiler profiles reproduced the same payload bytes. A separate release-bastion witness staged a worker request and a steward review as separate roles. In the witness the blocked review exposed no decision action and the guest owned no deployment authority. These are qualified component results with explicit boundaries.</p><p>AI Care applies the wider duty of accountable care to people affected by AI. Preserve meaningful choices and the ability to decline. Disclose influence, make authority and effects reviewable by the people affected, and retain the evidence needed to repair harm. The deploying organisation owns the work of correction, including failures found through its own monitoring. Independent oversight retains a floor even when past behaviour supports greater delegation.</p><p>The Encounter models connect these obligations to concrete checks. Aster exercises separate spending and concurrency limits and checks a tool call against its declaration, grant and argument provenance. Regard checks whether declared options are preserved and whether the people affected can judge an exercise of power. Trust models a minimum verification rate. The model checks supply evidence for these controls. The claim that the whole architecture can provide reliable AI safety remains Aaron’s design programme.</p>
+<p class="src2"><a href="#s-church-ai-handover">Church on the Air handover</a></p>
+<h2 id="s-church-ai-handover">Church on the Air · When the AI should step back</h2><p>The question was whether someone could take over work on a camera shot from the AI. For this test, the AI had permission to work on a draft. Changing the original shot or publishing the result would require a separate decision. The handover asks who has permission to work on the shot, who is responsible for it, and what the next person can do with the tools available to them.</p>
+<nav class="page-menu" aria-label="Handover evidence"><ul><li><a href="#s-church-rehearsal">Observed rehearsal</a></li><li><a href="#s-church-human-trial">Witnessed human trial still needed</a></li></ul></nav>
+<h2 id="s-church-rehearsal">What the AI-assisted rehearsal showed</h2><p>We used a camera shot in a simulated café. Maya is the fictional café owner in that example. The AI tested a change to the camera’s movement in a practice copy, then restored the original movement. The replay passed ten checks, including reproducing frame 108 and turning down edits based on an old copy or in conflict with another change. That was a test of the tool. The other rows below use invented situations to check how the rules respond.</p>
+<div class="table"><table><thead><tr><th>Case</th><th>Encounter decision</th></tr></thead><tbody><tr><td><strong>Observed · AI-assisted rehearsal</strong><br>The technical checks passed. Human capacity and acceptance of custody still needed evidence.</td><td><span class="kind k-obstruction">Refused</span></td></tr><tr><td><strong>Control · AI does the bounded work</strong><br>When the operator cannot yet carry the task, the AI can run the approved draft checks under a named human owner and a task-specific grant. The owner retains review authority.</td><td><span class="kind k-established">Pass</span></td></tr><tr><td><strong>Control · AI and operator work together</strong><br>The operator identifies the revision, leads the edit and explains the recovery step. The AI can guide the rehearsal while the operator makes and reviews the choices.</td><td><span class="kind k-established">Pass</span></td></tr><tr><td><strong>Control · AI steps back</strong><br>The operator completes the scoped trial without the originating AI, keeps the necessary support, and accepts custody. A separate reviewer records the observation.</td><td><span class="kind k-established">Pass</span></td></tr><tr><td><strong>Control · Recovery is missing</strong><br>A successful render leaves an open question about whether the operator can restore the authored curve after a failed edit.</td><td><span class="kind k-obstruction">Refused</span></td></tr></tbody></table></div>
+<h2 id="s-church-human-trial">What would show the operator can carry on</h2><p>Withdrawal is still pending. The record contains no independently witnessed trial of the operator completing this task with the originating AI absent, and no acceptance of custody by the operator.</p><p>With the originating AI absent, have the operator identify the pinned scene and draft revisions, inspect the shot, and reproduce frame 108. Have them revise a disposable draft and explain which checks refuse stale or conflicting work. Then have them restore the authored curve, check the restored state and explain what they would do if the pinned inputs changed.</p><p>A reviewer distinct from both the operator and the originating AI records the actual actions and the support still needed. The operator accepts or declines custody for that task. The reviewer checks the grant separately. A failed withdrawal check leaves custody open for an authorized person to resolve. It grants no authority for the AI to keep acting.</p>
+<p class="src2"><a href="evidence-technical.html#proof-church-ai-help">Lean and Encounter proofs</a> · <a href="source.html#source-theory%2Fproofs.xml">Case XML</a></p>
+<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="evidence-technical.html#proof-church-ai-help">What can the handover rules actually prove?</a></li><li><a href="care-technical.html#s-responsible-help">How does help change as someone learns?</a></li></ul></nav>
+<p class="src2"><a href="#s-care-comparison">Compare the two Encounter cases</a> · <a href="theory-technical.html#s-organizational-care">The general principle of organizational care</a></p>
+<h2 id="s-care-comparison">One care test, two institutions</h2><p>Read across each row to compare the same change to both traces. Encounter supplies both verdicts and names the check that refused a trace. These synthetic cases show how the rule works. They make no finding about an actual AI service or Australian court.</p>
+<div class="table"><table class="care-comparison" aria-labelledby="s-care-comparison">
+<thead><tr><th scope="col">Encounter trace</th><th scope="col" id="ai-incorrect-benefit-record"><strong>AI-assisted service</strong><span class="care-note">Monitoring finds an incorrect benefit record. The service operator opens the case and an authorized service lead can correct the record.</span></th><th scope="col" id="family-law-follow-up"><strong>Australian Family Court example</strong><span class="care-note">A reform office finds harm in follow-up. It carries the case to a body with lawful authority to make a binding decision.</span></th></tr></thead>
+<tbody><tr id="care-complete"><th scope="row"><strong>The institution carries the correction through</strong><span class="care-note">Monitoring finds harm, the institution starts the response, a missed deadline triggers escalation, and delivery is independently verified.</span></th><td><span class="kind k-established">Pass</span></td><td><span class="kind k-established">Pass</span></td></tr>
+<tr id="care-missed-harm"><th scope="row"><strong>Monitoring misses the harm</strong><span class="care-note">There is no verified detection through monitoring.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>monitoring found verified harm without waiting for a complaint</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>monitoring found verified harm without waiting for a complaint</li></ul></td></tr>
+<tr id="care-complaint-only"><th scope="row"><strong>A complaint is the only trigger</strong><span class="care-note">The institution only notices because someone complains.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>monitoring found verified harm without waiting for a complaint</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>monitoring found verified harm without waiting for a complaint</li></ul></td></tr>
+<tr id="care-missing-escalation"><th scope="row"><strong>The deadline passes without escalation</strong><span class="care-note">A referral waits for a response and the clock check sends nothing to an authorized recipient.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>an overdue remedy reached an authorized route at the deadline</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>an overdue remedy reached an authorized route at the deadline</li></ul></td></tr>
+<tr id="care-unauthorized"><th scope="row"><strong>The person acting lacks authority</strong><span class="care-note">Someone reports a remedy without the power needed to deliver it.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>delivery was independently verified and reasons communicated</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>delivery was independently verified and reasons communicated</li></ul></td></tr>
+<tr id="care-unverified-delivery"><th scope="row"><strong>The remedy is reported but unverified</strong><span class="care-note">There is no independent confirmation that the remedy reached those affected.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>delivery was independently verified and reasons communicated</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>delivery was independently verified and reasons communicated</li></ul></td></tr>
+<tr id="care-chased"><th scope="row"><strong>People had to chase the remedy</strong><span class="care-note">The remedy was delivered and verified, but only after the people affected had to chase it.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>affected people did not have to chase the correction</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>affected people did not have to chase the correction</li></ul></td></tr></tbody></table></div>
+<p class="src2"><a href="source.html#source-theory%2Fproofs.xml">Walkthrough XML</a> · <a href="source.html#source-encounter%2Ftest%2Fproof.encounter">Encounter fixture</a></p>
+<h2 id="s-functional-care">How to test for care</h2><p>A hundred capable agents each finish an assigned task. The pieces arrive, but nobody checks whether they fit. A wrong assumption survives, a local milestone gets mistaken for completion, and the next maintainer inherits the cleanup. The thought experiment gives us a concrete counterexample to inferring whole-system success from local completion. The integrated result needs an accountable owner and a check at the interface. Verification, cleanup, explanation and handover are part of the work.</p><p>Record what an actor or institution is responsible for, which consequences it must attend to, and for how long. Evaluate truth, effects on people, whether the result works, effects on the surrounding system, consequences over time, and what people can do independently afterward. Keep these measures separate. High performance in one dimension can coexist with a failure in another.</p><p>Compare equivalent tasks with routine reminders and with those reminders withheld, keeping authorization and independent safeguards in place in both runs. Compare the results at completion, at handover and after the agent stops. Record incorrect claims, pursuit of the wrong objective, premature completion, unresolved hazards, maintenance burden, and whether another person can use and repair the result. The difference estimates reliance on prompting under those test conditions.</p><p>Kenotic assistance uses its capabilities to leave people better able to continue without it. Automate work for which the purpose and acceptance criteria are agreed, and keep authority with those entitled to decide what matters and accept the consequences. Test a handover by asking whether someone else can inspect, maintain and correct the work after the assistant withdraws. Preserve necessary ongoing care and independent oversight.</p><p>People may stop asking for help because another favour feels like something they will owe. Ask whether the person can choose to do the task, learn it, or ask for help again without a new obligation. An unanswered offer or a quiet period leaves their needs and ability to continue open.</p><p>Care runs from the actor toward the person or system affected. Trust runs back from a recipient willing to rely. Care, competence and integrity can supply evidence of trustworthiness over time. Calibrate trust to the evidence, the domain and the stakes. A new task or a serious failure can call for renewed review, even when trust was well earned elsewhere.</p>
+<p class="src2"><a href="https://chatgpt.com/share/6b26bdba-811c-83ec-943f-205c8a74219d">The hundred-agent thought experiment</a> · <a href="https://chatgpt.com/share/6b26bdaa-e8bc-83ec-a57f-8c04d9ae8531">The relational care and trust discussion</a></p>
+<h2 id="s-responsible-help">Responsible help as capacity changes</h2><p>Galatians 6:2 calls people to bear one another’s burdens. Galatians 6:5 calls each person to bear their own. The parent–child example holds those responsibilities together for one task. Love keeps everyone's good in view, boundaries protect refusal and developing agency, and entrusted power serves those affected.</p><p>In Aaron’s Christian account, care participates in Christ’s love. John 19:30 gives this practice a limit in the sufficiency of what Christ has finished. A caregiver can share responsibility, accept help, and rest while arranging any support that remains necessary.</p><p>The examples below hold the safeguards fixed and vary capacity or the kind of burden. Encounter shows every response that passes under those inputs. In practice, capacity belongs to this task and can change over time. The supplied checks need evidence and judgement from the people involved, including the child in a manner appropriate to their capacity.</p>
+<div class="table"><table><thead><tr><th>Situation</th><th>Responses that pass in Encounter</th></tr></thead><tbody><tr><td><strong>The child cannot carry this task</strong><br>The task is worthwhile and the child needs direct help.</td><td>Parent carries the task</td></tr><tr><td><strong>The child is learning this task</strong><br>The same task is worthwhile and a responsible adult can stay available while the child practises.</td><td>Carry it together<br>Let the child lead with backup available</td></tr><tr><td><strong>The child can carry this task</strong><br>The same task remains worthwhile. The child can carry it and can ask for help if circumstances change.</td><td>Let the child lead with backup available<br>Child carries the task</td></tr><tr><td><strong>The burden is being passed unfairly</strong><br>A person with responsibility for the situation can stop the transfer and address its effects.</td><td>Intervene to stop the unfair transfer</td></tr><tr><td><strong>The burden serves no useful purpose</strong><br>The person with authority can remove the burden from the situation.</td><td>Remove the unnecessary burden</td></tr></tbody></table></div>
+<h2 id="s-responsible-help-checks">What the checks establish</h2><p>Lean proves that the model admits two distinct responses in the learning case and that changing capacity changes which responses pass. It also proves that a breach of protected refusal, action outside the caregiver’s role, or loss of agency blocks any response in the model.</p><p>Encounter runs the five examples in the table and checks the responses against the expectations in the XML. The release verifier also compares Lean and Encounter across all 1,728 combinations of the declared capacity states, burden types, responses and safeguard flags.</p>
+<h2 id="s-responsible-help-judgement">What people still need to judge</h2><p>People must establish what this child can do in this task, who else bears the effects, what refusal is protected, and who has authority to act. Those judgements may change as the child learns or the circumstances shift. When several responses pass, choosing among them still requires listening to the child and weighing the situation with those responsible. The examples use declared inputs, with no observations from an actual family.</p>
+<p class="src2"><a href="evidence-technical.html#proof-responsible-help">What the proofs cover</a> · <a href="source.html#source-theory%2Fproofs.xml">Case XML</a> · <a href="source.html#source-encounter%2Fmodules%2Fcare.encounter">Encounter rules</a></p>
+<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="care-technical.html#s-church-ai-handover">How does the same idea apply when AI helps?</a></li></ul></nav>
+
+<h2 id="s-kingdom">Kingdom, The Field, and who may exercise power</h2><p>In 1 Samuel 8, the elders seek a king after Samuel’s sons take bribes and distort justice. Before the people entrust a king with power, Samuel names what that power can take: their children’s service, land, crops, and flocks. They persist and the request is granted. Aaron reads this as a design question for the suite: who gains authority, who bears its costs, and what can the people affected still refuse or review?</p><p>Kingdom explores those questions at the scale of a Christian commons. Its design distinguishes the King, the Way and the Kingdom and keeps human authority bounded. The Field puts a different context in view: requests, consent, workload, rupture and repair within a household. Its synthetic models make changes in order, orientation and feedback inspectable. The two pieces share questions about power and relationship while retaining their own scales and purposes.</p><p>The Field offers a bounded check of what can survive a change in context. The adaptive model reproduces all twenty earlier material trajectories when feedback is disabled and requests receive respectful responses with full implementation. A separate 100-case symmetry audit found 28 order-sensitive trajectories even though the local arithmetic is exchange-symmetric. Both results are about authored, synthetic cases.</p><p>The same question travels through Ground Zero, Factory Zero, Alyv (SuperCRM), Church on the Air, One World and Worldwright. Each gives people a way to act or coordinate, and each must say which authority it gives to whom. FKC and AI Care apply that question directly to agent action and the people it affects.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=1+Samuel+8&amp;version=NRSVUE">Read 1 Samuel 8</a> ·
+<a href="applications-technical.html#app-kingdom">Kingdom</a> · <a href="applications-technical.html#app-the-field">The Field</a> ·
+<a href="https://github.com/aaron-alderman/spin23-relational-geometry/blob/main/applications/the-field-household/corpus/programmes/the-field/household-dynamics-v2.md">Published household model</a> · <a href="#s-ai-care">FKC and AI Care</a></p>
+
+
+
+</main>
+<footer>Hope is here · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<script>
+function openLinkedSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.classList.contains('moved-anchor')) {
+    location.replace(target.querySelector('a').href);
+    return;
+  }
+  const disclosure = target?.closest('details.app, details.home-reading');
+  if (disclosure && !disclosure.open) {
+    disclosure.open = true;
+    if (disclosure !== target) target.scrollIntoView();
+  }
+}
+openLinkedSection();
+window.addEventListener('hashchange', openLinkedSection);
+const navGroups = [...document.querySelectorAll('.nav-group')];
+document.addEventListener('click', (event) => {
+  navGroups.filter((group) => !group.contains(event.target)).forEach((group) => { group.open = false; });
+});
+document.addEventListener('keydown', (event) => {
+  const active = document.activeElement?.closest('.nav-group[open]');
+  if (event.key === 'Escape' && active) {
+    active.open = false;
+    active.querySelector('summary').focus();
+  }
+});
+</script>
+</body>
+</html>

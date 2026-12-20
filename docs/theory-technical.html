@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory · Hope is here</title>
+<meta name="description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hope is here">
+<meta property="og:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/theory-technical.html">
+<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TanksAaron">
+<meta name="twitter:creator" content="@TanksAaron">
+<meta name="twitter:title" content="Hope is here">
+<meta name="twitter:description" content="Aaron Alderman’s collaborative research on admission, Encounter authoring, the Lightning method, and how the application suite fits together. Includes the Christian Stewardship Covenant and inspectable proofs.">
+<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/theory-technical.html">
+<style>
+@font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Cinzel;src:url("fonts/Cinzel-Variable.ttf") format("truetype");font-weight:400 900;font-display:swap}
+:root{--night:#070d22;--deep:#0d1838;--ink:#e9ecf5;--dim:#a9b3cf;--gold:#e7c46b;--gold2:#b8913a;--line:rgba(231,196,107,.22);--card:rgba(255,255,255,.035)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}a:hover{color:#fff}
+.hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
+.hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
+.hero-wordmark{margin:0;padding:26px 16px 12px;display:grid;text-align:center;color:#ffe9ae;text-shadow:0 3px 18px #050c21,0 1px 2px #050c21}
+.hero-wordmark .script{font:400 clamp(88px,12vw,157px)/.78 Allura,"Segoe Script",cursive}
+.hero-wordmark .roman{font:650 clamp(27px,4.5vw,58px)/1.1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.17em;padding-left:.17em}
+header.lead{max-width:860px;margin:0 auto;padding:34px 24px 22px;text-align:center}
+header.lead .paper-title{font-size:clamp(27px,4.5vw,45px);line-height:1.14;margin:0 0 14px;padding:0;border:0;font-weight:600}
+nav.toc{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(7,13,34,.82);border-bottom:1px solid var(--line)}
+nav.toc>ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1080px;font:500 13px/1.4 system-ui,sans-serif}
+.nav-group{position:relative}
+.nav-group summary{cursor:pointer;color:var(--ink)}
+.nav-group summary.current-group{color:var(--gold)}
+.nav-group ul{list-style:none;margin:8px 0 0;padding:8px;position:absolute;inset-inline-end:0;min-width:206px;background:var(--night);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008}
+.nav-group li a{display:block;padding:6px 8px}
+.page-menu ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;font:500 14px/1.5 system-ui,sans-serif}
+.home-purpose{max-width:31em;margin:30px 0 29px;font-size:clamp(23px,3.5vw,34px);line-height:1.32;color:var(--gold)}
+.home-purpose p+p{font-size:clamp(17px,2.4vw,21px);color:var(--ink)}
+.reading-links ul{margin:16px 0 21px;padding:0;list-style:none}
+.reading-links li{margin:6px 0}
+.reading-links a{display:inline-block;padding:4px 0;text-underline-offset:3px}
+.reader-intro{max-width:64ch;margin:28px 0 22px}
+.reader-intro h2{margin:20px 0 6px;border:0;padding:0;font-size:21px}
+.reader-scene{border-top:1px solid var(--line);padding-top:8px}
+.reader-scene h3{margin:16px 0 4px;color:var(--ink);font-size:17px}
+.home-principles h2,.home-reading h2{margin:18px 0 3px;padding:0;border:0;font-size:18px}
+.home-principles p{max-width:65ch;margin:0 0 12px}
+.home-reading{border-top:1px solid var(--line);margin-top:10px}
+.home-reading summary{cursor:pointer;padding:11px 0;color:var(--gold)}
+.home-credit{margin-top:22px}
+nav.toc a{color:var(--dim);text-decoration:none}nav.toc a:hover{color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:8px 24px 80px}
+h2{font-size:28px;font-weight:600;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line);color:#fff}
+h3{font-size:19px;margin:26px 0 6px;color:var(--gold)}
+p{margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:17px;color:#fff}
+.card .id{font:600 12px/1 system-ui,sans-serif;color:var(--gold);letter-spacing:.08em}
+.card p{font-size:15.5px;color:#d4d9e8;margin:8px 0 0}
+.kind{display:inline-block;font:600 10.5px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+.k-norm{color:#8fb8ff}.k-established{color:#7fe0a8}.k-result{color:#7fd6e0}.k-conjecture{color:var(--gold)}.k-analogy{color:#d7a6ff}.k-obstruction{color:#ff9a8a}.k-assumption{color:#c8c8c8}.k-indeterminate{color:#9aa3bd}.k-conditional{color:#ffd28a}
+.src2{font:500 12.5px/1.4 system-ui,sans-serif;color:var(--dim);margin-top:8px}
+.proofs{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.proof{font:500 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(127,224,168,.1);color:#9be8bb;text-decoration:none;border:1px solid rgba(127,224,168,.25)}
+.proof:hover{color:#fff}
+.table{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
+th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
+tr:last-child td{border-bottom:0}
+.care-comparison{table-layout:fixed}
+.care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
+.care-comparison th,.care-comparison td{overflow-wrap:anywhere}
+.care-comparison tbody th{background:none}
+.care-note{display:block;margin-top:5px;font:400 12px/1.45 system-ui,sans-serif;color:var(--dim)}
+.care-refusals{margin:7px 0 0;padding-left:16px;font:400 12px/1.45 system-ui,sans-serif}
+.care-comparison .kind{margin-left:0}
+.loop{font:500 14px/1.7 system-ui,sans-serif;color:var(--gold);text-align:center;padding:14px;border:1px dashed var(--line);border-radius:10px;margin:14px 0}
+.choir{font-style:italic;color:var(--gold)}
+.refs{list-style:none;padding:0;margin:10px 0}
+.refs li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.refs li b{font-weight:600}
+.refs .u{font:500 12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);word-break:break-all}
+.hosts{columns:3 180px;font:500 13.5px/1.7 system-ui,sans-serif;color:var(--dim);margin:8px 0 0}
+.hosts span{color:var(--ink)}
+.facts{font:500 14px/1.8 ui-monospace,Menlo,Consolas,monospace;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;white-space:pre}
+.method-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0;padding:0;list-style-position:inside}
+.method-steps li{padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.method-steps li::marker{color:var(--gold);font-weight:600}
+.method-steps strong{color:var(--gold);margin-left:.35em}
+.method-steps p{margin:6px 0 0;font-size:15px}
+.app-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start;gap:8px 12px}
+.app{border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.app:target{border-color:var(--gold)}
+.app summary{padding:10px 13px;cursor:pointer}
+.app summary span{margin-left:.45em;color:var(--dim);font:500 12px/1.4 system-ui,sans-serif}
+.app-body{padding:0 13px 8px}
+.app-body p{margin-bottom:8px}
+.walkthrough-link a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:8px}
+.case-study{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.case-study h3{margin-top:0}
+.case-study dl{display:grid;grid-template-columns:minmax(94px,auto) 1fr;gap:6px 14px;margin:10px 0}
+.case-study dt{font-weight:600;color:var(--gold)}
+.case-study dd{margin:0}
+.proof-claim .scope{margin-top:0;color:var(--dim)}
+.stewardship{margin-top:54px;padding:22px 25px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.stewardship h2{border:0;margin-top:0;padding-top:0}
+.stewardship li{margin-bottom:5px}
+[id]{scroll-margin-top:64px}
+.moved-anchor:not(:target){display:none}
+nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
+footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
+@media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.nav-group{position:static}.nav-group ul{inset-inline:16px;top:100%;margin:0}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="lead"><h1 class="paper-title">Theory</h1></header>
+<nav class="toc" aria-label="Reading paths"><ul>
+<li><a href="index.html">Home</a></li><li><a href="walkthrough.html">Walkthrough</a></li><li><a href="applications.html">Applications</a></li><li><details class="nav-group"><summary class="current-group">Research</summary>
+<ul><li><a href="theory.html" aria-current="page">Who gets a say?</a></li><li><a href="model.html">What would change our minds?</a></li><li><a href="method.html">How we approach a problem</a></li><li><a href="care.html">Working with AI</a></li><li><a href="frontier.html">How we handle mistakes</a></li><li><a href="corrections.html">Putting things right</a></li></ul></details></li><li><details class="nav-group"><summary>Evidence</summary>
+<ul><li><a href="evidence.html">What we checked</a></li><li><a href="public-work.html">Where the work started</a></li></ul></details></li><li><details class="nav-group"><summary>About</summary>
+<ul><li><a href="why.html">Where the hope comes from</a></li><li><a href="stewardship.html">Authorship and permission to reuse</a></li><li><a href="source.html">Application source</a></li></ul></details></li>
+</ul></nav><main>
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="theory.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Ftheory.xml">Inspect the principles and supporting references</a></li></ul></nav>
+<h2 id="s-programme">Seven commitments and claims</h2><p>This programme begins with a question about power. Who bears the effects of an action, who can refuse it, and who can correct it when it goes wrong? We give each claim a scope, say what would count as evidence, and keep open the possibility that the architecture itself needs correction.</p><p>Care means attending to what people say they need, preserving meaningful choices and refusal wherever people can exercise it, assigning responsibility for consequences, and following through on repair. Where lawful authority can compel a person, the duty to give reasons, to hear those affected and to provide independent review grows stronger.</p>
+<article class="case-study" id="programme-ai"><h3>1. Power without care is dangerous <span class="kind k-conditional">conditional</span></h3>
+<p>A person, organisation or automated system can exercise authority and still cause harm that its checks fail to capture. If every condition supplied to a modeled guard passes, the guard admits the action. The wider concern is what happens to people when an institution fails to notice or repair the effects of its decisions.</p>
+
+<dl><dt>Test</dt><dd>For a specified exercise of power, identify who bears its effects, what safeguards apply, and who can investigate and repair harm when those safeguards fail.</dd><dt>Refusal</dt><dd>Narrow or withdraw a claimed gap when independent evidence shows the safeguards operate and an effective remedy reaches those affected.</dd></dl>
+<div class="proofs"><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.guard_refuse_iff">Lean · guard_refuse_iff</a></div></article><article class="case-study" id="programme-safety"><h3>2. Bounded authority and accountable care improve correction <span class="kind k-conjecture">conjecture</span></h3>
+<p>Name the authority before the action, preserve independent evidence of its effects, and give someone responsibility and sufficient authority to pursue correction. In the guarded software model, execution implies authorization when every in-scope effect crosses the guard and missing authorization fails a blocking check. FKC and AI Care are one application of the wider design. Whether the design improves outcomes in a deployment or institution needs evidence from that setting.</p>
+
+<dl><dt>Test</dt><dd>Trace comparable failures from authorization through independent review to a verified remedy. Compare unauthorized effects, harmful delay, and how much work the people affected have to do to get a correction.</dd><dt>Refusal</dt><dd>An unauthorized effect within the claimed boundary, a review path that cannot reach anyone empowered to act, or failure to improve the declared outcomes defeats the corresponding claim.</dd></dl>
+<div class="proofs"><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.guard_refuse_iff">Lean · guard_refuse_iff</a><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.keeps_sound">Lean · keeps_sound</a></div></article><article class="case-study" id="programme-civilization"><h3>3. A full architecture for civilization <span class="kind k-conjecture">conjecture</span></h3>
+<p>Completeness has a scope. For every essential function in a declared inventory, the architecture must name a context, responsible roles, capacities, permitted effects, failure cases and a path for remedy. The application suite supplies witnesses for particular functions and handoffs. The full civilization claim is a coverage hypothesis, with new domains and dependencies recorded as the inventory grows.</p>
+
+<dl><dt>Test</dt><dd>Declare a domain inventory and walk whole journeys across households, work, learning, governance, justice, physical infrastructure, and ecological limits. Identify responsible authorities and check each critical handoff.</dd><dt>Refusal</dt><dd>A necessary human function or cross-domain journey without an accountable composition leaves the stated inventory incomplete.</dd></dl>
+</article><article class="case-study" id="programme-flourishing"><h3>4. A working definition of human flourishing <span class="kind k-norm">norm</span></h3>
+<p>People flourish where they have the material capacity and freedom to live, can participate in truthful and caring relationships, can undertake meaningful work and service, and can correct or repair what goes wrong. Evaluate a proposed change across those dimensions with the people affected. Preserve protected options and boundaries, disclose who gains and who bears the cost, and record whose outcome is unknown or disputed. Gains on one dimension carry no automatic authority to override protected choices on another.</p>
+
+
+<div class="proofs"><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.keeps_sound">Lean · keeps_sound</a><a class="proof" href="source.html#source-lean%2FCovenant.lean" title="lean:Covenant.cannot_bind_another">Lean · cannot_bind_another</a></div></article><article class="case-study" id="programme-kenosis"><h3>5. The ground is a kenotic God <span class="kind k-assumption">assumption</span></h3>
+<p>Aaron confesses that God’s self-giving in Christ grounds this work. Power is received for service. Love can bear a cost freely, and a person cannot volunteer another person’s sacrifice. The theology gives the design its orientation. The covenant model gives the last rule a precise local form.</p>
+<p class="src2">Philippians 2:5–11</p>
+
+<div class="proofs"><a class="proof" href="source.html#source-lean%2FCovenant.lean" title="lean:Covenant.cannot_bind_another">Lean · cannot_bind_another</a></div></article><article class="case-study" id="programme-correction"><h3>6. The frontier can correct the theory that carries it <span class="kind k-conditional">conditional</span></h3>
+<p>The executable intake records relevant challenges for review while preserving classifications. A complete correction process needs authenticated decisions and a durable dependency history. Repeated runs can agree while an underlying premise or attribution is wrong. The tests cover the intake boundary, and the downstream correction claim remains open.</p>
+
+<dl><dt>Test</dt><dd>Submit a documented challenge to a classified claim and to a premise of a conditional. Check that both appear in the intake record. Then require an attributable reviewer to resolve the challenge and trace the effect across the declared dependencies.</dd><dt>Refusal</dt><dd>A relevant challenge that cannot be registered or a verified invalidation that fails to reach a declared dependant defeats the corresponding correction claim.</dd></dl>
+<div class="proofs"><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.documented_established_challenge_is_queued">Lean · documented_established_challenge_is_queued</a><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.stream_preserves_kind">Lean · stream_preserves_kind</a><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.fixedPoint_without_faithfulness">Lean · fixedPoint_without_faithfulness</a></div></article><article class="case-study" id="programme-hope"><h3>7. Hope is that enough of us care and act together <span class="kind k-norm">norm</span></h3>
+<p>The hope is that enough people care about the future to act together, bear a cost freely, tell the truth about what happens, and repair the harm they cause. Aaron names this a work of the Holy Spirit. He calls the question of whether we can do it together the Great Filter. Participation remains a free act. All are welcome to contribute, question, test, and correct this work. The invitation is open to people of any belief or none. Authority to act for others comes through the people affected and the applicable grants.</p>
+
+
+</article>
+
+<h2 id="s-organizational-care">Organizational care and correction</h2><p>Before acting, an organisation names who has authority and what limits apply. After acting, it looks for effects that its original checks could have missed. People affected can be heard through an independent route. When harm is found, a named office owns the response, escalates missed deadlines, and checks whether the remedy reached the people affected. The institution carries the work of correction even if nobody has the time, safety or resources to complain.</p><p>For AI, FKC addresses bounded capabilities, attributable authority and independent verification. AI Care addresses the effects on people and who can refuse, review or repair an action. Useful tests include whether a harmful effect is detected without a user complaint and whether an accountable human can investigate it, contain it and verify the repair.</p><p>Australian family law is a different application of the same principle. The 2024 parenting reforms provide a setting for asking whether the institutions responsible for implementation can identify affected families, hear children safely, and pursue an authorized remedy without relying on families to prompt each step. A court or other legally empowered body retains its own authority over binding decisions. The follow-up, remedy and escalation rules here are proposed standards for organizational care.</p><p>The two synthetic cases share one test. Monitoring must find the harm, the responsible institution must open the case, and a missed deadline must trigger a dispatch to someone authorized to act. A verified remedy and communicated reasons complete the trace. If affected people had to chase the correction, the trace fails even when a remedy eventually arrived.</p>
+<p class="src2"><a href="evidence-technical.html#proof-organizational-care">Shared Encounter test</a> · <a href="care-technical.html#s-ai-care">AI example and evidence</a> · <a href="corrections-technical.html#s-duty-after-change">Australian family law example and proposed duties</a></p>
+<h2 id="s-relational-model">The relational model behind the claims</h2><p>In each case, distinguish the actors and their changing conditions, their relationships, what constrains them, which actions they can take, how they choose, what ends guide them, and what follows. Ask which of these change when roles or circumstances are exchanged. People retain equal worth across those differences.</p><p>An action changes the conditions for later action. A capability becomes influence through a relationship or an institution that carries its effects. How common a trait is and how much influence it has are separate measurements. A rare configuration can matter greatly when it has leverage, and many ordinary contributions can matter through coordination. Report benefits, harms and transferred costs separately so a favorable average cannot hide an unacceptable burden.</p><p>Apply the same accounting across time. Ask who can keep an essential function going, what resources or relationships sustain it, which limits cannot be traded away, and who inherits the effects. The conjecture is that growing freedom and leverage increase the importance of sustained responsibility. Evidence would have to account for competence, safeguards and incentives as well as care.</p>
+
+<h2 id="s-kinds">Kinds of claim</h2><p>The kinds follow the Spin23 corpus, plus norm and assumption.</p>
+<div class="table"><table><thead><tr><th>Kind</th><th>Meaning</th><th>How it moves</th></tr></thead><tbody><tr><td><span class="kind k-established">established</span> <span class="src2">also: identity</span></td><td>Proved, or textbook science with a source.</td><td>stays unless an error is found</td></tr><tr><td><span class="kind k-result">result</span></td><td>Model-local: holds in a stated model, checked.</td><td>widens only by replication on an independent carrier</td></tr><tr><td><span class="kind k-conditional">conditional</span></td><td>Holds if named premises hold.</td><td>inherits its weakest premise</td></tr><tr><td><span class="kind k-conjecture">conjecture</span> <span class="src2">also: hypothesis</span></td><td>A hypothesis with a stated test and kill criterion.</td><td>up by evidence, out by counterexample</td></tr><tr><td><span class="kind k-analogy">analogy</span></td><td>A structural resemblance; may suggest a conjecture.</td><td>never promotes</td></tr><tr><td><span class="kind k-obstruction">obstruction</span></td><td>A proved or observed no-go.</td><td>closes a region of the frontier</td></tr><tr><td><span class="kind k-indeterminate">indeterminate</span></td><td>An input nobody knows yet.</td><td>waits for evidence</td></tr><tr><td><span class="kind k-assumption">assumption</span></td><td>A choice made on purpose, such as a parameter or a reading of a text.</td><td>reviewed; changing it changes the model</td></tr><tr><td><span class="kind k-norm">norm</span></td><td>A rule adopted on purpose, with owners.</td><td>changes only through review by its owners</td></tr></tbody></table></div>
+
+<h2 id="s-meta">Part I: the meta-theory</h2><p>Its object is the loop: distinctions, admission, relations, motion, histories, detection, records, revised bounds, and back to distinctions. The Spin23 corpus states this loop for physics; the formation map states it for organisations. The meta-theory claims only that the same loop, with the same failure modes, governs every domain in which something is known.</p>
+<div class="loop">distinctions → admission → relations → motion → histories → detection → records → revised bounds → distinctions</div>
+<div class="table"><table><thead><tr><th>Primitive</th><th>Meaning</th></tr></thead><tbody><tr><td>distinction</td><td>A difference that could make a difference.</td></tr><tr><td>admission</td><td>The rule deciding which distinctions may coexist and compose.</td></tr><tr><td>relation</td><td>An admitted, directed connection through which something can pass.</td></tr><tr><td>motion</td><td>Change of relations under admitted rules.</td></tr><tr><td>record</td><td>A distinction that survives a detection and cannot be silently undone.</td></tr><tr><td>judgement</td><td>A decision made by someone who bears its consequence.</td></tr><tr><td>ground</td><td>What the whole rests on and cannot certify from inside.</td></tr></tbody></table></div>
+<div class="grid">
+<div class="card" id="M1"><div class="id">M1<span class="kind k-norm">norm</span></div><h3>Admission before motion</h3><p>A domain is first a rule for what can coexist; dynamics is motion inside that rule. In quantum theory the state space is fixed before the Hamiltonian acts; in the Spin23 corpus Jordan structure admits and Lie structure moves; in software a capability grant admits and a process moves.</p></div>
+<div class="card" id="M2"><div class="id">M2<span class="kind k-norm">norm</span></div><h3>Every claim has a kind</h3><p>The kind determines the verification a change would require. An analogy can suggest a fresh hypothesis. A disputed premise gives a reviewer a reason to inspect its declared dependants.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.analogy_never_promoted">Lean · analogy_never_promoted</a></div></div>
+<div class="card" id="M3"><div class="id">M3<span class="kind k-norm">norm</span></div><h3>One rung at a time</h3><p>No claim moves more than one rung per admitted piece of evidence.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.promote_one_step">Lean · promote_one_step</a></div></div>
+<div class="card" id="M4"><div class="id">M4<span class="kind k-obstruction">obstruction</span></div><h3>No self-certification</h3><p>A system that checks itself only against its own outputs cannot distinguish faithful from corrupt. Truth enters through anchors the system does not control: independent replication, observation, judgement by those affected, and the ground. The seal of this repository is subject to the same rule: its root digest must be attested outside it.</p><div class="src2">Goedel 1931; Loeb 1955; Thompson 1984</div><div class="proofs"><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.fixedPoint_without_faithfulness">Lean · fixedPoint_without_faithfulness</a><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.diverse_build_detects">Lean · diverse_build_detects</a></div></div>
+<div class="card" id="M5"><div class="id">M5<span class="kind k-established">established</span></div><h3>Records cost something and point time</h3><p>Erasing one bit dissipates at least kT ln 2 of heat. Making records is how a system acquires a past.</p><div class="src2">Landauer 1961; Bennett 1982</div></div>
+<div class="card" id="M6"><div class="id">M6<span class="kind k-established">established</span></div><h3>Conservation in the formation ledger</h3><p>In the modeled lineage, the sum of the unspent and spent portions of the initial budget is conserved by the defined accounting update.</p><div class="src2">Formation.run_conserves; Noether 1918 is background</div><div class="proofs"><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.run_conserves">Lean · run_conserves</a><a class="proof" href="source.html#source-lean%2FFormation.lean" title="lean:Formation.run_budget_never_grows">Lean · run_budget_never_grows</a></div></div>
+<div class="card" id="M7"><div class="id">M7<span class="kind k-established">established</span></div><h3>Selection transforms distributions</h3><p>Whoever reaches a position is not a sample of the population they came from. Repeated selection compounds the transformation.</p><div class="src2">Bayes' rule</div></div>
+<div class="card" id="M8"><div class="id">M8<span class="kind k-norm">norm</span></div><h3>Remainders are kept, not hidden</h3><p>Every admission may carry residuals: named, owned, ageing conditions. A theory without remainders has hidden them.</p></div>
+<div class="card" id="M9"><div class="id">M9<span class="kind k-norm">norm</span></div><h3>Power serves those affected</h3><p>People who bear the consequences have standing to be heard, exercise protected refusal, receive reasons and challenge decisions. Carers and other people with entrusted authority act within their role and remain accountable for how they use it. Where capacity or a duty of care calls for intervention, act proportionately and preserve the agency people can exercise. Agents propose, rehearse, verify and act within their grants. Policy is judgement made in advance and remains open to review.</p><div class="proofs"><a class="proof" href="source.html#source-encounter%2Fmodules%2Fjudgement.encounter" title="module:judgement.eligible">Encounter · eligible</a><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.authority_outside_role_blocks_help">Lean · authority_outside_role_blocks_help</a><a class="proof" href="source.html#source-lean%2FCare.lean" title="lean:Care.protected_refusal_blocks_help">Lean · protected_refusal_blocks_help</a></div></div>
+<div class="card" id="M10"><div class="id">M10<span class="kind k-norm">norm</span></div><h3>Unconditional love, with boundaries, where power serves</h3><p>Truth and the good of every person are worth seeking. Each person is worthy of love independently of their usefulness, including the person offering help. Love keeps boundaries answerable to the good of those affected. Boundaries protect refusal and keep sacrifice freely given. Power serves under those commitments. More than one response may honour them in the same situation. Aaron names Jesus as the ground of this commitment.</p></div>
+<div class="card" id="M11"><div class="id">M11<span class="kind k-norm">norm</span></div><h3>Covenant: binding oneself over time</h3><p>A covenant is a self-binding, made by the party bound, freely, disclosed, witnessed and recorded. It is the one legitimate way to remove options, and only one's own. It separates two variables a contract fuses: trust is evidence about the other party; commitment is held by the binder and does not depend on trust. That is why a covenant can survive a betrayal while trust re-forms.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FCovenant.lean" title="lean:Covenant.cannot_bind_another">Lean · cannot_bind_another</a><a class="proof" href="source.html#source-lean%2FCovenant.lean" title="lean:Covenant.covenant_commitment_independent">Lean · covenant_commitment_independent</a><a class="proof" href="source.html#source-lean%2FCovenant.lean" title="lean:Covenant.contract_ends_below_floor">Lean · contract_ends_below_floor</a><a class="proof" href="source.html#source-lean%2FCovenant.lean" title="lean:Covenant.unconditional_stands">Lean · unconditional_stands</a><a class="proof" href="source.html#source-lean%2FCovenant.lean" title="lean:Covenant.disciplined_never_dissolves">Lean · disciplined_never_dissolves</a></div></div>
+<div class="card" id="M12"><div class="id">M12<span class="kind k-norm">norm</span></div><h3>Forgiveness: releasing a claim without erasing the record</h3><p>Every other principle handles a breach by recording, pricing, refusing or carrying it. Forgiveness restores without lying about what happened. It releases every claim and renews commitment; it needs only the giver and can always be given again. Without it claims accumulate one for one: bitterness is a count. In the Christian reading this is the centre of the New covenant, the unlock Jesus is understood to provide; that is Aaron's framing, a theological claim outside the theory's verdict.</p><div class="proofs"><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.forgive_releases">Lean · forgive_releases</a><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.forgive_renews_commitment">Lean · forgive_renews_commitment</a><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.forgive_idem">Lean · forgive_idem</a><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.unforgiven_accumulates">Lean · unforgiven_accumulates</a><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.forgiven_and_repented_reconciles">Lean · forgiven_and_repented_reconciles</a></div><p><a href="frontier-technical.html#s-sealing-and-grace">Sealing and grace</a></p></div>
+</div>
+<h3>What M11 and M12 are not</h3>
+<div class="table"><table><thead><tr><th>Principle</th><th>Is not</th><th>Because</th><th>Proved by</th></tr></thead><tbody><tr><td>M12</td><td>forgetting</td><td>The record stays.</td><td><div class="proofs"><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.rounds_keep_every_record">Lean · rounds_keep_every_record</a></div></td></tr><tr><td>M12</td><td>restored trust</td><td>Trust is still evidence and rebuilds only through what follows.</td><td><div class="proofs"><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.forgiveness_does_not_buy_trust">Lean · forgiveness_does_not_buy_trust</a></div></td></tr><tr><td>M12</td><td>reconciliation</td><td>Reconciliation needs repentance as well.</td><td><div class="proofs"><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.no_reconciliation_without_repentance">Lean · no_reconciliation_without_repentance</a><a class="proof" href="source.html#source-lean%2FForgiveness.lean" title="lean:Forgiveness.no_reconciliation_while_claims_held">Lean · no_reconciliation_while_claims_held</a></div></td></tr><tr><td>M11</td><td>second-order influence</td><td>Influence may never remove another person's options; a covenant removes only one's own.</td><td><div class="proofs"><a class="proof" href="source.html#source-encounter%2Fmodules%2Fregard.encounter" title="module:regard.influence">Encounter · influence</a></div></td></tr><tr><td>M12</td><td>the New covenant text<span class="kind k-assumption">assumption</span></td><td>Jeremiah 31:34 says God will remember sin no more, while M12 keeps the record. On the usual reading, remember in covenant language means to act upon, not to recall, so the two agree. That reading is a textual assumption.</td><td></td></tr></tbody></table></div>
+
+<h2 id="s-bridges">The missing middles, filled where the literature allows</h2><p>The Ostrom match is the strongest bridge: empirical evidence that the formation norms are not arbitrary. It is still entered as an analogy, close enough to test.</p>
+<div class="table"><table><thead><tr><th>From</th><th>To</th><th>Kind</th><th>Bridge</th><th>Source</th></tr></thead><tbody><tr><td>physics</td><td>information</td><td><span class="kind k-established">established</span></td><td>Records cost energy; information is the reduction of possible distinctions.</td><td>Landauer 1961; Shannon 1948</td></tr><tr><td>information</td><td>life</td><td><span class="kind k-analogy">analogy</span></td><td>A cell is a membrane, metabolism and heredity: admission, motion and records.</td><td>Schroedinger 1944</td></tr><tr><td>life</td><td>mind</td><td><span class="kind k-conjecture">conjecture</span></td><td>Organisms act to keep their sensory states predictable. Contested.</td><td>Friston 2010</td></tr><tr><td>mind</td><td>society</td><td><span class="kind k-result">result</span></td><td>Proxies form from microinteractions and harden without encounter.</td><td>Allport 1954; Pettigrew and Tropp 2006</td></tr><tr><td>society</td><td>governance</td><td><span class="kind k-result">result</span></td><td>Eight design principles of long-lived commons, from field studies.</td><td>Ostrom 1990</td></tr><tr><td>governance</td><td>formation norms</td><td><span class="kind k-analogy">analogy</span></td><td>Ostrom's principles line up with the formation norms.</td><td>Ostrom 1990</td></tr></tbody></table></div>
+<h3>Ostrom's design principles and the formation norms</h3>
+<div class="table"><table><thead><tr><th>Design principle (Ostrom 1990)</th><th>Formation norm</th></tr></thead><tbody><tr><td>clearly defined boundaries</td><td>grants; temple channels</td></tr><tr><td>rules fit local conditions</td><td>subsidiarity (rel.scope)</td></tr><tr><td>those affected take part in changing the rules</td><td>rel.route; day-zero review</td></tr><tr><td>monitoring, accountable to members</td><td>the independent oversight floor</td></tr><tr><td>graduated sanctions</td><td>residuals before refusal</td></tr><tr><td>cheap, local conflict resolution</td><td>the ombuds route</td></tr><tr><td>the right to organise is recognised</td><td>a bounded different way (discern.differentWay)</td></tr><tr><td>nested enterprises</td><td>federation when no unit holds everyone affected</td></tr></tbody></table></div>
+
+<nav class="page-menu" aria-label="Continue reading"><ul><li><a href="model.html">Model, predictions and levels</a></li><li><a href="frontier.html">Open questions</a></li></ul></nav>
+
+
+</main>
+<footer>Hope is here · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
+<script>
+function openLinkedSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.classList.contains('moved-anchor')) {
+    location.replace(target.querySelector('a').href);
+    return;
+  }
+  const disclosure = target?.closest('details.app, details.home-reading');
+  if (disclosure && !disclosure.open) {
+    disclosure.open = true;
+    if (disclosure !== target) target.scrollIntoView();
+  }
+}
+openLinkedSection();
+window.addEventListener('hashchange', openLinkedSection);
+const navGroups = [...document.querySelectorAll('.nav-group')];
+document.addEventListener('click', (event) => {
+  navGroups.filter((group) => !group.contains(event.target)).forEach((group) => { group.open = false; });
+});
+document.addEventListener('keydown', (event) => {
+  const active = document.activeElement?.closest('.nav-group[open]');
+  if (event.key === 'Escape' && active) {
+    active.open = false;
+    active.querySelector('summary').focus();
+  }
+});
+</script>
+</body>
+</html>
