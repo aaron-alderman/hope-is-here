@@ -522,11 +522,17 @@ ${table(['Covenant', 'Terms', 'Breach', 'Sign', 'Text'], all('covenant').map((c)
 ` },
   { file: 'frontier.html', title: 'Challenges and corrections', navFile: 'theory.html', body: `
 ${theoryMenu('frontier-technical.html')}
+<p class="src2"><a href="#s-qa-real-correction">A real correction from the v0.4.7 review</a> · <a href="#s-qa-correction-downstream">What changed</a> · <a href="#s-qa-correction-review">Who can sign off</a></p>
 ${section('s-frontier')}
 ${table(['Evidence', 'What it can do', 'Proved by'], all('evidence').map((e) => [esc(e.attrs.id.replace('e-', '')), esc(e.attrs.does), proofs(e)]))}
 ${section('s-l1-correction')}
 <p class="src2"><a href="evidence-technical.html#s-intake-checks">v0.4.8 QA fixes and what the checks establish</a></p>
 ${readingLinks('place-frontier')}
+${section('s-qa-real-correction')}
+${section('s-qa-correction-downstream')}
+${section('s-qa-correction-review')}
+${section('s-qa-correction-replay')}
+<p class="src2"><a href="${REPO}/commit/ac46d5e25387a8d4c877521f8fc18ddd7cdeb31453d752e622b927b38a6b744a">Original v0.4.7 source</a> · <a href="${REPO}/releases/tag/v0.4.8">v0.4.8 correction</a> · <a href="evidence-technical.html#proof-frontier-replay">Encounter and Lean checks</a></p>
 ${renderDisputedCareReview()}
 
 ${section('s-distributed-admission')}
@@ -630,7 +636,7 @@ ${section('s-public-evidence')}
 ${section('s-intake-checks')}
 ${pageMenu('Evidence intake proofs', [['#proof-experiment-intake', 'QA-001 and QA-004 · experiments and findings'], ['#proof-frontier-replay', 'QA-002 and QA-003 · replay and snapshot validation'], ['#s-independent-verification', 'What still needs independent verification']])}
 ${section('s-independent-verification')}
-<p class="src2"><a href="frontier-technical.html#s-disputed-care-review">QA-005 · follow a disputed finding through correction</a></p>
+<p class="src2"><a href="frontier-technical.html#s-qa-real-correction">QA-005 follow-up · a real correction and its review status</a> · <a href="frontier-technical.html#s-disputed-care-review">The fictional disputed-care walkthrough</a></p>
 ${readingLinks('place-verification')}
 ${section('s-proofs')}
 <div class="grid">${all('proofClaim').map((claim) => `<article class="card proof-claim" id="${esc(claim.attrs.id)}">
@@ -684,6 +690,7 @@ const pages = authoredPages.flatMap((page) => {
     basic.body += pageMenu('Worked examples and verification', [
       ['method-technical.html#s-photo-album-access', 'v0.4.10 photo album walkthrough'],
       ['method-technical.html#s-photo-album-live-enforcement', 'What a live photo service still needs to enforce'],
+      ['frontier-technical.html#s-qa-real-correction', 'A real correction from the v0.4.7 review'],
       ['frontier-technical.html#s-disputed-care-review', 'v0.4.9 disputed-care walkthrough'],
       ['frontier-technical.html#s-disputed-care-limits', 'What the case still needs verified'],
       ['evidence-technical.html#s-intake-checks', 'v0.4.8 QA fixes and checks'],
@@ -694,7 +701,8 @@ const pages = authoredPages.flatMap((page) => {
     basic.body += pageMenu('Photo album walkthrough', [['method-technical.html#s-photo-album-access', 'See what happens at expiry or after withdrawal']]);
   }
   if (page.file === 'frontier.html') {
-    basic.body += pageMenu('A worked example', [['frontier-technical.html#s-disputed-care-review', 'See how a disputed care finding was corrected']]);
+    basic.body += `${section('s-qa-real-correction')}
+<p class="src2"><a href="frontier-technical.html#s-qa-correction-downstream">See what changed and who can check it</a> · <a href="frontier-technical.html#s-disputed-care-review">Follow the fictional care dispute</a></p>`;
   }
   if (page.file === 'captures.html') {
     return [{ ...basic, body: `<section id="s-application-evidence">${basic.body}</section>` }];

@@ -2,7 +2,7 @@
 <!-- Hope is here: the admission theory. This file is canonical: structure and prose. The thesis is quoted as Aaron wrote it.
      tools/flatten.mjs turns it into positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
      Proofs: lean/ (the language of proof). Executable model: encounter/. Site: docs/ (generated). Seal: seal.rel. -->
-<theory id="admission" version="0.4.11" date="2026-12-19" authors="Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok" direction="An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review." title="Admission: a meta-theory, and a first candidate">
+<theory id="admission" version="0.4.12" date="2026-12-19" authors="Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok" direction="An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review." title="Admission: a meta-theory, and a first candidate">
 
   <section id="s-preface" title="What this is">
     <p>Admission is not a “theory of everything.” It is a theory of how any theory, including itself, earns the right to say something.</p>
