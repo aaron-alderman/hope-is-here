@@ -28,6 +28,9 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}a:hover{color:#fff}
+code{overflow-wrap:anywhere}
+.skip-link{position:fixed;inset-block-start:8px;inset-inline-start:12px;z-index:10;padding:10px 14px;background:var(--night);border:1px solid var(--gold);border-radius:6px;transform:translateY(calc(-100% - 10px))}
+.skip-link:focus{transform:none}
 .hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
 .hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
 .hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
@@ -98,9 +101,11 @@ p{margin:0 0 14px}
 .proof{font:500 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(127,224,168,.1);color:#9be8bb;text-decoration:none;border:1px solid rgba(127,224,168,.25)}
 .proof:hover{color:#fff}
 .table{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+.walkthrough-label{display:none}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
+.walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -142,18 +147,29 @@ tr:last-child td{border-bottom:0}
 .stewardship li{margin-bottom:5px}
 [id]{scroll-margin-top:64px}
 .moved-anchor:not(:target){display:none}
-nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
+nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:480px){
+  .walkthrough-table{overflow:visible}
+  .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
+  .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .walkthrough-table tbody tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .walkthrough-table tbody tr:last-child{border-bottom:0}
+  .walkthrough-table tbody th,.walkthrough-table td{padding:0;border:0;overflow-wrap:anywhere}
+  .walkthrough-table tbody th{font-weight:600}
+  .walkthrough-label{display:block;margin-top:7px;color:var(--dim);font:600 12px/1.4 system-ui,sans-serif}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <nav class="toc" aria-label="Main navigation"><ul>
-<li><a href="index.html#questions">Questions</a></li><li><a href="theory.html" aria-current="page">Theory</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
+<li><a href="index.html#questions">Questions</a></li><li><a href="theory.html" class="nav-section">Theory</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Models and predictions</h1></header>
-<main>
+<main id="main-content" tabindex="-1">
 <nav class="page-menu" aria-label="Reading depth"><ul><li><a href="model.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Ftheory.xml">Inspect the predictions and conditions for rejecting them</a></li></ul></nav>
 <section aria-labelledby="s-change-our-minds">
 <h2 id="s-change-our-minds">Say in advance what could overturn a claim</h2>
@@ -165,7 +181,7 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <h3>What still needs work</h3>
 <p>Preregister and run the proposed study independently. Check the measurements and alternatives in the held-out setting. Report results even if they count against the shared mechanism.</p>
 </section>
-<nav class="page-menu" aria-label="Theory sections"><ul><li><a href="theory.html">Theory overview</a></li><li><a href="theory-foundations-technical.html">Foundations and physics</a></li><li><a href="theory-claims-technical.html">Claims and commitments</a></li><li><a href="theory-connections-technical.html">Connections across fields</a></li><li><a href="frontier-technical.html">Challenges and corrections</a></li></ul></nav>
+<nav class="page-menu" aria-label="Theory sections"><ul><li><a href="theory.html">Theory overview</a></li><li><a href="theory-foundations-technical.html">Foundations and physics</a></li><li><a href="theory-claims-technical.html">Claims and commitments</a></li><li><a href="theory-connections-technical.html">Connections across fields</a></li><li><a href="model-technical.html" aria-current="page">Models and predictions</a></li><li><a href="frontier-technical.html">Challenges and corrections</a></li></ul></nav>
 <h2 id="s-candidate">Part II: the first lightning strike</h2><p>The maintained-admission conjecture associates persistence with admission, maintenance against loss and a record. The scales below supply proposed mappings, with a test needed to tell whether the mappings share a mechanism.</p>
 <h2 id="s-burden-accounting">Burden accounting and its limits</h2><p>The original thesis proposes that sacrifice only moves. Treat that as an open claim. A ledger can track a transfer where the unit and the system boundary are fixed. In a service queue, for example, staff minutes moved from one task to another can be counted in the same unit and time window. The formation budget theorem applies to its own defined ledger.</p><p>For a chosen burden and interval, B(t+1) = B(t) + created − removed + imported − exported. Internal transfers cancel in a closed total with comparable units. Cooperation may remove work, escalation may create work, and prevention changes the burden relative to a stated counterfactual. Time, risk and experienced distress need separate measures unless a published conversion rule can be defended. The publication supplies no validated scale for total sacrifice across people.</p><p>Voluntary cost-bearing is an ethical commitment with conditions. A meaningful refusal needs viable alternatives and freedom from retaliation. Silence can protect safety or confidentiality. Direct encounter can help, harm or leave judgement unchanged. Forgiveness can coexist with separation. Local care and enforceable institutional protections can each help preserve the ability to refuse.</p>
 <h2 id="s-falsification">A test that could rule out a shared mechanism</h2><p>Before collecting outcomes, fix the eligible classes of system, the persistence horizon, and what measurements constitute admission, maintenance and a record. Specify which conditions are necessary, what would count as their absence, and which interventions can vary a condition independently. Have a reviewer check the coding without access to the outcomes. Hold out an entire setting when fitting or choosing the rules.</p><p>Compare a single cross-setting rule with ordinary persistence baselines and models fitted separately to each setting. The necessity claim fails if a predesignated eligible case persists through the fixed horizon after a stipulated necessary condition is independently shown absent. This judgement uses the original definitions. If the common rule adds no preregistered out-of-setting predictive value against the alternatives, report that the study supports a shared vocabulary at most.</p><p>A local prediction can fail while this necessity claim remains open. For P2, compare elapsed time against alternatives based on exposure quality, prior history and opportunities for reflection. Define accuracy against observed outcomes and measure harmful, helpful and neutral contact separately. The simulation implements its starting assumptions. An empirical test would need independent design, preregistration and observations collected with consent.</p>

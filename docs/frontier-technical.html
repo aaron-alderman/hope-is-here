@@ -28,6 +28,9 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}a:hover{color:#fff}
+code{overflow-wrap:anywhere}
+.skip-link{position:fixed;inset-block-start:8px;inset-inline-start:12px;z-index:10;padding:10px 14px;background:var(--night);border:1px solid var(--gold);border-radius:6px;transform:translateY(calc(-100% - 10px))}
+.skip-link:focus{transform:none}
 .hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
 .hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
 .hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
@@ -98,9 +101,11 @@ p{margin:0 0 14px}
 .proof{font:500 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(127,224,168,.1);color:#9be8bb;text-decoration:none;border:1px solid rgba(127,224,168,.25)}
 .proof:hover{color:#fff}
 .table{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+.walkthrough-label{display:none}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
+.walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -142,18 +147,29 @@ tr:last-child td{border-bottom:0}
 .stewardship li{margin-bottom:5px}
 [id]{scroll-margin-top:64px}
 .moved-anchor:not(:target){display:none}
-nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
+nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:480px){
+  .walkthrough-table{overflow:visible}
+  .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
+  .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .walkthrough-table tbody tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .walkthrough-table tbody tr:last-child{border-bottom:0}
+  .walkthrough-table tbody th,.walkthrough-table td{padding:0;border:0;overflow-wrap:anywhere}
+  .walkthrough-table tbody th{font-weight:600}
+  .walkthrough-label{display:block;margin-top:7px;color:var(--dim);font:600 12px/1.4 system-ui,sans-serif}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <nav class="toc" aria-label="Main navigation"><ul>
-<li><a href="index.html#questions">Questions</a></li><li><a href="theory.html" aria-current="page">Theory</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
+<li><a href="index.html#questions">Questions</a></li><li><a href="theory.html" class="nav-section">Theory</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Challenges and corrections</h1></header>
-<main>
+<main id="main-content" tabindex="-1">
 <nav class="page-menu" aria-label="Reading depth"><ul><li><a href="frontier.html">Back to the plain-language overview</a></li><li><a href="source.html#source-encounter%2Fmodules%2Ffrontier.encounter">Inspect the evidence checks in the code</a></li></ul></nav>
 <section aria-labelledby="s-correction-guarantee">
 <h2 id="s-correction-guarantee">Correction, remedy and fair compensation</h2>
@@ -165,7 +181,7 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <h3>What still needs work</h3>
 <p>Connect a real identity and assignment service and retain the full correction history. Have an independent reviewer test the process and check that reopened decisions are actually reassessed. In a case of harm, assess actual losses and risks and verify that any agreed remedy reaches those affected.</p>
 </section>
-<nav class="page-menu" aria-label="Theory sections"><ul><li><a href="theory.html">Theory overview</a></li><li><a href="theory-foundations-technical.html">Foundations and physics</a></li><li><a href="theory-claims-technical.html">Claims and commitments</a></li><li><a href="theory-connections-technical.html">Connections across fields</a></li><li><a href="model-technical.html">Models and predictions</a></li></ul></nav>
+<nav class="page-menu" aria-label="Theory sections"><ul><li><a href="theory.html">Theory overview</a></li><li><a href="theory-foundations-technical.html">Foundations and physics</a></li><li><a href="theory-claims-technical.html">Claims and commitments</a></li><li><a href="theory-connections-technical.html">Connections across fields</a></li><li><a href="model-technical.html">Models and predictions</a></li><li><a href="frontier-technical.html" aria-current="page">Challenges and corrections</a></li></ul></nav>
 <h2 id="s-frontier">The typed frontier</h2><p>The executable frontier is an intake boundary. It returns a disposition alongside each relevant submission. Documented proof, replication, review, counterexample, invalidation and failed-premise submissions enter pending verification. Caller-supplied slots are snapshots and audit records are returned to the caller for retention.</p>
 <div class="table"><table><thead><tr><th>Evidence</th><th>What it can do</th><th>Proved by</th></tr></thead><tbody><tr><td>proof</td><td>A referenced proof is queued. Establishment requires an actual checker bound to the proposition and its assumptions.</td><td><div class="proofs"><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.intake_preserves_kind">Lean · intake_preserves_kind</a></div></td></tr><tr><td>replication</td><td>A populated experiment can be queued. Labels and declared dependencies describe the submission and leave independence open.</td><td><div class="proofs"><a class="proof" href="source.html#source-encounter%2Fmodules%2Fscience.encounter" title="module:science.replicate">Encounter · replicate</a></div></td></tr><tr><td>observation</td><td>A new documented observation adds or subtracts one bookkeeping unit in an open slot while keeping its kind. Reusing a record already counted for that slot leaves the tally unchanged.</td><td><div class="proofs"><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.recorded_observation_is_unit">Lean · recorded_observation_is_unit</a><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.replay_after_other_submissions">Lean · replay_after_other_submissions</a></div></td></tr><tr><td>counterexample</td><td>A documented counterexample is visible for review, including a challenge to an established slot.</td><td><div class="proofs"><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.documented_established_challenge_is_queued">Lean · documented_established_challenge_is_queued</a></div></td></tr><tr><td>premise</td><td>A documented premise challenge is queued against a conditional that declares the dependency.</td><td></td></tr><tr><td>review</td><td>A review is a request. A related empirical proposition needs a separate slot and its own verification.</td><td><div class="proofs"><a class="proof" href="source.html#source-lean%2FFrontier.lean" title="lean:Frontier.stream_preserves_kind">Lean · stream_preserves_kind</a></div></td></tr></tbody></table></div>
 <h2 id="s-l1-correction">Why the frontier now queues evidence</h2><p>Earlier versions accepted a proof label, a replication assertion or an owner label as authority to change a classification. Empty experimental fields could generate a replication event. The current intake refuses blank evidence references and holds candidate artifacts for external verification. An unrecognized experimental rung yields an unknown evidence source.</p><p>A future checked transition needs a record binding the precise proposition and assumptions to the artifact, checker and environment. The empirical path additionally needs an attributable observation record, a decision rule evidenced before observation, and checked dependency closure across datasets, apparatus and teams. Different identifiers or agreement between AI models leave independence open.</p><p>A checked correction would preserve the original linked receipt, record its superseding decision, and reopen dependent classifications. The current audit surfaces submitted disputes, including a proof linked to the wrong proposition. The tool has no connected checker, authority registry or durable correction store.</p>
@@ -181,7 +197,16 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <p><strong>Self-review refused.</strong> Encounter refused Morgan’s attempt to resolve the dispute.</p>
 <p><strong>Current finding, recorded by Sam.</strong> Riley’s message asking to keep the calls arrived before the rota was changed. Both accounts were heard. Riley’s refusal was not respected in this handover.</p>
 <h3>What reopened</h3>
-<div class="table"><table><thead><tr><th>Decision</th><th>What it depended on</th><th>After the correction</th></tr></thead><tbody><tr><td>Next week’s rota</td><td>Standing arrangement for volunteer calls</td><td>Reopened for review</td></tr><tr><td>Standing arrangement for volunteer calls</td><td>Original finding</td><td>Reopened for review</td></tr><tr><td>Training session time</td><td>No link to the finding</td><td>Unchanged</td></tr></tbody></table></div>
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-disputed-care-review">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Decision</th><th role="columnheader" scope="col">What it depended on</th><th role="columnheader" scope="col">After the correction</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row">Next week’s rota</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">What it depended on</span>Standing arrangement for volunteer calls</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After the correction</span>Reopened for review</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Standing arrangement for volunteer calls</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">What it depended on</span>Original finding</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After the correction</span>Reopened for review</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Training session time</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">What it depended on</span>No link to the finding</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After the correction</span>Unchanged</td>
+</tr></tbody></table></div>
 <h2 id="s-disputed-care-checks">What Encounter showed</h2><p>Encounter queues Riley’s objection against the original finding, which stays in place pending review. It checks the reviewer’s identity and assignment against the supplied case, requires both accounts and recorded reasons, and appends a replacement without erasing the earlier finding. A repeated correction leaves the record as it was after the first run. A fresh decision aimed at the old finding is refused. Direct and indirect dependants in the case are marked for review. Their previous records remain available.</p>
 <h2 id="s-disputed-care-limits">What still needs independent verification</h2><p>The case uses fictional accounts and a supplied reviewer identity and assignment. Encounter checks their scope and separation. Real use still needs an identity and authority source the reviewer cannot supply themselves, independent examination of the evidence, secure retention and access to the records, and people with authority to reassess each reopened decision. Marking it for review leaves that new decision open.</p>
 <p class="src2"><a href="evidence-technical.html#proof-disputed-care-correction">See the Encounter checks</a></p>

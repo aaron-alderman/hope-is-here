@@ -28,6 +28,9 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}a:hover{color:#fff}
+code{overflow-wrap:anywhere}
+.skip-link{position:fixed;inset-block-start:8px;inset-inline-start:12px;z-index:10;padding:10px 14px;background:var(--night);border:1px solid var(--gold);border-radius:6px;transform:translateY(calc(-100% - 10px))}
+.skip-link:focus{transform:none}
 .hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
 .hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
 .hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
@@ -98,9 +101,11 @@ p{margin:0 0 14px}
 .proof{font:500 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(127,224,168,.1);color:#9be8bb;text-decoration:none;border:1px solid rgba(127,224,168,.25)}
 .proof:hover{color:#fff}
 .table{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+.walkthrough-label{display:none}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
+.walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -142,20 +147,31 @@ tr:last-child td{border-bottom:0}
 .stewardship li{margin-bottom:5px}
 [id]{scroll-margin-top:64px}
 .moved-anchor:not(:target){display:none}
-nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
+nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:480px){
+  .walkthrough-table{overflow:visible}
+  .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
+  .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .walkthrough-table tbody tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .walkthrough-table tbody tr:last-child{border-bottom:0}
+  .walkthrough-table tbody th,.walkthrough-table td{padding:0;border:0;overflow-wrap:anywhere}
+  .walkthrough-table tbody th{font-weight:600}
+  .walkthrough-label{display:block;margin-top:7px;color:var(--dim);font:600 12px/1.4 system-ui,sans-serif}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <nav class="toc" aria-label="Main navigation"><ul>
-<li><a href="index.html#questions">Questions</a></li><li><a href="theory.html" aria-current="page">Theory</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
+<li><a href="index.html#questions">Questions</a></li><li><a href="theory.html" class="nav-section">Theory</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Claims and commitments</h1></header>
-<main>
+<main id="main-content" tabindex="-1">
 
-<nav class="page-menu" aria-label="Theory sections"><ul><li><a href="theory.html">Theory overview</a></li><li><a href="theory-foundations-technical.html">Foundations and physics</a></li><li><a href="theory-connections-technical.html">Connections across fields</a></li><li><a href="model-technical.html">Models and predictions</a></li><li><a href="frontier-technical.html">Challenges and corrections</a></li></ul></nav>
+<nav class="page-menu" aria-label="Theory sections"><ul><li><a href="theory.html">Theory overview</a></li><li><a href="theory-foundations-technical.html">Foundations and physics</a></li><li><a href="theory-claims-technical.html" aria-current="page">Claims and commitments</a></li><li><a href="theory-connections-technical.html">Connections across fields</a></li><li><a href="model-technical.html">Models and predictions</a></li><li><a href="frontier-technical.html">Challenges and corrections</a></li></ul></nav>
 <h2 id="s-programme">Seven commitments and claims</h2><p>This programme begins with a question about power. Who bears the effects of an action, who can refuse it, and who can correct it when it goes wrong? We give each claim a scope, say what would count as evidence, and keep open the possibility that the architecture itself needs correction.</p><p>Care means attending to what people say they need, preserving meaningful choices and refusal wherever people can exercise it, assigning responsibility for consequences, and following through on repair. Where lawful authority can compel a person, the duty to give reasons, to hear those affected and to provide independent review grows stronger.</p>
 <nav class="page-menu" aria-label="On this page"><ul><li><a href="#s-kinds">How the claims are classified</a></li><li><a href="#s-organizational-care">Organizational care and correction</a></li></ul></nav>
 <article class="case-study" id="programme-ai"><h3>1. Power without care is dangerous <span class="kind k-conditional">conditional</span></h3>

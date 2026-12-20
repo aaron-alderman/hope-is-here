@@ -4110,7 +4110,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 <details id="source-theory/theory.rel">
 <summary><code>theory/theory.rel</code></summary>
 <pre><code># Generated from theory/theory.xml, theory/authoring.xml, theory/applications.xml, theory/proofs.xml, theory/programme.xml, theory/records.xml, theory/provenance.xml, theory/walkthrough.xml, theory/evidence.xml, theory/journeys.xml, theory/entry-points.xml by tools/flatten.mjs. Do not edit; edit the XML.
-(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.10&quot;)
+(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.11&quot;)
 (&quot;admission&quot;, &quot;date&quot;, &quot;2026-12-19&quot;)
 (&quot;admission&quot;, &quot;authors&quot;, &quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot;)
 (&quot;admission&quot;, &quot;direction&quot;, &quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot;)
@@ -6941,7 +6941,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 &lt;!-- Hope is here: the admission theory. This file is canonical: structure and prose. The thesis is quoted as Aaron wrote it.
      tools/flatten.mjs turns it into positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
      Proofs: lean/ (the language of proof). Executable model: encounter/. Site: docs/ (generated). Seal: seal.rel. --&gt;
-&lt;theory id=&quot;admission&quot; version=&quot;0.4.10&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
+&lt;theory id=&quot;admission&quot; version=&quot;0.4.11&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
 
   &lt;section id=&quot;s-preface&quot; title=&quot;What this is&quot;&gt;
     &lt;p&gt;Admission is not a “theory of everything.” It is a theory of how any theory, including itself, earns the right to say something.&lt;/p&gt;
@@ -16752,6 +16752,13 @@ const proofs = (n) =&gt; {
 };
 const section = (id) =&gt; { const s = byId[id]; return s ? `&lt;h2 id=&quot;${id}&quot;&gt;${esc(s.attrs.title)}&lt;/h2&gt;${paras(s)}` : &#39;&#39;; };
 const table = (head, rows) =&gt; `&lt;div class=&quot;table&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;${head.map((h) =&gt; `&lt;th&gt;${esc(h)}&lt;/th&gt;`).join(&#39;&#39;)}&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${rows.map((r) =&gt; `&lt;tr&gt;${r.map((c) =&gt; `&lt;td&gt;${c}&lt;/td&gt;`).join(&#39;&#39;)}&lt;/tr&gt;`).join(&#39;&#39;)}&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;`;
+const walkthroughTable = (heading, head, rows) =&gt; `&lt;div class=&quot;table walkthrough-table&quot;&gt;
+&lt;table role=&quot;table&quot; aria-labelledby=&quot;${esc(heading)}&quot;&gt;
+&lt;thead role=&quot;rowgroup&quot;&gt;&lt;tr role=&quot;row&quot;&gt;${head.map((label) =&gt; `&lt;th role=&quot;columnheader&quot; scope=&quot;col&quot;&gt;${esc(label)}&lt;/th&gt;`).join(&#39;&#39;)}&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody role=&quot;rowgroup&quot;&gt;${rows.map(([title, ...outcomes]) =&gt; `&lt;tr role=&quot;row&quot;&gt;
+&lt;th role=&quot;rowheader&quot; scope=&quot;row&quot;&gt;${title}&lt;/th&gt;${outcomes.map((value, i) =&gt;
+  `&lt;td role=&quot;cell&quot;&gt;&lt;span class=&quot;walkthrough-label&quot; aria-hidden=&quot;true&quot;&gt;${esc(head[i + 1])}&lt;/span&gt;${value}&lt;/td&gt;`).join(&#39;&#39;)}
+&lt;/tr&gt;`).join(&#39;&#39;)}&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;`;
 
 function renderCareComparison() {
   const examples = all(&#39;careExample&#39;);
@@ -16816,7 +16823,7 @@ ${accounts.map(({ by, account }) =&gt; `&lt;p&gt;&lt;strong&gt;${esc(by)}.&lt;/s
 &lt;p&gt;&lt;strong&gt;Self-review refused.&lt;/strong&gt; Encounter refused ${esc(original.by)}’s attempt to resolve the dispute.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Current finding, recorded by ${esc(corrected.current.by)}.&lt;/strong&gt; ${esc(corrected.current.reason)}&lt;/p&gt;
 &lt;h3&gt;What reopened&lt;/h3&gt;
-${table([&#39;Decision&#39;, &#39;What it depended on&#39;, &#39;After the correction&#39;], rows)}
+${walkthroughTable(&#39;s-disputed-care-review&#39;, [&#39;Decision&#39;, &#39;What it depended on&#39;, &#39;After the correction&#39;], rows)}
 ${section(&#39;s-disputed-care-checks&#39;)}
 ${section(&#39;s-disputed-care-limits&#39;)}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence-technical.html#proof-disputed-care-correction&quot;&gt;See the Encounter checks&lt;/a&gt;&lt;/p&gt;`;
@@ -16924,7 +16931,7 @@ function renderPhotoAlbumAccess() {
       decision.savedCopy === &#39;outside-service&#39; ? &#39;Still outside the service’s control&#39; : &#39;None reported&#39;];
   });
   return `${section(&#39;s-photo-album-access&#39;)}
-${table([&#39;New request&#39;, &#39;Encounter decision&#39;, &#39;Earlier saved copy&#39;], rows)}
+${walkthroughTable(&#39;s-photo-album-access&#39;, [&#39;New request&#39;, &#39;Encounter decision&#39;, &#39;Earlier saved copy&#39;], rows)}
 ${section(&#39;s-photo-album-live-enforcement&#39;)}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence-technical.html#proof-photo-album-access&quot;&gt;What the checks establish&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;encounter/modules/sharing.encounter&#39;)}&quot;&gt;Encounter rules&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;lean/Sharing.lean&#39;)}&quot;&gt;Lean source&lt;/a&gt;&lt;/p&gt;`;
 }
@@ -16949,8 +16956,8 @@ const publicationSection = (id) =&gt; renderPublication(publication.get(id), esc
 const applicationLink = (id, page = &#39;&#39;) =&gt; `&lt;a href=&quot;${page}#${esc(id)}&quot;&gt;${esc(byId[id].attrs.title)}&lt;/a&gt;`;
 const applications = all(&#39;application&#39;);
 const suitePaths = all(&#39;suitePath&#39;);
-const pageMenu = (label, items) =&gt; `&lt;nav class=&quot;page-menu&quot; aria-label=&quot;${esc(label)}&quot;&gt;&lt;ul&gt;${items.map(([href, name]) =&gt;
-  `&lt;li&gt;&lt;a href=&quot;${esc(href)}&quot;&gt;${esc(name)}&lt;/a&gt;&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ul&gt;&lt;/nav&gt;`;
+const pageMenu = (label, items, current) =&gt; `&lt;nav class=&quot;page-menu&quot; aria-label=&quot;${esc(label)}&quot;&gt;&lt;ul&gt;${items.map(([href, name]) =&gt;
+  `&lt;li&gt;&lt;a href=&quot;${esc(href)}&quot;${href === current ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;${esc(name)}&lt;/a&gt;&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ul&gt;&lt;/nav&gt;`;
 const readerEntries = all(&#39;readerEntry&#39;);
 const readerByPage = new Map(readerEntries.map((entry) =&gt; [entry.attrs.page, entry]));
 const readerScenes = all(&#39;readerScene&#39;);
@@ -17052,7 +17059,7 @@ function renderQuestionIndex() {
 
 const theoryTopics = all(&#39;theoryTopic&#39;);
 const theoryMenu = (active) =&gt; pageMenu(&#39;Theory sections&#39;, [[&#39;theory.html&#39;, &#39;Theory overview&#39;],
-  ...theoryTopics.map(({ attrs }) =&gt; [attrs.href, attrs.title]).filter(([href]) =&gt; href !== active)]);
+  ...theoryTopics.map(({ attrs }) =&gt; [attrs.href, attrs.title])], active);
 const theoryOverview = () =&gt; `&lt;nav class=&quot;theory-overview&quot; aria-label=&quot;Theory sections&quot;&gt;
 &lt;ul&gt;${theoryTopics.map((topic) =&gt; `&lt;li&gt;
 &lt;a href=&quot;${esc(topic.attrs.href)}&quot;&gt;${esc(topic.attrs.title)}&lt;/a&gt;&lt;p&gt;${text(topic)}&lt;/p&gt;&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ul&gt;
@@ -17424,8 +17431,8 @@ const navigation = [
   [&#39;Questions&#39;, &#39;index.html&#39;, &#39;#questions&#39;], [&#39;Theory&#39;, &#39;theory.html&#39;], [&#39;Applications&#39;, &#39;applications.html&#39;],
   [&#39;Evidence&#39;, &#39;evidence.html&#39;], [&#39;About&#39;, &#39;why.html&#39;],
 ];
-const siteNav = (current) =&gt; navigation.map(([label, file, fragment = &#39;&#39;]) =&gt;
-  `&lt;li&gt;&lt;a href=&quot;${file === current &amp;&amp; fragment ? fragment : file + fragment}&quot;${file === current ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;${label}&lt;/a&gt;&lt;/li&gt;`
+const siteNav = (current, group) =&gt; navigation.map(([label, file, fragment = &#39;&#39;]) =&gt;
+  `&lt;li&gt;&lt;a href=&quot;${file === current &amp;&amp; fragment ? fragment : file + fragment}&quot;${file === current ? &#39; aria-current=&quot;page&quot;&#39; : file === group ? &#39; class=&quot;nav-section&quot;&#39; : &#39;&#39;}&gt;${label}&lt;/a&gt;&lt;/li&gt;`
 ).join(&#39;&#39;);
 const renderPage = (page) =&gt; `&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -17457,6 +17464,9 @@ const renderPage = (page) =&gt; `&lt;!DOCTYPE html&gt;
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 &quot;Iowan Old Style&quot;,&quot;Palatino Linotype&quot;,Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}a:hover{color:#fff}
+code{overflow-wrap:anywhere}
+.skip-link{position:fixed;inset-block-start:8px;inset-inline-start:12px;z-index:10;padding:10px 14px;background:var(--night);border:1px solid var(--gold);border-radius:6px;transform:translateY(calc(-100% - 10px))}
+.skip-link:focus{transform:none}
 .hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
 .hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
 .hero-frame::before{content:&quot;&quot;;position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
@@ -17527,9 +17537,11 @@ p{margin:0 0 14px}
 .proof{font:500 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(127,224,168,.1);color:#9be8bb;text-decoration:none;border:1px solid rgba(127,224,168,.25)}
 .proof:hover{color:#fff}
 .table{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+.walkthrough-label{display:none}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
+.walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -17571,18 +17583,29 @@ tr:last-child td{border-bottom:0}
 .stewardship li{margin-bottom:5px}
 [id]{scroll-margin-top:64px}
 .moved-anchor:not(:target){display:none}
-nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
+nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:480px){
+  .walkthrough-table{overflow:visible}
+  .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
+  .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .walkthrough-table tbody tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .walkthrough-table tbody tr:last-child{border-bottom:0}
+  .walkthrough-table tbody th,.walkthrough-table td{padding:0;border:0;overflow-wrap:anywhere}
+  .walkthrough-table tbody th{font-weight:600}
+  .walkthrough-label{display:block;margin-top:7px;color:var(--dim);font:600 12px/1.4 system-ui,sans-serif}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
+&lt;a class=&quot;skip-link&quot; href=&quot;#main-content&quot;&gt;Skip to content&lt;/a&gt;
 &lt;nav class=&quot;toc&quot; aria-label=&quot;Main navigation&quot;&gt;&lt;ul&gt;
-${siteNav(page.navFile ?? page.file)}
+${siteNav(page.file, page.navFile)}
 &lt;/ul&gt;&lt;/nav&gt;
 ${page.file === &#39;index.html&#39; ? hero : `&lt;header class=&quot;lead&quot;&gt;&lt;h1 class=&quot;paper-title&quot;&gt;${esc(page.title)}&lt;/h1&gt;&lt;/header&gt;`}
-&lt;main&gt;
+&lt;main id=&quot;main-content&quot; tabindex=&quot;-1&quot;&gt;
 ${page.body}
 ${movedAnchors(page)}
 &lt;/main&gt;

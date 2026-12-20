@@ -1,5 +1,5 @@
 # Generated from theory/theory.xml, theory/authoring.xml, theory/applications.xml, theory/proofs.xml, theory/programme.xml, theory/records.xml, theory/provenance.xml, theory/walkthrough.xml, theory/evidence.xml, theory/journeys.xml, theory/entry-points.xml by tools/flatten.mjs. Do not edit; edit the XML.
-("admission", "version", "0.4.10")
+("admission", "version", "0.4.11")
 ("admission", "date", "2026-12-19")
 ("admission", "authors", "Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok")
 ("admission", "direction", "An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.")

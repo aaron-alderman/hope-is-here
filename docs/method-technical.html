@@ -28,6 +28,9 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2f6b 0%,var(--deep) 38%,var(--night) 75%);color:var(--ink);font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}a:hover{color:#fff}
+code{overflow-wrap:anywhere}
+.skip-link{position:fixed;inset-block-start:8px;inset-inline-start:12px;z-index:10;padding:10px 14px;background:var(--night);border:1px solid var(--gold);border-radius:6px;transform:translateY(calc(-100% - 10px))}
+.skip-link:focus{transform:none}
 .hero-frame{position:relative;display:grid;isolation:isolate;place-items:center;min-height:clamp(215px,29vw,370px);overflow:hidden;border-bottom:1px solid var(--line)}
 .hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
 .hero-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(5,11,27,.55),transparent 74%),linear-gradient(0deg,rgba(4,9,23,.42),transparent 50%);z-index:-1}
@@ -98,9 +101,11 @@ p{margin:0 0 14px}
 .proof{font:500 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(127,224,168,.1);color:#9be8bb;text-decoration:none;border:1px solid rgba(127,224,168,.25)}
 .proof:hover{color:#fff}
 .table{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+.walkthrough-label{display:none}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
+.walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -142,18 +147,29 @@ tr:last-child td{border-bottom:0}
 .stewardship li{margin-bottom:5px}
 [id]{scroll-margin-top:64px}
 .moved-anchor:not(:target){display:none}
-nav.toc [aria-current]{color:var(--gold);text-decoration:underline}
+nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:480px){
+  .walkthrough-table{overflow:visible}
+  .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
+  .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .walkthrough-table tbody tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .walkthrough-table tbody tr:last-child{border-bottom:0}
+  .walkthrough-table tbody th,.walkthrough-table td{padding:0;border:0;overflow-wrap:anywhere}
+  .walkthrough-table tbody th{font-weight:600}
+  .walkthrough-label{display:block;margin-top:7px;color:var(--dim);font:600 12px/1.4 system-ui,sans-serif}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <nav class="toc" aria-label="Main navigation"><ul>
 <li><a href="index.html#questions">Questions</a></li><li><a href="theory.html">Theory</a></li><li><a href="applications.html">Applications</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Encounter and the Lightning Method</h1></header>
-<main>
+<main id="main-content" tabindex="-1">
 <nav class="page-menu" aria-label="Reading depth"><ul><li><a href="method.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Fauthoring.xml">Inspect how the method and cases are defined</a></li></ul></nav>
 <section aria-labelledby="s-agree-on-the-problem">
 <h2 id="s-agree-on-the-problem">Turn a request into an observable outcome</h2>
@@ -183,7 +199,28 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <div class="table"><table><thead><tr><th>Choice and permission</th><th>Encounter decision</th></tr></thead><tbody><tr><td><strong id="album-choice-missing">You haven’t chosen an audience</strong><br>Even an earlier approval for anyone with the link leaves the new choice unanswered.</td><td>Sharing blocked</td></tr><tr><td><strong id="album-permission-missing">You chose Lee and Sam, but permission is missing</strong><br>The album stays unshared while approval is outstanding.</td><td>Sharing blocked</td></tr><tr><td><strong id="album-choice-named">You chose Lee and Sam and have matching permission</strong><br>The decision names only Lee and Sam.</td><td>Shares with Lee and Sam only</td></tr><tr><td><strong id="album-choice-other">You changed Sam to Jo</strong><br>Permission for Lee and Sam cannot be carried over to Lee and Jo.</td><td>Sharing blocked</td></tr><tr><td><strong id="album-choice-link-reused">You switched to anyone with the link</strong><br>Permission for two friends leaves the wider share blocked.</td><td>Sharing blocked</td></tr><tr><td><strong id="album-choice-link-approved">You chose anyone with the link and have matching permission</strong><br>The wider audience is allowed after that exact choice is approved.</td><td>Shares with anyone who has the link</td></tr><tr><td><strong id="album-choice-private">You chose to keep it private</strong><br>The album stays private even with earlier permission to share it more widely.</td><td>Stays private</td></tr><tr><td><strong id="album-permission-stale">The approval names an older version of the album</strong><br>The current album revision needs its own approval.</td><td>Sharing blocked</td></tr></tbody></table></div>
 <p class="src2"><a href="#s-photo-album-access">What happens when someone opens the album</a> · <a href="evidence-technical.html#proof-photo-album-defaults">What Lean proves about sharing</a> · <a href="source.html#source-encounter%2Fmodules%2Fsharing.encounter">Encounter rules</a> · <a href="source.html#source-lean%2FSharing.lean">Lean source</a></p>
 <h2 id="s-photo-album-access">Opening the album after it was shared</h2><p>In this model, every view and download request goes through the access check. It uses the album’s current sharing choice, selected permission, and revision. The request must match a named viewer or a verified link, the purpose, and the specific action allowed. For this example access starts at tick 10 and ends just before tick 20. A request at tick 20 is too late.</p><p>Revocation adds the permission ID to the current revocation list. A second withdrawal leaves that entry in place. Encounter refuses the request when current permission or revocation state is unavailable. A newly granted share needs a new permission ID.</p><p>View permission opens the album through the service. Download permission allows the service to send a file to save. Turning off downloads blocks that route. Someone who can view a photo may still be able to capture it. Expiry and revocation prevent new access through the service, while a copy already saved elsewhere remains outside its control.</p>
-<div class="table"><table><thead><tr><th>New request</th><th>Encounter decision</th><th>Earlier saved copy</th></tr></thead><tbody><tr><td><strong id="album-access-before">Lee opens the album before permission starts</strong><br>A current approval can have a future start time.</td><td>Blocked</td><td>None reported</td></tr><tr><td><strong id="album-access-start">Lee opens it at the start time</strong><br>The start time is included.</td><td>Allowed</td><td>None reported</td></tr><tr><td><strong id="album-access-view-only">Lee tries to save a file with view-only permission</strong><br>Viewing and downloading have separate permissions.</td><td>Blocked</td><td>None reported</td></tr><tr><td><strong id="album-access-download">Lee tries to save a file with download permission</strong><br>The service allows that request while permission is current.</td><td>Allowed</td><td>None reported</td></tr><tr><td><strong id="album-access-expiry">Lee opens it at the exact expiry time</strong><br>Viewing stops at expiry. An earlier saved copy stays outside the service.</td><td>Blocked</td><td>Still outside the service’s control</td></tr><tr><td><strong id="album-access-revoked-view">Lee opens it after permission is withdrawn</strong><br>The album stays closed even though the expiry time hasn’t arrived.</td><td>Blocked</td><td>Still outside the service’s control</td></tr><tr><td><strong id="album-access-revoked-download">Lee tries to download it again after withdrawal</strong><br>The service refuses the new download. The earlier file hasn’t been recalled.</td><td>Blocked</td><td>Still outside the service’s control</td></tr><tr><td><strong id="album-access-wrong-person">Jo receives a forwarded link to Lee and Sam’s album</strong><br>The link does not replace named access.</td><td>Blocked</td><td>None reported</td></tr><tr><td><strong id="album-access-stale">The service can’t confirm the current permission</strong><br>An old approval is insufficient for a new request.</td><td>Blocked</td><td>None reported</td></tr></tbody></table></div>
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-photo-album-access">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">New request</th><th role="columnheader" scope="col">Encounter decision</th><th role="columnheader" scope="col">Earlier saved copy</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-before">Lee opens the album before permission starts</strong><br>A current approval can have a future start time.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>None reported</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-start">Lee opens it at the start time</strong><br>The start time is included.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Allowed</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>None reported</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-view-only">Lee tries to save a file with view-only permission</strong><br>Viewing and downloading have separate permissions.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>None reported</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-download">Lee tries to save a file with download permission</strong><br>The service allows that request while permission is current.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Allowed</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>None reported</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-expiry">Lee opens it at the exact expiry time</strong><br>Viewing stops at expiry. An earlier saved copy stays outside the service.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>Still outside the service’s control</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-revoked-view">Lee opens it after permission is withdrawn</strong><br>The album stays closed even though the expiry time hasn’t arrived.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>Still outside the service’s control</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-revoked-download">Lee tries to download it again after withdrawal</strong><br>The service refuses the new download. The earlier file hasn’t been recalled.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>Still outside the service’s control</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-wrong-person">Jo receives a forwarded link to Lee and Sam’s album</strong><br>The link does not replace named access.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>None reported</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-stale">The service can’t confirm the current permission</strong><br>An old approval is insufficient for a new request.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>None reported</td>
+</tr></tbody></table></div>
 <h2 id="s-photo-album-live-enforcement">What a live service still has to enforce</h2><p>A deployed service has to verify who gave permission, who is asking or whether they hold the right link, and who can revoke the permission. It has to use a trusted clock and consult current permission and revocation records before sending anything on every delivery route, including links that serve files directly and cached responses.</p><p>That enforcement can stop new deliveries. A photo viewed on someone’s device may already have been captured. An earlier download or screenshot stays outside the service’s control.</p>
 <p class="src2"><a href="evidence-technical.html#proof-photo-album-access">What the checks establish</a> · <a href="source.html#source-encounter%2Fmodules%2Fsharing.encounter">Encounter rules</a> · <a href="source.html#source-lean%2FSharing.lean">Lean source</a></p>
 <ol class="method-steps"><li id="method-strike"><strong>Strike</strong><p>State the terminal promise in terms of an observable outcome that matters to someone. Work backward to the necessary links.</p></li><li id="method-bound"><strong>Bound</strong><p>Name the situation, actors, effects, targets, and evidence in scope. Define what would break the promise and carry the remaining questions forward.</p></li><li id="method-differentiate"><strong>Differentiate</strong><p>Make the cases MECE for the current question. Exchange names, roles, order, or targets where they should be interchangeable. Record which differences matter and why.</p></li><li id="method-relate"><strong>Relate</strong><p>Give each link a type. A grant authorizes an effect, a witness records it, a projection exposes it, and an analogy can suggest a further test.</p></li><li id="method-project"><strong>Project</strong><p>Choose how the same meaning appears or runs in the selected context. Lower it to declared capabilities with explicit inputs, effects, ownership, and refusal conditions.</p></li><li id="method-test"><strong>Test</strong><p>Collect independent evidence for each link. Test the intended journey, a neighboring case that should fail, and what survives a change of context.</p></li><li id="method-recompose"><strong>Recompose</strong><p>Upper repeated, tested capability groups into a named unit. Keep its required context and use only the capabilities a new composition actually needs.</p></li><li id="method-correct"><strong>Correct</strong><p>Reopen the earliest affected link when evidence changes. Revise the source, regenerate its projections, and keep the earlier record and useful branches available.</p></li></ol>
