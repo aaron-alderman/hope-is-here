@@ -83,7 +83,7 @@ const target = path.join(dir, 'audit.rel');
 const n = facts.filter((f) => f[1] === 'a').length;
 if (process.argv.includes('--check')) {
   const same = fs.existsSync(target) && fs.readFileSync(target, 'utf8') === body;
-  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? 'matches' : 'DIFFERS FROM'} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases} cases; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} cases`);
+  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? 'matches' : 'DIFFERS FROM'} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases.intake} intake cases and ${frontierCases.replaySteps} steps across ${frontierCases.streams} replay streams; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} cases`);
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(target, body);

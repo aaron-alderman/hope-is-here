@@ -459,6 +459,7 @@ ${theoryMenu('frontier-technical.html')}
 ${section('s-frontier')}
 ${table(['Evidence', 'What it can do', 'Proved by'], all('evidence').map((e) => [esc(e.attrs.id.replace('e-', '')), esc(e.attrs.does), proofs(e)]))}
 ${section('s-l1-correction')}
+<p class="src2"><a href="evidence-technical.html#s-intake-checks">v0.4.8 QA fixes and what the checks establish</a></p>
 ${readingLinks('place-frontier')}
 
 ${section('s-distributed-admission')}
@@ -558,6 +559,7 @@ ${section('s-public-evidence')}
 <p class="src2"><a href="#proof-church-ai-help">Church on the Air handover proofs</a> · <a href="care.html#s-church-human-trial">Witnessed human trial still needed</a></p>
 <p class="src2"><a href="#proof-responsible-help">Parent–child case proofs</a> · <a href="care.html#s-responsible-help-judgement">What still needs human judgement</a></p>
 ${section('s-intake-checks')}
+${pageMenu('Evidence intake proofs', [['#proof-experiment-intake', 'QA-001 and QA-004 · experiments and findings'], ['#proof-frontier-replay', 'QA-002 and QA-003 · replay and snapshot validation'], ['#s-independent-verification', 'What still needs independent verification']])}
 ${section('s-independent-verification')}
 ${readingLinks('place-verification')}
 ${section('s-proofs')}
@@ -607,6 +609,12 @@ const pages = authoredPages.flatMap((page) => {
   if (page.file === 'theory.html') {
     basic.title = page.title;
     basic.body = `${theoryOverview()}${readerBody(entry, { showQuestion: true })}`;
+  }
+  if (page.file === 'evidence.html') {
+    basic.body += pageMenu('Evidence intake in v0.4.8', [
+      ['evidence-technical.html#s-intake-checks', 'v0.4.8 QA fixes and checks'],
+      ['evidence-technical.html#s-independent-verification', 'What still needs independent verification'],
+    ]);
   }
   if (page.file === 'captures.html') {
     return [{ ...basic, body: `<section id="s-application-evidence">${basic.body}</section>` }];

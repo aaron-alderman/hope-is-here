@@ -3823,13 +3823,16 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 <summary><code>theory/proofs.xml</code></summary>
 <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;supplement&gt;
-  &lt;section id=&quot;s-intake-checks&quot; title=&quot;What v0.4.2 verifies&quot;&gt;
+  &lt;section id=&quot;s-intake-checks&quot; title=&quot;Evidence intake checks in v0.4.8&quot;&gt;
     &lt;p&gt;Lean proves that frontier intake preserves a claim’s classification for every evidence event and every finite stream in the model. It also proves that a recorded observation carries a signed unit and that a documented counterexample addressed to an established slot is queued for verification.&lt;/p&gt;
-    &lt;p&gt;Encounter regression tests check that a proof label and caller-supplied verification flag cannot establish a false conjecture, owner review cannot manufacture a result, and an empty experimental packet cannot generate evidence. The tests also cover blank sources and tests, unknown stages, oversized observation scores, shared declared dependencies, and explicit zero values for trust and exit capacity. The parity check compares Lean and Encounter across 1,536 cases, recording agreement on the disposition, classification, and support total for each case.&lt;/p&gt;
+    &lt;p&gt;Encounter checks that an experiment needs a named model, a known stage, a finite score and a finite threshold before it can advance or finish. Mixed and inconclusive findings keep both reported signals and any supplied detail for review. They receive no positive or negative sign. Even a directional finding remains a candidate for review.&lt;/p&gt;
+    &lt;p&gt;Encounter checks the supplied claim snapshot before applying evidence. Its support tally must equal the signed sum of its distinct observation records. The first positive observation adds one. A repeat appears in the audit and adds nothing. If a later submission reverses the sign for that record, the audit flags the conflict and keeps the recorded sign.&lt;/p&gt;
+    &lt;p&gt;Lean proves that replay leaves the modeled slot unchanged, including after any finite sequence of intervening submissions. It also proves that updating a slot preserves a correct tally. The parity checks compare disposition, claim kind and tally in 1,536 single submissions and 72 steps across 12 streams. Encounter also compares a continuous run with a run resumed from a JSON snapshot.&lt;/p&gt;
   &lt;/section&gt;
   &lt;section id=&quot;s-independent-verification&quot; title=&quot;What still needs independent verification&quot;&gt;
     &lt;p&gt;To establish a mathematical claim, a verifier must check the proof artifact against the exact proposition, assumptions, checker version and environment. To establish an empirical result, reviewers need attributable observations, a decision rule recorded before observation, and scrutiny of shared dependencies across datasets, apparatus and teams. Witness identity and authority likewise require verification beyond submitted labels.&lt;/p&gt;
     &lt;p&gt;The current application returns a review record to the caller. Resolving it and correcting dependent claims requires authenticated decisions and durable provenance. The relational predictions and the proposed cross-setting mechanism require independent, preregistered studies against plausible alternatives. The care and handover fixtures exercise their stated rules. Evidence of real-world care or a successful handover must come from the people and work involved.&lt;/p&gt;
+    &lt;p&gt;The tally counts signed records within a claim. A reviewer still has to check whether records with different identifiers represent independent observations and whether a caller&#39;s snapshot reflects the original audit. A legacy snapshot can start with an empty history when its tally is zero. To carry forward earlier observations, rebuild from their retained records before processing new submissions.&lt;/p&gt;
   &lt;/section&gt;
   &lt;section id=&quot;s-proofs&quot; title=&quot;What the proofs establish&quot;&gt;
     &lt;p&gt;The audit records which axioms each theorem uses. A theorem about an update can establish a definitional consequence or an engineering invariant, such as retaining the breach record. Encounter fixtures exercise the software, and the frontier parity test compares two implementations on a finite set of inputs. Which laws describe the world remains an empirical question. Ethical commitments and theology have their own grounds.&lt;/p&gt;
@@ -3869,6 +3872,14 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;proofClaim id=&quot;proof-frontier&quot; title=&quot;Submitted evidence cannot decide a claim’s classification&quot; scope=&quot;Lean invariants, Encounter regressions and cross-runtime checks&quot;&gt;
     The modeled intake preserves every kind. A documented challenge to an established slot is queued for review. An observation that can change the bookkeeping total must carry a signed unit. The executable tests cover empty and unsupported evidence, and the verification pipeline compares the two implementations over a finite input matrix.
     &lt;proof ref=&quot;lean:Frontier.intake_preserves_kind&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.stream_preserves_kind&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.recorded_observation_is_unit&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.documented_established_challenge_is_queued&quot;/&gt;&lt;proof ref=&quot;module:proof.frontier&quot;/&gt;&lt;proof ref=&quot;module:proof.science&quot;/&gt;
+  &lt;/proofClaim&gt;
+  &lt;proofClaim id=&quot;proof-experiment-intake&quot; title=&quot;An incomplete run cannot advance and mixed findings carry no sign&quot; scope=&quot;Encounter regressions · QA-001 and QA-004&quot;&gt;
+    The fixtures refuse missing and wrongly typed inputs, preserve zero as a real score or threshold, and check all five finding outcomes. They retain both signals for review and check that candidate findings leave the support tally and classification unchanged. These checks validate what was supplied. Verifying that a decision rule was fixed in advance requires evidence about the actual run.
+    &lt;proof ref=&quot;module:proof.experimentIntake&quot;/&gt;&lt;proof ref=&quot;module:proof.science&quot;/&gt;
+  &lt;/proofClaim&gt;
+  &lt;proofClaim id=&quot;proof-frontier-replay&quot; title=&quot;One observation record contributes only once per claim&quot; scope=&quot;Lean replay invariants, Encounter regressions and snapshot replay · QA-002 and QA-003&quot;&gt;
+    Lean proves that an update preserves a consistent signed tally, that an already recorded identity leaves the slot unchanged, and that its sign persists through any finite stream. Encounter tests refusal of malformed snapshots and retains repeats and sign conflicts in the returned audit. The serialized snapshot carries enough bookkeeping to resume the tested streams. Callers still need to retain the audit and independently establish the provenance of its records.
+    &lt;proof ref=&quot;lean:Frontier.update_preserves_tally&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.recorded_key_preserves_slot&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.replay_idempotent&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.stream_retains_recorded_sign&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.replay_after_other_submissions&quot;/&gt;&lt;proof ref=&quot;module:proof.frontierIntakeIntegrity&quot;/&gt;
   &lt;/proofClaim&gt;
   &lt;proofClaim id=&quot;proof-agency&quot; title=&quot;Options, self-binding and trust have separate rules&quot; scope=&quot;Lean theorem · covenant and option-list models&quot;&gt;
     If the option check passes, every listed prior option is still present. The covenant predicate refuses when the party binding and the party bound differ, regardless of the submitted consent or disclosure values. Holding a covenant commitment in the model is independent of the current trust value.
@@ -4062,7 +4073,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 <details id="source-theory/theory.rel">
 <summary><code>theory/theory.rel</code></summary>
 <pre><code># Generated from theory/theory.xml, theory/authoring.xml, theory/applications.xml, theory/proofs.xml, theory/programme.xml, theory/records.xml, theory/provenance.xml, theory/walkthrough.xml, theory/evidence.xml, theory/journeys.xml, theory/entry-points.xml by tools/flatten.mjs. Do not edit; edit the XML.
-(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.7&quot;)
+(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.8&quot;)
 (&quot;admission&quot;, &quot;date&quot;, &quot;2026-12-19&quot;)
 (&quot;admission&quot;, &quot;authors&quot;, &quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot;)
 (&quot;admission&quot;, &quot;direction&quot;, &quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot;)
@@ -4385,8 +4396,9 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;e-replication&quot;, &quot;does&quot;, &quot;A populated experiment can be queued. Labels and declared dependencies describe the submission and leave independence open.&quot;)
 (&quot;e-replication&quot;, &quot;provedBy&quot;, &quot;module:science.replicate&quot;)
 (&quot;e-observation&quot;, &quot;a&quot;, &quot;evidence&quot;)
-(&quot;e-observation&quot;, &quot;does&quot;, &quot;A documented observation adds or subtracts one bookkeeping unit in an open slot while keeping its kind.&quot;)
+(&quot;e-observation&quot;, &quot;does&quot;, &quot;A new documented observation adds or subtracts one bookkeeping unit in an open slot while keeping its kind. Reusing a record already counted for that slot leaves the tally unchanged.&quot;)
 (&quot;e-observation&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.recorded_observation_is_unit&quot;)
+(&quot;e-observation&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.replay_after_other_submissions&quot;)
 (&quot;e-counterexample&quot;, &quot;a&quot;, &quot;evidence&quot;)
 (&quot;e-counterexample&quot;, &quot;does&quot;, &quot;A documented counterexample is visible for review, including a challenge to an established slot.&quot;)
 (&quot;e-counterexample&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.documented_established_challenge_is_queued&quot;)
@@ -5529,13 +5541,16 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;app-x-connector&quot;, &quot;related&quot;, &quot;app-environments&quot;)
 (&quot;app-x-connector&quot;, &quot;text&quot;, &quot;Separate received mentions from connection and delivery controls, giving the external communication channel an explicit boundary.&quot;)
 (&quot;s-intake-checks&quot;, &quot;a&quot;, &quot;section&quot;)
-(&quot;s-intake-checks&quot;, &quot;title&quot;, &quot;What v0.4.2 verifies&quot;)
+(&quot;s-intake-checks&quot;, &quot;title&quot;, &quot;Evidence intake checks in v0.4.8&quot;)
 (&quot;s-intake-checks&quot;, &quot;p1&quot;, &quot;Lean proves that frontier intake preserves a claim’s classification for every evidence event and every finite stream in the model. It also proves that a recorded observation carries a signed unit and that a documented counterexample addressed to an established slot is queued for verification.&quot;)
-(&quot;s-intake-checks&quot;, &quot;p2&quot;, &quot;Encounter regression tests check that a proof label and caller-supplied verification flag cannot establish a false conjecture, owner review cannot manufacture a result, and an empty experimental packet cannot generate evidence. The tests also cover blank sources and tests, unknown stages, oversized observation scores, shared declared dependencies, and explicit zero values for trust and exit capacity. The parity check compares Lean and Encounter across 1,536 cases, recording agreement on the disposition, classification, and support total for each case.&quot;)
+(&quot;s-intake-checks&quot;, &quot;p2&quot;, &quot;Encounter checks that an experiment needs a named model, a known stage, a finite score and a finite threshold before it can advance or finish. Mixed and inconclusive findings keep both reported signals and any supplied detail for review. They receive no positive or negative sign. Even a directional finding remains a candidate for review.&quot;)
+(&quot;s-intake-checks&quot;, &quot;p3&quot;, &quot;Encounter checks the supplied claim snapshot before applying evidence. Its support tally must equal the signed sum of its distinct observation records. The first positive observation adds one. A repeat appears in the audit and adds nothing. If a later submission reverses the sign for that record, the audit flags the conflict and keeps the recorded sign.&quot;)
+(&quot;s-intake-checks&quot;, &quot;p4&quot;, &quot;Lean proves that replay leaves the modeled slot unchanged, including after any finite sequence of intervening submissions. It also proves that updating a slot preserves a correct tally. The parity checks compare disposition, claim kind and tally in 1,536 single submissions and 72 steps across 12 streams. Encounter also compares a continuous run with a run resumed from a JSON snapshot.&quot;)
 (&quot;s-independent-verification&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-independent-verification&quot;, &quot;title&quot;, &quot;What still needs independent verification&quot;)
 (&quot;s-independent-verification&quot;, &quot;p1&quot;, &quot;To establish a mathematical claim, a verifier must check the proof artifact against the exact proposition, assumptions, checker version and environment. To establish an empirical result, reviewers need attributable observations, a decision rule recorded before observation, and scrutiny of shared dependencies across datasets, apparatus and teams. Witness identity and authority likewise require verification beyond submitted labels.&quot;)
 (&quot;s-independent-verification&quot;, &quot;p2&quot;, &quot;The current application returns a review record to the caller. Resolving it and correcting dependent claims requires authenticated decisions and durable provenance. The relational predictions and the proposed cross-setting mechanism require independent, preregistered studies against plausible alternatives. The care and handover fixtures exercise their stated rules. Evidence of real-world care or a successful handover must come from the people and work involved.&quot;)
+(&quot;s-independent-verification&quot;, &quot;p3&quot;, &quot;The tally counts signed records within a claim. A reviewer still has to check whether records with different identifiers represent independent observations and whether a caller&#39;s snapshot reflects the original audit. A legacy snapshot can start with an empty history when its tally is zero. To carry forward earlier observations, rebuild from their retained records before processing new submissions.&quot;)
 (&quot;s-proofs&quot;, &quot;a&quot;, &quot;section&quot;)
 (&quot;s-proofs&quot;, &quot;title&quot;, &quot;What the proofs establish&quot;)
 (&quot;s-proofs&quot;, &quot;p1&quot;, &quot;The audit records which axioms each theorem uses. A theorem about an update can establish a definitional consequence or an engineering invariant, such as retaining the breach record. Encounter fixtures exercise the software, and the frontier parity test compares two implementations on a finite set of inputs. Which laws describe the world remains an empirical question. Ethical commitments and theology have their own grounds.&quot;)
@@ -5613,6 +5628,22 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.documented_established_challenge_is_queued&quot;)
 (&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;module:proof.frontier&quot;)
 (&quot;proof-frontier&quot;, &quot;provedBy&quot;, &quot;module:proof.science&quot;)
+(&quot;proof-experiment-intake&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
+(&quot;proof-experiment-intake&quot;, &quot;title&quot;, &quot;An incomplete run cannot advance and mixed findings carry no sign&quot;)
+(&quot;proof-experiment-intake&quot;, &quot;scope&quot;, &quot;Encounter regressions · QA-001 and QA-004&quot;)
+(&quot;proof-experiment-intake&quot;, &quot;text&quot;, &quot;The fixtures refuse missing and wrongly typed inputs, preserve zero as a real score or threshold, and check all five finding outcomes. They retain both signals for review and check that candidate findings leave the support tally and classification unchanged. These checks validate what was supplied. Verifying that a decision rule was fixed in advance requires evidence about the actual run.&quot;)
+(&quot;proof-experiment-intake&quot;, &quot;provedBy&quot;, &quot;module:proof.experimentIntake&quot;)
+(&quot;proof-experiment-intake&quot;, &quot;provedBy&quot;, &quot;module:proof.science&quot;)
+(&quot;proof-frontier-replay&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
+(&quot;proof-frontier-replay&quot;, &quot;title&quot;, &quot;One observation record contributes only once per claim&quot;)
+(&quot;proof-frontier-replay&quot;, &quot;scope&quot;, &quot;Lean replay invariants, Encounter regressions and snapshot replay · QA-002 and QA-003&quot;)
+(&quot;proof-frontier-replay&quot;, &quot;text&quot;, &quot;Lean proves that an update preserves a consistent signed tally, that an already recorded identity leaves the slot unchanged, and that its sign persists through any finite stream. Encounter tests refusal of malformed snapshots and retains repeats and sign conflicts in the returned audit. The serialized snapshot carries enough bookkeeping to resume the tested streams. Callers still need to retain the audit and independently establish the provenance of its records.&quot;)
+(&quot;proof-frontier-replay&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.update_preserves_tally&quot;)
+(&quot;proof-frontier-replay&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.recorded_key_preserves_slot&quot;)
+(&quot;proof-frontier-replay&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.replay_idempotent&quot;)
+(&quot;proof-frontier-replay&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.stream_retains_recorded_sign&quot;)
+(&quot;proof-frontier-replay&quot;, &quot;provedBy&quot;, &quot;lean:Frontier.replay_after_other_submissions&quot;)
+(&quot;proof-frontier-replay&quot;, &quot;provedBy&quot;, &quot;module:proof.frontierIntakeIntegrity&quot;)
 (&quot;proof-agency&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
 (&quot;proof-agency&quot;, &quot;title&quot;, &quot;Options, self-binding and trust have separate rules&quot;)
 (&quot;proof-agency&quot;, &quot;scope&quot;, &quot;Lean theorem · covenant and option-list models&quot;)
@@ -6744,7 +6775,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 &lt;!-- Hope is here: the admission theory. This file is canonical: structure and prose. The thesis is quoted as Aaron wrote it.
      tools/flatten.mjs turns it into positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
      Proofs: lean/ (the language of proof). Executable model: encounter/. Site: docs/ (generated). Seal: seal.rel. --&gt;
-&lt;theory id=&quot;admission&quot; version=&quot;0.4.7&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
+&lt;theory id=&quot;admission&quot; version=&quot;0.4.8&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
 
   &lt;section id=&quot;s-preface&quot; title=&quot;What this is&quot;&gt;
     &lt;p&gt;Admission is not a “theory of everything.” It is a theory of how any theory, including itself, earns the right to say something.&lt;/p&gt;
@@ -6851,7 +6882,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;/section&gt;
   &lt;evidence id=&quot;e-proof&quot; does=&quot;A referenced proof is queued. Establishment requires an actual checker bound to the proposition and its assumptions.&quot;&gt;&lt;proof ref=&quot;lean:Frontier.intake_preserves_kind&quot;/&gt;&lt;/evidence&gt;
   &lt;evidence id=&quot;e-replication&quot; does=&quot;A populated experiment can be queued. Labels and declared dependencies describe the submission and leave independence open.&quot;&gt;&lt;proof ref=&quot;module:science.replicate&quot;/&gt;&lt;/evidence&gt;
-  &lt;evidence id=&quot;e-observation&quot; does=&quot;A documented observation adds or subtracts one bookkeeping unit in an open slot while keeping its kind.&quot;&gt;&lt;proof ref=&quot;lean:Frontier.recorded_observation_is_unit&quot;/&gt;&lt;/evidence&gt;
+  &lt;evidence id=&quot;e-observation&quot; does=&quot;A new documented observation adds or subtracts one bookkeeping unit in an open slot while keeping its kind. Reusing a record already counted for that slot leaves the tally unchanged.&quot;&gt;&lt;proof ref=&quot;lean:Frontier.recorded_observation_is_unit&quot;/&gt;&lt;proof ref=&quot;lean:Frontier.replay_after_other_submissions&quot;/&gt;&lt;/evidence&gt;
   &lt;evidence id=&quot;e-counterexample&quot; does=&quot;A documented counterexample is visible for review, including a challenge to an established slot.&quot;&gt;&lt;proof ref=&quot;lean:Frontier.documented_established_challenge_is_queued&quot;/&gt;&lt;/evidence&gt;
   &lt;evidence id=&quot;e-premise&quot; does=&quot;A documented premise challenge is queued against a conditional that declares the dependency.&quot;/&gt;
   &lt;evidence id=&quot;e-review&quot; does=&quot;A review is a request. A related empirical proposition needs a separate slot and its own verification.&quot;&gt;&lt;proof ref=&quot;lean:Frontier.stream_preserves_kind&quot;/&gt;&lt;/evidence&gt;
@@ -7321,6 +7352,17 @@ process core.named:
   let supplied = if(value == concat(value), value, &quot;&quot;)
   let trimmed = port text.trim { value = supplied }
   let result = trimmed != &quot;&quot;
+
+# The numeric port can coerce scalars. Strict equality retains only numbers.
+# Avoid asking the port to coerce records or arrays with contents.
+process core.finiteNumber:
+  let value = eventInput
+  let scalar = if(count(value) == 0, value, null)
+  let numeric = port number.calculate {
+    operation = &quot;subtract&quot;
+    values = [scalar, 0]
+  }
+  let result = if(value == numeric, (value - value) == 0, false)
 
 # ---------------------------------------------------------------- guard
 # Three verdicts, not two: admit, refuse, admit-with-residual.
@@ -9273,15 +9315,44 @@ process frontier.slot:
   let e = eventInput
   let result = {
     id = e.id
-    claim = e.claim
+    claim = if(e.claim == null, null, e.claim)
     kind = e.kind
-    domain = or(e.domain, &quot;empirical&quot;)
+    domain = if(e.domain == null, &quot;empirical&quot;, e.domain)
     support = if(e.support == null, 0, e.support)
-    deps = or(e.deps, [])
-    owners = or(e.owners, [])
-    test = or(e.test, null)
-    kill = or(e.kill, null)
+    observations = if(e.observations == null, [], e.observations)
+    deps = if(e.deps == null, [], e.deps)
+    owners = if(e.owners == null, [], e.owners)
+    test = if(e.test == null, null, e.test)
+    kill = if(e.kill == null, null, e.kill)
   }
+
+process frontier.optionalNames:
+  let value = eventInput
+  let items = if(isArray(value), value, [])
+  let named = fold items as item using ok = true:
+    yield and(ok, core.named(item))
+  let result = and(or(value == null, isArray(value)), named)
+
+# Support is the signed sum of one entry per record in this slot. Older
+# snapshots without history can start empty only if their support is zero.
+process frontier.validSlot:
+  let s = eventInput
+  let kinds = [&quot;established&quot;, &quot;result&quot;, &quot;conditional&quot;, &quot;conjecture&quot;, &quot;analogy&quot;, &quot;obstruction&quot;, &quot;indeterminate&quot;, &quot;norm&quot;]
+  let observations = if(isArray(s.observations), s.observations, [])
+  let initial = {
+    valid = true
+    records = []
+    total = 0
+  }
+  let ledger = fold observations as entry using state = initial:
+    let unit = includes([-1, 1], entry.sign)
+    yield {
+      valid = and(state.valid, core.named(entry.record), not(includes(state.records, entry.record)), unit)
+      records = append(state.records, entry.record)
+      total = if(unit, state.total + entry.sign, state.total)
+    }
+  let support = if(s.support == null, 0, s.support)
+  let result = and(core.named(s.id), includes(kinds, s.kind), frontier.optionalNames(s.deps), frontier.optionalNames(s.owners), or(s.claim == null, core.named(s.claim)), or(s.domain == null, core.named(s.domain)), or(s.test == null, core.named(s.test)), or(s.kill == null, core.named(s.kill)), or(s.observations == null, isArray(s.observations)), ledger.valid, support == ledger.total)
 
 # Report the decision alongside the submitted evidence. A challenge to an existing
 # proof or result may enter review, including a challenge about its attribution.
@@ -9293,9 +9364,14 @@ process frontier.assess:
   let premise = and(core.named(ev.slot), ev.type == &quot;premise&quot;, s.kind == &quot;conditional&quot;, includes(deps, ev.slot))
   let relevant = or(mine, premise)
   let open = includes([&quot;conjecture&quot;, &quot;result&quot;, &quot;conditional&quot;], s.kind)
+  let valid = frontier.validSlot(s)
   let documented = core.named(ev.record)
   let unit = includes([-1, 1], ev.sign)
-  let note = and(mine, open, ev.type == &quot;observation&quot;, documented, unit)
+  let observation = and(valid, mine, open, ev.type == &quot;observation&quot;, documented, unit)
+  let observations = if(isArray(s.observations), s.observations, [])
+  let existing = fold observations as entry using found = null:
+    yield if(entry.record == ev.record, entry, found)
+  let note = and(observation, existing == null)
   let queued = and(relevant, documented, includes([&quot;proof&quot;, &quot;replication&quot;, &quot;counterexample&quot;, &quot;premise&quot;, &quot;review&quot;, &quot;invalidation&quot;, &quot;candidate&quot;], ev.type))
   let support = if(s.support == null, 0, s.support)
   let next = if(note, frontier.slot({
@@ -9304,6 +9380,15 @@ process frontier.assess:
     kind = s.kind
     domain = s.domain
     support = support + ev.sign
+    observations = core.join({
+      a = [
+        {
+          record = ev.record
+          sign = ev.sign
+        }
+      ]
+      b = observations
+    })
     deps = deps
     owners = s.owners
     test = s.test
@@ -9311,7 +9396,7 @@ process frontier.assess:
   }), s)
   let result = {
     slot = next
-    disposition = if(note, &quot;recorded-observation&quot;, if(queued, &quot;pending-verification&quot;, if(relevant, &quot;refused&quot;, &quot;unrelated&quot;)))
+    disposition = if(not(valid), &quot;invalid-snapshot&quot;, if(note, &quot;recorded-observation&quot;, if(observation, if(existing.sign == ev.sign, &quot;duplicate-observation&quot;, &quot;conflicting-observation&quot;), if(queued, &quot;pending-verification&quot;, if(relevant, &quot;refused&quot;, &quot;unrelated&quot;)))))
     submission = ev
   }
 
@@ -9319,15 +9404,28 @@ process frontier.update:
   let decision = frontier.assess(eventInput)
   let result = decision.slot
 
-# Return the audit alongside the derived snapshot. Callers may retain both. The
-# initial slots are supplied data; this API does not certify a caller&#39;s snapshot.
+# Validate the entire snapshot, including unique slots, before applying any event.
+# A structurally consistent caller snapshot still needs its own provenance.
 process frontier.audit:
   let e = eventInput
+  let slots = if(isArray(e.slots), e.slots, [])
+  let submissions = if(isArray(e.evidence), e.evidence, [])
+  let names = fold slots as s using ids = []:
+    yield append(ids, s.id)
+  let validSlots = fold slots as s using valid = true:
+    yield and(valid, frontier.validSlot(s))
+  let valid = and(isArray(e.slots), isArray(e.evidence), validSlots, count(distinct(names)) == count(names))
+  let rejected = fold if(valid, [], submissions) as ev using decisions = []:
+    yield append(decisions, {
+      slot = null
+      disposition = &quot;invalid-snapshot&quot;
+      submission = ev
+    })
   let initial = {
-    slots = e.slots
-    decisions = []
+    slots = slots
+    decisions = rejected
   }
-  let out = fold e.evidence as ev using state = initial:
+  let out = fold if(valid, submissions, []) as ev using state = initial:
     let initialStep = {
       slots = []
       decisions = state.decisions
@@ -9350,7 +9448,11 @@ process frontier.audit:
       slots = next.slots
       decisions = if(count(state.decisions) == count(next.decisions), append(next.decisions, unmatched), next.decisions)
     }
-  let result = out
+  let result = {
+    verdict = if(valid, &quot;admit&quot;, &quot;refuse&quot;)
+    slots = out.slots
+    decisions = out.decisions
+  }
 
 process frontier.apply:
   let checked = frontier.audit(eventInput)
@@ -10304,7 +10406,7 @@ process science.source:
     &quot;simulation&quot;
   ], r), &quot;rehearsed&quot;, if(includes([&quot;toy&quot;, &quot;canary&quot;], r), &quot;observed&quot;, &quot;unknown&quot;)))
 
-# Advance one rung, or stop on the kill criterion written before the run.
+# A complete score and threshold are required before comparing them.
 process science.step:
   let e = eventInput
   let ladder = science.ladder({ of = &quot;default&quot; })
@@ -10312,12 +10414,13 @@ process science.step:
     ladder = ladder
     rung = e.rung
   })
-  let killed = e.score &lt; e.killBelow
+  let complete = and(k &gt;= 0, core.named(e.model), core.finiteNumber(e.score), core.finiteNumber(e.killBelow))
+  let killed = if(complete, e.score &lt; e.killBelow, false)
   let last = k == (count(ladder) - 1)
   let result = {
     model = e.model
-    next = if(k &lt; 0, &quot;refused&quot;, if(killed, &quot;killed&quot;, if(last, &quot;done&quot;, at(ladder, k + 1))))
-    evidence = science.source({ rung = e.rung })
+    next = if(not(complete), &quot;refused&quot;, if(killed, &quot;killed&quot;, if(last, &quot;done&quot;, at(ladder, k + 1))))
+    evidence = if(complete, science.source({ rung = e.rung }), &quot;unknown&quot;)
   }
 
 # The six-field empirical packet (Spin23 programme algebra, depth 6):
@@ -10381,6 +10484,7 @@ process science.toEvidence:
   let packet = science.packet(e.packet)
   let source = science.source({ rung = e.rung })
   let candidate = and(packet.verdict == &quot;admit&quot;, source == &quot;observed&quot;, core.named(e.slot), includes([true, false], e.supports), includes([true, false], e.contradicts))
+  let outcome = if(not(candidate), &quot;invalid&quot;, if(e.supports, if(e.contradicts, &quot;mixed&quot;, &quot;supporting&quot;), if(e.contradicts, &quot;contradictory&quot;, &quot;inconclusive&quot;)))
   let result = {
     slot = e.slot
     type = if(candidate, &quot;candidate&quot;, &quot;none&quot;)
@@ -10389,8 +10493,11 @@ process science.toEvidence:
     packet = e.packet
     record = e.packet.record
     comparison = if(candidate, e.comparison, null)
+    outcome = outcome
+    supports = if(candidate, e.supports, null)
     contradicts = if(candidate, e.contradicts, null)
-    sign = if(candidate, if(e.supports == true, 1, -1), 0)
+    findings = if(candidate, e.findings, null)
+    sign = if(outcome == &quot;supporting&quot;, 1, if(outcome == &quot;contradictory&quot;, -1, null))
   }
 </code></pre>
 </details>
@@ -12275,6 +12382,41 @@ process proof.science:
     otherwise &quot;empty experimental records cannot produce evidence&quot;
   assert and(proposed.type == &quot;candidate&quot;, proposed.disposition == &quot;pending-verification&quot;)
     otherwise &quot;a populated record and declared replication do not certify an experiment&quot;
+  let findings = {
+    supporting = &quot;first outcome improved&quot;
+    contradictory = &quot;second outcome worsened&quot;
+  }
+  let outcomes = [
+    [true, false, &quot;supporting&quot;, 1],
+    [false, true, &quot;contradictory&quot;, -1],
+    [true, true, &quot;mixed&quot;, null],
+    [false, false, &quot;inconclusive&quot;, null],
+    [null, true, &quot;invalid&quot;, null]
+  ]
+  let outcomesPass = fold outcomes as row using ok = true:
+    let e = science.toEvidence({
+      slot = &quot;P2&quot;
+      rung = &quot;canary&quot;
+      packet = full
+      supports = at(row, 0)
+      contradicts = at(row, 1)
+      findings = findings
+    })
+    let valid = at(row, 2) != &quot;invalid&quot;
+    assert and(e.outcome == at(row, 2), e.sign == at(row, 3), e.disposition == if(valid, &quot;pending-verification&quot;, &quot;refused&quot;))
+      otherwise &quot;each experimental outcome receives only its declared sign and disposition&quot;
+    assert or(not(valid), and(e.supports == at(row, 0), e.contradicts == at(row, 1), e.findings == findings))
+      otherwise &quot;review retains both signals and the supplied findings&quot;
+    let candidate = frontier.assess({
+      slot = frontier.slot({
+        id = &quot;P2&quot;
+        kind = &quot;conjecture&quot;
+      })
+      evidence = e
+    })
+    assert and(candidate.slot.support == 0, candidate.slot.kind == &quot;conjecture&quot;)
+      otherwise &quot;a finding waiting for review cannot change support or classification&quot;
+    yield ok
   let checked = frontier.audit({
     slots = frontier.theory({ of = &quot;all&quot; })
     evidence = [proposed, refused]
@@ -12294,7 +12436,152 @@ process proof.science:
   })
   assert and(zero.trust == 0, zero.exit == 0)
     otherwise &quot;zero trust and exit capacity are not missing values&quot;
-  let result = true
+  let result = outcomesPass
+
+process proof.experimentIntake:
+  let incomplete = [
+    { rung = &quot;canary&quot; },
+    {
+      model = &quot;example&quot;
+      rung = &quot;canary&quot;
+      score = 1
+    },
+    {
+      model = &quot;example&quot;
+      rung = &quot;simulation&quot;
+      killBelow = 0
+    },
+    {
+      rung = &quot;canary&quot;
+      score = 1
+      killBelow = 0
+    },
+    {
+      model = &quot;example&quot;
+      rung = &quot;canary&quot;
+      score = &quot;1&quot;
+      killBelow = 0
+    },
+    {
+      model = &quot;example&quot;
+      rung = &quot;canary&quot;
+      score = 1
+      killBelow = false
+    }
+  ]
+  let refused = fold incomplete as run using ok = true:
+    let decision = science.step(run)
+    assert and(decision.next == &quot;refused&quot;, decision.evidence == &quot;unknown&quot;)
+      otherwise &quot;an incomplete or wrongly typed run produces no advancement or evidence class&quot;
+    yield ok
+  let zero = science.step({
+    model = &quot;example&quot;
+    rung = &quot;canary&quot;
+    score = 0
+    killBelow = 0
+  })
+  assert and(zero.next == &quot;done&quot;, zero.evidence == &quot;observed&quot;)
+    otherwise &quot;a genuine zero score and threshold are present values&quot;
+  let result = refused
+
+process proof.frontierIntakeIntegrity:
+  let slot = frontier.slot({
+    id = &quot;p&quot;
+    kind = &quot;conjecture&quot;
+  })
+  let positive = {
+    slot = &quot;p&quot;
+    type = &quot;observation&quot;
+    record = &quot;first observation&quot;
+    sign = 1
+  }
+  let negative = {
+    slot = &quot;p&quot;
+    type = &quot;observation&quot;
+    record = &quot;second observation&quot;
+    sign = -1
+  }
+  let conflict = {
+    slot = &quot;p&quot;
+    type = &quot;observation&quot;
+    record = &quot;first observation&quot;
+    sign = -1
+  }
+  let first = frontier.audit({
+    slots = [slot]
+    evidence = [positive, positive, negative]
+  })
+  let duplicate = at(first.decisions, 1)
+  let carried = at(first.slots, 0)
+  assert and(first.verdict == &quot;admit&quot;, duplicate.disposition == &quot;duplicate-observation&quot;, duplicate.submission == positive, duplicate.slot.support == 1)
+    otherwise &quot;a repeat stays in the audit and has no second effect&quot;
+  assert and(carried.support == 0, count(carried.observations) == 2, carried.kind == &quot;conjecture&quot;)
+    otherwise &quot;distinct signed observations sum and keep the original classification&quot;
+  let resumed = frontier.audit({
+    slots = first.slots
+    evidence = [conflict, positive, negative]
+  })
+  let disputed = at(resumed.decisions, 0)
+  let repeat = at(resumed.decisions, 1)
+  let repeatNegative = at(resumed.decisions, 2)
+  assert and(resumed.slots == first.slots, disputed.disposition == &quot;conflicting-observation&quot;, disputed.submission == conflict, repeat.disposition == &quot;duplicate-observation&quot;, repeatNegative.disposition == &quot;duplicate-observation&quot;)
+    otherwise &quot;resuming from a snapshot retains both recorded signs and exposes a conflict&quot;
+  let malformed = [
+    {
+      id = &quot;p&quot;
+      kind = &quot;conjecture&quot;
+      support = &quot;0&quot;
+    },
+    {
+      id = &quot;p&quot;
+      kind = &quot;conjecture&quot;
+      support = 1
+    },
+    {
+      id = &quot;p&quot;
+      kind = &quot;unknown&quot;
+      support = 0
+    },
+    {
+      id = &quot;p&quot;
+      kind = &quot;conjecture&quot;
+      deps = &quot;premise&quot;
+    },
+    {
+      id = &quot;p&quot;
+      kind = &quot;conjecture&quot;
+      support = 0
+      observations = [
+        {
+          record = &quot;same record&quot;
+          sign = 1
+        },
+        {
+          record = &quot;same record&quot;
+          sign = -1
+        }
+      ]
+    }
+  ]
+  let rejected = fold malformed as broken using ok = true:
+    let single = frontier.assess({
+      slot = broken
+      evidence = positive
+    })
+    let batch = frontier.audit({
+      slots = [slot, broken]
+      evidence = [positive]
+    })
+    assert and(single.disposition == &quot;invalid-snapshot&quot;, single.slot == broken, batch.verdict == &quot;refuse&quot;, batch.slots == [slot, broken])
+      otherwise &quot;both entry points refuse malformed snapshots before changing any slot&quot;
+    yield ok
+  let ambiguous = frontier.audit({
+    slots = [slot, slot]
+    evidence = [positive]
+  })
+  assert and(ambiguous.verdict == &quot;refuse&quot;, ambiguous.slots == [slot, slot])
+    otherwise &quot;the same claim identifier cannot name two slots in one snapshot&quot;
+  let result = rejected
 
 process fixture.careObservation:
   let e = eventInput
@@ -13469,6 +13756,8 @@ process proof.photoAlbumDefaults:
 process proof.all:
   let result = {
     science = proof.science({ run = true })
+    experimentIntake = proof.experimentIntake({ run = true })
+    frontierIntakeIntegrity = proof.frontierIntakeIntegrity({ run = true })
     forgive = proof.forgive({ run = true })
     covenant = proof.covenant({ run = true })
     frontier = proof.frontier({ run = true })
@@ -13537,6 +13826,11 @@ import Sharing
 #print axioms Frontier.undecided_intake_preserves_support
 #print axioms Frontier.recorded_observation_is_unit
 #print axioms Frontier.documented_established_challenge_is_queued
+#print axioms Frontier.recorded_key_preserves_slot
+#print axioms Frontier.replay_idempotent
+#print axioms Frontier.stream_retains_recorded_sign
+#print axioms Frontier.replay_after_other_submissions
+#print axioms Frontier.update_preserves_tally
 #print axioms Covenant.unconditional_stands
 #print axioms Covenant.disciplined_never_dissolves
 #print axioms Covenant.cannot_bind_another
@@ -14481,7 +14775,13 @@ inductive EvType
   deriving DecidableEq, Repr
 
 inductive Disposition
-  | recordedObservation | pendingVerification | refused | unrelated
+  | recordedObservation | duplicateObservation | conflictingObservation
+  | pendingVerification | refused | unrelated
+  deriving DecidableEq, Repr
+
+structure Observation where
+  record : String
+  sign : Int
   deriving DecidableEq, Repr
 
 structure Slot where
@@ -14489,6 +14789,8 @@ structure Slot where
   kind : Kind
   support : Int
   deps : List String
+  observations : List Observation := []
+  deriving DecidableEq, Repr
 
 structure Evidence where
   target : String
@@ -14496,28 +14798,44 @@ structure Evidence where
   /-- Output of input validation, true for nonblank text. -/
   documented : Bool := false
   sign : Int := 0
+  record : String := &quot;&quot;
 
 def isOpen : Kind → Bool
   | .conjecture | .result | .conditional =&gt; true
   | _ =&gt; false
+
+def recordedSign (s : Slot) (record : String) : Option Int :=
+  (s.observations.find? (fun entry =&gt; entry.record == record)).map Observation.sign
 
 def assess (s : Slot) (ev : Evidence) : Disposition :=
   let mine := ev.target != &quot;&quot; &amp;&amp; ev.target == s.id
   let premise := ev.target != &quot;&quot; &amp;&amp; ev.type == .premise &amp;&amp; s.kind == .conditional &amp;&amp;
     s.deps.contains ev.target
   if mine &amp;&amp; isOpen s.kind &amp;&amp; ev.type == .observation &amp;&amp; ev.documented &amp;&amp;
-      (ev.sign == -1 || ev.sign == 1) then .recordedObservation
+      (ev.sign == -1 || ev.sign == 1) then
+    match recordedSign s ev.record with
+    | none =&gt; .recordedObservation
+    | some sign =&gt; if sign == ev.sign then .duplicateObservation else .conflictingObservation
   else if (mine || premise) &amp;&amp; ev.documented &amp;&amp; ev.type != .observation then .pendingVerification
   else if mine || premise then .refused
   else .unrelated
 
 def update (s : Slot) (ev : Evidence) : Slot :=
-  if assess s ev == .recordedObservation then { s with support := s.support + ev.sign }
+  if assess s ev == .recordedObservation then
+    { s with support := s.support + ev.sign, observations := ⟨ev.record, ev.sign⟩ :: s.observations }
   else s
 
 def apply (s : Slot) : List Evidence → Slot
   | [] =&gt; s
   | ev :: evs =&gt; apply (update s ev) evs
+
+def ledgerTotal (s : Slot) : Int := (s.observations.map Observation.sign).sum
+
+theorem update_preserves_tally (s : Slot) (ev : Evidence) (h : s.support = ledgerTotal s) :
+    (update s ev).support = ledgerTotal (update s ev) := by
+  by_cases admitted : assess s ev = .recordedObservation
+  · simp [update, admitted, ledgerTotal, h, Int.add_comm]
+  · simpa [update, admitted] using h
 
 theorem intake_preserves_kind (s : Slot) (ev : Evidence) : (update s ev).kind = s.kind := by
   unfold update
@@ -14557,6 +14875,44 @@ theorem documented_established_challenge_is_queued (s : Slot) (ev : Evidence)
     assess s ev = .pendingVerification := by
   simp [assess, ht, hid, hkind, he, hr, isOpen]
 
+theorem recorded_key_blocks_another_observation (s : Slot) (ev : Evidence) (sign : Int)
+    (h : recordedSign s ev.record = some sign) : assess s ev ≠ .recordedObservation := by
+  simp only [assess, h]
+  repeat&#39; split &lt;;&gt; simp_all
+
+theorem recorded_key_preserves_slot (s : Slot) (ev : Evidence) (sign : Int)
+    (h : recordedSign s ev.record = some sign) : update s ev = s := by
+  simp [update, recorded_key_blocks_another_observation s ev sign h]
+
+theorem replay_idempotent (s : Slot) (ev : Evidence) : update (update s ev) ev = update s ev := by
+  by_cases h : assess s ev = .recordedObservation
+  · apply recorded_key_preserves_slot _ _ ev.sign
+    simp [update, h, recordedSign]
+  · simp [update, h]
+
+theorem update_retains_recorded_sign (s : Slot) (ev : Evidence) (record : String) (sign : Int)
+    (h : recordedSign s record = some sign) : recordedSign (update s ev) record = some sign := by
+  by_cases same : ev.record = record
+  · rw [← same] at h ⊢
+    rw [recorded_key_preserves_slot s ev sign h]
+    exact h
+  · by_cases admitted : assess s ev = .recordedObservation
+    · simpa [update, admitted, recordedSign, same] using h
+    · simpa [update, admitted] using h
+
+theorem stream_retains_recorded_sign (s : Slot) (evs : List Evidence) (record : String) (sign : Int)
+    (h : recordedSign s record = some sign) : recordedSign (apply s evs) record = some sign := by
+  induction evs generalizing s with
+  | nil =&gt; exact h
+  | cons ev evs ih =&gt; exact ih _ (update_retains_recorded_sign s ev record sign h)
+
+theorem replay_after_other_submissions (s : Slot) (ev : Evidence) (evs : List Evidence)
+    (h : assess s ev = .recordedObservation) :
+    update (apply (update s ev) evs) ev = apply (update s ev) evs := by
+  apply recorded_key_preserves_slot _ _ ev.sign
+  apply stream_retains_recorded_sign
+  simp [update, h, recordedSign]
+
 end Frontier
 </code></pre>
 </details>
@@ -14566,6 +14922,14 @@ end Frontier
 <pre><code>import Frontier
 
 open Frontier
+
+def dispositionName : Disposition → String
+  | .recordedObservation =&gt; &quot;recorded-observation&quot;
+  | .duplicateObservation =&gt; &quot;duplicate-observation&quot;
+  | .conflictingObservation =&gt; &quot;conflicting-observation&quot;
+  | .pendingVerification =&gt; &quot;pending-verification&quot;
+  | .refused =&gt; &quot;refused&quot;
+  | .unrelated =&gt; &quot;unrelated&quot;
 
 def main : IO Unit := do
   for (kindName, kind) in [
@@ -14579,14 +14943,21 @@ def main : IO Unit := do
       for target in [&quot;claim&quot;, &quot;premise&quot;, &quot;unrelated&quot;] do
         for documented in [true, false] do
           for sign in ([-1, 0, 1, 1000] : List Int) do
-            let slot : Slot := ⟨&quot;claim&quot;, kind, 0, [&quot;premise&quot;]⟩
-            let evidence : Evidence := ⟨target, type, documented, sign⟩
-            let disposition := match assess slot evidence with
-              | .recordedObservation =&gt; &quot;recorded-observation&quot;
-              | .pendingVerification =&gt; &quot;pending-verification&quot;
-              | .refused =&gt; &quot;refused&quot;
-              | .unrelated =&gt; &quot;unrelated&quot;
-            IO.println s!&quot;{kindName},{typeName},{target},{documented},{sign},{disposition},{(update slot evidence).support}&quot;
+            let slot : Slot := ⟨&quot;claim&quot;, kind, 0, [&quot;premise&quot;], []⟩
+            let evidence : Evidence := ⟨target, type, documented, sign, &quot;artifact reference&quot;⟩
+            IO.println s!&quot;intake,{kindName},{typeName},{target},{documented},{sign},{dispositionName (assess slot evidence)},{(update slot evidence).support}&quot;
+
+  for (kindName, kind) in [(&quot;conjecture&quot;, Kind.conjecture), (&quot;conditional&quot;, .conditional), (&quot;established&quot;, .established)] do
+    for firstSign in ([-1, 1] : List Int) do
+      for secondSign in ([-1, 1] : List Int) do
+        let caseName := s!&quot;{kindName}/{firstSign}/{secondSign}&quot;
+        let mut slot : Slot := ⟨&quot;claim&quot;, kind, 0, [], []⟩
+        let first : Evidence := ⟨&quot;claim&quot;, .observation, true, firstSign, &quot;A&quot;⟩
+        let second : Evidence := ⟨&quot;claim&quot;, .observation, true, secondSign, &quot;B&quot;⟩
+        for evidence in [first, first, second, { first with sign := -firstSign }, first, second] do
+          let disposition := dispositionName (assess slot evidence)
+          slot := update slot evidence
+          IO.println s!&quot;replay,{caseName},{kindName},{evidence.record},{evidence.sign},{disposition},{slot.support}&quot;
 </code></pre>
 </details>
 
@@ -14810,6 +15181,20 @@ def main : IO Unit := do
 (&quot;lean:Frontier.recorded_observation_is_unit&quot;, &quot;restsOn&quot;, &quot;Quot.sound&quot;)
 (&quot;lean:Frontier.documented_established_challenge_is_queued&quot;, &quot;a&quot;, &quot;theorem&quot;)
 (&quot;lean:Frontier.documented_established_challenge_is_queued&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Frontier.recorded_key_preserves_slot&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Frontier.recorded_key_preserves_slot&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Frontier.recorded_key_preserves_slot&quot;, &quot;restsOn&quot;, &quot;Quot.sound&quot;)
+(&quot;lean:Frontier.replay_idempotent&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Frontier.replay_idempotent&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Frontier.replay_idempotent&quot;, &quot;restsOn&quot;, &quot;Quot.sound&quot;)
+(&quot;lean:Frontier.stream_retains_recorded_sign&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Frontier.stream_retains_recorded_sign&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Frontier.stream_retains_recorded_sign&quot;, &quot;restsOn&quot;, &quot;Quot.sound&quot;)
+(&quot;lean:Frontier.replay_after_other_submissions&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Frontier.replay_after_other_submissions&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Frontier.replay_after_other_submissions&quot;, &quot;restsOn&quot;, &quot;Quot.sound&quot;)
+(&quot;lean:Frontier.update_preserves_tally&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Frontier.update_preserves_tally&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
 (&quot;lean:Covenant.unconditional_stands&quot;, &quot;a&quot;, &quot;theorem&quot;)
 (&quot;lean:Covenant.unconditional_stands&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
 (&quot;lean:Covenant.disciplined_never_dissolves&quot;, &quot;a&quot;, &quot;theorem&quot;)
@@ -15278,11 +15663,14 @@ export function checkFrontierParity(repo, leanRows) {
   const modules = [&#39;core.encounter&#39;, &#39;modules/frontier.encounter&#39;].map((file) =&gt; parseModule(read(file), file));
   const program = new Program(modules, parseRel(read(&#39;application.rel&#39;)));
   assert.deepEqual(program.admit(), []);
-  const rows = leanRows.trim().split(&#39;\n&#39;);
-  assert.equal(new Set(rows).size, 1536, &#39;Lean must cover the full intake matrix&#39;);
-  assert.equal(rows.length, 1536);
-  for (const row of rows) {
-    const [kind, type, target, documented, sign, disposition, support] = row.trim().split(&#39;,&#39;);
+  const rows = leanRows.trim().split(/\r?\n/);
+  const intake = rows.filter((row) =&gt; row.startsWith(&#39;intake,&#39;));
+  const replay = rows.filter((row) =&gt; row.startsWith(&#39;replay,&#39;));
+  assert.equal(intake.length + replay.length, rows.length);
+  assert.equal(new Set(intake).size, 1536, &#39;Lean must cover the full intake matrix&#39;);
+  assert.equal(intake.length, 1536);
+  for (const row of intake) {
+    const [, kind, type, target, documented, sign, disposition, support] = row.split(&#39;,&#39;);
     const slot = program.run(&#39;frontier.slot&#39;, { id: &#39;claim&#39;, kind, deps: [&#39;premise&#39;] });
     const evidence = { slot: target, type, record: documented === &#39;true&#39; ? &#39;artifact reference&#39; : &#39; &#39;, sign: Number(sign) };
     const assessed = program.run(&#39;frontier.assess&#39;, { slot, evidence });
@@ -15292,7 +15680,30 @@ export function checkFrontierParity(repo, leanRows) {
       `Frontier parity failed for ${row}`
     );
   }
-  return rows.length;
+  const streams = new Map();
+  for (const row of replay) {
+    const [, name, kind, record, sign, disposition, support] = row.split(&#39;,&#39;);
+    if (!streams.has(name)) streams.set(name, { kind, events: [], expected: [] });
+    const stream = streams.get(name);
+    assert.equal(stream.kind, kind);
+    stream.events.push({ slot: &#39;claim&#39;, type: &#39;observation&#39;, record, sign: Number(sign) });
+    stream.expected.push({ kind, disposition, support: Number(support) });
+  }
+  assert.equal(streams.size, 12);
+  for (const [name, { kind, events, expected }] of streams) {
+    assert.equal(events.length, 6);
+    const slot = program.run(&#39;frontier.slot&#39;, { id: &#39;claim&#39;, kind });
+    const summarize = ({ disposition, slot }) =&gt; ({ kind: slot.kind, disposition, support: slot.support });
+    const batch = program.run(&#39;frontier.audit&#39;, { slots: [slot], evidence: events });
+    assert.equal(batch.verdict, &#39;admit&#39;);
+    assert.deepEqual(batch.decisions.map(summarize), expected, `Frontier replay parity failed for ${name}`);
+    const first = program.run(&#39;frontier.audit&#39;, { slots: [slot], evidence: events.slice(0, 3) });
+    const saved = JSON.parse(JSON.stringify(first.slots));
+    const rest = program.run(&#39;frontier.audit&#39;, { slots: saved, evidence: events.slice(3) });
+    assert.deepEqual([...first.decisions, ...rest.decisions], batch.decisions, `Restart changed the audit for ${name}`);
+    assert.deepEqual(rest.slots, batch.slots, `Restart changed the snapshot for ${name}`);
+  }
+  return { intake: intake.length, streams: streams.size, replaySteps: replay.length };
 }
 </code></pre>
 </details>
@@ -15384,7 +15795,7 @@ const target = path.join(dir, &#39;audit.rel&#39;);
 const n = facts.filter((f) =&gt; f[1] === &#39;a&#39;).length;
 if (process.argv.includes(&#39;--check&#39;)) {
   const same = fs.existsSync(target) &amp;&amp; fs.readFileSync(target, &#39;utf8&#39;) === body;
-  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? &#39;matches&#39; : &#39;DIFFERS FROM&#39;} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases} cases; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} cases`);
+  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? &#39;matches&#39; : &#39;DIFFERS FROM&#39;} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases.intake} intake cases and ${frontierCases.replaySteps} steps across ${frontierCases.streams} replay streams; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} cases`);
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(target, body);
@@ -15991,6 +16402,7 @@ ${theoryMenu(&#39;frontier-technical.html&#39;)}
 ${section(&#39;s-frontier&#39;)}
 ${table([&#39;Evidence&#39;, &#39;What it can do&#39;, &#39;Proved by&#39;], all(&#39;evidence&#39;).map((e) =&gt; [esc(e.attrs.id.replace(&#39;e-&#39;, &#39;&#39;)), esc(e.attrs.does), proofs(e)]))}
 ${section(&#39;s-l1-correction&#39;)}
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence-technical.html#s-intake-checks&quot;&gt;v0.4.8 QA fixes and what the checks establish&lt;/a&gt;&lt;/p&gt;
 ${readingLinks(&#39;place-frontier&#39;)}
 
 ${section(&#39;s-distributed-admission&#39;)}
@@ -16090,6 +16502,7 @@ ${section(&#39;s-public-evidence&#39;)}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;#proof-church-ai-help&quot;&gt;Church on the Air handover proofs&lt;/a&gt; · &lt;a href=&quot;care.html#s-church-human-trial&quot;&gt;Witnessed human trial still needed&lt;/a&gt;&lt;/p&gt;
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;#proof-responsible-help&quot;&gt;Parent–child case proofs&lt;/a&gt; · &lt;a href=&quot;care.html#s-responsible-help-judgement&quot;&gt;What still needs human judgement&lt;/a&gt;&lt;/p&gt;
 ${section(&#39;s-intake-checks&#39;)}
+${pageMenu(&#39;Evidence intake proofs&#39;, [[&#39;#proof-experiment-intake&#39;, &#39;QA-001 and QA-004 · experiments and findings&#39;], [&#39;#proof-frontier-replay&#39;, &#39;QA-002 and QA-003 · replay and snapshot validation&#39;], [&#39;#s-independent-verification&#39;, &#39;What still needs independent verification&#39;]])}
 ${section(&#39;s-independent-verification&#39;)}
 ${readingLinks(&#39;place-verification&#39;)}
 ${section(&#39;s-proofs&#39;)}
@@ -16139,6 +16552,12 @@ const pages = authoredPages.flatMap((page) =&gt; {
   if (page.file === &#39;theory.html&#39;) {
     basic.title = page.title;
     basic.body = `${theoryOverview()}${readerBody(entry, { showQuestion: true })}`;
+  }
+  if (page.file === &#39;evidence.html&#39;) {
+    basic.body += pageMenu(&#39;Evidence intake in v0.4.8&#39;, [
+      [&#39;evidence-technical.html#s-intake-checks&#39;, &#39;v0.4.8 QA fixes and checks&#39;],
+      [&#39;evidence-technical.html#s-independent-verification&#39;, &#39;What still needs independent verification&#39;],
+    ]);
   }
   if (page.file === &#39;captures.html&#39;) {
     return [{ ...basic, body: `&lt;section id=&quot;s-application-evidence&quot;&gt;${basic.body}&lt;/section&gt;` }];

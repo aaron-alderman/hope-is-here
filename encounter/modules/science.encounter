@@ -30,7 +30,7 @@ process science.source:
     "simulation"
   ], r), "rehearsed", if(includes(["toy", "canary"], r), "observed", "unknown")))
 
-# Advance one rung, or stop on the kill criterion written before the run.
+# A complete score and threshold are required before comparing them.
 process science.step:
   let e = eventInput
   let ladder = science.ladder({ of = "default" })
@@ -38,12 +38,13 @@ process science.step:
     ladder = ladder
     rung = e.rung
   })
-  let killed = e.score < e.killBelow
+  let complete = and(k >= 0, core.named(e.model), core.finiteNumber(e.score), core.finiteNumber(e.killBelow))
+  let killed = if(complete, e.score < e.killBelow, false)
   let last = k == (count(ladder) - 1)
   let result = {
     model = e.model
-    next = if(k < 0, "refused", if(killed, "killed", if(last, "done", at(ladder, k + 1))))
-    evidence = science.source({ rung = e.rung })
+    next = if(not(complete), "refused", if(killed, "killed", if(last, "done", at(ladder, k + 1))))
+    evidence = if(complete, science.source({ rung = e.rung }), "unknown")
   }
 
 # The six-field empirical packet (Spin23 programme algebra, depth 6):
@@ -107,6 +108,7 @@ process science.toEvidence:
   let packet = science.packet(e.packet)
   let source = science.source({ rung = e.rung })
   let candidate = and(packet.verdict == "admit", source == "observed", core.named(e.slot), includes([true, false], e.supports), includes([true, false], e.contradicts))
+  let outcome = if(not(candidate), "invalid", if(e.supports, if(e.contradicts, "mixed", "supporting"), if(e.contradicts, "contradictory", "inconclusive")))
   let result = {
     slot = e.slot
     type = if(candidate, "candidate", "none")
@@ -115,6 +117,9 @@ process science.toEvidence:
     packet = e.packet
     record = e.packet.record
     comparison = if(candidate, e.comparison, null)
+    outcome = outcome
+    supports = if(candidate, e.supports, null)
     contradicts = if(candidate, e.contradicts, null)
-    sign = if(candidate, if(e.supports == true, 1, -1), 0)
+    findings = if(candidate, e.findings, null)
+    sign = if(outcome == "supporting", 1, if(outcome == "contradictory", -1, null))
   }

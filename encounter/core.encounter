@@ -63,6 +63,17 @@ process core.named:
   let trimmed = port text.trim { value = supplied }
   let result = trimmed != ""
 
+# The numeric port can coerce scalars. Strict equality retains only numbers.
+# Avoid asking the port to coerce records or arrays with contents.
+process core.finiteNumber:
+  let value = eventInput
+  let scalar = if(count(value) == 0, value, null)
+  let numeric = port number.calculate {
+    operation = "subtract"
+    values = [scalar, 0]
+  }
+  let result = if(value == numeric, (value - value) == 0, false)
+
 # ---------------------------------------------------------------- guard
 # Three verdicts, not two: admit, refuse, admit-with-residual.
 # A check is { name, ok, kind } with kind "blocking" or "residual".

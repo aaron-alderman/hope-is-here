@@ -52,15 +52,44 @@ process frontier.slot:
   let e = eventInput
   let result = {
     id = e.id
-    claim = e.claim
+    claim = if(e.claim == null, null, e.claim)
     kind = e.kind
-    domain = or(e.domain, "empirical")
+    domain = if(e.domain == null, "empirical", e.domain)
     support = if(e.support == null, 0, e.support)
-    deps = or(e.deps, [])
-    owners = or(e.owners, [])
-    test = or(e.test, null)
-    kill = or(e.kill, null)
+    observations = if(e.observations == null, [], e.observations)
+    deps = if(e.deps == null, [], e.deps)
+    owners = if(e.owners == null, [], e.owners)
+    test = if(e.test == null, null, e.test)
+    kill = if(e.kill == null, null, e.kill)
   }
+
+process frontier.optionalNames:
+  let value = eventInput
+  let items = if(isArray(value), value, [])
+  let named = fold items as item using ok = true:
+    yield and(ok, core.named(item))
+  let result = and(or(value == null, isArray(value)), named)
+
+# Support is the signed sum of one entry per record in this slot. Older
+# snapshots without history can start empty only if their support is zero.
+process frontier.validSlot:
+  let s = eventInput
+  let kinds = ["established", "result", "conditional", "conjecture", "analogy", "obstruction", "indeterminate", "norm"]
+  let observations = if(isArray(s.observations), s.observations, [])
+  let initial = {
+    valid = true
+    records = []
+    total = 0
+  }
+  let ledger = fold observations as entry using state = initial:
+    let unit = includes([-1, 1], entry.sign)
+    yield {
+      valid = and(state.valid, core.named(entry.record), not(includes(state.records, entry.record)), unit)
+      records = append(state.records, entry.record)
+      total = if(unit, state.total + entry.sign, state.total)
+    }
+  let support = if(s.support == null, 0, s.support)
+  let result = and(core.named(s.id), includes(kinds, s.kind), frontier.optionalNames(s.deps), frontier.optionalNames(s.owners), or(s.claim == null, core.named(s.claim)), or(s.domain == null, core.named(s.domain)), or(s.test == null, core.named(s.test)), or(s.kill == null, core.named(s.kill)), or(s.observations == null, isArray(s.observations)), ledger.valid, support == ledger.total)
 
 # Report the decision alongside the submitted evidence. A challenge to an existing
 # proof or result may enter review, including a challenge about its attribution.
@@ -72,9 +101,14 @@ process frontier.assess:
   let premise = and(core.named(ev.slot), ev.type == "premise", s.kind == "conditional", includes(deps, ev.slot))
   let relevant = or(mine, premise)
   let open = includes(["conjecture", "result", "conditional"], s.kind)
+  let valid = frontier.validSlot(s)
   let documented = core.named(ev.record)
   let unit = includes([-1, 1], ev.sign)
-  let note = and(mine, open, ev.type == "observation", documented, unit)
+  let observation = and(valid, mine, open, ev.type == "observation", documented, unit)
+  let observations = if(isArray(s.observations), s.observations, [])
+  let existing = fold observations as entry using found = null:
+    yield if(entry.record == ev.record, entry, found)
+  let note = and(observation, existing == null)
   let queued = and(relevant, documented, includes(["proof", "replication", "counterexample", "premise", "review", "invalidation", "candidate"], ev.type))
   let support = if(s.support == null, 0, s.support)
   let next = if(note, frontier.slot({
@@ -83,6 +117,15 @@ process frontier.assess:
     kind = s.kind
     domain = s.domain
     support = support + ev.sign
+    observations = core.join({
+      a = [
+        {
+          record = ev.record
+          sign = ev.sign
+        }
+      ]
+      b = observations
+    })
     deps = deps
     owners = s.owners
     test = s.test
@@ -90,7 +133,7 @@ process frontier.assess:
   }), s)
   let result = {
     slot = next
-    disposition = if(note, "recorded-observation", if(queued, "pending-verification", if(relevant, "refused", "unrelated")))
+    disposition = if(not(valid), "invalid-snapshot", if(note, "recorded-observation", if(observation, if(existing.sign == ev.sign, "duplicate-observation", "conflicting-observation"), if(queued, "pending-verification", if(relevant, "refused", "unrelated")))))
     submission = ev
   }
 
@@ -98,15 +141,28 @@ process frontier.update:
   let decision = frontier.assess(eventInput)
   let result = decision.slot
 
-# Return the audit alongside the derived snapshot. Callers may retain both. The
-# initial slots are supplied data; this API does not certify a caller's snapshot.
+# Validate the entire snapshot, including unique slots, before applying any event.
+# A structurally consistent caller snapshot still needs its own provenance.
 process frontier.audit:
   let e = eventInput
+  let slots = if(isArray(e.slots), e.slots, [])
+  let submissions = if(isArray(e.evidence), e.evidence, [])
+  let names = fold slots as s using ids = []:
+    yield append(ids, s.id)
+  let validSlots = fold slots as s using valid = true:
+    yield and(valid, frontier.validSlot(s))
+  let valid = and(isArray(e.slots), isArray(e.evidence), validSlots, count(distinct(names)) == count(names))
+  let rejected = fold if(valid, [], submissions) as ev using decisions = []:
+    yield append(decisions, {
+      slot = null
+      disposition = "invalid-snapshot"
+      submission = ev
+    })
   let initial = {
-    slots = e.slots
-    decisions = []
+    slots = slots
+    decisions = rejected
   }
-  let out = fold e.evidence as ev using state = initial:
+  let out = fold if(valid, submissions, []) as ev using state = initial:
     let initialStep = {
       slots = []
       decisions = state.decisions
@@ -129,7 +185,11 @@ process frontier.audit:
       slots = next.slots
       decisions = if(count(state.decisions) == count(next.decisions), append(next.decisions, unmatched), next.decisions)
     }
-  let result = out
+  let result = {
+    verdict = if(valid, "admit", "refuse")
+    slots = out.slots
+    decisions = out.decisions
+  }
 
 process frontier.apply:
   let checked = frontier.audit(eventInput)

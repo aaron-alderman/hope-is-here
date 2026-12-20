@@ -2,7 +2,7 @@
 <!-- Hope is here: the admission theory. This file is canonical: structure and prose. The thesis is quoted as Aaron wrote it.
      tools/flatten.mjs turns it into positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
      Proofs: lean/ (the language of proof). Executable model: encounter/. Site: docs/ (generated). Seal: seal.rel. -->
-<theory id="admission" version="0.4.7" date="2026-12-19" authors="Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok" direction="An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review." title="Admission: a meta-theory, and a first candidate">
+<theory id="admission" version="0.4.8" date="2026-12-19" authors="Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok" direction="An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review." title="Admission: a meta-theory, and a first candidate">
 
   <section id="s-preface" title="What this is">
     <p>Admission is not a “theory of everything.” It is a theory of how any theory, including itself, earns the right to say something.</p>
@@ -109,7 +109,7 @@
   </section>
   <evidence id="e-proof" does="A referenced proof is queued. Establishment requires an actual checker bound to the proposition and its assumptions."><proof ref="lean:Frontier.intake_preserves_kind"/></evidence>
   <evidence id="e-replication" does="A populated experiment can be queued. Labels and declared dependencies describe the submission and leave independence open."><proof ref="module:science.replicate"/></evidence>
-  <evidence id="e-observation" does="A documented observation adds or subtracts one bookkeeping unit in an open slot while keeping its kind."><proof ref="lean:Frontier.recorded_observation_is_unit"/></evidence>
+  <evidence id="e-observation" does="A new documented observation adds or subtracts one bookkeeping unit in an open slot while keeping its kind. Reusing a record already counted for that slot leaves the tally unchanged."><proof ref="lean:Frontier.recorded_observation_is_unit"/><proof ref="lean:Frontier.replay_after_other_submissions"/></evidence>
   <evidence id="e-counterexample" does="A documented counterexample is visible for review, including a challenge to an established slot."><proof ref="lean:Frontier.documented_established_challenge_is_queued"/></evidence>
   <evidence id="e-premise" does="A documented premise challenge is queued against a conditional that declares the dependency."/>
   <evidence id="e-review" does="A review is a request. A related empirical proposition needs a separate slot and its own verification."><proof ref="lean:Frontier.stream_preserves_kind"/></evidence>

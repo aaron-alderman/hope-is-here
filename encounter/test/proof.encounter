@@ -1558,6 +1558,41 @@ process proof.science:
     otherwise "empty experimental records cannot produce evidence"
   assert and(proposed.type == "candidate", proposed.disposition == "pending-verification")
     otherwise "a populated record and declared replication do not certify an experiment"
+  let findings = {
+    supporting = "first outcome improved"
+    contradictory = "second outcome worsened"
+  }
+  let outcomes = [
+    [true, false, "supporting", 1],
+    [false, true, "contradictory", -1],
+    [true, true, "mixed", null],
+    [false, false, "inconclusive", null],
+    [null, true, "invalid", null]
+  ]
+  let outcomesPass = fold outcomes as row using ok = true:
+    let e = science.toEvidence({
+      slot = "P2"
+      rung = "canary"
+      packet = full
+      supports = at(row, 0)
+      contradicts = at(row, 1)
+      findings = findings
+    })
+    let valid = at(row, 2) != "invalid"
+    assert and(e.outcome == at(row, 2), e.sign == at(row, 3), e.disposition == if(valid, "pending-verification", "refused"))
+      otherwise "each experimental outcome receives only its declared sign and disposition"
+    assert or(not(valid), and(e.supports == at(row, 0), e.contradicts == at(row, 1), e.findings == findings))
+      otherwise "review retains both signals and the supplied findings"
+    let candidate = frontier.assess({
+      slot = frontier.slot({
+        id = "P2"
+        kind = "conjecture"
+      })
+      evidence = e
+    })
+    assert and(candidate.slot.support == 0, candidate.slot.kind == "conjecture")
+      otherwise "a finding waiting for review cannot change support or classification"
+    yield ok
   let checked = frontier.audit({
     slots = frontier.theory({ of = "all" })
     evidence = [proposed, refused]
@@ -1577,7 +1612,152 @@ process proof.science:
   })
   assert and(zero.trust == 0, zero.exit == 0)
     otherwise "zero trust and exit capacity are not missing values"
-  let result = true
+  let result = outcomesPass
+
+process proof.experimentIntake:
+  let incomplete = [
+    { rung = "canary" },
+    {
+      model = "example"
+      rung = "canary"
+      score = 1
+    },
+    {
+      model = "example"
+      rung = "simulation"
+      killBelow = 0
+    },
+    {
+      rung = "canary"
+      score = 1
+      killBelow = 0
+    },
+    {
+      model = "example"
+      rung = "canary"
+      score = "1"
+      killBelow = 0
+    },
+    {
+      model = "example"
+      rung = "canary"
+      score = 1
+      killBelow = false
+    }
+  ]
+  let refused = fold incomplete as run using ok = true:
+    let decision = science.step(run)
+    assert and(decision.next == "refused", decision.evidence == "unknown")
+      otherwise "an incomplete or wrongly typed run produces no advancement or evidence class"
+    yield ok
+  let zero = science.step({
+    model = "example"
+    rung = "canary"
+    score = 0
+    killBelow = 0
+  })
+  assert and(zero.next == "done", zero.evidence == "observed")
+    otherwise "a genuine zero score and threshold are present values"
+  let result = refused
+
+process proof.frontierIntakeIntegrity:
+  let slot = frontier.slot({
+    id = "p"
+    kind = "conjecture"
+  })
+  let positive = {
+    slot = "p"
+    type = "observation"
+    record = "first observation"
+    sign = 1
+  }
+  let negative = {
+    slot = "p"
+    type = "observation"
+    record = "second observation"
+    sign = -1
+  }
+  let conflict = {
+    slot = "p"
+    type = "observation"
+    record = "first observation"
+    sign = -1
+  }
+  let first = frontier.audit({
+    slots = [slot]
+    evidence = [positive, positive, negative]
+  })
+  let duplicate = at(first.decisions, 1)
+  let carried = at(first.slots, 0)
+  assert and(first.verdict == "admit", duplicate.disposition == "duplicate-observation", duplicate.submission == positive, duplicate.slot.support == 1)
+    otherwise "a repeat stays in the audit and has no second effect"
+  assert and(carried.support == 0, count(carried.observations) == 2, carried.kind == "conjecture")
+    otherwise "distinct signed observations sum and keep the original classification"
+  let resumed = frontier.audit({
+    slots = first.slots
+    evidence = [conflict, positive, negative]
+  })
+  let disputed = at(resumed.decisions, 0)
+  let repeat = at(resumed.decisions, 1)
+  let repeatNegative = at(resumed.decisions, 2)
+  assert and(resumed.slots == first.slots, disputed.disposition == "conflicting-observation", disputed.submission == conflict, repeat.disposition == "duplicate-observation", repeatNegative.disposition == "duplicate-observation")
+    otherwise "resuming from a snapshot retains both recorded signs and exposes a conflict"
+  let malformed = [
+    {
+      id = "p"
+      kind = "conjecture"
+      support = "0"
+    },
+    {
+      id = "p"
+      kind = "conjecture"
+      support = 1
+    },
+    {
+      id = "p"
+      kind = "unknown"
+      support = 0
+    },
+    {
+      id = "p"
+      kind = "conjecture"
+      deps = "premise"
+    },
+    {
+      id = "p"
+      kind = "conjecture"
+      support = 0
+      observations = [
+        {
+          record = "same record"
+          sign = 1
+        },
+        {
+          record = "same record"
+          sign = -1
+        }
+      ]
+    }
+  ]
+  let rejected = fold malformed as broken using ok = true:
+    let single = frontier.assess({
+      slot = broken
+      evidence = positive
+    })
+    let batch = frontier.audit({
+      slots = [slot, broken]
+      evidence = [positive]
+    })
+    assert and(single.disposition == "invalid-snapshot", single.slot == broken, batch.verdict == "refuse", batch.slots == [slot, broken])
+      otherwise "both entry points refuse malformed snapshots before changing any slot"
+    yield ok
+  let ambiguous = frontier.audit({
+    slots = [slot, slot]
+    evidence = [positive]
+  })
+  assert and(ambiguous.verdict == "refuse", ambiguous.slots == [slot, slot])
+    otherwise "the same claim identifier cannot name two slots in one snapshot"
+  let result = rejected
 
 process fixture.careObservation:
   let e = eventInput
@@ -2752,6 +2932,8 @@ process proof.photoAlbumDefaults:
 process proof.all:
   let result = {
     science = proof.science({ run = true })
+    experimentIntake = proof.experimentIntake({ run = true })
+    frontierIntakeIntegrity = proof.frontierIntakeIntegrity({ run = true })
     forgive = proof.forgive({ run = true })
     covenant = proof.covenant({ run = true })
     frontier = proof.frontier({ run = true })

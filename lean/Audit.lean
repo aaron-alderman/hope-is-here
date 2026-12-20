@@ -22,6 +22,11 @@ import Sharing
 #print axioms Frontier.undecided_intake_preserves_support
 #print axioms Frontier.recorded_observation_is_unit
 #print axioms Frontier.documented_established_challenge_is_queued
+#print axioms Frontier.recorded_key_preserves_slot
+#print axioms Frontier.replay_idempotent
+#print axioms Frontier.stream_retains_recorded_sign
+#print axioms Frontier.replay_after_other_submissions
+#print axioms Frontier.update_preserves_tally
 #print axioms Covenant.unconditional_stands
 #print axioms Covenant.disciplined_never_dissolves
 #print axioms Covenant.cannot_bind_another
