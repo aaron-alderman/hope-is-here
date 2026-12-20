@@ -34,6 +34,7 @@ let out;
 let frontierCases;
 let careCases;
 let sharingCases;
+let albumAccessCases;
 try {
   for (const f of ORDER) {
     execFileSync(lean, ['-o', path.join(tmp, `${f}.olean`), path.join(dir, `${f}.lean`)], { env });
@@ -44,7 +45,8 @@ try {
   const helpRows = execFileSync(lean, ['--run', path.join(dir, 'CareParity.lean')], { encoding: 'utf8', env });
   careCases = checkCareParity(repo, helpRows);
   const albumRows = execFileSync(lean, ['--run', path.join(dir, 'SharingParity.lean')], { encoding: 'utf8', env });
-  const albumCases = albumRows.trim().split(/\r?\n/).map((row) => {
+  const rowsByAlbum = albumRows.trim().split(/\r?\n/);
+  const albumCases = rowsByAlbum.filter((row) => !row.startsWith('access,')).map((row) => {
     const [choice, permission, record, expected] = row.split(',');
     return { choice, permission, record, expected };
   });
@@ -65,6 +67,25 @@ try {
     assert.equal(result, expected, `Photo album parity failed for ${choice}, ${permission}, ${record}`);
   }
   sharingCases = albumCases.length;
+  const accessRows = rowsByAlbum.filter((row) => row.startsWith('access,')).map((row) => {
+    const [, state, audience, viewer, hasLink, actions, action, savedCopy, verdict, copy] = row.split(',');
+    return { input: { state, audience, viewer, hasLink, actions, action, savedCopy }, expected: { verdict, savedCopy: copy } };
+  });
+  assert.equal(accessRows.length, 448);
+  assert.equal(new Set(accessRows.map(({ input }) => JSON.stringify(input))).size, accessRows.length);
+  for (let offset = 0; offset < accessRows.length; offset += 64) {
+    const batch = accessRows.slice(offset, offset + 64);
+    const run = spawnSync(process.execPath, [
+      'encounter/run.mjs', 'fixture.albumAccessMatrix', JSON.stringify({ cases: batch.map(({ input }) => input) }),
+    ], { cwd: repo, encoding: 'utf8' });
+    if (run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
+    const decisions = JSON.parse(run.stdout.slice(run.stdout.indexOf('\n') + 1));
+    assert.equal(decisions.length, batch.length);
+    for (const [i, { input, expected }] of batch.entries()) {
+      assert.deepEqual(decisions[i], expected, `Album access disagrees for ${JSON.stringify(input)}`);
+    }
+  }
+  albumAccessCases = accessRows.length;
 } finally {
   for (const f of ORDER) fs.rmSync(path.join(tmp, `${f}.olean`), { force: true });
   fs.rmdirSync(tmp);
@@ -83,7 +104,7 @@ const target = path.join(dir, 'audit.rel');
 const n = facts.filter((f) => f[1] === 'a').length;
 if (process.argv.includes('--check')) {
   const same = fs.existsSync(target) && fs.readFileSync(target, 'utf8') === body;
-  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? 'matches' : 'DIFFERS FROM'} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases.intake} intake cases and ${frontierCases.replaySteps} steps across ${frontierCases.streams} replay streams; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} cases`);
+  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? 'matches' : 'DIFFERS FROM'} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases.intake} intake cases and ${frontierCases.replaySteps} steps across ${frontierCases.streams} replay streams; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} proposal cases and ${albumAccessCases} access cases`);
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(target, body);

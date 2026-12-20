@@ -2978,6 +2978,95 @@ process fixture.photoAlbumMatrix:
   let result = fold eventInput.cases as item using rows = []:
     yield append(rows, fixture.photoAlbumDecision(item))
 
+process fixture.albumAccessRequest:
+  let e = eventInput
+  let state = e.state
+  let time = if(state == "before", 9, if(state == "start", 10, if(state == "expiry", 20, if(state == "expired", 21, 12))))
+  let choice = fixture.albumAudience(e.audience)
+  let grant = {
+    permission = {
+      id = "approval-1"
+      album = "family-album"
+      revision = "draft-1"
+      approved = true
+      audience = choice
+    }
+    startsAt = 10
+    expiresAt = if(state == "missing-expiry", null, 20)
+    actions = if(e.actions == "view-download", ["view", "download"], if(e.actions == "view-only", ["view"], []))
+    purpose = "family-sharing"
+  }
+  let revoked = sharing.revokePermission({
+    revokedPermissions = []
+    id = "approval-1"
+  })
+  let result = {
+    album = "family-album"
+    revision = if(state == "changed-album", "draft-2", "draft-1")
+    choice = if(state == "private-now", fixture.albumAudience("private"), choice)
+    grant = if(state == "missing-grant", null, grant)
+    selectedPermission = if(state == "replaced-grant", "approval-2", "approval-1")
+    viewer = e.viewer
+    hasLink = e.hasLink == "yes"
+    action = e.action
+    purpose = if(state == "wrong-purpose", "other-use", "family-sharing")
+    now = if(state == "missing-clock", null, if(state == "string-clock", "12", time))
+    readCurrent = state != "stale-state"
+    revokedPermissions = if(state == "missing-status", null, if(state == "revoked", revoked, []))
+    savedCopy = e.savedCopy == "yes"
+  }
+
+process fixture.albumAccessMatrix:
+  let result = fold eventInput.cases as item using rows = []:
+    yield append(rows, sharing.checkAccess(fixture.albumAccessRequest(item)))
+
+process proof.photoAlbumAccess:
+  let cases = [
+    ["before", "two-friends", "Lee", "no", "view-only", "view", "no", "refuse"],
+    ["start", "two-friends", "Lee", "no", "view-only", "view", "no", "permit"],
+    ["active", "two-friends", "Lee", "no", "view-only", "download", "no", "refuse"],
+    ["active", "two-friends", "Lee", "no", "view-download", "download", "no", "permit"],
+    ["expiry", "two-friends", "Lee", "no", "view-download", "view", "yes", "refuse"],
+    ["expired", "two-friends", "Lee", "no", "view-download", "download", "yes", "refuse"],
+    ["revoked", "two-friends", "Lee", "no", "view-download", "view", "yes", "refuse"],
+    ["revoked", "two-friends", "Lee", "no", "view-download", "download", "yes", "refuse"],
+    ["active", "two-friends", "Jo", "yes", "view-download", "view", "no", "refuse"],
+    ["active", "anyone-with-link", "", "yes", "view-only", "view", "no", "permit"],
+    ["active", "anyone-with-link", "", "no", "view-only", "view", "no", "refuse"],
+    ["active", "two-friends", "Lee", "no", "none", "view", "no", "refuse"],
+    ["active", "two-friends", "Lee", "no", "view-download", "redistribute", "no", "refuse"],
+    ["missing-grant", "two-friends", "Lee", "no", "view-download", "view", "no", "refuse"],
+    ["missing-expiry", "two-friends", "Lee", "no", "view-download", "view", "no", "refuse"],
+    ["missing-clock", "two-friends", "Lee", "no", "view-download", "view", "no", "refuse"],
+    ["string-clock", "two-friends", "Lee", "no", "view-download", "view", "no", "refuse"],
+    ["missing-status", "two-friends", "Lee", "no", "view-download", "view", "no", "refuse"],
+    ["stale-state", "two-friends", "Lee", "no", "view-download", "view", "no", "refuse"],
+    ["changed-album", "two-friends", "Lee", "no", "view-download", "view", "no", "refuse"],
+    ["private-now", "two-friends", "Lee", "no", "view-download", "view", "no", "refuse"],
+    ["replaced-grant", "two-friends", "Lee", "no", "view-download", "view", "no", "refuse"],
+    ["wrong-purpose", "two-friends", "Lee", "no", "view-download", "view", "no", "refuse"]
+  ]
+  let passed = fold cases as row using ok = true:
+    let decision = sharing.checkAccess(fixture.albumAccessRequest({
+      state = at(row, 0)
+      audience = at(row, 1)
+      viewer = at(row, 2)
+      hasLink = at(row, 3)
+      actions = at(row, 4)
+      action = at(row, 5)
+      savedCopy = at(row, 6)
+    }))
+    assert and(decision.verdict == at(row, 7), decision.savedCopy == if(at(row, 6) == "yes", "outside-service", "none-reported"))
+      otherwise "a request checks current permission without changing the saved-copy report"
+    yield ok
+  let revokeAgain = sharing.revokePermission({
+    revokedPermissions = ["approval-1"]
+    id = "approval-1"
+  })
+  assert revokeAgain == ["approval-1"]
+    otherwise "repeating the revocation leaves it in place exactly once"
+  let result = passed
+
 process proof.photoAlbumDefaults:
   let cases = [
     {
@@ -3081,6 +3170,7 @@ process proof.all:
     responsibleHelp = proof.responsibleHelp({ run = true })
     churchAIHelp = proof.churchAIHelp({ run = true })
     photoAlbumDefaults = proof.photoAlbumDefaults({ run = true })
+    photoAlbumAccess = proof.photoAlbumAccess({ run = true })
     relational = proof.relational({ run = true })
     aster = proof.aster({ run = true })
     attest = proof.attest({ run = true })

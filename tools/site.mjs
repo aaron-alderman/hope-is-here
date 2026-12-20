@@ -202,7 +202,33 @@ function renderPhotoAlbum() {
   });
   return `${section('s-photo-album-choices')}
 ${table(['Choice and permission', 'Encounter decision'], rows)}
-<p class="src2"><a href="evidence-technical.html#proof-photo-album-defaults">What Lean proves</a> · <a href="${sourceHref('encounter/modules/sharing.encounter')}">Encounter rules</a> · <a href="${sourceHref('lean/Sharing.lean')}">Lean source</a></p>`;
+<p class="src2"><a href="#s-photo-album-access">What happens when someone opens the album</a> · <a href="evidence-technical.html#proof-photo-album-defaults">What Lean proves about sharing</a> · <a href="${sourceHref('encounter/modules/sharing.encounter')}">Encounter rules</a> · <a href="${sourceHref('lean/Sharing.lean')}">Lean source</a></p>`;
+}
+
+function renderPhotoAlbumAccess() {
+  const cases = all('albumAccessCase');
+  const executed = spawnSync(process.execPath, [
+    'encounter/run.mjs', 'fixture.albumAccessMatrix',
+    JSON.stringify({ cases: cases.map(({ attrs }) => attrs) }),
+  ], { cwd: repo, encoding: 'utf8' });
+  if (executed.status !== 0) throw new Error(executed.error?.message || executed.stderr || executed.stdout);
+  const results = JSON.parse(executed.stdout.slice(executed.stdout.indexOf('\n') + 1));
+  if (!Array.isArray(results) || results.length !== cases.length) throw new Error('Incomplete album access comparison');
+  const rows = cases.map((item, i) => {
+    const { id, title, expected, savedCopy } = item.attrs;
+    const decision = results[i];
+    if (!['permit', 'refuse'].includes(expected) || decision.verdict !== expected ||
+        decision.savedCopy !== (savedCopy === 'yes' ? 'outside-service' : 'none-reported')) {
+      throw new Error(`Unexpected album access result for ${id}`);
+    }
+    return [`<strong id="${esc(id)}">${esc(title)}</strong><br>${text(item)}`,
+      decision.verdict === 'permit' ? 'Allowed' : 'Blocked',
+      decision.savedCopy === 'outside-service' ? 'Still outside the service’s control' : 'None reported'];
+  });
+  return `${section('s-photo-album-access')}
+${table(['New request', 'Encounter decision', 'Earlier saved copy'], rows)}
+${section('s-photo-album-live-enforcement')}
+<p class="src2"><a href="evidence-technical.html#proof-photo-album-access">What the checks establish</a> · <a href="${sourceHref('encounter/modules/sharing.encounter')}">Encounter rules</a> · <a href="${sourceHref('lean/Sharing.lean')}">Lean source</a></p>`;
 }
 
 // facts from the generated REL files
@@ -529,6 +555,7 @@ ${section('s-authoring')}
 ${section('s-no-hidden-defaults')}
 <p class="src2"><a href="${sourceHref('encounter/modules/aster.encounter')}">Check for permission to use a tool</a> · <a href="care.html#s-church-ai-handover">Task-specific permission in the Church on the Air case</a></p>
 ${renderPhotoAlbum()}
+${renderPhotoAlbumAccess()}
 <ol class="method-steps">${all('methodStep').map((step) =>
   `<li id="${esc(step.attrs.id)}"><strong>${esc(step.attrs.title)}</strong><p>${text(step)}</p></li>`).join('')}</ol>
 <h3>Worked applications</h3>
@@ -647,12 +674,17 @@ const pages = authoredPages.flatMap((page) => {
     basic.body = `${theoryOverview()}${readerBody(entry, { showQuestion: true })}`;
   }
   if (page.file === 'evidence.html') {
-    basic.body += pageMenu('Evidence intake and review', [
+    basic.body += pageMenu('Worked examples and verification', [
+      ['method-technical.html#s-photo-album-access', 'v0.4.10 photo album walkthrough'],
+      ['method-technical.html#s-photo-album-live-enforcement', 'What a live photo service still needs to enforce'],
       ['frontier-technical.html#s-disputed-care-review', 'v0.4.9 disputed-care walkthrough'],
       ['frontier-technical.html#s-disputed-care-limits', 'What the case still needs verified'],
       ['evidence-technical.html#s-intake-checks', 'v0.4.8 QA fixes and checks'],
       ['evidence-technical.html#s-independent-verification', 'What still needs independent verification'],
     ]);
+  }
+  if (page.file === 'method.html') {
+    basic.body += pageMenu('Photo album walkthrough', [['method-technical.html#s-photo-album-access', 'See what happens at expiry or after withdrawal']]);
   }
   if (page.file === 'frontier.html') {
     basic.body += pageMenu('A worked example', [['frontier-technical.html#s-disputed-care-review', 'See how a disputed care finding was corrected']]);

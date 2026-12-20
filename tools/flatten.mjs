@@ -58,6 +58,7 @@ const SCHEMA = {
   helpResponse: [['id', 'title', 'response'], []],
   churchHelpCase: [['id', 'title', 'mode', 'variant', 'capacity', 'expected'], []],
   albumCase: [['id', 'title', 'choice', 'permission', 'expected'], ['record']],
+  albumAccessCase: [['id', 'title', 'state', 'audience', 'viewer', 'actions', 'action', 'expected'], ['hasLink', 'savedCopy']],
   readingPlace: [['id', 'page', 'anchor'], []],
   readingPassage: [['id', 'fromPlace', 'toPlace', 'title'], []],
   readerEntry: [['id', 'page', 'question', 'why', 'answer', 'detail', 'detailLabel', 'source', 'sourceLabel'], ['place']],

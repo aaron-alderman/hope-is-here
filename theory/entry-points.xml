@@ -82,7 +82,7 @@
   <readerScene id="reader-hidden-defaults" entry="reader-method"
       question="How do I decide who can see my photos, and for how long?"
       why="A setting that saves one click can make the choice for you and for everyone in the photos. You should be able to see who can open the album before you share it, while you can still change your mind."
-      answer="Before you share, the app should tell you who can open the album, what they’re allowed to do with it and why, and when their access ends. You should be able to choose two friends or keep it private. If nobody has approved the choice, the album should stay unshared."
+      answer="You should be able to choose who can open the album, whether they can download a file, and when access ends. The app should check every time someone opens the album or asks for a download. Once permission ends or you withdraw it, the app should stop new access. Anyone who already saved a copy still has it."
       detail="method-technical.html#s-sharing-guarantee" detailLabel="See what the album check covers"
       source="encounter/modules/sharing.encounter" sourceLabel="Inspect the photo album sharing rules">
     <p>You send a link to a family photo album to two friends. You think those are the two people you’ve invited. The app is set to let anyone with the link open it, so a friend forwards it and people you’ve never met can see the photos.</p>
@@ -211,9 +211,9 @@
       recordHref="stewardship-technical.html#license" recordLabel="Read the credits and published terms"/>
   <readerGuarantee id="s-sharing-guarantee" reader="reader-hidden-defaults" title="Sharing permissions people can verify"
       commitment="An explicit grant names who can act, the action and resource it covers, the purpose, and when it expires. The interface shows those terms before approval, and enforcement uses the same authoritative record. An omitted setting cannot silently authorize an action."
-      verified="For a proposed share of an unpublished album, Lean proves that sharing requires an explicit choice and matching approval for the current album revision, and that the decision returns that audience. Encounter exercises missing permission, changed viewers and other cases. It agreed with Lean on the decision and audience in 256 cases."
-      pending="The album model still needs purpose and expiry enforcement, verification of who issued permission, and a read-time check using the same record the interface showed. A live service also needs to test changes or withdrawal after a share goes out."
-      artifact="proof-photo-album-defaults"/>
+      verified="Lean proves that a proposed share requires an explicit choice and matching approval. The access rules check each view or download against the current choice, allowed action, time window and revocation list. Encounter and Lean agree on 256 sharing proposals and 448 access cases. An existing copy stays outside the service’s control."
+      pending="A live service must authenticate who gave permission and who is asking, verify link possession, and use a trusted clock and current permission records at each delivery route, including cached routes. The model checks the declared purpose. What someone does after receiving the photo is outside that check."
+      artifact="proof-photo-album-defaults proof-photo-album-access" recordHref="method-technical.html#s-photo-album-access" recordLabel="See what changes at expiry or withdrawal"/>
   <readerGuarantee id="s-billing-guarantee" reader="reader-corrections" title="One cancellation state for confirmation and billing"
       commitment="Represent the cancellation and its effective time in one authoritative subscription state. At compile time, check that recurring billing paths require evidence of a billable subscription and service period. At runtime, recheck that condition against current state when authorizing each charge. Keep the confirmation tied to that state."
       verified="The Encounter records fixture demonstrates a related rule for a cancelled admission. Either delivery order leaves the admission inactive after both events are validated, and a stale replica is blocked from authorizing fresh action in the fixture. A separate remedy fixture checks that a finding can open a case without an appeal."

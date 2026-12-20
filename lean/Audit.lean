@@ -76,3 +76,13 @@ import Sharing
 #print axioms Sharing.stale_permission_cannot_share
 #print axioms Sharing.private_choice_cannot_share
 #print axioms Sharing.photo_album_examples
+#print axioms Sharing.revoke_idempotent
+#print axioms Sharing.access_before_start_refused
+#print axioms Sharing.access_at_or_after_expiry_refused
+#print axioms Sharing.revoked_permission_refuses_access
+#print axioms Sharing.action_needs_its_own_permission
+#print axioms Sharing.missing_current_revocations_refuses
+#print axioms Sharing.missing_grant_refuses_access
+#print axioms Sharing.stale_state_refuses_access
+#print axioms Sharing.prior_permission_refuses_access
+#print axioms Sharing.saved_copy_unchanged

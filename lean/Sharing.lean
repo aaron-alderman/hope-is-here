@@ -138,4 +138,113 @@ theorem photo_album_examples :
     assess (exampleProposal (some twoFriends)
       (some { examplePermission twoFriends with revision := "old-draft" })) = .refuse := by decide
 
+inductive AccessAction
+  | view | download
+  deriving DecidableEq
+
+structure AccessGrant where
+  permission : Permission
+  startsAt : Nat
+  expiresAt : Nat
+  actions : List AccessAction
+  purpose : String
+
+structure AccessRequest where
+  album : String
+  revision : String
+  choice : Option Audience
+  grant : Option AccessGrant
+  selectedPermission : String
+  viewer : String
+  hasLink : Bool
+  action : AccessAction
+  purpose : String
+  now : Option Nat
+  readCurrent : Bool
+  revokedPermissions : Option (List String)
+  savedCopy : Bool
+
+structure AccessDecision where
+  permitted : Bool
+  savedCopyOutsideService : Bool
+  deriving DecidableEq
+
+def audienceAllows (r : AccessRequest) (g : AccessGrant) : Bool :=
+  match assess ⟨r.album, r.revision, r.choice, some g.permission⟩ with
+  | .share a =>
+    match a.kind with
+    | .named => named r.viewer && a.people.contains r.viewer
+    | .anyoneWithLink => r.hasLink
+    | .privateAlbum => false
+  | _ => false
+
+def validTick (n : Nat) : Bool := n ≤ 9007199254740991
+
+def permitsAccess (r : AccessRequest) : Bool :=
+  match r.grant, r.now, r.revokedPermissions with
+  | some g, some now, some revoked =>
+    r.readCurrent && revoked.all named && !(revoked.contains g.permission.id) &&
+    r.selectedPermission == g.permission.id && named g.purpose && g.purpose == r.purpose &&
+    g.actions.contains r.action && audienceAllows r g &&
+    validTick now && validTick g.startsAt && validTick g.expiresAt &&
+    g.startsAt ≤ now && now < g.expiresAt
+  | _, _, _ => false
+
+def checkAccess (r : AccessRequest) : AccessDecision := ⟨permitsAccess r, r.savedCopy⟩
+
+def revokePermission (revoked : List String) (id : String) : List String :=
+  if id ∈ revoked then revoked else revoked ++ [id]
+
+theorem revoked_id_is_retained (revoked : List String) (id : String) :
+    id ∈ revokePermission revoked id := by
+  by_cases h : id ∈ revoked <;> simp [revokePermission, h]
+
+theorem revoke_idempotent (revoked : List String) (id : String) :
+    revokePermission (revokePermission revoked id) id = revokePermission revoked id := by
+  change (if id ∈ revokePermission revoked id then revokePermission revoked id else
+    revokePermission revoked id ++ [id]) = revokePermission revoked id
+  simp [revoked_id_is_retained]
+
+theorem access_before_start_refused (r : AccessRequest) (g : AccessGrant) (now : Nat)
+    (hg : r.grant = some g) (ht : r.now = some now) (early : now < g.startsAt) :
+    (checkAccess r).permitted = false := by
+  cases h : r.revokedPermissions <;> simp [checkAccess, permitsAccess, hg, ht, h, Nat.not_le.mpr early]
+
+theorem access_at_or_after_expiry_refused (r : AccessRequest) (g : AccessGrant) (now : Nat)
+    (hg : r.grant = some g) (ht : r.now = some now) (expired : g.expiresAt ≤ now) :
+    (checkAccess r).permitted = false := by
+  cases h : r.revokedPermissions <;> simp [checkAccess, permitsAccess, hg, ht, h, Nat.not_lt.mpr expired]
+
+theorem revoked_permission_refuses_access (r : AccessRequest) (g : AccessGrant) (revoked : List String)
+    (hg : r.grant = some g) :
+    (checkAccess { r with revokedPermissions := some (revokePermission revoked g.permission.id) }).permitted = false := by
+  cases h : r.now <;> simp [checkAccess, permitsAccess, hg, h, revoked_id_is_retained]
+
+theorem action_needs_its_own_permission (r : AccessRequest) (g : AccessGrant)
+    (hg : r.grant = some g) (missing : g.actions.contains r.action = false) :
+    (checkAccess r).permitted = false := by
+  have notGranted : r.action ∉ g.actions := by simpa using missing
+  cases ht : r.now <;> cases hr : r.revokedPermissions <;>
+    simp [checkAccess, permitsAccess, hg, ht, hr, notGranted]
+
+theorem missing_current_revocations_refuses (r : AccessRequest) (h : r.revokedPermissions = none) :
+    (checkAccess r).permitted = false := by
+  cases hg : r.grant <;> cases ht : r.now <;> simp [checkAccess, permitsAccess, h, hg, ht]
+
+theorem missing_grant_refuses_access (r : AccessRequest) (h : r.grant = none) :
+    (checkAccess r).permitted = false := by simp [checkAccess, permitsAccess, h]
+
+theorem stale_state_refuses_access (r : AccessRequest) (h : r.readCurrent = false) :
+    (checkAccess r).permitted = false := by
+  cases hg : r.grant <;> cases ht : r.now <;> cases hr : r.revokedPermissions <;>
+    simp [checkAccess, permitsAccess, h, hg, ht, hr]
+
+theorem prior_permission_refuses_access (r : AccessRequest) (g : AccessGrant)
+    (hg : r.grant = some g) (old : r.selectedPermission ≠ g.permission.id) :
+    (checkAccess r).permitted = false := by
+  cases ht : r.now <;> cases hr : r.revokedPermissions <;> simp [checkAccess, permitsAccess, hg, ht, hr, old]
+
+/-- A service refusal cannot change the report of a copy already held elsewhere. -/
+theorem saved_copy_unchanged (r : AccessRequest) : (checkAccess r).savedCopyOutsideService = r.savedCopy := rfl
+
 end Sharing

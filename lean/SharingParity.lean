@@ -28,3 +28,35 @@ def main : IO Unit := do
               | .anyoneWithLink => "anyone-with-link"
             s!"share:{kind}:{String.intercalate "/" audience.people}"
         IO.println s!"{choiceName},{permissionName},{record},{result}"
+
+  for state in ["before", "start", "active", "expiry", "expired", "revoked", "missing-status",
+      "stale-state", "missing-grant", "replaced-grant", "changed-album", "private-now", "wrong-purpose", "missing-clock"] do
+    for (audienceName, audience, viewer, hasLink) in [
+        ("two-friends", twoFriends, "Lee", false), ("two-friends", twoFriends, "Jo", true),
+        ("anyone-with-link", linkAudience, "", true), ("anyone-with-link", linkAudience, "", false)] do
+      for (actionGroup, actions) in [("view-only", [AccessAction.view]), ("view-download", [.view, .download])] do
+        for (actionName, action) in [("view", AccessAction.view), ("download", .download)] do
+          for savedCopy in [false, true] do
+            let grant : AccessGrant := ⟨examplePermission audience, 10, 20, actions, "family-sharing"⟩
+            let time := if state == "before" then 9 else if state == "start" then 10
+              else if state == "expiry" then 20 else if state == "expired" then 21 else 12
+            let request : AccessRequest := {
+              album := "family-album"
+              revision := if state == "changed-album" then "draft-2" else "draft-1"
+              choice := some (if state == "private-now" then privateAudience else audience)
+              grant := if state == "missing-grant" then none else some grant
+              selectedPermission := if state == "replaced-grant" then "approval-2" else "approval-1"
+              viewer := viewer
+              hasLink := hasLink
+              action := action
+              purpose := if state == "wrong-purpose" then "other-use" else "family-sharing"
+              now := if state == "missing-clock" then none else some time
+              readCurrent := state != "stale-state"
+              revokedPermissions := if state == "missing-status" then none
+                else some (if state == "revoked" then revokePermission [] "approval-1" else [])
+              savedCopy := savedCopy
+            }
+            let result := checkAccess request
+            let verdict := if result.permitted then "permit" else "refuse"
+            let copy := if result.savedCopyOutsideService then "outside-service" else "none-reported"
+            IO.println s!"access,{state},{audienceName},{viewer},{if hasLink then "yes" else "no"},{actionGroup},{actionName},{if savedCopy then "yes" else "no"},{verdict},{copy}"

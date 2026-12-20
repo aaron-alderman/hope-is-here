@@ -40,3 +40,49 @@ process sharing.decide:
     verdict = if(staysPrivate, "keep-private", if(allowed, "share", "refuse"))
     audience = if(allowed, chosen, null)
   }
+
+process sharing.validTick:
+  let n = eventInput
+  let numeric = core.finiteNumber(n)
+  let result = if(numeric, and(n >= 0, n <= 9007199254740991, (n % 1) == 0), false)
+
+process sharing.validRevocations:
+  let entries = if(isArray(eventInput), eventInput, [])
+  let named = fold entries as item using ok = true:
+    yield and(ok, core.named(item))
+  let result = and(isArray(eventInput), named)
+
+# The host authorizes the revoker and retains the resulting list. Repeating a
+# revocation is harmless. Restarting access requires a different permission ID.
+process sharing.revokePermission:
+  let e = eventInput
+  let valid = and(core.named(e.id), sharing.validRevocations(e.revokedPermissions))
+  let result = if(valid, if(includes(e.revokedPermissions, e.id), e.revokedPermissions, append(e.revokedPermissions, e.id)), null)
+
+# A decision for one service request. The host supplies current policy, time,
+# revocations and the verified viewer or link. Saved copies are outside this gate.
+process sharing.checkAccess:
+  let e = eventInput
+  let g = e.grant
+  let chosen = sharing.decide({
+    album = e.album
+    revision = e.revision
+    choice = e.choice
+    permission = g.permission
+  })
+  let actions = if(isArray(g.actions), g.actions, [])
+  let knownActions = fold actions as act using ok = true:
+    yield and(ok, includes(["view", "download"], act))
+  let permittedAction = and(isArray(g.actions), knownActions, includes(actions, e.action))
+  let scoped = and(chosen.verdict == "share", e.selectedPermission == g.permission.id, core.named(g.purpose), g.purpose == e.purpose)
+  let audience = chosen.audience
+  let viewerAllowed = if(audience.kind == "named", and(core.named(e.viewer), includes(audience.people, e.viewer)), and(audience.kind == "anyone-with-link", e.hasLink == true))
+  let hasClock = and(sharing.validTick(e.now), sharing.validTick(g.startsAt), sharing.validTick(g.expiresAt))
+  let inWindow = if(hasClock, and(g.startsAt <= e.now, e.now < g.expiresAt), false)
+  let current = and(e.readCurrent == true, sharing.validRevocations(e.revokedPermissions))
+  let live = if(current, not(includes(e.revokedPermissions, g.permission.id)), false)
+  let allowed = and(scoped, permittedAction, viewerAllowed, inWindow, live)
+  let result = {
+    verdict = if(allowed, "permit", "refuse")
+    savedCopy = if(e.savedCopy == true, "outside-service", "none-reported")
+  }

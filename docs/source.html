@@ -144,6 +144,28 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
     A missing choice refuses the share. Sharing requires an explicit choice and matching permission, and returns that exact audience. Changing the audience or using permission for an older album revision blocks sharing. A private choice for an unpublished album returns no audience.
     &lt;proof ref=&quot;lean:Sharing.missing_choice_refuses&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.missing_permission_cannot_share&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.share_requires_exact_choice_and_permission&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.changed_audience_needs_new_permission&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.stale_permission_cannot_share&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.private_choice_cannot_share&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.photo_album_examples&quot;/&gt;&lt;proof ref=&quot;module:proof.photoAlbumDefaults&quot;/&gt;
   &lt;/proofClaim&gt;
+  &lt;section id=&quot;s-photo-album-access&quot; title=&quot;Opening the album after it was shared&quot;&gt;
+    &lt;p&gt;In this model, every view and download request goes through the access check. It uses the album’s current sharing choice, selected permission, and revision. The request must match a named viewer or a verified link, the purpose, and the specific action allowed. For this example access starts at tick 10 and ends just before tick 20. A request at tick 20 is too late.&lt;/p&gt;
+    &lt;p&gt;Revocation adds the permission ID to the current revocation list. A second withdrawal leaves that entry in place. Encounter refuses the request when current permission or revocation state is unavailable. A newly granted share needs a new permission ID.&lt;/p&gt;
+    &lt;p&gt;View permission opens the album through the service. Download permission allows the service to send a file to save. Turning off downloads blocks that route. Someone who can view a photo may still be able to capture it. Expiry and revocation prevent new access through the service, while a copy already saved elsewhere remains outside its control.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;albumAccessCase id=&quot;album-access-before&quot; title=&quot;Lee opens the album before permission starts&quot; state=&quot;before&quot; audience=&quot;two-friends&quot; viewer=&quot;Lee&quot; actions=&quot;view-only&quot; action=&quot;view&quot; expected=&quot;refuse&quot;&gt;A current approval can have a future start time.&lt;/albumAccessCase&gt;
+  &lt;albumAccessCase id=&quot;album-access-start&quot; title=&quot;Lee opens it at the start time&quot; state=&quot;start&quot; audience=&quot;two-friends&quot; viewer=&quot;Lee&quot; actions=&quot;view-only&quot; action=&quot;view&quot; expected=&quot;permit&quot;&gt;The start time is included.&lt;/albumAccessCase&gt;
+  &lt;albumAccessCase id=&quot;album-access-view-only&quot; title=&quot;Lee tries to save a file with view-only permission&quot; state=&quot;active&quot; audience=&quot;two-friends&quot; viewer=&quot;Lee&quot; actions=&quot;view-only&quot; action=&quot;download&quot; expected=&quot;refuse&quot;&gt;Viewing and downloading have separate permissions.&lt;/albumAccessCase&gt;
+  &lt;albumAccessCase id=&quot;album-access-download&quot; title=&quot;Lee tries to save a file with download permission&quot; state=&quot;active&quot; audience=&quot;two-friends&quot; viewer=&quot;Lee&quot; actions=&quot;view-download&quot; action=&quot;download&quot; expected=&quot;permit&quot;&gt;The service allows that request while permission is current.&lt;/albumAccessCase&gt;
+  &lt;albumAccessCase id=&quot;album-access-expiry&quot; title=&quot;Lee opens it at the exact expiry time&quot; state=&quot;expiry&quot; audience=&quot;two-friends&quot; viewer=&quot;Lee&quot; actions=&quot;view-download&quot; action=&quot;view&quot; savedCopy=&quot;yes&quot; expected=&quot;refuse&quot;&gt;Viewing stops at expiry. An earlier saved copy stays outside the service.&lt;/albumAccessCase&gt;
+  &lt;albumAccessCase id=&quot;album-access-revoked-view&quot; title=&quot;Lee opens it after permission is withdrawn&quot; state=&quot;revoked&quot; audience=&quot;two-friends&quot; viewer=&quot;Lee&quot; actions=&quot;view-download&quot; action=&quot;view&quot; savedCopy=&quot;yes&quot; expected=&quot;refuse&quot;&gt;The album stays closed even though the expiry time hasn’t arrived.&lt;/albumAccessCase&gt;
+  &lt;albumAccessCase id=&quot;album-access-revoked-download&quot; title=&quot;Lee tries to download it again after withdrawal&quot; state=&quot;revoked&quot; audience=&quot;two-friends&quot; viewer=&quot;Lee&quot; actions=&quot;view-download&quot; action=&quot;download&quot; savedCopy=&quot;yes&quot; expected=&quot;refuse&quot;&gt;The service refuses the new download. The earlier file hasn’t been recalled.&lt;/albumAccessCase&gt;
+  &lt;albumAccessCase id=&quot;album-access-wrong-person&quot; title=&quot;Jo receives a forwarded link to Lee and Sam’s album&quot; state=&quot;active&quot; audience=&quot;two-friends&quot; viewer=&quot;Jo&quot; hasLink=&quot;yes&quot; actions=&quot;view-download&quot; action=&quot;view&quot; expected=&quot;refuse&quot;&gt;The link does not replace named access.&lt;/albumAccessCase&gt;
+  &lt;albumAccessCase id=&quot;album-access-stale&quot; title=&quot;The service can’t confirm the current permission&quot; state=&quot;stale-state&quot; audience=&quot;two-friends&quot; viewer=&quot;Lee&quot; actions=&quot;view-download&quot; action=&quot;view&quot; expected=&quot;refuse&quot;&gt;An old approval is insufficient for a new request.&lt;/albumAccessCase&gt;
+  &lt;section id=&quot;s-photo-album-live-enforcement&quot; title=&quot;What a live service still has to enforce&quot;&gt;
+    &lt;p&gt;A deployed service has to verify who gave permission, who is asking or whether they hold the right link, and who can revoke the permission. It has to use a trusted clock and consult current permission and revocation records before sending anything on every delivery route, including links that serve files directly and cached responses.&lt;/p&gt;
+    &lt;p&gt;That enforcement can stop new deliveries. A photo viewed on someone’s device may already have been captured. An earlier download or screenshot stays outside the service’s control.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;proofClaim id=&quot;proof-photo-album-access&quot; title=&quot;Album access ends at expiry or revocation&quot; scope=&quot;Lean theorems and Encounter fixtures · one new view or download request&quot;&gt;
+    Lean proves that access is refused before the start or at and after expiry, after revocation, without the requested action, with an old permission ID, or without current authority information. Repeating a revocation has the same effect as one withdrawal. The report of an already-saved copy stays unchanged. Encounter checks the cases against the supplied policy, time, identity or link and revocation list. The comparison covers 448 access cases. A deployed service still has to obtain trustworthy inputs and run the check at the point of delivery. It cannot use permission records to recall a file outside the service.
+    &lt;proof ref=&quot;lean:Sharing.access_before_start_refused&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.access_at_or_after_expiry_refused&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.revoked_permission_refuses_access&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.revoke_idempotent&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.action_needs_its_own_permission&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.missing_current_revocations_refuses&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.missing_grant_refuses_access&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.stale_state_refuses_access&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.prior_permission_refuses_access&quot;/&gt;&lt;proof ref=&quot;lean:Sharing.saved_copy_unchanged&quot;/&gt;&lt;proof ref=&quot;module:proof.photoAlbumAccess&quot;/&gt;
+  &lt;/proofClaim&gt;
 
   &lt;methodStep id=&quot;method-strike&quot; title=&quot;Strike&quot;&gt;State the terminal promise in terms of an observable outcome that matters to someone. Work backward to the necessary links.&lt;/methodStep&gt;
   &lt;methodStep id=&quot;method-bound&quot; title=&quot;Bound&quot;&gt;Name the situation, actors, effects, targets, and evidence in scope. Define what would break the promise and carry the remaining questions forward.&lt;/methodStep&gt;
@@ -250,7 +272,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
   &lt;readerScene id=&quot;reader-hidden-defaults&quot; entry=&quot;reader-method&quot;
       question=&quot;How do I decide who can see my photos, and for how long?&quot;
       why=&quot;A setting that saves one click can make the choice for you and for everyone in the photos. You should be able to see who can open the album before you share it, while you can still change your mind.&quot;
-      answer=&quot;Before you share, the app should tell you who can open the album, what they’re allowed to do with it and why, and when their access ends. You should be able to choose two friends or keep it private. If nobody has approved the choice, the album should stay unshared.&quot;
+      answer=&quot;You should be able to choose who can open the album, whether they can download a file, and when access ends. The app should check every time someone opens the album or asks for a download. Once permission ends or you withdraw it, the app should stop new access. Anyone who already saved a copy still has it.&quot;
       detail=&quot;method-technical.html#s-sharing-guarantee&quot; detailLabel=&quot;See what the album check covers&quot;
       source=&quot;encounter/modules/sharing.encounter&quot; sourceLabel=&quot;Inspect the photo album sharing rules&quot;&gt;
     &lt;p&gt;You send a link to a family photo album to two friends. You think those are the two people you’ve invited. The app is set to let anyone with the link open it, so a friend forwards it and people you’ve never met can see the photos.&lt;/p&gt;
@@ -379,9 +401,9 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
       recordHref=&quot;stewardship-technical.html#license&quot; recordLabel=&quot;Read the credits and published terms&quot;/&gt;
   &lt;readerGuarantee id=&quot;s-sharing-guarantee&quot; reader=&quot;reader-hidden-defaults&quot; title=&quot;Sharing permissions people can verify&quot;
       commitment=&quot;An explicit grant names who can act, the action and resource it covers, the purpose, and when it expires. The interface shows those terms before approval, and enforcement uses the same authoritative record. An omitted setting cannot silently authorize an action.&quot;
-      verified=&quot;For a proposed share of an unpublished album, Lean proves that sharing requires an explicit choice and matching approval for the current album revision, and that the decision returns that audience. Encounter exercises missing permission, changed viewers and other cases. It agreed with Lean on the decision and audience in 256 cases.&quot;
-      pending=&quot;The album model still needs purpose and expiry enforcement, verification of who issued permission, and a read-time check using the same record the interface showed. A live service also needs to test changes or withdrawal after a share goes out.&quot;
-      artifact=&quot;proof-photo-album-defaults&quot;/&gt;
+      verified=&quot;Lean proves that a proposed share requires an explicit choice and matching approval. The access rules check each view or download against the current choice, allowed action, time window and revocation list. Encounter and Lean agree on 256 sharing proposals and 448 access cases. An existing copy stays outside the service’s control.&quot;
+      pending=&quot;A live service must authenticate who gave permission and who is asking, verify link possession, and use a trusted clock and current permission records at each delivery route, including cached routes. The model checks the declared purpose. What someone does after receiving the photo is outside that check.&quot;
+      artifact=&quot;proof-photo-album-defaults proof-photo-album-access&quot; recordHref=&quot;method-technical.html#s-photo-album-access&quot; recordLabel=&quot;See what changes at expiry or withdrawal&quot;/&gt;
   &lt;readerGuarantee id=&quot;s-billing-guarantee&quot; reader=&quot;reader-corrections&quot; title=&quot;One cancellation state for confirmation and billing&quot;
       commitment=&quot;Represent the cancellation and its effective time in one authoritative subscription state. At compile time, check that recurring billing paths require evidence of a billable subscription and service period. At runtime, recheck that condition against current state when authorizing each charge. Keep the confirmation tied to that state.&quot;
       verified=&quot;The Encounter records fixture demonstrates a related rule for a cancelled admission. Either delivery order leaves the admission inactive after both events are validated, and a stale replica is blocked from authorizing fresh action in the fixture. A separate remedy fixture checks that a finding can open a case without an appeal.&quot;
@@ -4088,7 +4110,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 <details id="source-theory/theory.rel">
 <summary><code>theory/theory.rel</code></summary>
 <pre><code># Generated from theory/theory.xml, theory/authoring.xml, theory/applications.xml, theory/proofs.xml, theory/programme.xml, theory/records.xml, theory/provenance.xml, theory/walkthrough.xml, theory/evidence.xml, theory/journeys.xml, theory/entry-points.xml by tools/flatten.mjs. Do not edit; edit the XML.
-(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.9&quot;)
+(&quot;admission&quot;, &quot;version&quot;, &quot;0.4.10&quot;)
 (&quot;admission&quot;, &quot;date&quot;, &quot;2026-12-19&quot;)
 (&quot;admission&quot;, &quot;authors&quot;, &quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot;)
 (&quot;admission&quot;, &quot;direction&quot;, &quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot;)
@@ -4976,6 +4998,115 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;proof-photo-album-defaults&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.private_choice_cannot_share&quot;)
 (&quot;proof-photo-album-defaults&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.photo_album_examples&quot;)
 (&quot;proof-photo-album-defaults&quot;, &quot;provedBy&quot;, &quot;module:proof.photoAlbumDefaults&quot;)
+(&quot;s-photo-album-access&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-photo-album-access&quot;, &quot;title&quot;, &quot;Opening the album after it was shared&quot;)
+(&quot;s-photo-album-access&quot;, &quot;p1&quot;, &quot;In this model, every view and download request goes through the access check. It uses the album’s current sharing choice, selected permission, and revision. The request must match a named viewer or a verified link, the purpose, and the specific action allowed. For this example access starts at tick 10 and ends just before tick 20. A request at tick 20 is too late.&quot;)
+(&quot;s-photo-album-access&quot;, &quot;p2&quot;, &quot;Revocation adds the permission ID to the current revocation list. A second withdrawal leaves that entry in place. Encounter refuses the request when current permission or revocation state is unavailable. A newly granted share needs a new permission ID.&quot;)
+(&quot;s-photo-album-access&quot;, &quot;p3&quot;, &quot;View permission opens the album through the service. Download permission allows the service to send a file to save. Turning off downloads blocks that route. Someone who can view a photo may still be able to capture it. Expiry and revocation prevent new access through the service, while a copy already saved elsewhere remains outside its control.&quot;)
+(&quot;album-access-before&quot;, &quot;a&quot;, &quot;albumAccessCase&quot;)
+(&quot;album-access-before&quot;, &quot;title&quot;, &quot;Lee opens the album before permission starts&quot;)
+(&quot;album-access-before&quot;, &quot;state&quot;, &quot;before&quot;)
+(&quot;album-access-before&quot;, &quot;audience&quot;, &quot;two-friends&quot;)
+(&quot;album-access-before&quot;, &quot;viewer&quot;, &quot;Lee&quot;)
+(&quot;album-access-before&quot;, &quot;actions&quot;, &quot;view-only&quot;)
+(&quot;album-access-before&quot;, &quot;action&quot;, &quot;view&quot;)
+(&quot;album-access-before&quot;, &quot;expected&quot;, &quot;refuse&quot;)
+(&quot;album-access-before&quot;, &quot;text&quot;, &quot;A current approval can have a future start time.&quot;)
+(&quot;album-access-start&quot;, &quot;a&quot;, &quot;albumAccessCase&quot;)
+(&quot;album-access-start&quot;, &quot;title&quot;, &quot;Lee opens it at the start time&quot;)
+(&quot;album-access-start&quot;, &quot;state&quot;, &quot;start&quot;)
+(&quot;album-access-start&quot;, &quot;audience&quot;, &quot;two-friends&quot;)
+(&quot;album-access-start&quot;, &quot;viewer&quot;, &quot;Lee&quot;)
+(&quot;album-access-start&quot;, &quot;actions&quot;, &quot;view-only&quot;)
+(&quot;album-access-start&quot;, &quot;action&quot;, &quot;view&quot;)
+(&quot;album-access-start&quot;, &quot;expected&quot;, &quot;permit&quot;)
+(&quot;album-access-start&quot;, &quot;text&quot;, &quot;The start time is included.&quot;)
+(&quot;album-access-view-only&quot;, &quot;a&quot;, &quot;albumAccessCase&quot;)
+(&quot;album-access-view-only&quot;, &quot;title&quot;, &quot;Lee tries to save a file with view-only permission&quot;)
+(&quot;album-access-view-only&quot;, &quot;state&quot;, &quot;active&quot;)
+(&quot;album-access-view-only&quot;, &quot;audience&quot;, &quot;two-friends&quot;)
+(&quot;album-access-view-only&quot;, &quot;viewer&quot;, &quot;Lee&quot;)
+(&quot;album-access-view-only&quot;, &quot;actions&quot;, &quot;view-only&quot;)
+(&quot;album-access-view-only&quot;, &quot;action&quot;, &quot;download&quot;)
+(&quot;album-access-view-only&quot;, &quot;expected&quot;, &quot;refuse&quot;)
+(&quot;album-access-view-only&quot;, &quot;text&quot;, &quot;Viewing and downloading have separate permissions.&quot;)
+(&quot;album-access-download&quot;, &quot;a&quot;, &quot;albumAccessCase&quot;)
+(&quot;album-access-download&quot;, &quot;title&quot;, &quot;Lee tries to save a file with download permission&quot;)
+(&quot;album-access-download&quot;, &quot;state&quot;, &quot;active&quot;)
+(&quot;album-access-download&quot;, &quot;audience&quot;, &quot;two-friends&quot;)
+(&quot;album-access-download&quot;, &quot;viewer&quot;, &quot;Lee&quot;)
+(&quot;album-access-download&quot;, &quot;actions&quot;, &quot;view-download&quot;)
+(&quot;album-access-download&quot;, &quot;action&quot;, &quot;download&quot;)
+(&quot;album-access-download&quot;, &quot;expected&quot;, &quot;permit&quot;)
+(&quot;album-access-download&quot;, &quot;text&quot;, &quot;The service allows that request while permission is current.&quot;)
+(&quot;album-access-expiry&quot;, &quot;a&quot;, &quot;albumAccessCase&quot;)
+(&quot;album-access-expiry&quot;, &quot;title&quot;, &quot;Lee opens it at the exact expiry time&quot;)
+(&quot;album-access-expiry&quot;, &quot;state&quot;, &quot;expiry&quot;)
+(&quot;album-access-expiry&quot;, &quot;audience&quot;, &quot;two-friends&quot;)
+(&quot;album-access-expiry&quot;, &quot;viewer&quot;, &quot;Lee&quot;)
+(&quot;album-access-expiry&quot;, &quot;actions&quot;, &quot;view-download&quot;)
+(&quot;album-access-expiry&quot;, &quot;action&quot;, &quot;view&quot;)
+(&quot;album-access-expiry&quot;, &quot;savedCopy&quot;, &quot;yes&quot;)
+(&quot;album-access-expiry&quot;, &quot;expected&quot;, &quot;refuse&quot;)
+(&quot;album-access-expiry&quot;, &quot;text&quot;, &quot;Viewing stops at expiry. An earlier saved copy stays outside the service.&quot;)
+(&quot;album-access-revoked-view&quot;, &quot;a&quot;, &quot;albumAccessCase&quot;)
+(&quot;album-access-revoked-view&quot;, &quot;title&quot;, &quot;Lee opens it after permission is withdrawn&quot;)
+(&quot;album-access-revoked-view&quot;, &quot;state&quot;, &quot;revoked&quot;)
+(&quot;album-access-revoked-view&quot;, &quot;audience&quot;, &quot;two-friends&quot;)
+(&quot;album-access-revoked-view&quot;, &quot;viewer&quot;, &quot;Lee&quot;)
+(&quot;album-access-revoked-view&quot;, &quot;actions&quot;, &quot;view-download&quot;)
+(&quot;album-access-revoked-view&quot;, &quot;action&quot;, &quot;view&quot;)
+(&quot;album-access-revoked-view&quot;, &quot;savedCopy&quot;, &quot;yes&quot;)
+(&quot;album-access-revoked-view&quot;, &quot;expected&quot;, &quot;refuse&quot;)
+(&quot;album-access-revoked-view&quot;, &quot;text&quot;, &quot;The album stays closed even though the expiry time hasn’t arrived.&quot;)
+(&quot;album-access-revoked-download&quot;, &quot;a&quot;, &quot;albumAccessCase&quot;)
+(&quot;album-access-revoked-download&quot;, &quot;title&quot;, &quot;Lee tries to download it again after withdrawal&quot;)
+(&quot;album-access-revoked-download&quot;, &quot;state&quot;, &quot;revoked&quot;)
+(&quot;album-access-revoked-download&quot;, &quot;audience&quot;, &quot;two-friends&quot;)
+(&quot;album-access-revoked-download&quot;, &quot;viewer&quot;, &quot;Lee&quot;)
+(&quot;album-access-revoked-download&quot;, &quot;actions&quot;, &quot;view-download&quot;)
+(&quot;album-access-revoked-download&quot;, &quot;action&quot;, &quot;download&quot;)
+(&quot;album-access-revoked-download&quot;, &quot;savedCopy&quot;, &quot;yes&quot;)
+(&quot;album-access-revoked-download&quot;, &quot;expected&quot;, &quot;refuse&quot;)
+(&quot;album-access-revoked-download&quot;, &quot;text&quot;, &quot;The service refuses the new download. The earlier file hasn’t been recalled.&quot;)
+(&quot;album-access-wrong-person&quot;, &quot;a&quot;, &quot;albumAccessCase&quot;)
+(&quot;album-access-wrong-person&quot;, &quot;title&quot;, &quot;Jo receives a forwarded link to Lee and Sam’s album&quot;)
+(&quot;album-access-wrong-person&quot;, &quot;state&quot;, &quot;active&quot;)
+(&quot;album-access-wrong-person&quot;, &quot;audience&quot;, &quot;two-friends&quot;)
+(&quot;album-access-wrong-person&quot;, &quot;viewer&quot;, &quot;Jo&quot;)
+(&quot;album-access-wrong-person&quot;, &quot;hasLink&quot;, &quot;yes&quot;)
+(&quot;album-access-wrong-person&quot;, &quot;actions&quot;, &quot;view-download&quot;)
+(&quot;album-access-wrong-person&quot;, &quot;action&quot;, &quot;view&quot;)
+(&quot;album-access-wrong-person&quot;, &quot;expected&quot;, &quot;refuse&quot;)
+(&quot;album-access-wrong-person&quot;, &quot;text&quot;, &quot;The link does not replace named access.&quot;)
+(&quot;album-access-stale&quot;, &quot;a&quot;, &quot;albumAccessCase&quot;)
+(&quot;album-access-stale&quot;, &quot;title&quot;, &quot;The service can’t confirm the current permission&quot;)
+(&quot;album-access-stale&quot;, &quot;state&quot;, &quot;stale-state&quot;)
+(&quot;album-access-stale&quot;, &quot;audience&quot;, &quot;two-friends&quot;)
+(&quot;album-access-stale&quot;, &quot;viewer&quot;, &quot;Lee&quot;)
+(&quot;album-access-stale&quot;, &quot;actions&quot;, &quot;view-download&quot;)
+(&quot;album-access-stale&quot;, &quot;action&quot;, &quot;view&quot;)
+(&quot;album-access-stale&quot;, &quot;expected&quot;, &quot;refuse&quot;)
+(&quot;album-access-stale&quot;, &quot;text&quot;, &quot;An old approval is insufficient for a new request.&quot;)
+(&quot;s-photo-album-live-enforcement&quot;, &quot;a&quot;, &quot;section&quot;)
+(&quot;s-photo-album-live-enforcement&quot;, &quot;title&quot;, &quot;What a live service still has to enforce&quot;)
+(&quot;s-photo-album-live-enforcement&quot;, &quot;p1&quot;, &quot;A deployed service has to verify who gave permission, who is asking or whether they hold the right link, and who can revoke the permission. It has to use a trusted clock and consult current permission and revocation records before sending anything on every delivery route, including links that serve files directly and cached responses.&quot;)
+(&quot;s-photo-album-live-enforcement&quot;, &quot;p2&quot;, &quot;That enforcement can stop new deliveries. A photo viewed on someone’s device may already have been captured. An earlier download or screenshot stays outside the service’s control.&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;a&quot;, &quot;proofClaim&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;title&quot;, &quot;Album access ends at expiry or revocation&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;scope&quot;, &quot;Lean theorems and Encounter fixtures · one new view or download request&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;text&quot;, &quot;Lean proves that access is refused before the start or at and after expiry, after revocation, without the requested action, with an old permission ID, or without current authority information. Repeating a revocation has the same effect as one withdrawal. The report of an already-saved copy stays unchanged. Encounter checks the cases against the supplied policy, time, identity or link and revocation list. The comparison covers 448 access cases. A deployed service still has to obtain trustworthy inputs and run the check at the point of delivery. It cannot use permission records to recall a file outside the service.&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.access_before_start_refused&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.access_at_or_after_expiry_refused&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.revoked_permission_refuses_access&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.revoke_idempotent&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.action_needs_its_own_permission&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.missing_current_revocations_refuses&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.missing_grant_refuses_access&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.stale_state_refuses_access&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.prior_permission_refuses_access&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;provedBy&quot;, &quot;lean:Sharing.saved_copy_unchanged&quot;)
+(&quot;proof-photo-album-access&quot;, &quot;provedBy&quot;, &quot;module:proof.photoAlbumAccess&quot;)
 (&quot;method-strike&quot;, &quot;a&quot;, &quot;methodStep&quot;)
 (&quot;method-strike&quot;, &quot;title&quot;, &quot;Strike&quot;)
 (&quot;method-strike&quot;, &quot;text&quot;, &quot;State the terminal promise in terms of an observable outcome that matters to someone. Work backward to the necessary links.&quot;)
@@ -6562,7 +6693,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;reader-hidden-defaults&quot;, &quot;entry&quot;, &quot;reader-method&quot;)
 (&quot;reader-hidden-defaults&quot;, &quot;question&quot;, &quot;How do I decide who can see my photos, and for how long?&quot;)
 (&quot;reader-hidden-defaults&quot;, &quot;why&quot;, &quot;A setting that saves one click can make the choice for you and for everyone in the photos. You should be able to see who can open the album before you share it, while you can still change your mind.&quot;)
-(&quot;reader-hidden-defaults&quot;, &quot;answer&quot;, &quot;Before you share, the app should tell you who can open the album, what they’re allowed to do with it and why, and when their access ends. You should be able to choose two friends or keep it private. If nobody has approved the choice, the album should stay unshared.&quot;)
+(&quot;reader-hidden-defaults&quot;, &quot;answer&quot;, &quot;You should be able to choose who can open the album, whether they can download a file, and when access ends. The app should check every time someone opens the album or asks for a download. Once permission ends or you withdraw it, the app should stop new access. Anyone who already saved a copy still has it.&quot;)
 (&quot;reader-hidden-defaults&quot;, &quot;detail&quot;, &quot;method-technical.html#s-sharing-guarantee&quot;)
 (&quot;reader-hidden-defaults&quot;, &quot;detailLabel&quot;, &quot;See what the album check covers&quot;)
 (&quot;reader-hidden-defaults&quot;, &quot;source&quot;, &quot;encounter/modules/sharing.encounter&quot;)
@@ -6747,9 +6878,11 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 (&quot;s-sharing-guarantee&quot;, &quot;reader&quot;, &quot;reader-hidden-defaults&quot;)
 (&quot;s-sharing-guarantee&quot;, &quot;title&quot;, &quot;Sharing permissions people can verify&quot;)
 (&quot;s-sharing-guarantee&quot;, &quot;commitment&quot;, &quot;An explicit grant names who can act, the action and resource it covers, the purpose, and when it expires. The interface shows those terms before approval, and enforcement uses the same authoritative record. An omitted setting cannot silently authorize an action.&quot;)
-(&quot;s-sharing-guarantee&quot;, &quot;verified&quot;, &quot;For a proposed share of an unpublished album, Lean proves that sharing requires an explicit choice and matching approval for the current album revision, and that the decision returns that audience. Encounter exercises missing permission, changed viewers and other cases. It agreed with Lean on the decision and audience in 256 cases.&quot;)
-(&quot;s-sharing-guarantee&quot;, &quot;pending&quot;, &quot;The album model still needs purpose and expiry enforcement, verification of who issued permission, and a read-time check using the same record the interface showed. A live service also needs to test changes or withdrawal after a share goes out.&quot;)
-(&quot;s-sharing-guarantee&quot;, &quot;artifact&quot;, &quot;proof-photo-album-defaults&quot;)
+(&quot;s-sharing-guarantee&quot;, &quot;verified&quot;, &quot;Lean proves that a proposed share requires an explicit choice and matching approval. The access rules check each view or download against the current choice, allowed action, time window and revocation list. Encounter and Lean agree on 256 sharing proposals and 448 access cases. An existing copy stays outside the service’s control.&quot;)
+(&quot;s-sharing-guarantee&quot;, &quot;pending&quot;, &quot;A live service must authenticate who gave permission and who is asking, verify link possession, and use a trusted clock and current permission records at each delivery route, including cached routes. The model checks the declared purpose. What someone does after receiving the photo is outside that check.&quot;)
+(&quot;s-sharing-guarantee&quot;, &quot;artifact&quot;, &quot;proof-photo-album-defaults proof-photo-album-access&quot;)
+(&quot;s-sharing-guarantee&quot;, &quot;recordHref&quot;, &quot;method-technical.html#s-photo-album-access&quot;)
+(&quot;s-sharing-guarantee&quot;, &quot;recordLabel&quot;, &quot;See what changes at expiry or withdrawal&quot;)
 (&quot;s-billing-guarantee&quot;, &quot;a&quot;, &quot;readerGuarantee&quot;)
 (&quot;s-billing-guarantee&quot;, &quot;reader&quot;, &quot;reader-corrections&quot;)
 (&quot;s-billing-guarantee&quot;, &quot;title&quot;, &quot;One cancellation state for confirmation and billing&quot;)
@@ -6808,7 +6941,7 @@ pre{margin:0;padding:14px;overflow:auto;max-height:65vh;background:#080f23;borde
 &lt;!-- Hope is here: the admission theory. This file is canonical: structure and prose. The thesis is quoted as Aaron wrote it.
      tools/flatten.mjs turns it into positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
      Proofs: lean/ (the language of proof). Executable model: encounter/. Site: docs/ (generated). Seal: seal.rel. --&gt;
-&lt;theory id=&quot;admission&quot; version=&quot;0.4.9&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
+&lt;theory id=&quot;admission&quot; version=&quot;0.4.10&quot; date=&quot;2026-12-19&quot; authors=&quot;Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok&quot; direction=&quot;An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.&quot; title=&quot;Admission: a meta-theory, and a first candidate&quot;&gt;
 
   &lt;section id=&quot;s-preface&quot; title=&quot;What this is&quot;&gt;
     &lt;p&gt;Admission is not a “theory of everything.” It is a theory of how any theory, including itself, earns the right to say something.&lt;/p&gt;
@@ -10708,6 +10841,52 @@ process sharing.decide:
     verdict = if(staysPrivate, &quot;keep-private&quot;, if(allowed, &quot;share&quot;, &quot;refuse&quot;))
     audience = if(allowed, chosen, null)
   }
+
+process sharing.validTick:
+  let n = eventInput
+  let numeric = core.finiteNumber(n)
+  let result = if(numeric, and(n &gt;= 0, n &lt;= 9007199254740991, (n % 1) == 0), false)
+
+process sharing.validRevocations:
+  let entries = if(isArray(eventInput), eventInput, [])
+  let named = fold entries as item using ok = true:
+    yield and(ok, core.named(item))
+  let result = and(isArray(eventInput), named)
+
+# The host authorizes the revoker and retains the resulting list. Repeating a
+# revocation is harmless. Restarting access requires a different permission ID.
+process sharing.revokePermission:
+  let e = eventInput
+  let valid = and(core.named(e.id), sharing.validRevocations(e.revokedPermissions))
+  let result = if(valid, if(includes(e.revokedPermissions, e.id), e.revokedPermissions, append(e.revokedPermissions, e.id)), null)
+
+# A decision for one service request. The host supplies current policy, time,
+# revocations and the verified viewer or link. Saved copies are outside this gate.
+process sharing.checkAccess:
+  let e = eventInput
+  let g = e.grant
+  let chosen = sharing.decide({
+    album = e.album
+    revision = e.revision
+    choice = e.choice
+    permission = g.permission
+  })
+  let actions = if(isArray(g.actions), g.actions, [])
+  let knownActions = fold actions as act using ok = true:
+    yield and(ok, includes([&quot;view&quot;, &quot;download&quot;], act))
+  let permittedAction = and(isArray(g.actions), knownActions, includes(actions, e.action))
+  let scoped = and(chosen.verdict == &quot;share&quot;, e.selectedPermission == g.permission.id, core.named(g.purpose), g.purpose == e.purpose)
+  let audience = chosen.audience
+  let viewerAllowed = if(audience.kind == &quot;named&quot;, and(core.named(e.viewer), includes(audience.people, e.viewer)), and(audience.kind == &quot;anyone-with-link&quot;, e.hasLink == true))
+  let hasClock = and(sharing.validTick(e.now), sharing.validTick(g.startsAt), sharing.validTick(g.expiresAt))
+  let inWindow = if(hasClock, and(g.startsAt &lt;= e.now, e.now &lt; g.expiresAt), false)
+  let current = and(e.readCurrent == true, sharing.validRevocations(e.revokedPermissions))
+  let live = if(current, not(includes(e.revokedPermissions, g.permission.id)), false)
+  let allowed = and(scoped, permittedAction, viewerAllowed, inWindow, live)
+  let result = {
+    verdict = if(allowed, &quot;permit&quot;, &quot;refuse&quot;)
+    savedCopy = if(e.savedCopy == true, &quot;outside-service&quot;, &quot;none-reported&quot;)
+  }
 </code></pre>
 </details>
 
@@ -13964,6 +14143,95 @@ process fixture.photoAlbumMatrix:
   let result = fold eventInput.cases as item using rows = []:
     yield append(rows, fixture.photoAlbumDecision(item))
 
+process fixture.albumAccessRequest:
+  let e = eventInput
+  let state = e.state
+  let time = if(state == &quot;before&quot;, 9, if(state == &quot;start&quot;, 10, if(state == &quot;expiry&quot;, 20, if(state == &quot;expired&quot;, 21, 12))))
+  let choice = fixture.albumAudience(e.audience)
+  let grant = {
+    permission = {
+      id = &quot;approval-1&quot;
+      album = &quot;family-album&quot;
+      revision = &quot;draft-1&quot;
+      approved = true
+      audience = choice
+    }
+    startsAt = 10
+    expiresAt = if(state == &quot;missing-expiry&quot;, null, 20)
+    actions = if(e.actions == &quot;view-download&quot;, [&quot;view&quot;, &quot;download&quot;], if(e.actions == &quot;view-only&quot;, [&quot;view&quot;], []))
+    purpose = &quot;family-sharing&quot;
+  }
+  let revoked = sharing.revokePermission({
+    revokedPermissions = []
+    id = &quot;approval-1&quot;
+  })
+  let result = {
+    album = &quot;family-album&quot;
+    revision = if(state == &quot;changed-album&quot;, &quot;draft-2&quot;, &quot;draft-1&quot;)
+    choice = if(state == &quot;private-now&quot;, fixture.albumAudience(&quot;private&quot;), choice)
+    grant = if(state == &quot;missing-grant&quot;, null, grant)
+    selectedPermission = if(state == &quot;replaced-grant&quot;, &quot;approval-2&quot;, &quot;approval-1&quot;)
+    viewer = e.viewer
+    hasLink = e.hasLink == &quot;yes&quot;
+    action = e.action
+    purpose = if(state == &quot;wrong-purpose&quot;, &quot;other-use&quot;, &quot;family-sharing&quot;)
+    now = if(state == &quot;missing-clock&quot;, null, if(state == &quot;string-clock&quot;, &quot;12&quot;, time))
+    readCurrent = state != &quot;stale-state&quot;
+    revokedPermissions = if(state == &quot;missing-status&quot;, null, if(state == &quot;revoked&quot;, revoked, []))
+    savedCopy = e.savedCopy == &quot;yes&quot;
+  }
+
+process fixture.albumAccessMatrix:
+  let result = fold eventInput.cases as item using rows = []:
+    yield append(rows, sharing.checkAccess(fixture.albumAccessRequest(item)))
+
+process proof.photoAlbumAccess:
+  let cases = [
+    [&quot;before&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-only&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;start&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-only&quot;, &quot;view&quot;, &quot;no&quot;, &quot;permit&quot;],
+    [&quot;active&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-only&quot;, &quot;download&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;active&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;download&quot;, &quot;no&quot;, &quot;permit&quot;],
+    [&quot;expiry&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;view&quot;, &quot;yes&quot;, &quot;refuse&quot;],
+    [&quot;expired&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;download&quot;, &quot;yes&quot;, &quot;refuse&quot;],
+    [&quot;revoked&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;view&quot;, &quot;yes&quot;, &quot;refuse&quot;],
+    [&quot;revoked&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;download&quot;, &quot;yes&quot;, &quot;refuse&quot;],
+    [&quot;active&quot;, &quot;two-friends&quot;, &quot;Jo&quot;, &quot;yes&quot;, &quot;view-download&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;active&quot;, &quot;anyone-with-link&quot;, &quot;&quot;, &quot;yes&quot;, &quot;view-only&quot;, &quot;view&quot;, &quot;no&quot;, &quot;permit&quot;],
+    [&quot;active&quot;, &quot;anyone-with-link&quot;, &quot;&quot;, &quot;no&quot;, &quot;view-only&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;active&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;none&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;active&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;redistribute&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;missing-grant&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;missing-expiry&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;missing-clock&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;string-clock&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;missing-status&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;stale-state&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;changed-album&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;private-now&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;replaced-grant&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;],
+    [&quot;wrong-purpose&quot;, &quot;two-friends&quot;, &quot;Lee&quot;, &quot;no&quot;, &quot;view-download&quot;, &quot;view&quot;, &quot;no&quot;, &quot;refuse&quot;]
+  ]
+  let passed = fold cases as row using ok = true:
+    let decision = sharing.checkAccess(fixture.albumAccessRequest({
+      state = at(row, 0)
+      audience = at(row, 1)
+      viewer = at(row, 2)
+      hasLink = at(row, 3)
+      actions = at(row, 4)
+      action = at(row, 5)
+      savedCopy = at(row, 6)
+    }))
+    assert and(decision.verdict == at(row, 7), decision.savedCopy == if(at(row, 6) == &quot;yes&quot;, &quot;outside-service&quot;, &quot;none-reported&quot;))
+      otherwise &quot;a request checks current permission without changing the saved-copy report&quot;
+    yield ok
+  let revokeAgain = sharing.revokePermission({
+    revokedPermissions = [&quot;approval-1&quot;]
+    id = &quot;approval-1&quot;
+  })
+  assert revokeAgain == [&quot;approval-1&quot;]
+    otherwise &quot;repeating the revocation leaves it in place exactly once&quot;
+  let result = passed
+
 process proof.photoAlbumDefaults:
   let cases = [
     {
@@ -14067,6 +14335,7 @@ process proof.all:
     responsibleHelp = proof.responsibleHelp({ run = true })
     churchAIHelp = proof.churchAIHelp({ run = true })
     photoAlbumDefaults = proof.photoAlbumDefaults({ run = true })
+    photoAlbumAccess = proof.photoAlbumAccess({ run = true })
     relational = proof.relational({ run = true })
     aster = proof.aster({ run = true })
     attest = proof.attest({ run = true })
@@ -14172,6 +14441,16 @@ import Sharing
 #print axioms Sharing.stale_permission_cannot_share
 #print axioms Sharing.private_choice_cannot_share
 #print axioms Sharing.photo_album_examples
+#print axioms Sharing.revoke_idempotent
+#print axioms Sharing.access_before_start_refused
+#print axioms Sharing.access_at_or_after_expiry_refused
+#print axioms Sharing.revoked_permission_refuses_access
+#print axioms Sharing.action_needs_its_own_permission
+#print axioms Sharing.missing_current_revocations_refuses
+#print axioms Sharing.missing_grant_refuses_access
+#print axioms Sharing.stale_state_refuses_access
+#print axioms Sharing.prior_permission_refuses_access
+#print axioms Sharing.saved_copy_unchanged
 </code></pre>
 </details>
 
@@ -15395,6 +15674,115 @@ theorem photo_album_examples :
     assess (exampleProposal (some twoFriends)
       (some { examplePermission twoFriends with revision := &quot;old-draft&quot; })) = .refuse := by decide
 
+inductive AccessAction
+  | view | download
+  deriving DecidableEq
+
+structure AccessGrant where
+  permission : Permission
+  startsAt : Nat
+  expiresAt : Nat
+  actions : List AccessAction
+  purpose : String
+
+structure AccessRequest where
+  album : String
+  revision : String
+  choice : Option Audience
+  grant : Option AccessGrant
+  selectedPermission : String
+  viewer : String
+  hasLink : Bool
+  action : AccessAction
+  purpose : String
+  now : Option Nat
+  readCurrent : Bool
+  revokedPermissions : Option (List String)
+  savedCopy : Bool
+
+structure AccessDecision where
+  permitted : Bool
+  savedCopyOutsideService : Bool
+  deriving DecidableEq
+
+def audienceAllows (r : AccessRequest) (g : AccessGrant) : Bool :=
+  match assess ⟨r.album, r.revision, r.choice, some g.permission⟩ with
+  | .share a =&gt;
+    match a.kind with
+    | .named =&gt; named r.viewer &amp;&amp; a.people.contains r.viewer
+    | .anyoneWithLink =&gt; r.hasLink
+    | .privateAlbum =&gt; false
+  | _ =&gt; false
+
+def validTick (n : Nat) : Bool := n ≤ 9007199254740991
+
+def permitsAccess (r : AccessRequest) : Bool :=
+  match r.grant, r.now, r.revokedPermissions with
+  | some g, some now, some revoked =&gt;
+    r.readCurrent &amp;&amp; revoked.all named &amp;&amp; !(revoked.contains g.permission.id) &amp;&amp;
+    r.selectedPermission == g.permission.id &amp;&amp; named g.purpose &amp;&amp; g.purpose == r.purpose &amp;&amp;
+    g.actions.contains r.action &amp;&amp; audienceAllows r g &amp;&amp;
+    validTick now &amp;&amp; validTick g.startsAt &amp;&amp; validTick g.expiresAt &amp;&amp;
+    g.startsAt ≤ now &amp;&amp; now &lt; g.expiresAt
+  | _, _, _ =&gt; false
+
+def checkAccess (r : AccessRequest) : AccessDecision := ⟨permitsAccess r, r.savedCopy⟩
+
+def revokePermission (revoked : List String) (id : String) : List String :=
+  if id ∈ revoked then revoked else revoked ++ [id]
+
+theorem revoked_id_is_retained (revoked : List String) (id : String) :
+    id ∈ revokePermission revoked id := by
+  by_cases h : id ∈ revoked &lt;;&gt; simp [revokePermission, h]
+
+theorem revoke_idempotent (revoked : List String) (id : String) :
+    revokePermission (revokePermission revoked id) id = revokePermission revoked id := by
+  change (if id ∈ revokePermission revoked id then revokePermission revoked id else
+    revokePermission revoked id ++ [id]) = revokePermission revoked id
+  simp [revoked_id_is_retained]
+
+theorem access_before_start_refused (r : AccessRequest) (g : AccessGrant) (now : Nat)
+    (hg : r.grant = some g) (ht : r.now = some now) (early : now &lt; g.startsAt) :
+    (checkAccess r).permitted = false := by
+  cases h : r.revokedPermissions &lt;;&gt; simp [checkAccess, permitsAccess, hg, ht, h, Nat.not_le.mpr early]
+
+theorem access_at_or_after_expiry_refused (r : AccessRequest) (g : AccessGrant) (now : Nat)
+    (hg : r.grant = some g) (ht : r.now = some now) (expired : g.expiresAt ≤ now) :
+    (checkAccess r).permitted = false := by
+  cases h : r.revokedPermissions &lt;;&gt; simp [checkAccess, permitsAccess, hg, ht, h, Nat.not_lt.mpr expired]
+
+theorem revoked_permission_refuses_access (r : AccessRequest) (g : AccessGrant) (revoked : List String)
+    (hg : r.grant = some g) :
+    (checkAccess { r with revokedPermissions := some (revokePermission revoked g.permission.id) }).permitted = false := by
+  cases h : r.now &lt;;&gt; simp [checkAccess, permitsAccess, hg, h, revoked_id_is_retained]
+
+theorem action_needs_its_own_permission (r : AccessRequest) (g : AccessGrant)
+    (hg : r.grant = some g) (missing : g.actions.contains r.action = false) :
+    (checkAccess r).permitted = false := by
+  have notGranted : r.action ∉ g.actions := by simpa using missing
+  cases ht : r.now &lt;;&gt; cases hr : r.revokedPermissions &lt;;&gt;
+    simp [checkAccess, permitsAccess, hg, ht, hr, notGranted]
+
+theorem missing_current_revocations_refuses (r : AccessRequest) (h : r.revokedPermissions = none) :
+    (checkAccess r).permitted = false := by
+  cases hg : r.grant &lt;;&gt; cases ht : r.now &lt;;&gt; simp [checkAccess, permitsAccess, h, hg, ht]
+
+theorem missing_grant_refuses_access (r : AccessRequest) (h : r.grant = none) :
+    (checkAccess r).permitted = false := by simp [checkAccess, permitsAccess, h]
+
+theorem stale_state_refuses_access (r : AccessRequest) (h : r.readCurrent = false) :
+    (checkAccess r).permitted = false := by
+  cases hg : r.grant &lt;;&gt; cases ht : r.now &lt;;&gt; cases hr : r.revokedPermissions &lt;;&gt;
+    simp [checkAccess, permitsAccess, h, hg, ht, hr]
+
+theorem prior_permission_refuses_access (r : AccessRequest) (g : AccessGrant)
+    (hg : r.grant = some g) (old : r.selectedPermission ≠ g.permission.id) :
+    (checkAccess r).permitted = false := by
+  cases ht : r.now &lt;;&gt; cases hr : r.revokedPermissions &lt;;&gt; simp [checkAccess, permitsAccess, hg, ht, hr, old]
+
+/-- A service refusal cannot change the report of a copy already held elsewhere. -/
+theorem saved_copy_unchanged (r : AccessRequest) : (checkAccess r).savedCopyOutsideService = r.savedCopy := rfl
+
 end Sharing
 </code></pre>
 </details>
@@ -15431,6 +15819,38 @@ def main : IO Unit := do
               | .anyoneWithLink =&gt; &quot;anyone-with-link&quot;
             s!&quot;share:{kind}:{String.intercalate &quot;/&quot; audience.people}&quot;
         IO.println s!&quot;{choiceName},{permissionName},{record},{result}&quot;
+
+  for state in [&quot;before&quot;, &quot;start&quot;, &quot;active&quot;, &quot;expiry&quot;, &quot;expired&quot;, &quot;revoked&quot;, &quot;missing-status&quot;,
+      &quot;stale-state&quot;, &quot;missing-grant&quot;, &quot;replaced-grant&quot;, &quot;changed-album&quot;, &quot;private-now&quot;, &quot;wrong-purpose&quot;, &quot;missing-clock&quot;] do
+    for (audienceName, audience, viewer, hasLink) in [
+        (&quot;two-friends&quot;, twoFriends, &quot;Lee&quot;, false), (&quot;two-friends&quot;, twoFriends, &quot;Jo&quot;, true),
+        (&quot;anyone-with-link&quot;, linkAudience, &quot;&quot;, true), (&quot;anyone-with-link&quot;, linkAudience, &quot;&quot;, false)] do
+      for (actionGroup, actions) in [(&quot;view-only&quot;, [AccessAction.view]), (&quot;view-download&quot;, [.view, .download])] do
+        for (actionName, action) in [(&quot;view&quot;, AccessAction.view), (&quot;download&quot;, .download)] do
+          for savedCopy in [false, true] do
+            let grant : AccessGrant := ⟨examplePermission audience, 10, 20, actions, &quot;family-sharing&quot;⟩
+            let time := if state == &quot;before&quot; then 9 else if state == &quot;start&quot; then 10
+              else if state == &quot;expiry&quot; then 20 else if state == &quot;expired&quot; then 21 else 12
+            let request : AccessRequest := {
+              album := &quot;family-album&quot;
+              revision := if state == &quot;changed-album&quot; then &quot;draft-2&quot; else &quot;draft-1&quot;
+              choice := some (if state == &quot;private-now&quot; then privateAudience else audience)
+              grant := if state == &quot;missing-grant&quot; then none else some grant
+              selectedPermission := if state == &quot;replaced-grant&quot; then &quot;approval-2&quot; else &quot;approval-1&quot;
+              viewer := viewer
+              hasLink := hasLink
+              action := action
+              purpose := if state == &quot;wrong-purpose&quot; then &quot;other-use&quot; else &quot;family-sharing&quot;
+              now := if state == &quot;missing-clock&quot; then none else some time
+              readCurrent := state != &quot;stale-state&quot;
+              revokedPermissions := if state == &quot;missing-status&quot; then none
+                else some (if state == &quot;revoked&quot; then revokePermission [] &quot;approval-1&quot; else [])
+              savedCopy := savedCopy
+            }
+            let result := checkAccess request
+            let verdict := if result.permitted then &quot;permit&quot; else &quot;refuse&quot;
+            let copy := if result.savedCopyOutsideService then &quot;outside-service&quot; else &quot;none-reported&quot;
+            IO.println s!&quot;access,{state},{audienceName},{viewer},{if hasLink then &quot;yes&quot; else &quot;no&quot;},{actionGroup},{actionName},{if savedCopy then &quot;yes&quot; else &quot;no&quot;},{verdict},{copy}&quot;
 </code></pre>
 </details>
 
@@ -15585,6 +16005,27 @@ def main : IO Unit := do
 (&quot;lean:Sharing.private_choice_cannot_share&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
 (&quot;lean:Sharing.photo_album_examples&quot;, &quot;a&quot;, &quot;theorem&quot;)
 (&quot;lean:Sharing.photo_album_examples&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
+(&quot;lean:Sharing.revoke_idempotent&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.revoke_idempotent&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.access_before_start_refused&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.access_before_start_refused&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.access_at_or_after_expiry_refused&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.access_at_or_after_expiry_refused&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.revoked_permission_refuses_access&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.revoked_permission_refuses_access&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.action_needs_its_own_permission&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.action_needs_its_own_permission&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.missing_current_revocations_refuses&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.missing_current_revocations_refuses&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.missing_grant_refuses_access&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.missing_grant_refuses_access&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.stale_state_refuses_access&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.stale_state_refuses_access&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.prior_permission_refuses_access&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.prior_permission_refuses_access&quot;, &quot;restsOn&quot;, &quot;propext&quot;)
+(&quot;lean:Sharing.prior_permission_refuses_access&quot;, &quot;restsOn&quot;, &quot;Quot.sound&quot;)
+(&quot;lean:Sharing.saved_copy_unchanged&quot;, &quot;a&quot;, &quot;theorem&quot;)
+(&quot;lean:Sharing.saved_copy_unchanged&quot;, &quot;restsOn&quot;, &quot;nothing&quot;)
 </code></pre>
 </details>
 </section>
@@ -15741,6 +16182,7 @@ const SCHEMA = {
   helpResponse: [[&#39;id&#39;, &#39;title&#39;, &#39;response&#39;], []],
   churchHelpCase: [[&#39;id&#39;, &#39;title&#39;, &#39;mode&#39;, &#39;variant&#39;, &#39;capacity&#39;, &#39;expected&#39;], []],
   albumCase: [[&#39;id&#39;, &#39;title&#39;, &#39;choice&#39;, &#39;permission&#39;, &#39;expected&#39;], [&#39;record&#39;]],
+  albumAccessCase: [[&#39;id&#39;, &#39;title&#39;, &#39;state&#39;, &#39;audience&#39;, &#39;viewer&#39;, &#39;actions&#39;, &#39;action&#39;, &#39;expected&#39;], [&#39;hasLink&#39;, &#39;savedCopy&#39;]],
   readingPlace: [[&#39;id&#39;, &#39;page&#39;, &#39;anchor&#39;], []],
   readingPassage: [[&#39;id&#39;, &#39;fromPlace&#39;, &#39;toPlace&#39;, &#39;title&#39;], []],
   readerEntry: [[&#39;id&#39;, &#39;page&#39;, &#39;question&#39;, &#39;why&#39;, &#39;answer&#39;, &#39;detail&#39;, &#39;detailLabel&#39;, &#39;source&#39;, &#39;sourceLabel&#39;], [&#39;place&#39;]],
@@ -16038,6 +16480,7 @@ let out;
 let frontierCases;
 let careCases;
 let sharingCases;
+let albumAccessCases;
 try {
   for (const f of ORDER) {
     execFileSync(lean, [&#39;-o&#39;, path.join(tmp, `${f}.olean`), path.join(dir, `${f}.lean`)], { env });
@@ -16048,7 +16491,8 @@ try {
   const helpRows = execFileSync(lean, [&#39;--run&#39;, path.join(dir, &#39;CareParity.lean&#39;)], { encoding: &#39;utf8&#39;, env });
   careCases = checkCareParity(repo, helpRows);
   const albumRows = execFileSync(lean, [&#39;--run&#39;, path.join(dir, &#39;SharingParity.lean&#39;)], { encoding: &#39;utf8&#39;, env });
-  const albumCases = albumRows.trim().split(/\r?\n/).map((row) =&gt; {
+  const rowsByAlbum = albumRows.trim().split(/\r?\n/);
+  const albumCases = rowsByAlbum.filter((row) =&gt; !row.startsWith(&#39;access,&#39;)).map((row) =&gt; {
     const [choice, permission, record, expected] = row.split(&#39;,&#39;);
     return { choice, permission, record, expected };
   });
@@ -16069,6 +16513,25 @@ try {
     assert.equal(result, expected, `Photo album parity failed for ${choice}, ${permission}, ${record}`);
   }
   sharingCases = albumCases.length;
+  const accessRows = rowsByAlbum.filter((row) =&gt; row.startsWith(&#39;access,&#39;)).map((row) =&gt; {
+    const [, state, audience, viewer, hasLink, actions, action, savedCopy, verdict, copy] = row.split(&#39;,&#39;);
+    return { input: { state, audience, viewer, hasLink, actions, action, savedCopy }, expected: { verdict, savedCopy: copy } };
+  });
+  assert.equal(accessRows.length, 448);
+  assert.equal(new Set(accessRows.map(({ input }) =&gt; JSON.stringify(input))).size, accessRows.length);
+  for (let offset = 0; offset &lt; accessRows.length; offset += 64) {
+    const batch = accessRows.slice(offset, offset + 64);
+    const run = spawnSync(process.execPath, [
+      &#39;encounter/run.mjs&#39;, &#39;fixture.albumAccessMatrix&#39;, JSON.stringify({ cases: batch.map(({ input }) =&gt; input) }),
+    ], { cwd: repo, encoding: &#39;utf8&#39; });
+    if (run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
+    const decisions = JSON.parse(run.stdout.slice(run.stdout.indexOf(&#39;\n&#39;) + 1));
+    assert.equal(decisions.length, batch.length);
+    for (const [i, { input, expected }] of batch.entries()) {
+      assert.deepEqual(decisions[i], expected, `Album access disagrees for ${JSON.stringify(input)}`);
+    }
+  }
+  albumAccessCases = accessRows.length;
 } finally {
   for (const f of ORDER) fs.rmSync(path.join(tmp, `${f}.olean`), { force: true });
   fs.rmdirSync(tmp);
@@ -16087,7 +16550,7 @@ const target = path.join(dir, &#39;audit.rel&#39;);
 const n = facts.filter((f) =&gt; f[1] === &#39;a&#39;).length;
 if (process.argv.includes(&#39;--check&#39;)) {
   const same = fs.existsSync(target) &amp;&amp; fs.readFileSync(target, &#39;utf8&#39;) === body;
-  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? &#39;matches&#39; : &#39;DIFFERS FROM&#39;} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases.intake} intake cases and ${frontierCases.replaySteps} steps across ${frontierCases.streams} replay streams; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} cases`);
+  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? &#39;matches&#39; : &#39;DIFFERS FROM&#39;} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases.intake} intake cases and ${frontierCases.replaySteps} steps across ${frontierCases.streams} replay streams; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} proposal cases and ${albumAccessCases} access cases`);
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(target, body);
@@ -16437,7 +16900,33 @@ function renderPhotoAlbum() {
   });
   return `${section(&#39;s-photo-album-choices&#39;)}
 ${table([&#39;Choice and permission&#39;, &#39;Encounter decision&#39;], rows)}
-&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence-technical.html#proof-photo-album-defaults&quot;&gt;What Lean proves&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;encounter/modules/sharing.encounter&#39;)}&quot;&gt;Encounter rules&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;lean/Sharing.lean&#39;)}&quot;&gt;Lean source&lt;/a&gt;&lt;/p&gt;`;
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;#s-photo-album-access&quot;&gt;What happens when someone opens the album&lt;/a&gt; · &lt;a href=&quot;evidence-technical.html#proof-photo-album-defaults&quot;&gt;What Lean proves about sharing&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;encounter/modules/sharing.encounter&#39;)}&quot;&gt;Encounter rules&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;lean/Sharing.lean&#39;)}&quot;&gt;Lean source&lt;/a&gt;&lt;/p&gt;`;
+}
+
+function renderPhotoAlbumAccess() {
+  const cases = all(&#39;albumAccessCase&#39;);
+  const executed = spawnSync(process.execPath, [
+    &#39;encounter/run.mjs&#39;, &#39;fixture.albumAccessMatrix&#39;,
+    JSON.stringify({ cases: cases.map(({ attrs }) =&gt; attrs) }),
+  ], { cwd: repo, encoding: &#39;utf8&#39; });
+  if (executed.status !== 0) throw new Error(executed.error?.message || executed.stderr || executed.stdout);
+  const results = JSON.parse(executed.stdout.slice(executed.stdout.indexOf(&#39;\n&#39;) + 1));
+  if (!Array.isArray(results) || results.length !== cases.length) throw new Error(&#39;Incomplete album access comparison&#39;);
+  const rows = cases.map((item, i) =&gt; {
+    const { id, title, expected, savedCopy } = item.attrs;
+    const decision = results[i];
+    if (![&#39;permit&#39;, &#39;refuse&#39;].includes(expected) || decision.verdict !== expected ||
+        decision.savedCopy !== (savedCopy === &#39;yes&#39; ? &#39;outside-service&#39; : &#39;none-reported&#39;)) {
+      throw new Error(`Unexpected album access result for ${id}`);
+    }
+    return [`&lt;strong id=&quot;${esc(id)}&quot;&gt;${esc(title)}&lt;/strong&gt;&lt;br&gt;${text(item)}`,
+      decision.verdict === &#39;permit&#39; ? &#39;Allowed&#39; : &#39;Blocked&#39;,
+      decision.savedCopy === &#39;outside-service&#39; ? &#39;Still outside the service’s control&#39; : &#39;None reported&#39;];
+  });
+  return `${section(&#39;s-photo-album-access&#39;)}
+${table([&#39;New request&#39;, &#39;Encounter decision&#39;, &#39;Earlier saved copy&#39;], rows)}
+${section(&#39;s-photo-album-live-enforcement&#39;)}
+&lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;evidence-technical.html#proof-photo-album-access&quot;&gt;What the checks establish&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;encounter/modules/sharing.encounter&#39;)}&quot;&gt;Encounter rules&lt;/a&gt; · &lt;a href=&quot;${sourceHref(&#39;lean/Sharing.lean&#39;)}&quot;&gt;Lean source&lt;/a&gt;&lt;/p&gt;`;
 }
 
 // facts from the generated REL files
@@ -16764,6 +17253,7 @@ ${section(&#39;s-authoring&#39;)}
 ${section(&#39;s-no-hidden-defaults&#39;)}
 &lt;p class=&quot;src2&quot;&gt;&lt;a href=&quot;${sourceHref(&#39;encounter/modules/aster.encounter&#39;)}&quot;&gt;Check for permission to use a tool&lt;/a&gt; · &lt;a href=&quot;care.html#s-church-ai-handover&quot;&gt;Task-specific permission in the Church on the Air case&lt;/a&gt;&lt;/p&gt;
 ${renderPhotoAlbum()}
+${renderPhotoAlbumAccess()}
 &lt;ol class=&quot;method-steps&quot;&gt;${all(&#39;methodStep&#39;).map((step) =&gt;
   `&lt;li id=&quot;${esc(step.attrs.id)}&quot;&gt;&lt;strong&gt;${esc(step.attrs.title)}&lt;/strong&gt;&lt;p&gt;${text(step)}&lt;/p&gt;&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ol&gt;
 &lt;h3&gt;Worked applications&lt;/h3&gt;
@@ -16882,12 +17372,17 @@ const pages = authoredPages.flatMap((page) =&gt; {
     basic.body = `${theoryOverview()}${readerBody(entry, { showQuestion: true })}`;
   }
   if (page.file === &#39;evidence.html&#39;) {
-    basic.body += pageMenu(&#39;Evidence intake and review&#39;, [
+    basic.body += pageMenu(&#39;Worked examples and verification&#39;, [
+      [&#39;method-technical.html#s-photo-album-access&#39;, &#39;v0.4.10 photo album walkthrough&#39;],
+      [&#39;method-technical.html#s-photo-album-live-enforcement&#39;, &#39;What a live photo service still needs to enforce&#39;],
       [&#39;frontier-technical.html#s-disputed-care-review&#39;, &#39;v0.4.9 disputed-care walkthrough&#39;],
       [&#39;frontier-technical.html#s-disputed-care-limits&#39;, &#39;What the case still needs verified&#39;],
       [&#39;evidence-technical.html#s-intake-checks&#39;, &#39;v0.4.8 QA fixes and checks&#39;],
       [&#39;evidence-technical.html#s-independent-verification&#39;, &#39;What still needs independent verification&#39;],
     ]);
+  }
+  if (page.file === &#39;method.html&#39;) {
+    basic.body += pageMenu(&#39;Photo album walkthrough&#39;, [[&#39;method-technical.html#s-photo-album-access&#39;, &#39;See what happens at expiry or after withdrawal&#39;]]);
   }
   if (page.file === &#39;frontier.html&#39;) {
     basic.body += pageMenu(&#39;A worked example&#39;, [[&#39;frontier-technical.html#s-disputed-care-review&#39;, &#39;See how a disputed care finding was corrected&#39;]]);
