@@ -1,0 +1,119 @@
+process-module "temple/surface-process-module/1"
+
+process replay.rules:
+  let rows = filter($input, "row", eq($row.pol, "is"))
+  let elements = filter($rows, "row", and(eq($row.s, "schema"), eq($row.p, "element")))
+  fold $elements as element; entries starts list():
+    let name = $element.o
+    let fields = filter($rows, "row", eq($row.s, $name))
+    let required = filter($fields, "row", eq($row.p, "requires"))
+    let optional = filter($fields, "row", eq($row.p, "allows"))
+    port text.split { value = or(at(at($required, 0), "o"), " "); pattern = "\\s+" } → requiredNames
+    port text.split { value = or(at(at($optional, 0), "o"), " "); pattern = "\\s+" } → optionalNames
+    let needs = filter($requiredNames, "name", not(eq($name, "")))
+    let allows = append($needs, filter($optionalNames, "name", not(eq($name, ""))))
+    let children = map(filter($fields, "row", eq($row.p, "child")), "row", $row.o)
+    yield append($entries, list(list($name, { needs = $needs; allows = $allows; children = $children }))) → tags
+  port record.fromEntries { entries = $tags } → elements
+  let refs = filter($rows, "row", eq($row.p, "references"))
+  let kinds = filter($rows, "row", eq($row.p, "kindRequires"))
+  let sources = map(filter($rows, "row", and(eq($row.s, "theory"), eq($row.p, "source"))), "row", $row.o)
+  let result = { elements = $elements; refs = $refs; kinds = $kinds; sources = $sources }
+
+process replay.refuse:
+  let node = $input.node
+  port file.readBytes { path = concat("candidate/", $node.file); encoding = "utf8" } → source
+  port text.slice { value = $source; start = 0; end = $node.index } → before
+  port text.split { value = $before; pattern = "\\n" } → lines
+  port value.string { value = count($lines) } → line
+  let result = raise(concat($node.file, ":", $line, ": <", $node.name, "> ", $input.message))
+
+process replay.structure:
+  let node = $input.node
+  let parent = $input.parent
+  let rules = $input.rules
+  let spec = at($rules.elements, $node.name)
+  when eq($parent, "document"):
+    when not(eq($node.name, $input.root)):
+      let input = { node = $node; message = concat("expected a <", $input.root, "> root") }
+      call replay.refuse
+  when not(eq($parent, "document")):
+    let container = if(eq($parent, "supplement"), "theory", $parent)
+    let parentSpec = at($rules.elements, $container)
+    let allowed = if(eq($container, "theory"),
+      and(not(eq($spec, at({}, "missing"))), not(includes(list("theory", "p", "proof", "carried"), $node.name))),
+      includes($parentSpec.children, $node.name))
+    when not($allowed):
+      let input = { node = $node; message = concat("element is unknown or may not appear inside <", $parent, ">") }
+      call replay.refuse
+  let names = map($node.fields, "entry", at($entry, 0))
+  when eq($node.name, "supplement"):
+    when not(eq(count($names), 0)):
+      let input = { node = $node; message = "supplement may not have attributes" }
+      call replay.refuse
+  when not(eq($node.name, "supplement")):
+    let missing = filter($spec.needs, "field", not(includes($names, $field)))
+    let unknown = filter($names, "field", not(includes($spec.allows, $field)))
+    when not(eq(count($missing), 0)):
+      let input = { node = $node; message = concat("missing required attribute ", at($missing, 0)) }
+      call replay.refuse
+    when not(eq(count($unknown), 0)):
+      let input = { node = $node; message = concat("unknown attribute ", at($unknown, 0)) }
+      call replay.refuse
+
+process replay.document:
+  let path = $input.file
+  let root = $input.root
+  let rules = $input.rules
+  port file.readBytes { path = concat("candidate/", $path); encoding = "utf8" } → text
+  port xml.read { xml = $text } → events
+  # xml.read supplies decoded values, but its attribute map is sorted. Recover only the
+  # lexical order and source offsets of the validated names for the historical REL format.
+  port text.matchAll { value = $text;
+    pattern = "<!--[\\s\\S]*?-->|<\\?[\\s\\S]*?\\?>|(<!)|<([A-Za-z][\\w.-]*)((?:\\s+[A-Za-z][\\w.:-]*\\s*=\\s*(?:\"[^\"]*\"|'[^']*'))*)\\s*/?>" } → tokens
+  assert not(some($tokens, "token", eq(at($token.groups, 0), "<!")))
+    otherwise "Theory XML does not admit DTDs or CDATA"
+  let tags = filter($tokens, "token", at($token.groups, 1))
+  fold $events as event; state starts { frame = null; root = null; start = 0 }:
+    let frame = $state.frame
+    let next = $state
+    when eq($event.kind, "start"):
+      let tag = at($tags, $state.start)
+      let node = { file = $path; index = $tag.index; name = $event.name; attrs = $event.attributes }
+      when not(eq($node.name, at($tag.groups, 1))):
+        let input = { node = $node; message = "expected an unqualified Theory element" }
+        call replay.refuse
+      port text.matchAll { value = at($tag.groups, 2); pattern = "\\s+([A-Za-z][\\w.:-]*)\\s*=\\s*(?:\"[^\"]*\"|'[^']*')" } → attrs
+      let names = map($attrs, "attr", at($attr.groups, 0))
+      port record.entries { value = $event.attributes } → decoded
+      let fields = map($names, "name", list($name, at($event.attributes, $name)))
+      when or(not(eq(count($names), count($decoded))), some($fields, "field", eq(at($field, 1), at({}, "missing")))):
+        let input = { node = $node; message = "XML namespaces and undeclared attributes are outside the Theory vocabulary" }
+        call replay.refuse
+      let node = { file = $path; index = $tag.index; name = $event.name; attrs = $event.attributes; fields = $fields }
+      let parent = if(eq($frame, null), "document", at($frame.node, "name"))
+      let input = { node = $node; parent = $parent; root = $root; rules = $rules }
+      call replay.structure
+      let next = { root = $state.root; start = add($state.start, 1);
+        frame = { parent = $frame; node = $node; children = list(); text = "" } }
+    when and(eq($event.kind, "text"), not(eq($frame, null))):
+      port text.matches { value = $event.value; pattern = "\\S" } → content
+      when $content:
+        let next = { root = $state.root; start = $state.start;
+          frame = { parent = $frame.parent; node = $frame.node; children = $frame.children; text = concat($frame.text, $event.value) } }
+    when eq($event.kind, "end"):
+      let head = $frame.node
+      let node = { file = $head.file; index = $head.index; name = $head.name; attrs = $head.attrs;
+        fields = $head.fields; children = $frame.children; text = $frame.text }
+      let next = { root = $node; start = $state.start; frame = null }
+      when not(eq($frame.parent, null)):
+        let parent = $frame.parent
+        let next = { root = $state.root; start = $state.start;
+          frame = { parent = $parent.parent; node = $parent.node; children = append($parent.children, list($node)); text = $parent.text } }
+    yield $next → tree
+  assert and(not(eq($tree.root, null)), eq($tree.start, count($tags)))
+    otherwise "Could not account for every Theory XML element"
+  let result = $tree.root
+  when and(eq($root, "supplement"), not(eq($result.text, ""))):
+    let input = { node = $result; message = "supplement may contain only Theory declarations" }
+    call replay.refuse

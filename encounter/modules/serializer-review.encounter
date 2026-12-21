@@ -1,0 +1,106 @@
+process-module "temple/surface-process-module/2"
+
+process serializerReview.file:
+  let e = eventInput
+  let s = e.state
+  let o = e.objection
+  let c = s.case
+  let valid = and(core.named(e.actor), e.actor == o.by, includes(c.affected, o.by),
+    o.case == c.id, o.finding == c.original.id, o.basis == c.basis,
+    core.named(o.id), o.id != c.original.id, core.named(o.reason), addressability.exact(o.evidence))
+  let file = and(valid, s.objection == null, s.correction == null)
+  let result = {
+    verdict = if(file, "filed", if(and(valid, s.objection == o), "already-filed", "refused"))
+    state = if(file, { case = c
+      objection = o
+      correction = s.correction
+      reassessments = s.reassessments }, s)
+  }
+
+process serializerReview.correct:
+  let e = eventInput
+  let s = e.state
+  let c = s.case
+  let o = s.objection
+  let d = e.decision
+  let a = e.assignment
+  let impact = addressability.impact({ changed = c.serializer
+    connections = c.connections })
+  let observed = if(includes(impact, c.consumer), "affected", "clear")
+  let trace = trace.byOutput({ rows = if(isArray(e.evidence.rows), e.evidence.rows, [])
+    key = c.output })
+  let matched = fold trace as row using found = { contract = false
+    module = false }:
+    let pinned = and(row.basis == c.basis, row.verification == o.evidence)
+    yield { contract = or(found.contract, and(pinned, row.source == c.contractSource))
+      module = or(found.module, and(pinned, row.source == c.moduleSource)) }
+  let evidence = and(e.evidence.verdict == "verified", e.evidence.basis == c.basis,
+    e.evidence.connections == c.connections, matched.contract, matched.module,
+    d.evidence == o.evidence, d.value == observed, observed != c.original.value)
+  let assigned = and(core.named(e.actor), e.actor == d.by, e.actor == a.reviewer, core.named(a.id),
+    a.case == c.id, a.finding == c.original.id, a.basis == c.basis, a.active == true, isArray(a.conflicted))
+  let ruling = records.review({
+    case = { id = c.id
+      affected = c.affected
+      respondent = c.original.by
+      conflicted = core.join({ a = [o.by]
+        b = if(isArray(a.conflicted), a.conflicted, []) })
+      reviewers = [a.reviewer]
+      status = "open" }
+    by = d.by
+    purpose = "hearing"
+    assignedCase = a.case
+    assignmentActive = assigned
+    reasonRecorded = core.named(d.reason)
+    closureRecorded = and(o != null, d.objection == o.id, d.supersedes == c.original.id)
+  })
+  let names = fold c.dependants as row using ids = [c.original.id, o.id]:
+    yield append(ids, row.id)
+  let valid = and(ruling.canClose, evidence, core.named(d.id), not(includes(names, d.id)), d.assignment == a.id)
+  let correct = and(valid, s.correction == null)
+  let result = {
+    verdict = if(correct, "corrected", if(and(valid, s.correction == d), "already-corrected", "refused"))
+    state = if(correct, { case = c
+      objection = o
+      correction = d
+      reassessments = s.reassessments }, s)
+  }
+
+process serializerReview.status:
+  let s = eventInput
+  let roots = if(s.correction == null, [], [s.correction])
+  let dependencies = records.reviewDependants({ decisions = roots
+    dependants = s.case.dependants })
+  let result = fold dependencies as item using rows = []:
+    let record = item.record
+    let review = fold s.reassessments as entry using found = null:
+      yield if(entry.decision == record.id, entry, found)
+    let reopened = item.status == "reopened"
+    let decided = and(reopened, review != null)
+    let status = if(decided, if(review.after == record.value, "confirmed", "changed"), if(reopened, "reopened", "unaffected"))
+    yield append(rows, { record = record
+      reopened = reopened
+      status = status
+      current = if(decided, review.after, record.value)
+      reassessment = if(decided, review, null) })
+
+process serializerReview.reassess:
+  let e = eventInput
+  let s = e.state
+  let d = e.decision
+  let rows = serializerReview.status(s)
+  let row = fold rows as item using found = null:
+    yield if(item.record.id == d.decision, item, found)
+  let prior = fold s.reassessments as item using found = null:
+    yield if(item.id == d.id, item, found)
+  let valid = and(row != null, row.reopened, core.named(e.actor), e.actor == row.record.owner, d.by == e.actor,
+    core.named(d.id), d.correction == s.correction.id, d.before == row.record.value,
+    core.named(d.after), core.named(d.reason), addressability.exact(d.evidence))
+  let review = and(valid, prior == null, row.reassessment == null)
+  let result = {
+    verdict = if(review, "reassessed", if(and(valid, prior == d), "already-reassessed", "refused"))
+    state = if(review, { case = s.case
+      objection = s.objection
+      correction = s.correction
+      reassessments = append(s.reassessments, d) }, s)
+  }

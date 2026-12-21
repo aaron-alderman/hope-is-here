@@ -1,0 +1,163 @@
+process-module "temple/surface-process-module/1"
+
+process site.readXml:
+  let request = $input
+  port file.readBytes { path = $input.path; encoding = "utf8" } → source
+  port xml.read { xml = $source } → events
+  let input = { scope = $request.scope; lower = $request.lower; events = $events }
+  call site.projectXml
+
+process site.projectXml:
+  let scope = $input.scope
+  let lower = $input.lower
+  let events = $input.events
+  fold $events as event; state starts { frame = null; root = null }:
+    let frame = $state.frame
+    let node = at($frame, "node")
+    let next = $state
+    when eq($event.kind, "start"):
+      let next = { root = $state.root; frame = { parent = $frame;
+        depth = if(eq($event.name, "section"), add(or(at($frame, "depth"), 0), 1), or(at($frame, "depth"), 0));
+        node = { name = $event.name; attrs = $event.attributes; children = list() } } }
+    when and(eq($event.kind, "text"), not(eq($frame, null))):
+      let next = { root = $state.root; frame = { parent = $frame.parent; depth = $frame.depth;
+        node = { name = $node.name; attrs = $node.attrs; children = append($node.children, list($event.value)) } } }
+    when eq($event.kind, "end"):
+      let parentNode = at($frame.parent, "node")
+      port kernel.invoke { query = "site.lower"; input = { lower = $lower; node = $node; scope = $scope;
+        parent = at($parentNode, "name"); depth = $frame.depth } } → completed
+      let parent = $frame.parent
+      let next = { root = $completed; frame = null }
+      when not(eq($parent, null)):
+        let next = { root = $state.root; frame = { parent = $parent.parent; depth = $parent.depth; node = { name = $parent.node.name;
+          attrs = $parent.node.attrs; children = append($parent.node.children, list($completed)) } } }
+    yield $next → tree
+  let result = $tree.root
+
+process site.element:
+  port record.entries { value = $input.attrs } → attributes
+  fold $attributes as entry; typed starts list():
+    yield append($typed, list({ kind = "attribute"; name = at($entry, 0); value = at($entry, 1) })) → attrs
+  let result = { tag = { kind = "element"; name = $input.name }; attrs = $attrs; children = $input.children }
+
+process site.attr:
+  let matches = filter($input.node.attrs, "attr", eq($attr.name, $input.key))
+  let attr = at($matches, 0)
+  let result = at($attr, "value")
+
+process site.text:
+  let value = $eventInput
+  port value.type { value = $value } → type
+  let result = $value
+  when eq($type, "object"):
+    fold $value.children as child; text starts "":
+      port kernel.invoke { query = "site.text"; input = $child } → part
+      yield concat($text, $part) → result
+
+process site.layout:
+  let node = $eventInput.node
+  let scope = $eventInput.scope
+  let name = $node.name
+  when eq($name, "page-title"):
+    let result = $scope.title
+  when eq($name, "page-social-url"):
+    let input = { name = "meta"; attrs = { property = "og:url"; content = $scope.url }; children = list() }
+    call site.element
+  when eq($name, "page-canonical"):
+    let input = { name = "link"; attrs = { rel = "canonical"; href = $scope.url }; children = list() }
+    call site.element
+  when eq($name, "page-content"):
+    let result = $scope.content
+  when eq($name, "legacy-fragments"):
+    let result = $scope.legacy
+  when eq($name, "guide-style"):
+    port text.join { values = $node.children; separator = "" } → css
+    let result = if(eq($scope.root, ""), "", $css)
+  when not(includes(list("page-title", "page-social-url", "page-canonical", "page-content", "legacy-fragments", "guide-style"), $name)):
+    let attrs = $node.attrs
+    let children = $node.children
+    when eq($name, "a"):
+      let href = $attrs.href
+      port text.matches { value = $href; pattern = "^(#|https://)" } → absolute
+      let resolved = if($absolute, $href, concat($scope.root, $href))
+      let current = if(and(eq($href, $scope.file), not(eq($eventInput.parent, "footer"))), "page", null)
+      let group = at($scope, "primaryGroup")
+      let explicitGroup = not(eq($group, at({}, "missing")))
+      let activeGroup = and($explicitGroup, eq($href, $group), not(eq($current, "page")))
+      let displaced = and($explicitGroup, eq($attrs.class, "nav-section"), not($activeGroup))
+      let class = if($activeGroup, "nav-section", if(or(eq($current, "page"), $displaced), null, or($attrs.class, null)))
+      let attrs = { href = $resolved; "aria-current" = $current; class = $class }
+      when eq($node.attrs.class, "skip-link"):
+        let attrs = $node.attrs
+    when and(eq($name, "style"), not(eq($scope.root, ""))):
+      port text.join { values = $children; separator = "" } → css
+      port text.replaceAll { value = $css; search = "url(\"fonts/"; replacement = concat("url(\"", $scope.root, "fonts/") } → prefixed
+      let children = list($prefixed)
+    let input = { name = $name; attrs = $attrs; children = $children }
+    call site.element
+    when and(eq($name, "nav"), eq($node.attrs.class, "page-menu"), or(eq($scope.file, "authoring.html"), eq(at($scope, "hideAuthoringMenu"), true))):
+      let result = list()
+
+process site.legacy:
+  let records = $input.records
+  let file = $input.file
+  fold filter($records, "route", and(eq($route.s, $file), eq($route.p, "legacyFragment"))) as route; links starts list():
+    let key = concat($file, "#", $route.o)
+    let matches = filter($records, "row", eq($row.s, $key))
+    let destinations = filter($matches, "row", eq($row.p, "target"))
+    let labels = filter($matches, "row", eq($row.p, "label"))
+    assert and(eq(count($destinations), 1), eq(count($labels), 1))
+      otherwise "Expected one destination and label for a legacy fragment"
+    let destination = at($destinations, 0)
+    let label = at($labels, 0)
+    let input = { name = "a"; attrs = { href = $destination.o }; children = list($label.o) }
+    call site.element
+    let input = { name = "p"; attrs = { class = "moved-anchor"; id = $route.o }; children = list($result) }
+    call site.element
+    yield append($links, list($result)) → result
+
+process site.write:
+  let path = $input.path
+  let input = { lower = "site.layout"; path = "theory/method-layout.xml"; scope = $input }
+  call site.readXml
+  port kernel.invoke { query = "html.serializeTypedTree"; input = $result } → html
+  port file.writeBytes { path = $path; createParents = true; executable = false;
+    parts = list({ encoding = "utf8"; data = concat("<!DOCTYPE html>\n", $html, "\n") }) } → result
+
+process site.menu:
+  let links = $input.links
+  let label = $input.label
+  fold $links as link; nodes starts list():
+    let input = { name = "a"; attrs = { href = $link.href; "aria-current" = if(eq($link.current, true), "page", null) };
+      children = list($link.label) }
+    call site.element
+    let input = { name = "li"; attrs = {}; children = list($result) }
+    call site.element
+    yield append($nodes, list($result)) → items
+  let input = { name = "ul"; attrs = {}; children = $items }
+  call site.element
+  let input = { name = "nav"; attrs = { class = "page-menu"; "aria-label" = $label }; children = list($result) }
+  call site.element
+
+process site.publication:
+  let node = $eventInput.node
+  let name = $node.name
+  let tags = { heading = "h3"; p = "p"; ul = "ul"; li = "li"; quote = "blockquote";
+    table = "table"; row = "tr"; th = "th"; td = "td"; strong = "strong"; code = "code"; em = "em"; a = "a"; documents = "documents" }
+  let result = null
+  when eq($name, "t"):
+    let result = $node.attrs.value
+  when eq($name, "document"):
+    let input = { name = "h2"; attrs = { id = $node.attrs.id }; children = list($node.attrs.title) }
+    call site.element
+    let input = { name = "section"; attrs = { "aria-labelledby" = $node.attrs.id }; children = list($result, $node.children) }
+    call site.element
+  when not(includes(list("t", "document"), $name)):
+    let tag = at($tags, $name)
+    assert not(eq($tag, at({}, "missing")))
+      otherwise "Unsupported authoring publication element"
+    let input = { name = $tag; attrs = { id = or($node.attrs.id, null); href = or($node.attrs.href, null) }; children = $node.children }
+    call site.element
+    when eq($tag, "table"):
+      let input = { name = "div"; attrs = { class = "table" }; children = list($result) }
+      call site.element

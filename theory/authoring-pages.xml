@@ -1,0 +1,96 @@
+<authoring-pages>
+  <page file="authoring.html" title="Authoring">
+    <publication-ref ref="authoring-overview" />
+<nav class="page-menu" aria-label="Authoring sections"><ul><li><a href="authoring-introduction.html">Introduction to Authoring</a></li><li><a href="authoring-languages.html">Encounter, XML, REL and Lean</a></li><li><a href="applications.html">Application Suite</a></li></ul></nav></page>
+  <page file="authoring-introduction.html" title="Introduction to Authoring">
+    <publication-ref ref="authoring-intro" />
+  </page>
+  <page file="authoring-languages.html" title="Encounter, XML, REL and Lean">
+    <publication-ref ref="authoring-languages" />
+  </page>
+  <page file="applications.html" title="Application Suite">
+    <publication-ref ref="authoring-suite" />
+<p class="src2"><a href="applications-technical.html#s-applications">Browse the full application catalogue</a> · <a href="walkthrough.html">Walk through how the applications fit together</a></p>
+<article class="reader-intro" id="reader-applications">
+
+<p>You report a broken stair light in your building. The caretaker logs it, an electrician visits, and the building manager gets a note that says “job completed”. That evening you come home and the light is still out.</p><p>Each step needs something different. One tool can keep your original report, another can track what the electrician tried, and another can record whether the light works afterward. This catalogue explains what the project’s tools are for and what people have tried with them.</p>
+<h2>Our answer</h2><p>The tools do different jobs. One keeps the original request, another helps someone make or review a change, and another checks the result. Together they should let you follow the job from the first report to the moment someone checks the light.</p>
+<h2>Why do we care?</h2>
+<p>A completed ticket can make the job look finished to one person while everyone using the stairs still feels their way in the dark. The tool that records a visit has done its job. Somebody still needs to check the light.</p>
+</article>
+
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="applications-technical.html#s-tool-roles">See what the tools can do and where the evidence stops</a></li><li><a href="source.html#source-theory%2Fapplications.xml">Inspect the application records and relationships</a></li></ul></nav>
+
+</page>
+  <page file="applications-technical.html" title="Application Catalogue">
+    <nav class="page-menu" aria-label="Reading depth">
+      <ul>
+        <li>
+          <a href="applications.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-theory%2Fapplications.xml">Inspect the application records and relationships</a>
+        </li>
+      </ul>
+    </nav>
+<section aria-labelledby="s-tool-roles">
+<h2 id="s-tool-roles">Give each tool a job and check the handoffs</h2>
+<h3>Commitment</h3>
+<p>Name each application’s responsibility, what it passes forward, and where responsibility for the outcome sits. Distinguish a recorded action from a checked result, and state the scope of the evidence for each application.</p>
+<h3>What we can show today</h3>
+<p>The catalogue records roles and evidence by application. For example, the Sim Warehouse pilot rendered a pinned frame on Windows and matched the earlier Encounter export. That record covers the bounded rendering path.</p>
+<ul><li><a href="method-technical.html#case-sim-warehouse">Inspect the Sim Warehouse case</a></li></ul>
+<h3>What still needs work</h3>
+<p>Verify interactive operation for that target and test real end-to-end journeys across applications, including failure, recovery and whether the intended outcome was reached.</p>
+</section>
+
+<catalogue-intro /><catalogue-menu />
+<catalogue-families /></page>
+  <page file="walkthrough.html" title="Why do I have to explain the same thing again?">
+    <article class="reader-intro" id="reader-walkthrough">
+
+<p>Your sister thinks you’re picking up Mum because the summary of the family chat says you agreed. You said you might be able to if you could leave work early. Your sister stopped looking for a ride. You’re still at work. Mum is waiting.</p><p>Your sister thought she was passing along a plan. You thought you’d left her a question. Now you have to explain it again, at the point when you both have fewer options.</p>
+<h2>Our answer</h2><p>You shouldn’t have to explain it again because a summary dropped a condition. Pass along what was agreed, what it depends on, and what’s still open. Your sister can then see that Mum still needs a backup ride.</p>
+<h2>Why do we care?</h2>
+<p>A summary can make a plan easy to read by dropping the one thing everybody needed to know. Keeping “I can if…” attached to the plan lets people see what’s still up in the air before someone is left waiting.</p>
+</article>
+
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="walkthrough-technical.html#s-keeping-the-context">See what moves between the applications</a></li><li><a href="source.html#source-theory%2Fwalkthrough.xml">Inspect the application relationships in XML</a></li></ul></nav>
+
+</page>
+  <page file="walkthrough-technical.html" title="Walkthrough">
+    <nav class="page-menu" aria-label="Reading depth">
+      <ul>
+        <li>
+          <a href="walkthrough.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-theory%2Fwalkthrough.xml">Inspect the application relationships in XML</a>
+        </li>
+      </ul>
+    </nav>
+<section aria-labelledby="s-keeping-the-context">
+<h2 id="s-keeping-the-context">Carry the conditions into the next tool</h2>
+<h3>Commitment</h3>
+<p>A handoff preserves the source and revision, the proposal or decision, its conditions, unresolved questions, and who can accept it in the receiving context. A summary should keep the difference between a possible plan and an accepted one visible.</p>
+<h3>What we can show today</h3>
+<p>The bounded Usewords Lightning implementation checks a suggestion against its brief and source revision before it can enter review. The walkthrough maps other proposed handoffs and the evidence available for each.</p>
+<ul><li><a href="method-technical.html#case-usewords">Inspect the Usewords Lightning example</a></li></ul>
+<h3>What still needs work</h3>
+<p>Test the same conditional request across two deployed tools. Change the source midway and check that the receiver sees the new revision and unresolved condition before acting.</p>
+</section>
+<section aria-labelledby="s-what-was-tried">
+<h2 id="s-what-was-tried">Show the route taken and where the try stopped</h2>
+<h3>Commitment</h3>
+<p>A walkthrough records the starting state, action, expected result, observed outcome, and where it stopped. Label a rehearsal, a synthetic case, and an independently witnessed trial according to the evidence each supplies.</p>
+<h3>What we can show today</h3>
+<p>The Church on the Air rehearsal records replaying the pinned shot, editing a copy, and restoring the original movement. It also records that the evidence did not meet the handover check.</p>
+<ul><li><a href="care-technical.html#s-church-rehearsal">Read the camera rehearsal</a></li></ul>
+<h3>What still needs work</h3>
+<p>Have an operator repeat the route with an independent witness and without the originating AI. Retain enough of the run for someone else to see the steps, any failure, and the recovery.</p>
+</section>
+<journey-intro /><journey-menu />
+<journey-paths />
+<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="method-technical.html#s-authoring">How do you author an application this way?</a></li><li><a href="care-technical.html#s-church-ai-handover">Follow one handover from rehearsal to review</a></li></ul></nav>
+<p class="src2"><a href="applications.html">Full application catalogue</a></p></page>
+</authoring-pages>

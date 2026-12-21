@@ -2,7 +2,7 @@
 //   1. theory.xml flattens, twice, to exactly the recorded theory.rel (a fixed point)
 //   2. the Encounter map is admitted, layering holds, and every proof assert passes
 //   3. the Lean proofs rebuild and the audit matches lean/audit.rel (skipped if Lean is absent)
-//   4. the site rebuilds byte for byte from theory.xml
+//   4. the Encounter-built site has intact links and the catalogue matches its source files
 //   5. every file matches its SHA-256 in seal.rel
 // Usage: node tools/verify.mjs [--release]
 import path from 'node:path';

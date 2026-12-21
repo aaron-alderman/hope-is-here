@@ -1,0 +1,114 @@
+process-module "temple/surface-process-module/1"
+
+process site.lower:
+  let lower = $eventInput.lower
+  assert includes(list("theory.raw", "theory.content", "site.layout"), $lower)
+    otherwise "Unknown Theory XML projection"
+  when eq($lower, "theory.raw"):
+    let result = $eventInput.node
+  when eq($lower, "theory.content"):
+    port kernel.invoke { query = "theory.content"; input = $eventInput } → result
+  when eq($lower, "site.layout"):
+    port kernel.invoke { query = "site.layout"; input = $eventInput } → result
+
+process theory.content:
+  let node = $eventInput.node
+  let scope = $eventInput.scope
+  let name = $node.name
+  when eq($name, "theory-menu"):
+    let input = { rows = $scope.rows; file = $node.attrs.file; mode = $node.attrs.mode }
+    call theory.menu
+  when eq($name, "glossary-entries"):
+    let input = { rows = $scope.rows }
+    call theory.glossary
+  when includes(list("section-ref", "reader-ref", "guarantee-ref"), $name):
+    let input = { rows = $scope.rows; id = $node.attrs.ref }
+    call corpus.record
+    let record = $result
+    when eq($name, "section-ref"):
+      let input = { name = "h2"; attrs = { id = $record.attrs.id }; children = list($record.attrs.title) }
+      call site.element
+      let heading = $result
+      let input = $record
+      call corpus.paragraphs
+      let result = list($heading, $result)
+    when eq($name, "reader-ref"):
+      let input = $record
+      call corpus.reader
+    when eq($name, "guarantee-ref"):
+      let input = { record = $record; rows = $scope.rows }
+      call corpus.guarantee
+  when eq($name, "record-table"):
+    when eq($node.attrs.kind, "_replay"):
+      call theory.replay
+    when not(eq($node.attrs.kind, "_replay")):
+      let input = { rows = $scope.rows; records = $scope.proofSources; tables = $scope.tables; kind = $node.attrs.kind }
+      call theory.table
+  when eq($name, "record-cards"):
+    let input = { rows = $scope.rows; sources = $scope.proofSources; kind = $node.attrs.kind }
+    call theory.cards
+  when eq($name, "record-list"):
+    fold filter($scope.rows, "row", eq($row.name, $node.attrs.kind)) as row; entries starts list():
+      let input = $row
+      call corpus.prose
+      let input = { name = "li"; attrs = {}; children = list($result) }
+      call site.element
+      yield append($entries, list($result)) → entries
+    let input = { name = "ul"; attrs = {}; children = $entries }
+    call site.element
+  when eq($name, "replay-decision"):
+    port application.data { name = "replay-result" } → receipt
+    port application.data { name = "replay-input" } → expected
+    let input = { rows = $expected; subject = "old-snapshot"; predicate = "expected" }
+    call theory.fact
+    let decision = $result
+    let input = { rows = $receipt; subject = "old-snapshot"; predicate = "decision" }
+    call theory.fact
+    assert eq($result, $decision)
+      otherwise "The recorded old-snapshot refusal differs from its expected result"
+  when not(includes(list("theory-menu", "glossary-entries", "section-ref", "reader-ref", "guarantee-ref",
+    "record-table", "record-cards", "record-list", "replay-decision"), $name)):
+    let input = $node
+    call site.element
+
+process cli.main:
+  port application.data { name = "theory-records" } → dataset
+  let records = filter($dataset, "row", eq($row.pol, "is"))
+  each filter($records, "row", eq($row.p, "fixtureSourceSha256")) as pin:
+    port file.sha256 { path = $pin.s } → hash
+    assert eq($hash, $pin.o)
+      otherwise "The disputed-care walkthrough fixture changed; review its recorded results before building"
+  let base = at(filter($records, "row", and(eq($row.s, "site"), eq($row.p, "base"))), 0)
+  let sources = filter($records, "row", and(eq($row.s, "theory"), eq($row.p, "source")))
+  let kinds = list("section", "readerEntry", "readerGuarantee", "proofClaim", "reference", "theoryTopic", "glossaryEntry",
+    "kind", "primitive", "distinction", "bridge", "correspondence", "scale", "level", "face", "system", "covenant",
+    "pattern", "evidence", "claim", "principle", "prediction", "remainder")
+  fold $sources as source; rows starts list():
+    let input = { lower = "theory.raw"; path = $source.o; scope = {} }
+    call site.readXml
+    yield append($rows, filter($result.children, "row", includes($kinds, at($row, "name")))) → rows
+  let input = { lower = "theory.raw"; path = "theory/theory-views.xml"; scope = {} }
+  call site.readXml
+  let scope = { rows = $rows; tables = $result.children; proofSources = filter($records, "row", eq($row.p, "proofSource")) }
+  let input = { lower = "theory.content"; path = "theory/theory-pages.xml"; scope = $scope }
+  call site.readXml
+  let pages = filter($result.children, "page", eq(at(at($page, "tag"), "name"), "page"))
+  assert eq(count($pages), 10)
+    otherwise "Expected the ten Theory and glossary routes"
+  each $pages as page:
+    let input = { node = $page; key = "file" }
+    call site.attr
+    let file = $result
+    port text.matches { value = $file; pattern = "^(theory(-claims|-connections|-foundations)?(-technical)?|(model|frontier)(-technical)?|glossary)\\.html$" } → valid
+    assert $valid
+      otherwise "Unsupported Theory route"
+    let input = { node = $page; key = "title" }
+    call site.attr
+    let title = $result
+    let input = { records = $records; file = $file }
+    call site.legacy
+    let input = { file = $file; root = ""; title = $title; content = $page.children; legacy = $result;
+      primaryGroup = if(eq($file, "glossary.html"), "", "theory.html"); hideAuthoringMenu = true;
+      path = concat("out/", $file); url = concat($base.o, $file) }
+    call site.write
+  let result = "Rendered all Theory and glossary routes from XML and REL"

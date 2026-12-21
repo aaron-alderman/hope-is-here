@@ -1,0 +1,275 @@
+process-module "temple/surface-process-module/1"
+
+process theory.badge:
+  let value = $input
+  let input = { name = "span"; attrs = { class = concat("kind k-", $value) }; children = list($value) }
+  call site.element
+
+process theory.glossary:
+  let rows = $input.rows
+  let terms = filter($rows, "row", eq($row.name, "glossaryEntry"))
+  fold $terms as entry; titles starts list():
+    yield append($titles, list($entry.attrs.title)) → titles
+  port value.sort { values = $titles; mode = "locale" } → ordered
+  fold $ordered as title; definitions starts list():
+    let term = at(filter($terms, "entry", eq($entry.attrs.title, $title)), 0)
+    let href = $term.attrs.href
+    when eq($href, at({}, "missing")):
+      let input = { rows = $rows; id = $term.attrs.reference }
+      call corpus.record
+      let href = $result.attrs.url
+    let input = $term
+    call corpus.prose
+    let input = { name = "p"; attrs = {}; children = list($result) }
+    call site.element
+    let definition = $result
+    let input = { name = "a"; attrs = { href = $href }; children = list($term.attrs.linkLabel) }
+    call site.element
+    let input = { name = "p"; attrs = {}; children = list($result) }
+    call site.element
+    let input = { name = "dd"; attrs = {}; children = list($definition, $result) }
+    call site.element
+    let description = $result
+    let input = { name = "dt"; attrs = { id = $term.attrs.id }; children = list($title) }
+    call site.element
+    let input = { name = "div"; attrs = {}; children = list($result, $description) }
+    call site.element
+    yield append($definitions, list($result)) → definitions
+  let input = { name = "dl"; attrs = { class = "glossary" }; children = $definitions }
+  call site.element
+
+process theory.menu:
+  let topics = filter($input.rows, "row", eq($row.name, "theoryTopic"))
+  let file = $input.file
+  let mode = $input.mode
+  when eq($mode, "sections"):
+    fold $topics as topic; links starts list({ href = "theory.html"; label = "Theory overview" }):
+      yield append($links, list({ href = $topic.attrs.href; label = $topic.attrs.title; current = eq($file, $topic.attrs.href) })) → links
+    let input = { label = "Theory sections"; links = $links }
+    call site.menu
+  when eq($mode, "overview"):
+    fold $topics as topic; items starts list():
+      let input = { name = "a"; attrs = { href = $topic.attrs.href }; children = list($topic.attrs.title) }
+      call site.element
+      let link = $result
+      let input = $topic
+      call corpus.prose
+      let input = { name = "p"; attrs = {}; children = list($result) }
+      call site.element
+      let input = { name = "li"; attrs = {}; children = list($link, $result) }
+      call site.element
+      yield append($items, list($result)) → items
+    let input = { name = "ul"; attrs = {}; children = $items }
+    call site.element
+    let input = { name = "nav"; attrs = { class = "theory-overview"; "aria-label" = "Theory sections" }; children = list($result) }
+    call site.element
+
+process theory.cell:
+  let row = $input.row
+  let col = $input.col.attrs
+  let proofSources = $input.sources
+  let source = $row
+  when not(eq($col.source, at({}, "missing"))):
+    let input = { rows = $input.rows; id = at($row.attrs, $col.source) }
+    call corpus.record
+    let source = $result
+  let value = ""
+  when not(eq($col.field, at({}, "missing"))):
+    let value = at($source.attrs, $col.field)
+    when and(eq($col.field, "text"), not(eq(at($col, "from-attribute"), "true"))):
+      let input = $source
+      call corpus.prose
+      let value = $result
+    when eq($value, at({}, "missing")):
+      let value = ""
+  when not(eq($col.remove, at({}, "missing"))):
+    port text.split { value = $col.remove; pattern = " " } → pieces
+    fold $pieces as piece; value starts $value:
+      port text.replaceAll { value = $value; search = $piece; replacement = "" } → shortened
+      yield $shortened → value
+  when not(eq($col.class, at({}, "missing"))):
+    let input = { name = "span"; attrs = { class = $col.class }; children = list($value) }
+    call site.element
+    let value = $result
+  let badge = list()
+  when not(eq($col.badge, at({}, "missing"))):
+    let kind = at($row.attrs, $col.badge)
+    when not(eq($kind, at({}, "missing"))):
+      let input = $kind
+      call theory.badge
+      let badge = $result
+  let alias = list()
+  when not(eq($col.alias, at({}, "missing"))):
+    let name = at($row.attrs, $col.alias)
+    when not(eq($name, at({}, "missing"))):
+      let input = { name = "span"; attrs = { class = "src2" }; children = list(concat("also: ", $name)) }
+      call site.element
+      let alias = list(" ", $result)
+  let proofs = list()
+  when eq($col.proofs, "true"):
+    let input = { record = $row; sources = $proofSources }
+    call corpus.proofs
+    let proofs = $result
+  let input = { name = "td"; attrs = {}; children = list($value, $badge, $alias, $proofs) }
+  call site.element
+
+process theory.table:
+  let allRows = $input.rows
+  let records = $input.records
+  let kind = $input.kind
+  let definitions = filter($input.tables, "table", eq(at(at($table, "attrs"), "kind"), $kind))
+  assert eq(count($definitions), 1)
+    otherwise "A Theory table needs exactly one column definition"
+  let definition = at($definitions, 0)
+  let columns = filter($definition.children, "col", eq(at($col, "name"), "column"))
+  fold $columns as col; headings starts list():
+    let input = { name = "th"; attrs = {}; children = list($col.attrs.label) }
+    call site.element
+    yield append($headings, list($result)) → headings
+  let input = { name = "tr"; attrs = {}; children = $headings }
+  call site.element
+  let input = { name = "thead"; attrs = {}; children = list($result) }
+  call site.element
+  let head = $result
+  fold filter($allRows, "row", eq($row.name, $kind)) as row; body starts list():
+    fold $columns as col; cells starts list():
+      let input = { row = $row; col = $col; rows = $allRows; sources = $records }
+      call theory.cell
+      yield append($cells, list($result)) → cells
+    let input = { name = "tr"; attrs = {}; children = $cells }
+    call site.element
+    yield append($body, list($result)) → body
+  let input = { name = "tbody"; attrs = {}; children = $body }
+  call site.element
+  let input = { name = "table"; attrs = {}; children = list($head, $result) }
+  call site.element
+  let input = { name = "div"; attrs = { class = "table" }; children = list($result) }
+  call site.element
+
+process theory.cards:
+  let kind = $input.kind
+  let sources = $input.sources
+  fold filter($input.rows, "row", eq($row.name, $kind)) as row; cards starts list():
+    let a = $row.attrs
+    port text.startsWith { value = $a.id; search = "programme-" } → programme
+    let next = $cards
+    when or(not(eq($kind, "claim")), $programme):
+      let input = $a.kind
+      call theory.badge
+      let badge = $result
+      let input = $row
+      call corpus.prose
+      let input = { name = "p"; attrs = {}; children = list($result) }
+      call site.element
+      let description = $result
+      let input = { record = $row; sources = $sources }
+      call corpus.proofs
+      let proofs = $result
+      let source = list()
+      when not(eq($a.source, at({}, "missing"))):
+        let input = { name = if(eq($kind, "claim"), "p", "div"); attrs = { class = "src2" }; children = list($a.source) }
+        call site.element
+        let source = $result
+      let children = list()
+      when eq($kind, "claim"):
+        let input = { name = "h3"; attrs = {}; children = list($a.title, " ", $badge) }
+        call site.element
+        let title = $result
+        let test = list()
+        when not(eq($a.test, at({}, "missing"))):
+          let terms = list({ name = "dt"; text = "Test" }, { name = "dd"; text = $a.test },
+            { name = "dt"; text = "Refusal" }, { name = "dd"; text = $a.kill })
+          fold $terms as term; nodes starts list():
+            let input = { name = $term.name; attrs = {}; children = list($term.text) }
+            call site.element
+            yield append($nodes, list($result)) → terms
+          let input = { name = "dl"; attrs = {}; children = $terms }
+          call site.element
+          let test = $result
+        let children = list($title, $description, $source, $test, $proofs)
+      when not(eq($kind, "claim")):
+        let input = { name = "div"; attrs = { class = "id" }; children = list($a.id, $badge) }
+        call site.element
+        let id = $result
+        let input = { name = "h3"; attrs = {}; children = list($a.title) }
+        call site.element
+        let title = $result
+        let extra = list()
+        when eq($kind, "prediction"):
+          let input = { name = "b"; attrs = {}; children = list("Test:") }
+          call site.element
+          let test = $result
+          let input = { name = "b"; attrs = {}; children = list("Kill:") }
+          call site.element
+          let kill = $result
+          let input = { name = "br"; attrs = {}; children = list() }
+          call site.element
+          let input = { name = "div"; attrs = { class = "src2" }; children = list($test, " ", $a.test, $result, $kill, " ", $a.kill) }
+          call site.element
+          let extra = $result
+        when eq($a.id, "M12"):
+          let input = { name = "a"; attrs = { href = "frontier-technical.html#s-sealing-and-grace" }; children = list("Sealing and grace") }
+          call site.element
+          let input = { name = "p"; attrs = {}; children = list($result) }
+          call site.element
+          let extra = $result
+        let children = list($id, $title, $description, $source, $proofs, $extra)
+      let input = { name = if(eq($kind, "claim"), "article", "div");
+        attrs = { id = $a.id; class = if(eq($kind, "claim"), "case-study", "card") }; children = $children }
+      call site.element
+      let next = append($cards, list($result))
+    yield $next → cards
+  let result = $cards
+  when not(eq($kind, "claim")):
+    let input = { name = "div"; attrs = { class = "grid" }; children = $cards }
+    call site.element
+
+process theory.fact:
+  let matches = filter($input.rows, "row", and(eq($row.s, $input.subject), eq($row.p, $input.predicate), eq($row.pol, "is")))
+  assert eq(count($matches), 1)
+    otherwise "A replay view reference must name one recorded value"
+  let row = at($matches, 0)
+  let result = $row.o
+
+process theory.replay:
+  port application.data { name = "replay-result" } → receipt
+  port application.data { name = "replay-input" } → expected
+  let labels = list("Release", "Count after each submission", "Audit decisions")
+  fold $labels as label; columns starts list():
+    let input = { name = "th"; attrs = { role = "columnheader"; scope = "col" }; children = list($label) }
+    call site.element
+    yield append($columns, list($result)) → columns
+  let input = { name = "tr"; attrs = { role = "row" }; children = $columns }
+  call site.element
+  let input = { name = "thead"; attrs = { role = "rowgroup" }; children = list($result) }
+  call site.element
+  let header = $result
+  fold list("v0.4.7", "v0.4.8", "v0.4.12 baseline") as release; rows starts list():
+    let input = { name = "th"; attrs = { role = "rowheader"; scope = "row" }; children = list($release) }
+    call site.element
+    let first = $result
+    let fields = list({ name = "tallies"; label = at($labels, 1); delimiter = " → " },
+      { name = "decisions"; label = at($labels, 2); delimiter = ", " })
+    fold $fields as field; cols starts list($first):
+      let input = { rows = $receipt; subject = $release; predicate = $field.name }
+      call theory.fact
+      let recorded = $result
+      let input = { rows = $expected; subject = $release; predicate = concat("expected-", $field.name) }
+      call theory.fact
+      assert eq($recorded, $result)
+        otherwise "The recorded correction replay differs from its expected result"
+      port text.replaceAll { value = $recorded; search = ","; replacement = $field.delimiter } → value
+      let input = { name = "span"; attrs = { class = "walkthrough-label"; "aria-hidden" = "true" }; children = list($field.label) }
+      call site.element
+      let input = { name = "td"; attrs = { role = "cell" }; children = list($result, $value) }
+      call site.element
+      yield append($cols, list($result)) → cols
+    let input = { name = "tr"; attrs = { role = "row" }; children = $cols }
+    call site.element
+    yield append($rows, list($result)) → rows
+  let input = { name = "tbody"; attrs = { role = "rowgroup" }; children = $rows }
+  call site.element
+  let input = { name = "table"; attrs = { role = "table"; "aria-labelledby" = "s-qa-correction-replay" }; children = list($header, $result) }
+  call site.element
+  let input = { name = "div"; attrs = { class = "table walkthrough-table" }; children = list($result) }
+  call site.element

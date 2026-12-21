@@ -1,0 +1,336 @@
+<!-- Page structure and recorded walkthrough results. Theory sections resolve from authoring.xml at build time. -->
+<method-pages>
+  <page file="method.html" title="How do you solve a problem before you agree what it is?">
+<article class="reader-intro" id="reader-method">
+
+<p>You ask for a quieter place to work. Your manager buys you headphones, thinking you need to hear callers better. They do help you hear. The callers still can’t hear you over the noise in the office, so you use the corridor whenever the phone rings.</p>
+<h2>Our answer</h2><p>Start by asking what people need to be able to do. In this case, you and the caller both need to hear clearly at your desk. Once you agree on that, you can try a fix and check it on a real call.</p>
+<h2>Why do we care?</h2>
+<p>The person who bought the headphones can tick the job off while you and the people calling still have to get through a noisy conversation. Agreeing on what needs to be possible gives you both a way to tell whether the fix worked.</p>
+</article>
+
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="method-technical.html#s-agree-on-the-problem">See how we go from a request to something testable</a></li><li><a href="source.html#source-theory%2Fauthoring.xml">Inspect how the method and cases are defined</a></li></ul></nav>
+<article class="reader-intro reader-scene" id="reader-hidden-defaults">
+<h2>How do I decide who can see my photos, and for how long?</h2>
+<p>You send a link to a family photo album to two friends. You think those are the two people you’ve invited. The app is set to let anyone with the link open it, so a friend forwards it and people you’ve never met can see the photos.</p><p>The app’s designers may have wanted people to open albums without getting stuck signing in. Your friend thought forwarding the link was harmless. The people in the photos are the ones who lose a say in who gets to see them.</p>
+<h3>Our answer</h3><p>You should be able to choose who can open the album, whether they can download a file, and when access ends. The app should check every time someone opens the album or asks for a download. Once permission ends or you withdraw it, the app should stop new access. Anyone who already saved a copy still has it.</p>
+<h3>Why do we care?</h3>
+<p>A setting that saves one click can make the choice for you and for everyone in the photos. You should be able to see who can open the album before you share it, while you can still change your mind.</p>
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="method-technical.html#s-sharing-guarantee">See what the album check covers</a></li><li><a href="source.html#source-encounter%2Fmodules%2Fsharing.encounter">Inspect the photo album sharing rules</a></li></ul></nav>
+</article><nav class="page-menu" aria-label="Photo album walkthrough"><ul><li><a href="method-technical.html#s-photo-album-access">See what happens at expiry or after withdrawal</a></li></ul></nav><nav class="page-menu" aria-label="Connecting things people rely on"><ul><li><a href="method-technical.html#s-addressability">See how the café keeps the right machine version</a></li><li><a href="method-technical.html#s-cafe-binding-lifecycle">Follow the machine replacement and the old training take</a></li><li><a href="method-technical.html#s-work-boards-trace">Follow a Work Boards report back to its sources</a></li><li><a href="method-technical.html#s-work-boards-correction">See what changes when a Work Boards finding is corrected</a></li><li><a href="method-technical.html#s-collection-adapters">See what four collection tools can share</a></li></ul></nav>
+</page>
+  <page file="method-technical.html" title="Encounter and the Lightning Method">
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="method.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Fauthoring.xml">Inspect how the method and cases are defined</a></li></ul></nav>
+<section aria-labelledby="s-agree-on-the-problem">
+<h2 id="s-agree-on-the-problem">Turn a request into an observable outcome</h2>
+<h3>Commitment</h3>
+<p>Record the agreed outcome, people affected, context, assumptions and cases that should fail. Tie the proposed implementation and acceptance checks back to that record, with a way to reopen it when evidence changes.</p>
+<h3>What we can show today</h3>
+<p>Encounter’s photo album examples turn one stated outcome into executable choices, including absent permission and a changed audience. Lean proves that an allowed share has an explicit choice and permission for that audience and album revision.</p>
+<ul><li><a href="evidence-technical.html#proof-photo-album-defaults">An absent or changed sharing choice cannot inherit permission</a></li><li><a href="method-technical.html#s-authoring">Read the authoring method</a></li></ul>
+<h3>What still needs work</h3>
+<p>Have the people who asked for a real change examine and revise the proposed outcome, then try the result in their own setting. The album checks establish the modeled rules. Agreement on the real problem needs that conversation and trial.</p>
+</section>
+<section aria-labelledby="s-sharing-guarantee">
+<h2 id="s-sharing-guarantee">Sharing permissions people can verify</h2>
+<h3>Commitment</h3>
+<p>An explicit grant names who can act, the action and resource it covers, the purpose, and when it expires. The interface shows those terms before approval, and enforcement uses the same authoritative record. An omitted setting cannot silently authorize an action.</p>
+<h3>What we can show today</h3>
+<p>Lean proves that a proposed share requires an explicit choice and matching approval. The access rules check each view or download against the current choice, allowed action, time window and revocation list. Encounter and Lean agree on 256 sharing proposals and 448 access cases. An existing copy stays outside the service’s control.</p>
+<ul><li><a href="evidence-technical.html#proof-photo-album-defaults">An absent or changed sharing choice cannot inherit permission</a></li><li><a href="evidence-technical.html#proof-photo-album-access">Album access ends at expiry or revocation</a></li><li><a href="method-technical.html#s-photo-album-access">See what changes at expiry or withdrawal</a></li></ul>
+<h3>What still needs work</h3>
+<p>A live service must authenticate who gave permission and who is asking, verify link possession, and use a trusted clock and current permission records at each delivery route, including cached routes. The model checks the declared purpose. What someone does after receiving the photo is outside that check.</p>
+</section>
+
+<theory-section ref="s-authoring" />
+<p class="src2">The worked examples show recorded fixture results. Harborboard has a separate native recheck. <a href="source.html#source-encounter%2Fsite%2Fmethod-records.rel">Inspect the sources used for these examples</a>.</p>
+<p class="src2"><a href="#s-addressable-repair">Repair Café binding</a> · <a href="#s-cafe-binding-lifecycle">Machine replacement and the old training take</a> · <a href="#s-addressable-work-boards">Work Boards dependency check</a></p>
+<theory-section ref="s-addressability" />
+<theory-section ref="s-addressable-repair" />
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-addressable-repair">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Offer</th><th role="columnheader" scope="col">Encounter decision</th><th role="columnheader" scope="col">Reason</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row">Offer the approved machine version for this room revision</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Bound</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason</span>Records a retaining connection to the selected machine version.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Offer only a file path</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Refused</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason</span>The path supplies no scoped version.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Ask for whichever version is latest</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Refused</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason</span>A lasting connection must first resolve to an exact version.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Offer a different contract version</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Refused</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason</span>Compatibility with the requested contract has not been established.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Offer the machine as a preview</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Refused</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason</span>The room slot calls for a furnishing.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Offer a report in the furnishing slot</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Refused</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason</span>The slot calls for an asset.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Reuse the approval for a replacement model</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Refused</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason</span>The approval names the earlier version.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Bring approval from a different owner</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Refused</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason</span>The issuer must match the declared room owner.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Have a different installer use the approval</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Refused</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason</span>The approval names a specific installer.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Offer a compatible model without approval</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Refused</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason</span>Fit alone supplies no authority to bind.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Install after the room revision changes</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Refused</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason</span>The request needs review against the current room.</td>
+</tr></tbody></table></div>
+<p class="src2"><a href="#s-cafe-binding-lifecycle">Follow the machine replacement and the old training take</a></p>
+<theory-section ref="s-addressable-work-boards" />
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-addressable-work-boards">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Change</th><th role="columnheader" scope="col">What needs reassessment</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row">Original graph</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">What needs reassessment</span>Harborboard, html-serialize, WorkGarden browser</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Remove Harborboard’s direct link</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">What needs reassessment</span>html-serialize, Harborboard, WorkGarden browser</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Remove Harborboard’s remaining path</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">What needs reassessment</span>html-serialize, WorkGarden browser</td>
+</tr></tbody></table></div>
+<theory-section ref="s-addressability-limits" />
+<p class="src2"><a href="evidence-technical.html#proof-addressable-binding">Binding proofs</a> · <a href="evidence-technical.html#proof-addressable-impact">Impact and retention proofs</a> · <a href="source.html#source-encounter%2Fmodules%2Faddressability.encounter">Encounter rules</a> · <a href="source.html#source-lean%2FAddressability.lean">Lean source</a></p>
+<theory-section ref="s-cafe-binding-lifecycle" />
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-cafe-binding-lifecycle">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Request</th><th role="columnheader" scope="col">Encounter decision</th><th role="columnheader" scope="col">Saved revision</th><th role="columnheader" scope="col">In the room</th><th role="columnheader" scope="col">Training take</th><th role="columnheader" scope="col">What happened</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row">Install the original machine</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Saved</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Saved revision</span>1</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">In the room</span>original</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Training take</span>—</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">What happened</span>The room gains the original version and the journal gains its installation receipt.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Save the training take</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Saved</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Saved revision</span>2</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">In the room</span>original</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Training take</span>original (pinned)</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">What happened</span>The take now requires the exact original version.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">The replacement save fails</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Save failed</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Saved revision</span>2</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">In the room</span>original</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Training take</span>original (pinned)</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">What happened</span>The room, take and journal stay as they were. There is no replacement receipt.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Try the replacement again</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Saved</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Saved revision</span>3</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">In the room</span>replacement</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Training take</span>original (pinned)</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">What happened</span>The new machine is installed. The old training take stays pinned to the original.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">The reply was lost. Retry the same command</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Original receipt returned</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Saved revision</span>3</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">In the room</span>replacement</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Training take</span>original (pinned)</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">What happened</span>The request returns the original replacement receipt. The journal still has one replacement.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Reuse the replacement’s operation ID for a different command</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Operation ID already used</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Saved revision</span>3</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">In the room</span>replacement</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Training take</span>original (pinned)</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">What happened</span>The journal already binds that ID to the replacement.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Try to end the take from an earlier room revision</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Earlier revision refused</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Saved revision</span>3</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">In the room</span>replacement</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Training take</span>original (pinned)</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">What happened</span>A new save must use the current revision.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Try to unplug the original while the take needs it</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Version still in use</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Saved revision</span>3</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">In the room</span>replacement</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Training take</span>original (pinned)</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">What happened</span>The active pin keeps the original available.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">End the take’s commitment</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Saved</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Saved revision</span>4</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">In the room</span>replacement</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Training take</span>original (released)</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">What happened</span>The take’s original reference remains in history. Its retention commitment ends.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Try to unplug the original without the owner’s approval</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Approval refused</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Saved revision</span>4</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">In the room</span>replacement</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Training take</span>original (released)</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">What happened</span>The end of the commitment supplies no authority to unplug.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Unplug the original with approval and complete coverage</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Saved</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Saved revision</span>5</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">In the room</span>replacement</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Training take</span>original (released)</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">What happened</span>The original leaves the available set. Prior room and take receipts are still in the journal.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Try to unplug the machine still in the room</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Version still in use</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Saved revision</span>5</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">In the room</span>replacement</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Training take</span>original (released)</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">What happened</span>The active room binding keeps the replacement available.</td>
+</tr></tbody></table></div>
+<theory-section ref="s-cafe-unplug-scope" />
+<p class="src2"><a href="#s-cafe-why-kept">Follow the path that keeps the original version</a> · <a href="evidence-technical.html#proof-cafe-binding-lifecycle">Lifecycle proofs</a> · <a href="source.html#source-lean%2FBindingLifecycle.lean">Lean source</a></p>
+<theory-section ref="s-cafe-why-kept" />
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-cafe-why-kept">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Snapshot and version</th><th role="columnheader" scope="col">Encounter result</th><th role="columnheader" scope="col">Reason and path</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row">Before replacement<p class="src2"><code>sim-warehouse/repair-cafe.espresso@original</code><br />cafe-room-2</p></th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter result</span>Kept<p class="src2">Complete inventory</p></td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason and path</span><ul class="retention-reasons"><li><strong>Current room placement</strong><ol class="retention-path" aria-label="Retaining path">
+<li><code>repair-cafe/room@1</code></li><li><span>MACHINE-001</span><code>sim-warehouse/repair-cafe.espresso@original</code></li></ol></li><li><strong>Active training take</strong><ol class="retention-path" aria-label="Retaining path">
+<li><code>repair-cafe/opening-day-training@take-1</code></li><li><span>shot asset list</span><code>repair-cafe/opening-shot@asset-list-1</code></li><li><span>exact machine model</span><code>sim-warehouse/repair-cafe.espresso@original</code></li></ol></li></ul></td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">After replacement<p class="src2"><code>sim-warehouse/repair-cafe.espresso@original</code><br />cafe-room-3</p></th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter result</span>Kept<p class="src2">Complete inventory</p></td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason and path</span><ul class="retention-reasons"><li><strong>Active training take</strong><ol class="retention-path" aria-label="Retaining path">
+<li><code>repair-cafe/opening-day-training@take-1</code></li><li><span>shot asset list</span><code>repair-cafe/opening-shot@asset-list-1</code></li><li><span>exact machine model</span><code>sim-warehouse/repair-cafe.espresso@original</code></li></ol></li></ul></td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">After replacement with incomplete coverage<p class="src2"><code>sim-warehouse/repair-cafe.espresso@original</code><br />cafe-room-3</p></th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter result</span>Kept<p class="src2">Incomplete inventory</p></td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason and path</span><ul class="retention-reasons"><li><strong>Active training take</strong><ol class="retention-path" aria-label="Retaining path">
+<li><code>repair-cafe/opening-day-training@take-1</code></li><li><span>shot asset list</span><code>repair-cafe/opening-shot@asset-list-1</code></li><li><span>exact machine model</span><code>sim-warehouse/repair-cafe.espresso@original</code></li></ol></li></ul></td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">After the take ends<p class="src2"><code>sim-warehouse/repair-cafe.espresso@original</code><br />cafe-room-4</p></th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter result</span>No remaining retaining path<p class="src2">Complete inventory</p></td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason and path</span>No retaining path found in the supplied graph.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">After the take ends with incomplete coverage<p class="src2"><code>sim-warehouse/repair-cafe.espresso@original</code><br />cafe-room-4</p></th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter result</span>Unknown<p class="src2">Incomplete inventory</p></td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason and path</span>No retaining path found in the supplied graph.</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Check the replacement version<p class="src2"><code>sim-warehouse/repair-cafe.espresso@replacement</code><br />cafe-room-4</p></th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter result</span>Kept<p class="src2">Complete inventory</p></td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Reason and path</span><ul class="retention-reasons"><li><strong>Current room placement</strong><ol class="retention-path" aria-label="Retaining path">
+<li><code>repair-cafe/room@3</code></li><li><span>MACHINE-001</span><code>sim-warehouse/repair-cafe.espresso@replacement</code></li></ol></li></ul></td>
+</tr></tbody></table></div>
+<theory-section ref="s-cafe-retention-limits" />
+<p class="src2"><a href="evidence-technical.html#proof-cafe-retention">Retention proofs</a> · <a href="source.html#source-encounter%2Fmodules%2Faddressability.encounter">Encounter source</a> · <a href="source.html#source-lean%2FRetention.lean">Lean source</a></p>
+<theory-section ref="s-work-boards-trace" />
+<p class="src2"><a href="#s-work-boards-trace-forward">Start at the request</a> · <a href="#s-work-boards-trace-reverse">Start at the report</a> · <a href="#s-work-boards-correction">Follow a correction</a></p>
+<theory-section ref="s-work-boards-trace-forward" />
+<figure class="trace-diagram" aria-labelledby="trace-flow-title">
+<figcaption id="trace-flow-title">Process flow</figcaption>
+<ol class="trace-flow" role="list"><li>
+<a href="#trace-request">Request</a><div><code>harborboard/WB-SERIALIZER@board-17</code></div></li>
+<li>
+<a href="#trace-definition">Definition</a><div><code>authoring/serializer-selection@definition-1</code></div></li>
+<li>
+<a href="#trace-outputs">Outputs</a><div><code>work-boards/serializer-selection.rel@output-1</code><br /><code>work-boards/serializer-review@output-1</code></div></li>
+<li>
+<a href="#trace-verification">Verification</a><div><code>verification/serializer-trace@check-1</code></div></li></ol>
+</figure>
+<figure class="trace-diagram" aria-labelledby="trace-timeline-title">
+<figcaption id="trace-timeline-title">Stage timeline</figcaption>
+<table class="trace-timeline" aria-labelledby="trace-timeline-title">
+<thead><tr><th scope="col">Record</th><th scope="col"><span>1</span> <span class="trace-stage-label">Request</span><span class="trace-stage-compact">Request</span></th><th scope="col"><span>2</span> <span class="trace-stage-label">Definition</span><span class="trace-stage-compact">Definition</span></th><th scope="col"><span>3</span> <span class="trace-stage-label">Outputs</span><span class="trace-stage-compact">Outputs</span></th><th scope="col"><span>4</span> <span class="trace-stage-label">Verification</span><span class="trace-stage-compact">Verification</span></th></tr></thead>
+<tbody><tr><th scope="row">Reviewed request</th><td><a class="trace-stage-mark" href="#trace-request">Pin</a></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Unit and source basis</th><td></td><td><a class="trace-stage-mark" href="#trace-definition">Define</a></td><td></td><td></td></tr>
+<tr><th scope="row">REL selection</th><td></td><td></td><td><a class="trace-stage-mark" href="#trace-outputs">Emit</a></td><td></td></tr>
+<tr><th scope="row">Review report</th><td></td><td></td><td><a class="trace-stage-mark" href="#trace-outputs">Emit</a></td><td></td></tr>
+<tr><th scope="row">Verification receipt</th><td></td><td></td><td></td><td><a class="trace-stage-mark" href="#trace-verification">Check</a></td></tr></tbody>
+</table></figure>
+<dl><dt id="trace-request">Reviewed request</dt><dd><code>harborboard/WB-SERIALIZER@board-17</code> · Identify the Work Boards serializer contract and its implementation on the reviewed dependency index.</dd>
+<dt>Semantic unit</dt><dd><code>work-boards/serializer-dependencies@unit-1</code></dd>
+<dt id="trace-definition">Definition and source basis</dt><dd><code>authoring/serializer-selection@definition-1</code> · <code>rendering/dependency-index@fixture-1</code></dd>
+<dt>Selection</dt><dd><code>Work Boards AND (serializer contract OR serializer module)</code></dd>
+<dt id="trace-outputs">Output versions</dt><dd><code>work-boards/serializer-selection.rel@output-1</code><br /><code>work-boards/serializer-review@output-1</code></dd>
+<dt id="trace-verification">Verification receipt</dt><dd><code>verification/serializer-trace@check-1</code> · Passed in fixture · <code>verification/trace-profile@checker-1</code></dd></dl>
+<h3>Selected dependencies in REL</h3>
+<p><code>("work-boards/serializer-dependencies@unit-1", "selects", "rendering/contract/html-serialize-v1@fact-1")</code><br /><code>("work-boards/serializer-dependencies@unit-1", "selects", "rendering/module/algebra/html/html.serialize@fact-1")</code></p>
+<theory-section ref="s-work-boards-trace-reverse" />
+<p>Report <code>work-boards/serializer-review@output-1</code> traces back to <a href="#s-work-boards-trace-forward"><code>harborboard/WB-SERIALIZER@board-17</code> and <code>authoring/serializer-selection@definition-1</code></a>.</p>
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-work-boards-trace-reverse">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Contributing source</th><th role="columnheader" scope="col">Rule</th><th role="columnheader" scope="col">Verification receipt</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row"><code>rendering/contract/html-serialize-v1@fact-1</code></th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Rule</span>explain-contract</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Verification receipt</span><code>verification/serializer-trace@check-1</code></td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><code>rendering/module/algebra/html/html.serialize@fact-1</code></th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Rule</span>explain-implementation</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Verification receipt</span><code>verification/serializer-trace@check-1</code></td>
+</tr></tbody></table></div>
+<theory-section ref="s-work-boards-trace-limits" />
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-work-boards-trace-limits">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">What changes</th><th role="columnheader" scope="col">Encounter result</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row">Omit one contributing source</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter result</span>source coverage incomplete</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Change a rule after verification</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter result</span>receipt covers the earlier rule</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Reuse verification for a newer unit</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter result</span>receipt covers the earlier unit</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Change the dependency index revision</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter result</span>receipt covers the earlier source basis</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Ask for the same ticket ID on another board</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter result</span>no request match</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Open a newer report with the same name</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter result</span>no output match</td>
+</tr></tbody></table></div>
+<p class="src2"><a href="evidence-technical.html#proof-work-boards-semantic-trace">What Lean and Encounter check</a> · <a href="source.html#source-encounter%2Fmodules%2Fsemantic-trace.encounter">Encounter source</a> · <a href="source.html#source-lean%2FSemanticTrace.lean">Lean source</a></p>
+<theory-section ref="s-work-boards-correction" />
+<dl>
+<dt>Original finding · <code>finding-direct-link</code></dt><dd>The direct link is gone, so Harborboard is clear of serializer impact.</dd>
+<dt>Maintainer’s objection · <code>objection-indirect-path</code></dt><dd>Harborboard still uses the serializer through its contract.</dd>
+<dt>Assigned reviewer’s correction · <code>finding-indirect-path</code></dt><dd>The verified contract-to-module path still reaches Harborboard.<br />Verification <code>verification/serializer-trace@check-1</code> · <a href="#s-work-boards-trace-reverse">Open the two sources</a></dd>
+</dl>
+<theory-section ref="s-work-boards-reassessment" />
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-work-boards-reassessment">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Decision</th><th role="columnheader" scope="col">Original value</th><th role="columnheader" scope="col">After correction</th><th role="columnheader" scope="col">After owner review</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row">Work Boards rollout</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Original value</span>Hold for QA</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After correction</span>Reopened</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After owner review</span>Confirmed · Hold for QA<br /><span class="src2">The existing QA hold still covers the required recheck.<br />Receipt <code>rollout-reassessment@local-1</code></span></td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Harborboard recheck</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Original value</span>Skip the serializer recheck</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After correction</span>Reopened</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After owner review</span>Changed · Require the serializer recheck<br /><span class="src2">The indirect dependency puts Harborboard back in the recheck set.<br />Receipt <code>harborboard-recheck@local-1</code></span></td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">WorkGarden browser review</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Original value</span>No follow-up</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After correction</span>Reopened</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After owner review</span>Still open · No follow-up</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">WorkGarden Linux surface</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Original value</span>Continue</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After correction</span>Unaffected</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After owner review</span>Unaffected · Continue</td>
+</tr></tbody></table></div>
+<theory-section ref="s-work-boards-correction-limits" />
+<p class="src2"><a href="evidence-technical.html#proof-work-boards-correction">What Encounter and Lean check</a> · <a href="source.html#source-encounter%2Fmodules%2Fserializer-review.encounter">Encounter source</a> · <a href="source.html#source-lean%2FSerializerReview.lean">Lean source</a></p>
+<harborboard-recheck />
+<theory-section ref="s-collection-adapters" />
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-collection-adapters">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Source</th><th role="columnheader" scope="col">Original relationship</th><th role="columnheader" scope="col">Inventory members</th><th role="columnheader" scope="col">Ordered traversal</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row">Claimipedia</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Original relationship</span><code>member of</code><br />Member → collection</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Inventory members</span>claim-17, claim-22</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Ordered traversal</span>Order unverified</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Worldwright</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Original relationship</span><code>S.Content</code><br />Collection → member</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Inventory members</span>arrival, review</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Ordered traversal</span>Order unverified</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Harborboard</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Original relationship</span><code>catalogueEntry</code><br />Collection → member</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Inventory members</span>queue, evidence</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Ordered traversal</span>Order unverified</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Sim Museum</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Original relationship</span><code>parent/child</code><br />Edge record with parent and child</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Inventory members</span>Harbour, Estuary</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Ordered traversal</span>10 · Estuary<br />20 · Harbour</td>
+</tr></tbody></table></div>
+<theory-section ref="s-collection-order" />
+<theory-section ref="s-collection-evolution" />
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-collection-evolution">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Proposed change</th><th role="columnheader" scope="col">Encounter decision</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row">Add ordering under the existing version 1 identity</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>A new version is required</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Keep inventory and offer ordered traversal separately in version 2</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Compatible extension</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Require nonempty inventory in version 3</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Breaking change</td>
+</tr></tbody></table></div>
+<h3 id="s-collection-adoption">What each consumer adopts</h3>
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-collection-adoption">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Request</th><th role="columnheader" scope="col">Encounter decision</th><th role="columnheader" scope="col">Consumer binding</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row">Keep the current inventory binding</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Stays pinned</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Consumer binding</span>Version 1</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Offer version 2 without consumer approval</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Approval required</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Consumer binding</span>Version 1</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Approve version 2 for ordered Sim Museum traversal</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Adopted</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Consumer binding</span>Version 2</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Approve version 2 for ordered Claimipedia traversal</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Ordered fit refused</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Consumer binding</span>Version 1</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Approve version 3 without a migration record</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Matching migration required</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Consumer binding</span>Version 1</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Supply a migration for the wrong operation</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Matching migration required</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Consumer binding</span>Version 1</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Supply a matching migration for version 3</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Adopted</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Consumer binding</span>Version 3</td>
+</tr></tbody></table></div>
+<theory-section ref="s-collection-adapter-limits" />
+<p class="src2"><a href="evidence-technical.html#proof-collection-adapters">Adapter proofs</a> · <a href="evidence-technical.html#proof-collection-evolution">Contract evolution proofs</a> · <a href="source.html#source-encounter%2Fmodules%2Fcollection-adapters.encounter">Encounter source</a> · <a href="source.html#source-lean%2FCollectionAdapters.lean">Lean source</a></p>
+<theory-section ref="s-no-hidden-defaults" />
+<p class="src2"><a href="source.html#source-encounter%2Fmodules%2Faster.encounter">Check for permission to use a tool</a> · <a href="care-technical.html#s-church-ai-handover">Task-specific permission in the Church on the Air case</a></p>
+<theory-section ref="s-photo-album-choices" />
+<div class="table"><table><thead><tr><th>Choice and permission</th><th>Encounter decision</th></tr></thead><tbody><tr><td><strong id="album-choice-missing">You haven’t chosen an audience</strong><br />Even an earlier approval for anyone with the link leaves the new choice unanswered.</td><td>Sharing blocked</td></tr><tr><td><strong id="album-permission-missing">You chose Lee and Sam, but permission is missing</strong><br />The album stays unshared while approval is outstanding.</td><td>Sharing blocked</td></tr><tr><td><strong id="album-choice-named">You chose Lee and Sam and have matching permission</strong><br />The decision names only Lee and Sam.</td><td>Shares with Lee and Sam only</td></tr><tr><td><strong id="album-choice-other">You changed Sam to Jo</strong><br />Permission for Lee and Sam cannot be carried over to Lee and Jo.</td><td>Sharing blocked</td></tr><tr><td><strong id="album-choice-link-reused">You switched to anyone with the link</strong><br />Permission for two friends leaves the wider share blocked.</td><td>Sharing blocked</td></tr><tr><td><strong id="album-choice-link-approved">You chose anyone with the link and have matching permission</strong><br />The wider audience is allowed after that exact choice is approved.</td><td>Shares with anyone who has the link</td></tr><tr><td><strong id="album-choice-private">You chose to keep it private</strong><br />The album stays private even with earlier permission to share it more widely.</td><td>Stays private</td></tr><tr><td><strong id="album-permission-stale">The approval names an older version of the album</strong><br />The current album revision needs its own approval.</td><td>Sharing blocked</td></tr></tbody></table></div>
+<p class="src2"><a href="#s-photo-album-access">What happens when someone opens the album</a> · <a href="evidence-technical.html#proof-photo-album-defaults">What Lean proves about sharing</a> · <a href="source.html#source-encounter%2Fmodules%2Fsharing.encounter">Encounter rules</a> · <a href="source.html#source-lean%2FSharing.lean">Lean source</a></p>
+<theory-section ref="s-photo-album-access" />
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-photo-album-access">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">New request</th><th role="columnheader" scope="col">Encounter decision</th><th role="columnheader" scope="col">Earlier saved copy</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-before">Lee opens the album before permission starts</strong><br />A current approval can have a future start time.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>None reported</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-start">Lee opens it at the start time</strong><br />The start time is included.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Allowed</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>None reported</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-view-only">Lee tries to save a file with view-only permission</strong><br />Viewing and downloading have separate permissions.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>None reported</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-download">Lee tries to save a file with download permission</strong><br />The service allows that request while permission is current.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Allowed</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>None reported</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-expiry">Lee opens it at the exact expiry time</strong><br />Viewing stops at expiry. An earlier saved copy stays outside the service.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>Still outside the service’s control</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-revoked-view">Lee opens it after permission is withdrawn</strong><br />The album stays closed even though the expiry time hasn’t arrived.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>Still outside the service’s control</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-revoked-download">Lee tries to download it again after withdrawal</strong><br />The service refuses the new download. The earlier file hasn’t been recalled.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>Still outside the service’s control</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-wrong-person">Jo receives a forwarded link to Lee and Sam’s album</strong><br />The link does not replace named access.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>None reported</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row"><strong id="album-access-stale">The service can’t confirm the current permission</strong><br />An old approval is insufficient for a new request.</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">Encounter decision</span>Blocked</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">Earlier saved copy</span>None reported</td>
+</tr></tbody></table></div>
+<theory-section ref="s-photo-album-live-enforcement" />
+<p class="src2"><a href="evidence-technical.html#proof-photo-album-access">What the checks establish</a> · <a href="source.html#source-encounter%2Fmodules%2Fsharing.encounter">Encounter rules</a> · <a href="source.html#source-lean%2FSharing.lean">Lean source</a></p>
+<ol class="method-steps"><li id="method-strike"><strong>Strike</strong><p>State the terminal promise in terms of an observable outcome that matters to someone. Work backward to the necessary links.</p></li><li id="method-bound"><strong>Bound</strong><p>Name the situation, actors, effects, targets, and evidence in scope. Define what would break the promise and carry the remaining questions forward.</p></li><li id="method-differentiate"><strong>Differentiate</strong><p>Make the cases MECE for the current question. Exchange names, roles, order, or targets where they should be interchangeable. Record which differences matter and why.</p></li><li id="method-relate"><strong>Relate</strong><p>Give each link a type. A grant authorizes an effect, a witness records it, a projection exposes it, and an analogy can suggest a further test.</p></li><li id="method-project"><strong>Project</strong><p>Choose how the same meaning appears or runs in the selected context. Lower it to declared capabilities with explicit inputs, effects, ownership, and refusal conditions.</p></li><li id="method-test"><strong>Test</strong><p>Collect independent evidence for each link. Test the intended journey, a neighboring case that should fail, and what survives a change of context.</p></li><li id="method-recompose"><strong>Recompose</strong><p>Upper repeated, tested capability groups into a named unit. Keep its required context and use only the capabilities a new composition actually needs.</p></li><li id="method-correct"><strong>Correct</strong><p>Reopen the earliest affected link when evidence changes. Revise the source, regenerate its projections, and keep the earlier record and useful branches available.</p></li></ol>
+<h3>Worked applications</h3>
+<article class="case-study" id="case-ground-zero">
+<h3>Ground Zero</h3><p>Ground Zero names the hosting composition. An application reached through it keeps its own purpose and authority.</p><dl>
+<dt>Context</dt><dd>A playable place that gives someone an orientation and a way into the application suite</dd><dt>Capabilities</dt><dd>Movement and place identity, Aster orientation, catalogue discovery, process exchange, and location-preserving handoffs</dd>
+<dt>Composition</dt><dd>A shared grounds and office scene where the same door can be inspected or used, and leaving restores the outdoor position</dd>
+</dl><p class="src2"><a href="applications-technical.html#app-ground-zero">Ground Zero</a> · Ground Zero scene declaration and desktop/phone checks. A joined Repair Café scene carries a bicycle repair into separate staffing, business, and production contexts.</p></article><article class="case-study" id="case-sim-warehouse">
+<h3>Sim Warehouse</h3><p>The warehouse identity organizes reusable asset and rendering capabilities around a simulation use case.</p><dl>
+<dt>Context</dt><dd>An authored warehouse scene with a pinned camera input</dd><dt>Capabilities</dt><dd>Asset admission, mesh and frame preparation, buffer export, and rendering</dd>
+<dt>Composition</dt><dd>Scene source becomes a frame through an inspectable rendering path</dd>
+</dl><p class="src2"><a href="applications-technical.html#app-sim-warehouse">Sim Warehouse</a> · A Direct3D 11 pilot rendered the pinned frame on Windows and matched the earlier Encounter export. The receipt leaves full Workstation launch and interaction open.</p></article><article class="case-study" id="case-church-on-the-air">
+<h3>Church on the Air</h3><p>A useful media application can retain its identity while its browser and native execution paths earn evidence separately.</p><dl>
+<dt>Context</dt><dd>A producer preparing a captioned media cut</dd><dt>Capabilities</dt><dd>Named ranges, caption proposals, explicit review, rendering, and decoded-output checks</dd>
+<dt>Composition</dt><dd>A reviewed production journey with separately checked interaction channels and targets</dd>
+</dl><p class="src2"><a href="applications-technical.html#app-church-on-the-air">Church on the Air</a> · The capability matrix records the bounded journey and a source-closure refusal for the inspected demo’s application-owned adapters.</p></article><article class="case-study" id="case-encounter">
+<h3>Encounter Authoring</h3><p>The authoring workspace gives the method a repeatable form. Changing the source and displaying its result are distinct steps.</p><dl>
+<dt>Context</dt><dd>An author changing a rule or field in a local authoring workspace</dd><dt>Capabilities</dt><dd>Typed command selection, source change, review, durable revision, and projection</dd>
+<dt>Composition</dt><dd>An accepted source revision updates its views while keeping inspection, history, and correction available</dd>
+</dl><p class="src2"><a href="applications-technical.html#app-encounter">Encounter Authoring</a> · The Authoring restart documents the bounded intent-to-revision loop and the ownership of policy, source, and host effects.</p></article><article class="case-study" id="case-usewords">
+<h3>Usewords Lightning</h3><p>The shared proposal and review pattern becomes a tool for work on words without making an AI suggestion a decision.</p><dl>
+<dt>Context</dt><dd>A matter with participants, source material, and a decision under review</dd><dt>Capabilities</dt><dd>Scoped briefing, proposal validation, review, explicit acceptance, and replay</dd>
+<dt>Composition</dt><dd>A matter carries its agreed material, competing proposals, and revisions through one recorded history</dd>
+</dl><p class="src2"><a href="applications-technical.html#app-usewords-lightning">Usewords · First Lightning</a> · The bounded local implementation checks a suggestion against its brief and source revision before it can enter review.</p></article><article class="case-study" id="case-the-field">
+<h3>The Field</h3><p>The household case distinguishes changing circumstances from changing values, and keeps the possibility of correction observable.</p><dl>
+<dt>Context</dt><dd>An inspectable synthetic case about household commitments and changing capacity</dd><dt>Capabilities</dt><dd>Directed relationships, resource constraints, requests, response records, and revisable commitments</dd>
+<dt>Composition</dt><dd>A household explorer that compares declared assumptions and tests role exchange</dd>
+</dl><p class="src2"><a href="applications-technical.html#app-the-field">The Field</a> · The finite symmetry audit found 72 exchange-equivalent and 28 order-sensitive cases across 100 authored combinations. The explorer remains uncalibrated.</p></article>
+<section aria-labelledby="compiler-guide"><h2 id="compiler-guide">Encounter implementation</h2><p>Native Encounter runs the site build and full local release gate without Node. The proof suite uses the native <code>/2</code> frontend. The project also carries <a href="source.html#source-encounter%2Fenc.mjs">the earlier Encounter Studio-derived interpreter</a>, the REL declarations and the authored modules.</p>
+<p>The native Encounter 0.1.16 standalone package is a separate candidate. Its production Linux and Windows seeds were reproduced at revision <code>48ceb7582d009ba7d9d5d83a422e6f7336a89522</code>. Its historical seed evidence covers a different source revision.</p>
+<p>The reviewed native source includes stewardship checks in <code>src/hosted_admission_governance.encounter</code> and binds a stewardship manifest digest to the release in <code>src/hosted_release_identity.encounter</code>. Hope applies the same principle at the application boundary. Its own publisher presents the source, terms and recorded rights as evidence before Pages can deploy.</p>
+<p>The Windows release check uses the XML-capable runtime for file and site checks and a portable build with the <code>/2</code> frontend for all 40 proof groups. It stages the compatibility lowering before native module admission. Lean builds separately and supplies its own audit and parity results.</p>
+<p>See <a href="stewardship-technical.html#provenance">provenance and terms</a> for the Studio extraction and the status of a separate native compiler distribution.</p></section>
+<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="frontier-technical.html#s-l1-correction">How does the project handle a failure in its own rules?</a></li></ul></nav></page>
+</method-pages>

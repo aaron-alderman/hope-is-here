@@ -1,0 +1,322 @@
+process-module "temple/surface-process-module/1"
+
+process replay.index:
+  fold $input as node; index starts { ids = {}; guarantees = {} }:
+    let id = or($node.attrs.id, if(eq($node.name, "module"), $node.attrs.file, null))
+    let ids = $index.ids
+    let guarantees = $index.guarantees
+    when $id:
+      when not(eq(at($ids, $id), at({}, "missing"))):
+        let input = { node = $node; message = concat("duplicate id ", $id) }
+        call replay.refuse
+      port record.put { record = $ids; key = $id; value = { name = $node.name; attrs = $node.attrs; fields = $node.fields } } → ids
+    when eq($node.name, "readerGuarantee"):
+      let reader = $node.attrs.reader
+      when not(eq(at($guarantees, $reader), at({}, "missing"))):
+        let input = { node = $node; message = concat("duplicate guarantee for ", $reader) }
+        call replay.refuse
+      port record.put { record = $guarantees; key = $reader; value = true } → guarantees
+    yield { ids = $ids; guarantees = $guarantees } → result
+
+process replay.proofNames:
+  let modules = $input
+  port file.readBytes { path = "candidate/lean/Audit.lean"; encoding = "utf8" } → audit
+  port text.matchAll { value = $audit; pattern = "#print axioms (\\S+)" } → theorems
+  let lean = map($theorems, "match", concat("lean:", at($match.groups, 0)))
+  fold $modules as module; known starts $lean:
+    port file.readBytes { path = concat("candidate/encounter/", $module.attrs.file); encoding = "utf8" } → text
+    port text.matchAll { value = $text; pattern = "^process ([\\w.]+):"; flags = "m" } → entries
+    let names = map($entries, "entry", concat("module:", at($entry.groups, 0)))
+    yield append($known, $names) → result
+
+process replay.references:
+  let node = $input.node
+  let context = $input.context
+  let attrs = $node.attrs
+  fold $context.rules.refs as rule; checked starts 0:
+    let field = $rule.s
+    let value = at($attrs, $field)
+    let exempt = or(and(eq($node.name, "promotion"), eq($field, "of")),
+      and(eq($node.name, "module"), eq($field, "level"), eq($value, "outside")))
+    when and(not($exempt), not(eq($value, at({}, "missing")))):
+      port text.split { value = $value; pattern = "\\s+" } → ids
+      port text.split { value = $rule.o; pattern = " " } → expected
+      let bad = filter($ids, "id", not(includes($expected, at(at($context.ids, $id), "name"))))
+      when not(eq(count($bad), 0)):
+        let input = { node = $node; message = concat("invalid ", $field, " reference ", at($bad, 0), " (expected ", $rule.o, ")") }
+        call replay.refuse
+    yield $checked → checked
+
+process replay.guarantee:
+  let node = $input.node
+  let ids = $input.context.ids
+  let attrs = $node.attrs
+  let localLink = "^[a-z][a-z-]*\\.html(?:#[\\w.-]+)?$"
+  port text.matches { value = $attrs.commitment; pattern = "\\S" } → commitment
+  port text.matches { value = $attrs.verified; pattern = "\\S" } → verified
+  port text.matches { value = $attrs.pending; pattern = "\\S" } → pending
+  when not(and($commitment, $verified, $pending)):
+    let input = { node = $node; message = "needs a commitment, evidence status and remaining work" }
+    call replay.refuse
+  let artifact = $attrs.artifact
+  let record = $attrs.recordHref
+  let label = $attrs.recordLabel
+  when not(or($artifact, $record)):
+    let input = { node = $node; message = "needs a proof claim or a labelled local evidence record" }
+    call replay.refuse
+  when $artifact:
+    port text.split { value = $artifact; pattern = "\\s+" } → claims
+    when not(every($claims, "id", eq(at(at($ids, $id), "name"), "proofClaim"))):
+      let input = { node = $node; message = "artifact must name a proof claim" }
+      call replay.refuse
+  when or(not(eq($record, at({}, "missing"))), not(eq($label, at({}, "missing")))):
+    port text.matches { value = or($record, " "); pattern = $localLink } → local
+    port text.matches { value = or($label, " "); pattern = "\\S" } → labelled
+    when not(and($local, $labelled)):
+      let input = { node = $node; message = "evidence record needs a labelled local destination" }
+      call replay.refuse
+  port text.split { value = or(at(at(at($ids, $attrs.reader), "attrs"), "detail"), " "); pattern = "#" } → destination
+  port text.matches { value = at($destination, 0); pattern = "^[a-z][a-z-]*-technical\\.html$" } → technical
+  when not(and($technical, eq(at($destination, 1), $attrs.id))):
+    let input = { node = $node; message = "the story's technical link must point to this guarantee" }
+    call replay.refuse
+
+process replay.reader:
+  let node = $input.node
+  let context = $input.context
+  let attrs = $node.attrs
+  let name = $node.name
+  let pagePattern = "^[a-z][a-z-]*\\.html$"
+  let localLink = "^[a-z][a-z-]*\\.html(?:#[\\w.-]+)?$"
+  let technicalPattern = "^[a-z][a-z-]*-technical\\.html$"
+  when eq($name, "readingPlace"):
+    port text.matches { value = $attrs.page; pattern = $pagePattern } → local
+    when not(and($local, not(eq(at($context.ids, $attrs.anchor), at({}, "missing"))))):
+      let input = { node = $node; message = "needs a local page and a declared anchor" }
+      call replay.refuse
+  when eq($name, "readingPassage"):
+    port text.matches { value = $attrs.title; pattern = "\\S" } → labelled
+    when not($labelled):
+      let input = { node = $node; message = "needs a reader-facing label" }
+      call replay.refuse
+  when eq($name, "homePath"):
+    port text.matches { value = $attrs.href; pattern = $localLink } → local
+    port text.matches { value = $attrs.nextHref; pattern = $localLink } → next
+    port text.matches { value = $node.text; pattern = "\\S" } → introduction
+    port text.matches { value = $attrs.title; pattern = "\\S" } → title
+    port text.matches { value = $attrs.linkLabel; pattern = "\\S" } → label
+    port text.matches { value = $attrs.nextLabel; pattern = "\\S" } → nextLabel
+    when not(and($local, $next, $introduction, $title, $label, $nextLabel)):
+      let input = { node = $node; message = "needs an introduction and two labelled local destinations" }
+      call replay.refuse
+  when eq($name, "theoryTopic"):
+    port text.matches { value = $attrs.href; pattern = $technicalPattern } → technical
+    port text.matches { value = $node.text; pattern = "\\S" } → introduction
+    port text.matches { value = $attrs.title; pattern = "\\S" } → title
+    when not(and($technical, $introduction, $title)):
+      let input = { node = $node; message = "needs a heading, an introduction and a technical page" }
+      call replay.refuse
+  when eq($name, "glossaryEntry"):
+    port text.matches { value = or($attrs.href, " "); pattern = $localLink } → local
+    port text.matches { value = $node.text; pattern = "\\S" } → prose
+    port text.matches { value = $attrs.title; pattern = "\\S" } → title
+    port text.matches { value = $attrs.linkLabel; pattern = "\\S" } → label
+    let destination = if($attrs.href, and($local, not($attrs.reference)), $attrs.reference)
+    let definitionFirst = or(eq($attrs.definitionFirst, at({}, "missing")), eq($attrs.definitionFirst, "true"))
+    when not(and($destination, $prose, $title, $label, $definitionFirst)):
+      let input = { node = $node; message = "needs a definition and one labelled destination" }
+      call replay.refuse
+  when includes(list("readerEntry", "readerScene"), $name):
+    when eq($name, "readerEntry"):
+      port text.matches { value = $attrs.page; pattern = $pagePattern } → local
+      let place = if($attrs.place, eq(at(at($context.ids, $attrs.place), "name"), "readingPlace"), true)
+      when not(and($local, $place)):
+        let input = { node = $node; message = "needs a local page and a valid reading place when supplied" }
+        call replay.refuse
+    when not(some($node.children, "child", and(eq($child.name, "p"), not(eq($child.text, ""))))):
+      let input = { node = $node; message = "needs an opening paragraph" }
+      call replay.refuse
+    port text.matches { value = $attrs.answer; pattern = "\\S" } → answer
+    when not(and($answer, eq(at($context.guarantees, $attrs.id), true))):
+      let input = { node = $node; message = "needs a plain answer and a linked technical guarantee" }
+      call replay.refuse
+  when eq($name, "readerGuarantee"):
+    call replay.guarantee
+
+process replay.validate:
+  let node = $input.node
+  let context = $input.context
+  let attrs = $node.attrs
+  let name = $node.name
+  call replay.references
+  when eq($name, "carried"):
+    when eq(at($context.ids, $attrs.module), at({}, "missing")):
+      let input = { node = $node; message = concat("unknown carried module ", $attrs.module) }
+      call replay.refuse
+  when eq($name, "image"):
+    when not(includes($context.files, concat("candidate/", $attrs.file))):
+      let input = { node = $node; message = concat("image file does not exist: ", $attrs.file) }
+      call replay.refuse
+  when $attrs.url:
+    port text.matches { value = $attrs.url; pattern = "^https://" } → https
+    when not($https):
+      let input = { node = $node; message = "url must use https" }
+      call replay.refuse
+  when eq($name, "application"):
+    when not(eq(at(at($context.ids, $attrs.group), "name"), "appGroup")):
+      let input = { node = $node; message = concat("unknown application group ", $attrs.group) }
+      call replay.refuse
+  let proofs = filter($node.children, "child", eq($child.name, "proof"))
+  when and(eq($name, "proofClaim"), eq(count($proofs), 0)):
+    let input = { node = $node; message = "needs an audited Lean theorem or a declared Encounter process" }
+    call replay.refuse
+  when eq($name, "proof"):
+    when not(includes($context.proofNames, $attrs.ref)):
+      let input = { node = $node; message = concat("unknown proof reference ", $attrs.ref) }
+      call replay.refuse
+  when and($attrs.kind, not(eq($name, "kind")), not(and(eq($attrs.kind, "obstruction"), not(eq(count($proofs), 0))))):
+    let rule = at(filter($context.rules.kinds, "rule", eq($rule.s, $attrs.kind)), 0)
+    when not(eq($rule, at({}, "missing"))):
+      port text.split { value = $rule.o; pattern = " " } → needs
+      let missing = filter($needs, "field", eq(at($attrs, $field), at({}, "missing")))
+      when not(eq(count($missing), 0)):
+        let input = { node = $node; message = concat("kind ", $attrs.kind, " requires ", at($missing, 0)) }
+        call replay.refuse
+  when eq($name, "link"):
+    port text.matches { value = $attrs.p; pattern = "^(not|no|non|un)[A-Z_-]|^not$" } → negative
+    when $negative:
+      let input = { node = $node; message = concat("REL predicates must be positive: ", $attrs.p) }
+      call replay.refuse
+  call replay.reader
+
+process replay.fact:
+  port json.stringify { value = $input.s } → subject
+  port json.stringify { value = $input.p } → predicate
+  port json.stringify { value = $input.o } → object
+  let result = concat("(", $subject, ", ", $predicate, ", ", $object, ")\n")
+
+process replay.prose:
+  port text.trim { value = $input } → text
+  port text.replace { value = $text; pattern = "\\s+"; replacement = " "; flags = "g" } → result
+
+process replay.emit:
+  let node = $input.node
+  let ids = $input.ids
+  let name = $node.name
+  let attrs = $node.attrs
+  let subject = $attrs.id
+  let result = list()
+  when eq($name, "module"):
+    let input = { s = $attrs.file; p = "a"; o = "module" }
+    call replay.fact
+    let kind = $result
+    let input = { s = $attrs.file; p = "level"; o = $attrs.level }
+    call replay.fact
+    let result = list($kind, $result)
+  when eq($name, "link"):
+    let input = { s = $attrs.s; p = $attrs.p; o = $attrs.o }
+    call replay.fact
+    let result = list($result)
+  when not(includes(list("module", "link"), $name)):
+    let source = $node.fields
+    when $attrs.like:
+      let inherited = at(at($ids, $attrs.like), "fields")
+      port record.fromEntries { entries = append($inherited, $source) } → combined
+      port record.entries { value = $combined } → source
+    let prefix = list()
+    when not(eq($name, "theory")):
+      let input = { s = $subject; p = "a"; o = $name }
+      call replay.fact
+      let prefix = list($result)
+    fold filter($source, "pair", not(eq(at($pair, 0), "id"))) as pair; lines starts $prefix:
+      let key = at($pair, 0)
+      let value = at($pair, 1)
+      let values = list($value)
+      when includes(list("uses", "related", "applications"), $key):
+        port text.split { value = $value; pattern = "\\s+" } → values
+      fold $values as atom; facts starts $lines:
+        let input = { s = $subject; p = $key; o = $atom }
+        call replay.fact
+        yield append($facts, list($result)) → expanded
+      yield $expanded → fields
+    let own = $fields
+    when and(not(eq($name, "theory")), not(eq($node.text, ""))):
+      let input = $node.text
+      call replay.prose
+      let input = { s = $subject; p = "text"; o = $result }
+      call replay.fact
+      let own = append($own, list($result))
+    fold $node.children as child; state starts { lines = $own; paragraph = 0 }:
+      let paragraph = $state.paragraph
+      let input = { s = $subject; p = "provedBy"; o = $child.attrs.ref }
+      when eq($child.name, "carried"):
+        let input = { s = $subject; p = "carriedBy"; o = $child.attrs.module }
+      when eq($child.name, "p"):
+        let paragraph = add($paragraph, 1)
+        port value.string { value = $paragraph } → number
+        let input = $child.text
+        call replay.prose
+        let input = { s = $subject; p = concat("p", $number); o = $result }
+      call replay.fact
+      yield { lines = append($state.lines, list($result)); paragraph = $paragraph } → emitted
+    let result = $emitted.lines
+
+process replay.lower:
+  let rules = $input.rules
+  let documents = $input.documents
+  let root = at($documents, 0)
+  fold $documents as doc; nodes starts list():
+    yield append($nodes, $doc.children) → declarations
+  fold $declarations as node; nodes starts list($root):
+    yield append(append($nodes, list($node)), $node.children) → allNodes
+  let input = $allNodes
+  call replay.index
+  let index = $result
+  let modules = filter($declarations, "node", eq($node.name, "module"))
+  port file.list { path = "candidate"; recursive = true } → files
+  fold $modules as node; checked starts 0:
+    when not(includes($files, concat("candidate/encounter/", $node.attrs.file))):
+      let input = { node = $node; message = concat("Encounter module file does not exist: ", $node.attrs.file) }
+      call replay.refuse
+    yield $checked → checked
+  let input = $modules
+  call replay.proofNames
+  let context = { rules = $rules; ids = $index.ids; guarantees = $index.guarantees; proofNames = $result; files = $files }
+  fold $allNodes as node; checked starts 0:
+    let input = { node = $node; context = $context }
+    call replay.validate
+    yield $checked → checked
+  let rootFields = { name = $root.name; attrs = $root.attrs; fields = $root.fields; children = list(); text = "" }
+  fold append(list($rootFields), $declarations) as node; facts starts list():
+    let input = { node = $node; ids = $index.ids }
+    call replay.emit
+    yield append($facts, $result) → body
+  fold $modules as node; facts starts $body:
+    let input = { s = "module.level"; p = $node.attrs.file; o = $node.attrs.level }
+    call replay.fact
+    yield append($facts, list($result)) → result
+
+process cli.main:
+  let run = at($eventInput, 0)
+  assert and(eq(count($eventInput), 1), includes(list("run-1", "run-2"), $run))
+    otherwise "Choose run-1 or run-2 in a fresh stage"
+  port application.data { name = "theory-schema" } → schema
+  let input = $schema
+  call replay.rules
+  let rules = $result
+  fold $rules.sources as source; docs starts list():
+    let input = { root = if(eq(count($docs), 0), "theory", "supplement"); file = $source; rules = $rules }
+    call replay.document
+    yield append($docs, list($result)) → documents
+  let input = { documents = $documents; rules = $rules }
+  call replay.lower
+  let facts = $result
+  port text.join { values = $rules.sources; separator = ", " } → sources
+  port text.join { values = $facts; separator = "" } → body
+  # Keep the historical header as part of the sealed byte format.
+  let rel = concat("# Generated from ", $sources, " by tools/flatten.mjs. Do not edit; edit the XML.\n", $body)
+  port digest.sha256 { text = $rel } → hash
+  port value.string { value = count($facts) } → count
+  let path = concat("theory-replay/", $run, ".rel")
+  port file.writeBytes { path = $path; executable = false; createParents = true; parts = list({ encoding = "utf8"; data = $rel }) } → file
+  let result = concat("Theory XML replay ", $run, ": ", $count, " facts; sha256 ", $hash)

@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseRel } from '../encounter/enc.mjs';
-import { readSourceFiles, renderSourceCatalog } from './source.mjs';
+import { readSourceFiles, sourceCatalogueMatches } from './source.mjs';
 import { theorySources } from './theory.mjs';
 import { publicationSources } from './publication.mjs';
 
@@ -53,7 +53,7 @@ function admitted(subject, files) {
 const evidence = {
   sourceAvailable: requiredSources.every((file) => bundled.get(file)?.trim())
     && fs.existsSync(path.join(repo, 'docs/source.html'))
-    && readText('docs/source.html') === renderSourceCatalog(sources),
+    && sourceCatalogueMatches(repo, sources, readText('docs/source.html')),
   termsAvailable: Boolean(bundled.get(notices)?.trim())
     && [...canonicalTerms].every(([file, digest]) => bundled.has(file) && sha256(file) === digest),
   runtimeRights: admitted('encounter-runtime', ['encounter/enc.mjs']),

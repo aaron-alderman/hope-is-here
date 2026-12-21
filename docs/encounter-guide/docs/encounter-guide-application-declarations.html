@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Application declarations and entry points · Hope is here</title>
-<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Hope is here">
-<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="description">
+<meta content="website" property="og:type">
+<meta content="Hope is here" property="og:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." property="og:description">
 <meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/encounter-guide/docs/encounter-guide-application-declarations.html">
-<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@TanksAaron">
-<meta name="twitter:creator" content="@TanksAaron">
-<meta name="twitter:title" content="Hope is here">
-<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="A bright star over a hillside town with amber-lit windows at dawn" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@TanksAaron" name="twitter:site">
+<meta content="@TanksAaron" name="twitter:creator">
+<meta content="Hope is here" name="twitter:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="twitter:description">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" name="twitter:image">
 <link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/encounter-guide/docs/encounter-guide-application-declarations.html">
 <style>
 @font-face{font-family:Allura;src:url("../../fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -106,6 +106,27 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
 .walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
+.retention-reasons{list-style:none;margin:0;padding:0}
+.retention-reasons>li+li{margin-top:.7rem}
+.retention-path{list-style:none;margin:.2rem 0 0 .25rem;padding:0 0 0 .7rem;border-left:2px solid var(--line)}
+.retention-path li{overflow-wrap:anywhere}
+.retention-path li span{display:block;color:var(--dim);font-size:.83em}
+.trace-diagram{margin:1.2rem 0 1.5rem}
+.trace-diagram figcaption{margin-bottom:.55rem;color:var(--ink);font-weight:600}
+.trace-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;list-style:none;padding:0;margin:0}
+.trace-flow li{position:relative;min-width:0;border:1px solid var(--line);border-radius:8px;padding:.65rem;background:var(--card);overflow-wrap:anywhere}
+.trace-flow li a{font-weight:600}
+.trace-flow li div{margin-top:.3rem;font-size:.83rem}
+.trace-flow li+li::before{content:"";position:absolute;left:-1rem;top:1.1rem;width:.55rem;height:.55rem;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+.trace-timeline{table-layout:fixed;font:400 .88rem/1.4 system-ui,sans-serif}
+.trace-timeline th:first-child{width:34%}
+.trace-timeline tbody th{color:var(--ink);text-transform:none;letter-spacing:normal;background:none}
+.trace-timeline th,.trace-timeline td{overflow-wrap:anywhere}
+.trace-timeline td,.trace-timeline thead th:not(:first-child){text-align:center;padding:.48rem .28rem}
+.trace-timeline td{border-left:1px solid var(--line)}
+.trace-timeline thead span:first-child{color:var(--dim);margin-right:.14rem}
+.trace-stage-mark{display:block;border-radius:4px;padding:.22rem .15rem;background:rgba(231,196,107,.14);color:var(--gold);text-decoration:underline}
+.trace-stage-compact{display:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -150,7 +171,13 @@ tr:last-child td{border-bottom:0}
 nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:650px){
+  .trace-flow{grid-template-columns:minmax(0,1fr)}
+  .trace-flow li+li::before{left:1.1rem;top:-1rem;transform:rotate(135deg)}
+}
 @media (max-width:480px){
+  .trace-stage-label{display:none}
+  .trace-stage-compact{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .walkthrough-table{overflow:visible}
   .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
   .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -171,16 +198,14 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<nav class="toc" aria-label="Main navigation"><ul>
+<nav aria-label="Main navigation" class="toc"><ul>
 <li><a href="../../index.html#questions">Questions</a></li><li><a href="../../theory.html">Theory</a></li><li><a href="../../authoring.html" class="nav-section">Authoring</a></li><li><a href="../../assurance.html">Assurance</a></li><li><a href="../../why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Application declarations and entry points</h1></header>
+
 <main id="main-content" tabindex="-1">
-<nav class="page-menu" aria-label="Authoring sections"><ul><li><a href="../../authoring.html">Authoring overview</a></li><li><a href="../../authoring-introduction.html">Introduction to Authoring</a></li><li><a href="../../authoring-languages.html">Encounter, XML, REL and Lean</a></li><li><a href="../../applications.html">Application Suite</a></li></ul></nav>
-<div class="guide-chapter">
-<p class="src2"><a href="encounter-guide.html">Encounter Language Guide</a> · <a href="../help/encounter-guide-application-declarations.xml" download>Download chapter XML</a></p>
-<nav class="page-menu" aria-label="On this page"><ul><li><a href="#wiring">How application.rel connects the pieces</a></li><li><a href="#entry-contracts">Choose the entry for the host</a></li><li><a href="#declaration-v1">Run the /1 application</a></li><li><a href="#declaration-v2">Run the /2 application</a></li><li><a href="#related">Related guide pages</a></li></ul></nav>
-<section id="wiring">
+<nav aria-label="Authoring sections" class="page-menu"><ul><li><a href="../../authoring.html">Authoring overview</a></li><li><a href="../../authoring-introduction.html">Introduction to Authoring</a></li><li><a href="../../authoring-languages.html">Encounter, XML, REL and Lean</a></li><li><a href="../../applications.html">Application Suite</a></li></ul></nav>
+<div class="guide-chapter"><p class="src2"><a href="encounter-guide.html">Encounter Language Guide</a> · <a href="../help/encounter-guide-application-declarations.xml" download="">Download chapter XML</a></p><nav class="page-menu" aria-label="On this page"><ul><li><a href="#wiring">How application.rel connects the pieces</a></li><li><a href="#entry-contracts">Choose the entry for the host</a></li><li><a href="#declaration-v1">Run the /1 application</a></li><li><a href="#declaration-v2">Run the /2 application</a></li><li><a href="#related">Related guide pages</a></li></ul></nav><section id="wiring">
     <h2>How application.rel connects the pieces</h2>
     <p>An application declaration is a set of REL triples. The <code>application</code> subject names the state profile, module files, exposed entries, named datasets, and capability grants. A <code>data.NAME</code> subject supplies the source and format for a named dataset.</p>
     <figure id="declaration-flow">
@@ -205,8 +230,7 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
       </ol>
     </figure>
     <p>The module’s <code>process-module</code> header selects its grammar. The declaration selects which files and entries belong to the application. A helper reachable from an admitted entry can be called within the application without an entry fact of its own.</p>
-  </section>
-<section id="entry-contracts">
+  </section><section id="entry-contracts">
     <h2>Choose the entry for the host</h2>
     <ul>
       <li><p><code>encounter run --declaration . application.rel</code> invokes the declared <code>cli.main</code>. It receives a list of CLI argument strings as <code>eventInput</code> and returns one text value to standard output.</p></li>
@@ -214,8 +238,7 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
       <li><p>Hosted request and browser profiles select their own named entries, such as <code>app.request</code>, and supply that host’s input and result shapes.</p></li>
     </ul>
     <p>Keep these examples in separate directories. Save the labeled blocks as <code>main.encounter</code>, <code>application.rel</code>, <code>report.encounter</code>, and <code>repairs.rel</code>. The <code>stateProfile</code> is required. Paths resolve within the declaration root. The optional <code>sha256</code> pins the dataset bytes. Save <code>repairs.rel</code> exactly as shown, without a final newline.</p>
-  </section>
-<section id="declaration-v1">
+  </section><section id="declaration-v1">
     <h2>Run the /1 application</h2>
     <p><code>run</code> without arguments produces the output below. Appending <code>lamp &quot;floor lamp&quot;</code> passes two arguments and changes the final count to <code>2</code>. Running <code>test</code> prints <code>ok - test.report</code>.</p>
     <pre tabindex="0" aria-label="encounter source"><code>process-module &quot;temple/surface-process-module/1&quot;
@@ -251,8 +274,7 @@ process report.summary:
     <pre tabindex="0" aria-label="rel source"><code>(&quot;lamp&quot;, &quot;status&quot;, &quot;open&quot;)
 (&quot;radio&quot;, &quot;status&quot;, &quot;done&quot;)</code></pre>
     <pre tabindex="0" aria-label="Example output"><code>First repair: lamp | 2 rows | args=0</code></pre>
-  </section>
-<section id="declaration-v2">
+  </section><section id="declaration-v2">
     <h2>Run the /2 application</h2>
     <p><code>run</code> without arguments produces the output below. Appending <code>lamp &quot;floor lamp&quot;</code> passes two arguments and changes the final count to <code>2</code>. Running <code>test</code> prints <code>ok - test.report</code>.</p>
     <pre tabindex="0" aria-label="encounter source"><code>process-module &quot;temple/surface-process-module/2&quot;
@@ -288,33 +310,32 @@ process report.summary:
     <pre tabindex="0" aria-label="rel source"><code>(&quot;lamp&quot;, &quot;status&quot;, &quot;open&quot;)
 (&quot;radio&quot;, &quot;status&quot;, &quot;done&quot;)</code></pre>
     <pre tabindex="0" aria-label="Example output"><code>First repair: lamp | 2 rows | args=0</code></pre>
-  </section>
-<section id="related">
+  </section><section id="related">
     <h2>Related guide pages</h2>
     <ul>
       <li><p><a href="encounter-guide-ports-and-grants.html">Ports and grants</a> shows what happens when a reachable call lacks a grant.</p></li>
       <li><p><a href="encounter-guide-execution.html">Execution model</a> follows admission, invocation, and the reply.</p></li>
     </ul>
-  </section>
-</div>
+  </section></div>
 
 </main>
 <footer>Hope is here · <a href="../../glossary.html">Glossary</a> · <a href="../../stewardship.html">Credits and licence</a> · <a href="../../source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
-function openLinkedSection() {
+function followMethodLink() {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.classList.contains('moved-anchor')) {
     location.replace(target.querySelector('a').href);
     return;
   }
   const disclosure = target?.closest('details.app, details.home-reading');
-  if (disclosure && !disclosure.open) {
+  if (!disclosure) return;
+  if (!disclosure.open) {
     disclosure.open = true;
     if (disclosure !== target) target.scrollIntoView();
   }
 }
-openLinkedSection();
-window.addEventListener('hashchange', openLinkedSection);
+followMethodLink();
+window.addEventListener('hashchange', followMethodLink);
 </script>
 </body>
 </html>

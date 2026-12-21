@@ -1,0 +1,38 @@
+// Stage the declared modules, theory-records.rel, theory/method-layout.xml,
+// theory/theory-pages.xml, theory/theory-views.xml, and the XML sources named
+// by theory-records.rel. Stage both replay REL files and the fixture files
+// named by fixtureSourceSha256. Reuse the shared renderer modules from method.rel.
+// encounter-portable run --declaration <stage> encounter/site/theory.rel
+// Use the XML-capable shared seed runtime. Outputs are create-new under out/.
+("application", "stateProfile", "hope-is-here/theory-site/1")
+("application", "module", "encounter/site/page.encounter")
+("application", "module", "encounter/site/corpus.encounter")
+("application", "module", "encounter/site/theory.encounter")
+("application", "module", "encounter/site/theory-views.encounter")
+("application", "module", "shared/rendering/algebra/html/html.serializeTypedTree.encounter")
+("application", "module", "shared/rendering/algebra/html/html.serialize.encounter")
+("application", "module", "shared/rendering/algebra/html/html.escape.encounter")
+("application", "module", "shared/rendering/algebra/html/html.cssText.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "application.data")
+("application", "grant", "file.readBytes")
+("application", "grant", "file.writeBytes")
+("application", "grant", "xml.read")
+("application", "grant", "text.matches")
+("application", "grant", "text.startsWith")
+("application", "grant", "text.trim")
+("application", "grant", "text.split")
+("application", "grant", "kernel.invoke")
+("application", "grant", "value.describe")
+("application", "grant", "value.string")
+("application", "grant", "value.type")
+("application", "grant", "record.entries")
+("application", "grant", "record.put")
+("application", "grant", "text.replaceAll")
+("application", "grant", "text.join")
+("application", "grant", "text.replace")
+("application", "grant", "file.sha256")
+("application", "grant", "value.sort")
+("application", "dataset", "theory-records") ("data.theory-records", "source", "encounter/site/theory-records.rel") ("data.theory-records", "format", "rel-facts") ("data.theory-records", "sha256", "f89bd61282b9ddf09fabbc629037ef4b2b06f1667b69451b4191a42a62df50e3")
+("application", "dataset", "replay-input") ("data.replay-input", "source", "encounter/qa/replay.rel") ("data.replay-input", "format", "rel-facts") ("data.replay-input", "sha256", "acd86d3552bc3dbdc674833321839cdbd69b9d89a7596bf888641ac21cdc761d")
+("application", "dataset", "replay-result") ("data.replay-result", "source", "encounter/qa/replay-result.rel") ("data.replay-result", "format", "rel-facts") ("data.replay-result", "sha256", "82e382ffe0a80c31a66d6d9de64db650453f60d64379064989ee0b367c678199")

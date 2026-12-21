@@ -1,0 +1,156 @@
+process-module "temple/surface-process-module/1"
+
+process parity.coordinate:
+  let result = concat($input.scope, "/", $input.handle, "@", $input.version)
+
+process parity.orDash:
+  let result = if(or(eq($input, null), eq($input, at({}, "missing"))), "-", $input)
+
+process parity.addressability:
+  port kernel.invoke { query = "fixture.addressabilityWalkthrough"; input = {} } → walkthrough
+  fold $walkthrough.repair as decision; rows starts list():
+    let fields = list($decision.variant, $decision.verdict)
+    when eq($decision.verdict, "bound"):
+      let target = $decision.connection.target
+      let fields = append($fields, list($target.scope, $target.handle, $target.version, $decision.connection.effect))
+    when not(eq($decision.verdict, "bound")):
+      assert eq($decision.connection, null)
+        otherwise "An unbound address returned a connection"
+    port text.join { values = $fields; separator = "," } → row
+    yield append($rows, list($row)) → repair
+  fold list("impact", "withoutDirect", "withoutHarborboard", "retainedByHarborboard", "retainedByBrowser") as key; rows starts $repair:
+    let handles = map(at($walkthrough.workBoards, $key), "address", $address.handle)
+    port text.join { values = append(list($key), $handles); separator = "," } → row
+    yield append($rows, list($row)) → result
+
+process parity.lifecycle:
+  fold list(true, false) as coverage; rows starts list():
+    port kernel.invoke { query = "fixture.cafeLifecycle"; input = { coverage = $coverage } } → lifecycle
+    fold $lifecycle.rows as decision; lines starts $rows:
+      let state = $decision.state
+      let version = or(at(at($state.binding, "target"), "version"), "-")
+      let take = if($state.take, concat($state.take.target.version, ":", $state.take.active), "-")
+      let receipt = if($decision.receipt, concat($decision.receipt.command.id, ":", $decision.receipt.revision), "-")
+      port text.join { values = map($state.available, "item", $item.version); separator = "/" } → available
+      port text.join { values = map($state.receipts, "item", $item.command.id); separator = "/" } → journal
+      port text.join { values = list($coverage, $decision.verdict, $state.revision, $version, $take, $available, $receipt, $journal);
+        separator = "," } → row
+      yield append($lines, list($row)) → joined
+    yield $joined → result
+
+process parity.traceRows:
+  fold $input as row; lines starts list():
+    let addresses = list($row.request, $row.unit, $row.definition, $row.basis, $row.output, $row.source, $row.verification, $row.checker)
+    fold $addresses as address; parts starts list():
+      let input = $address
+      call parity.coordinate
+      yield append($parts, list($result)) → encoded
+    port text.join { values = append($encoded, list($row.rule)); separator = "|" } → item
+    yield append($lines, list($item)) → rows
+  port text.join { values = $rows; separator = ";" } → result
+
+process parity.trace:
+  port kernel.invoke { query = "fixture.workBoardsTrace"; input = {} } → cases
+  fold $cases as decision; lines starts list():
+    let input = $decision.forward
+    call parity.traceRows
+    let forward = $result
+    let input = $decision.reverse
+    call parity.traceRows
+    port text.join { values = list($decision.variant, $decision.verdict, $forward, $result); separator = "\t" } → row
+    yield append($lines, list($row)) → result
+
+process parity.retention:
+  port kernel.invoke { query = "fixture.cafeRetention"; input = {} } → answers
+  fold $answers as answer; lines starts list():
+    let input = $answer.target
+    call parity.coordinate
+    let target = $result
+    fold $answer.witnesses as witness; witnesses starts list():
+      let input = $witness.root.version
+      call parity.coordinate
+      fold $witness.steps as edge; steps starts list($witness.root.reason, $result):
+        let input = $edge.target
+        call parity.coordinate
+        yield append($steps, list(concat($edge.slot, " → ", $result))) → chain
+      port text.join { values = $chain; separator = "|" } → path
+      yield append($witnesses, list($path)) → paths
+    port text.join { values = $paths; separator = ";" } → witnesses
+    port text.join { values = list($answer.basis, $target, $answer.coverage, $answer.verdict, $witnesses); separator = "\t" } → row
+    yield append($lines, list($row)) → result
+
+process parity.collectionProjection:
+  let name = $input.name
+  let projection = $input.projection
+  fold $projection.members as entry; lines starts list():
+    let input = $entry.member
+    call parity.coordinate
+    let member = $result
+    let input = $entry.ordinal
+    call parity.orDash
+    let ordinal = $result
+    let source = $entry.source
+    let input = or($source.subject, $source.parent)
+    call parity.coordinate
+    let start = $result
+    let input = or($source.object, $source.child)
+    call parity.coordinate
+    let finish = $result
+    let input = $source.origin
+    call parity.coordinate
+    let origin = $result
+    let input = $source.order
+    call parity.orDash
+    port text.join { values = list($member, $ordinal, $source.predicate, $start, $finish, $origin, $result); separator = "|" } → encoded
+    yield append($lines, list($encoded)) → entries
+  port text.join { values = $entries; separator = ";" } → members
+  port text.join { values = list($name, $projection.verdict, $members); separator = "\t" } → result
+
+process parity.collections:
+  port kernel.invoke { query = "fixture.collectionWalkthrough"; input = {} } → walkthrough
+  fold $walkthrough.fits as fit; rows starts list():
+    let input = { name = concat($fit.shape, "-inventory"); projection = $fit.inventory }
+    call parity.collectionProjection
+    let inventory = $result
+    let input = { name = concat($fit.shape, "-ordered"); projection = $fit.ordered }
+    call parity.collectionProjection
+    yield append($rows, list($inventory, $result)) → fits
+  let variants = list("missing-order", "duplicate-order", "invalid-order")
+  fold range(count($variants)) as ordinal; rows starts $fits:
+    let index = add($ordinal, -1)
+    let input = { name = at($variants, $index); projection = at($walkthrough.badOrdinals, $index) }
+    call parity.collectionProjection
+    yield append($rows, list($result)) → variants
+  let others = list(list("old-ordered", "oldOrdered"), list("old-empty", "oldEmpty"), list("new-empty", "newEmpty"),
+    list("wrong-direction", "wrongDirection"), list("duplicate-member", "duplicateMember"))
+  fold $others as pair; rows starts $variants:
+    let input = { name = at($pair, 0); projection = at($walkthrough, at($pair, 1)) }
+    call parity.collectionProjection
+    yield append($rows, list($result)) → projections
+  let changes = map(list("changedInPlace", "extension", "breaking"), "key", concat($key, "\t", at($walkthrough, $key)))
+  let adoptions = map($walkthrough.adoptions, "item", concat("adoption\t", $item.verdict, "\t", $item.contract.version))
+  let result = append(append($projections, $changes), $adoptions)
+
+process parity.reviewRows:
+  let stage = $input.stage
+  fold $input.rows as row; lines starts list():
+    port text.join { values = list($stage, $row.record.id, $row.reopened, $row.status, $row.record.value, $row.current,
+      or(at($row.reassessment, "id"), "-")); separator = "\t" } → line
+    yield append($lines, list($line)) → result
+
+process parity.review:
+  port kernel.invoke { query = "fixture.serializerReviewWalkthrough"; input = {} } → w
+  let prefix = list(concat("filed\t", $w.filed.verdict), concat("wrongFiling\t", $w.wrongFiling),
+    concat("corrected\t", $w.corrected.verdict), concat("retry\t", $w.retry.verdict))
+  let variants = list("author", "objector", "wrong-basis", "expired", "conflict", "missing-evidence", "wrong-graph")
+  fold range(count($variants)) as ordinal; lines starts $prefix:
+    let index = add($ordinal, -1)
+    yield append($lines, list(concat(at($variants, $index), "\t", at($w.rejected, $index)))) → corrections
+  let decisions = append($corrections, list(concat("early\t", $w.early), concat("wrongOwner\t", $w.wrongOwner),
+    concat("stale\t", $w.stale), concat("harbor\t", $w.harbor), concat("reviewRetry\t", $w.reviewRetry.verdict), concat("final\t", $w.final.verdict)))
+  let input = { stage = "reopened"; rows = $w.beforeReview }
+  call parity.reviewRows
+  let before = $result
+  let input = { stage = "reviewed"; rows = $w.afterReview }
+  call parity.reviewRows
+  let result = append(append($decisions, $before), $result)

@@ -1,0 +1,181 @@
+<landing-pages>
+  <hero-content>
+    <div class="hero-frame">
+  <img class="hero" src="hero.jpg" alt="A bright star over a hillside town with amber-lit windows at dawn" />
+  <h1 class="hero-wordmark" aria-label="Hope is here"><span class="script" aria-hidden="true">Hope</span><span class="roman" aria-hidden="true">is here</span></h1>
+</div>
+  </hero-content>
+  <page file="index.html" title="Hope is here" group="">
+    <section class="home-opening" aria-labelledby="s-home-purpose">
+<h2 id="s-home-purpose">We can make human life flourish together</h2><p>Imagine using AI and coming away more skilled and more in charge of your work. Imagine a community that becomes better at putting things right every time someone is able to speak up. We may already have, between us, what we need to build that kind of world.</p><p>Aaron Alderman calls the idea behind this work <a href="glossary.html#term-radical-kenosis">radical kenosis</a>. In Jesus, he sees a God who gives of himself and makes room for others to act and grow. The hope is that this same principle helps explain how real change becomes possible together. We’re exploring that possibility in a physics programme, a proposed “<a href="glossary.html#term-theory-of-everything">theory of everything</a>”, and software people can inspect and build on. Everyone is welcome to take part.</p>
+<nav class="page-menu" aria-label="Ways to explore"><ul><li><a href="#s-me-and-we">Me or me-and-we?</a></li><li><a href="#questions">Browse all questions</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav>
+</section>
+<section class="home-paths" aria-labelledby="s-home-paths">
+<h2 id="s-home-paths">Four ways in</h2>
+<div class="home-path-grid"><article aria-labelledby="path-theory">
+<h3 id="path-theory">How could a “theory of everything” work?</h3>
+<p>A new kind of “<a href="glossary.html#term-theory-of-everything">theory of everything</a>” could give us a way to connect what we know and to revise it as we learn. In physics, <a href="https://aaron-alderman.github.io/spin23-relational-geometry/">Spin23</a> takes a research bet that going to higher energies alone is unlikely to answer its foundational questions. The wider proposal sets out tests that could show where its shared principles break down.</p>
+<nav class="page-menu" aria-label="How could a “theory of everything” work?"><ul><li><a href="theory.html">Explore the theory</a></li><li><a href="model-technical.html#s-falsification">What could change our minds</a></li></ul></nav>
+</article>
+<article aria-labelledby="path-built">
+<h3 id="path-built">What did we actually build?</h3>
+<p>We built <a href="applications-technical.html#app-sourcery-os">Sourcery OS</a>, the <a href="method-technical.html#s-authoring">Encounter</a> authoring language, and <a href="applications-technical.html#family-worlds">simulations</a>. The suite also includes <a href="applications-technical.html#app-super-crm">SuperCRM</a>, a general-purpose tool for managing relationships and service requests. The workspace and rendering demonstrations show parts of the work running. The larger aim is to lower the barrier to making software so that more people can understand it, take responsibility for it, and extend it.</p>
+<nav class="page-menu" aria-label="What did we actually build?"><ul><li><a href="applications-technical.html#s-applications">Browse the application suite</a></li><li><a href="walkthrough-technical.html#suite-authoring">Follow an idea into working software</a></li></ul></nav>
+</article>
+<article aria-labelledby="path-ai">
+<h3 id="path-ai">Can AI help me become more capable?</h3>
+<p>AI can do useful work and help people gain skill and ownership. <a href="applications-technical.html#app-fkc">FKC</a> and <a href="care-technical.html#s-ai-care">AI Care</a> put limits on what AI is allowed to do, keep a record of what it did within those limits, and make room for people to check and change the result. We’ve tested specific permission and handover rules. Safety and alignment in live use still need evidence from those settings.</p>
+<nav class="page-menu" aria-label="Can AI help me become more capable?"><ul><li><a href="care.html#reader-care">Could I change the work myself?</a></li><li><a href="care-technical.html#s-ai-care">See the AI design and checks</a></li></ul></nav>
+</article>
+<article aria-labelledby="path-together">
+<h3 id="path-together">What does this change about how we live together?</h3>
+<p>A household or community can become more capable together while each person gains room to act. <a href="applications-technical.html#app-the-field">The Field</a> explores those choices in model households. <a href="applications-technical.html#app-kingdom">Kingdom</a> proposes a way for communities to try them. The people living it are the ones who can tell us whether they have more say, more freedom, and better help.</p>
+<nav class="page-menu" aria-label="What does this change about how we live together?"><ul><li><a href="care.html#reader-help-without-debt">When help starts to feel like a debt</a></li><li><a href="care-technical.html#s-kingdom">Explore The Field and Kingdom</a></li></ul></nav>
+</article></div>
+</section>
+<section class="home-connection" aria-labelledby="s-me-and-we">
+<section-ref ref="s-me-and-we" />
+<nav class="page-menu" aria-label="Explore the connection"><ul><li><a href="glossary.html#term-me-and-we">What me-and-we means</a></li><li><a href="why-technical.html#s-home-confession">Where the hope comes from</a></li><li><a href="care-technical.html#s-responsible-help">See how help changes as someone learns</a></li></ul></nav>
+</section>
+<question-index />
+<section id="s-shared-ground" aria-label="A place to begin">
+  <reader-ref ref="reader-home" />
+
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="theory-technical.html#s-help-outcome">See what counts as evidence of help</a></li><li><a href="source.html#source-theory%2Fjourneys.xml">Inspect how the reading paths are defined</a></li></ul></nav>
+
+</section>
+
+</page>
+  <page file="why.html" title="What if the people who talk about hope let you down?" group="">
+    <reader-ref ref="reader-hope" />
+
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="why-technical.html#s-hope-accountability">Read how faith, accountability and evidence fit together</a></li><li><a href="source.html#source-theory%2Fprogramme.xml">Read the commitments in the source</a></li></ul></nav>
+
+</page>
+  <page file="why-technical.html" title="Where the Hope Comes From" group="why.html">
+    <nav class="page-menu" aria-label="Reading depth">
+      <ul>
+        <li>
+          <a href="why.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-theory%2Fprogramme.xml">Read the commitments in the source</a>
+        </li>
+      </ul>
+    </nav>
+<guarantee-ref ref="s-hope-accountability" />
+<section class="home-purpose" id="s-ancient-hope" aria-label="An ancient hope in the languages of the present">
+  <p>Hope is Here is an attempt to articulate an ancient hope in the languages of the present, to examine its consequences honestly, and to build things through which people might encounter it again.</p>
+</section>
+<div class="home-principles">
+<section-ref ref="s-home-confession" />
+<section-ref ref="s-home-design" />
+<section-ref ref="s-home-evidence" />
+</div>
+<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="care-technical.html#s-responsible-help">What do love and boundaries look like in practice?</a></li></ul></nav>
+
+<details class="home-reading" id="s-home-synthesis">
+  <summary>A modern synthesis</summary>
+  <p>The hope precedes this project. People now meet much of the world through proxies. Institutions can exercise power far from those affected, commercial systems shape attention, and AI can produce a coherent account whose accuracy remains untested. These correspondences guide what the project builds under those conditions.</p>
+  <div class="table"><table><thead><tr><th>Ancient proposition</th><th>Contemporary expression</th></tr></thead><tbody><tr><td>Love your neighbour</td><td>Recognise the intrinsic standing of every affected person.</td></tr><tr><td>Love your enemies</td><td>Preserve unconditional regard across adversarial relationships.</td></tr><tr><td>Bear one another’s burdens</td><td>Bear costs voluntarily where doing so helps.</td></tr><tr><td>Each shall carry their own load</td><td>Preserve agency, responsibility and boundaries.</td></tr><tr><td>The greatest shall be your servant</td><td>Constrain power by its duty to serve.</td></tr><tr><td>You shall know them by their fruits</td><td>Look for observable outcomes and hold people accountable for their effects.</td></tr><tr><td>Test everything</td><td>Require evidence for admission and independent verification where the claim calls for it.</td></tr><tr><td>Beware of idols</td><td>Keep checking proxies against what they represent and correct them when they fail.</td></tr><tr><td>Sabbath</td><td>Make room for limits, rest and relinquishing indispensability.</td></tr><tr><td>Kenosis</td><td>Give up privilege and self-exemption voluntarily.</td></tr><tr><td>Grace</td><td>Offer a gift before its recipient has qualified for it.</td></tr></tbody></table></div>
+  <section-ref ref="s-home-witness" />
+</details>
+<details class="home-reading" id="key1">
+  <summary>Original relational conjecture</summary>
+  <h2>The Relational Field Theory of Human Flourishing</h2>
+  <p class="src2">Aaron Alderman · <a href="https://x.com/TanksAaron/status/2132807804734062768">2026-12-15, on X</a> <span class="kind k-conjecture">conjecture</span></p>
+  <p>Reality operates at every scale through the same recursive structure. The individual, the marriage, the family, the community, the civilization: identical dynamics, different magnitudes.</p><p>The central mechanism: sacrifice is always present and only moves. It is either absorbed voluntarily or passed to others. Voluntary absorption generates the relational field, the emergent space between people operating with honesty and love. Burden passing destroys it. Hell and Eden are simply the aggregate outputs of these choices made repeatedly at every scale.</p><p>The primary obstacle is proxy substitution. The brain necessarily models people and reality rather than perceiving them directly. We relate to our models (aka idols) rather than to actual persons. Rupture in the relational field is almost always proxy collision rather than genuine encounter. The work is perpetual proxy dissolution: returning to the actual person in front of you.</p><p>Language is the mechanism of field entry. You have to speak. Silence passes the burden.</p><p>Scale is the enemy of the field. It can only be built locally and transmitted fractally outward. Top down implementation always fails because voluntary sacrifice cannot be coerced.</p><p>The male/female covenant oriented toward the next generation is the primary load bearing institution. Different but equal, complementary image-bearers, each indispensable.</p><p>The two games: tame reality enough to survive, maintain the relational field enough to thrive. Both必须 be played. Neither alone is sufficient.</p><p>Jesus as functional model, not theological proposition, is the most complete existing demonstration of how this operates embodied in a human life.</p><p>Proxies down. Speak. Absorb. Repeat.</p>
+  <p class="src2"><a href="model-technical.html#s-burden-accounting">Burden-accounting qualification</a> · <a href="model-technical.html#s-falsification">Test of a shared mechanism</a></p>
+  <section-ref ref="s-preface" />
+  <p>An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review.</p>
+</details>
+<project-credit /></page>
+  <page file="care.html" title="If AI helps me make something, can I still change it myself?" group="">
+    <reader-ref ref="reader-care" />
+
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="care-technical.html#s-ai-editing-guarantee">See what the rehearsal showed and how to test a handover</a></li><li><a href="source.html#source-encounter%2Fmodules%2Fcare.encounter">Inspect the rules for AI help and handover</a></li></ul></nav>
+<article class="reader-intro reader-scene" id="reader-help-without-debt">
+<h2>Can I ask you again without feeling like I owe you?</h2>
+<p>Your dad wants to send someone a photo. Last time, you sent it for him. You thought he just wanted it sent. He was grateful, but remembers how busy you looked. This time the photo stays on his phone because he doesn’t want to ask again. You might never know he wanted to send it.</p><p>“Want me to show you so you can send the next one whenever you like? And if you’d rather I do it today, that’s fine.” That gives him another way to do it and leaves him free to ask for help.</p>
+<h3>Our answer</h3><p>You should be able to ask again without owing a favour. I can ask whether you’d like me to do it, show you, or let you try with me nearby. You can choose, say no, or ask for a different kind of help next time.</p>
+<h3>Why do we care?</h3>
+<p>Doing things for each other is part of being close. When the same person always has to ask, even a small favour can start to feel like a debt. If they stop asking, you might think they’ve worked it out when they’ve actually given up.</p>
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="care-technical.html#s-help-without-debt">See how help can change as someone learns</a></li><li><a href="source.html#source-encounter%2Fmodules%2Fcare.encounter">Read the rules for choosing how to help</a></li></ul></nav>
+</article>
+</page>
+  <page file="care-technical.html" title="Care, Kingdom and The Field" group="">
+    <nav class="page-menu" aria-label="Reading depth">
+      <ul>
+        <li>
+          <a href="care.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-encounter%2Fmodules%2Fcare.encounter">Inspect the rules for AI help and handover</a>
+        </li>
+      </ul>
+    </nav>
+<guarantee-ref ref="s-ai-editing-guarantee" />
+<guarantee-ref ref="s-help-without-debt" />
+
+<section-ref ref="s-ai-care" />
+<p class="src2"><a href="#s-church-ai-handover">Church on the Air handover</a></p>
+<section-ref ref="s-church-ai-handover" />
+<nav class="page-menu" aria-label="Handover evidence"><ul><li><a href="#s-church-rehearsal">Observed rehearsal</a></li><li><a href="#s-church-human-trial">Witnessed human trial still needed</a></li></ul></nav>
+<section-ref ref="s-church-rehearsal" />
+<div class="table"><table><thead><tr><th>Case</th><th>Encounter decision</th></tr></thead><tbody><tr><td><strong>Observed · AI-assisted rehearsal</strong><br />The technical checks passed. Human capacity and acceptance of custody still needed evidence.</td><td><span class="kind k-obstruction">Refused</span></td></tr><tr><td><strong>Control · AI does the bounded work</strong><br />When the operator cannot yet carry the task, the AI can run the approved draft checks under a named human owner and a task-specific grant. The owner retains review authority.</td><td><span class="kind k-established">Pass</span></td></tr><tr><td><strong>Control · AI and operator work together</strong><br />The operator identifies the revision, leads the edit and explains the recovery step. The AI can guide the rehearsal while the operator makes and reviews the choices.</td><td><span class="kind k-established">Pass</span></td></tr><tr><td><strong>Control · AI steps back</strong><br />The operator completes the scoped trial without the originating AI, keeps the necessary support, and accepts custody. A separate reviewer records the observation.</td><td><span class="kind k-established">Pass</span></td></tr><tr><td><strong>Control · Recovery is missing</strong><br />A successful render leaves an open question about whether the operator can restore the authored curve after a failed edit.</td><td><span class="kind k-obstruction">Refused</span></td></tr></tbody></table></div>
+<section-ref ref="s-church-human-trial" />
+<p class="src2"><a href="evidence-technical.html#proof-church-ai-help">Lean and Encounter proofs</a> · <a href="source.html#source-theory%2Fproofs.xml">Case XML</a></p>
+<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="evidence-technical.html#proof-church-ai-help">What can the handover rules actually prove?</a></li><li><a href="care-technical.html#s-responsible-help">How does help change as someone learns?</a></li></ul></nav>
+<p class="src2"><a href="#s-care-comparison">Compare the two Encounter cases</a> · <a href="theory-claims-technical.html#s-organizational-care">The general principle of organizational care</a></p>
+<section-ref ref="s-care-comparison" />
+<div class="table"><table class="care-comparison" aria-labelledby="s-care-comparison">
+<thead><tr><th scope="col">Encounter trace</th><th scope="col" id="ai-incorrect-benefit-record"><strong>AI-assisted service</strong><span class="care-note">Monitoring finds an incorrect benefit record. The service operator opens the case and an authorized service lead can correct the record.</span></th><th scope="col" id="family-law-follow-up"><strong>Australian Family Court example</strong><span class="care-note">A reform office finds harm in follow-up. It carries the case to a body with lawful authority to make a binding decision.</span></th></tr></thead>
+<tbody><tr id="care-complete"><th scope="row"><strong>The institution carries the correction through</strong><span class="care-note">Monitoring finds harm, the institution starts the response, a missed deadline triggers escalation, and delivery is independently verified.</span></th><td><span class="kind k-established">Pass</span></td><td><span class="kind k-established">Pass</span></td></tr>
+<tr id="care-missed-harm"><th scope="row"><strong>Monitoring misses the harm</strong><span class="care-note">There is no verified detection through monitoring.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>monitoring found verified harm without waiting for a complaint</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>monitoring found verified harm without waiting for a complaint</li></ul></td></tr>
+<tr id="care-complaint-only"><th scope="row"><strong>A complaint is the only trigger</strong><span class="care-note">The institution only notices because someone complains.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>monitoring found verified harm without waiting for a complaint</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>monitoring found verified harm without waiting for a complaint</li></ul></td></tr>
+<tr id="care-missing-escalation"><th scope="row"><strong>The deadline passes without escalation</strong><span class="care-note">A referral waits for a response and the clock check sends nothing to an authorized recipient.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>an overdue remedy reached an authorized route at the deadline</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>an overdue remedy reached an authorized route at the deadline</li></ul></td></tr>
+<tr id="care-unauthorized"><th scope="row"><strong>The person acting lacks authority</strong><span class="care-note">Someone reports a remedy without the power needed to deliver it.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>delivery was independently verified and reasons communicated</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>delivery was independently verified and reasons communicated</li></ul></td></tr>
+<tr id="care-unverified-delivery"><th scope="row"><strong>The remedy is reported but unverified</strong><span class="care-note">There is no independent confirmation that the remedy reached those affected.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>delivery was independently verified and reasons communicated</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>delivery was independently verified and reasons communicated</li></ul></td></tr>
+<tr id="care-chased"><th scope="row"><strong>People had to chase the remedy</strong><span class="care-note">The remedy was delivered and verified, but only after the people affected had to chase it.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>affected people did not have to chase the correction</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>affected people did not have to chase the correction</li></ul></td></tr></tbody></table></div>
+<p class="src2"><a href="source.html#source-theory%2Fproofs.xml">Walkthrough XML</a> · <a href="source.html#source-encounter%2Ftest%2Fproof.encounter">Encounter fixture</a></p>
+<section-ref ref="s-functional-care" />
+<p class="src2"><a href="https://chatgpt.com/share/6b26bdba-811c-83ec-943f-205c8a74219d">The hundred-agent thought experiment</a> · <a href="https://chatgpt.com/share/6b26bdaa-e8bc-83ec-a57f-8c04d9ae8531">The relational care and trust discussion</a></p>
+<section-ref ref="s-responsible-help" />
+<div class="table"><table><thead><tr><th>Situation</th><th>Responses that pass in Encounter</th></tr></thead><tbody><tr><td><strong>The child cannot carry this task</strong><br />The task is worthwhile and the child needs direct help.</td><td>Parent carries the task</td></tr><tr><td><strong>The child is learning this task</strong><br />The same task is worthwhile and a responsible adult can stay available while the child practises.</td><td>Carry it together<br />Let the child lead with backup available</td></tr><tr><td><strong>The child can carry this task</strong><br />The same task remains worthwhile. The child can carry it and can ask for help if circumstances change.</td><td>Let the child lead with backup available<br />Child carries the task</td></tr><tr><td><strong>The burden is being passed unfairly</strong><br />A person with responsibility for the situation can stop the transfer and address its effects.</td><td>Intervene to stop the unfair transfer</td></tr><tr><td><strong>The burden serves no useful purpose</strong><br />The person with authority can remove the burden from the situation.</td><td>Remove the unnecessary burden</td></tr></tbody></table></div>
+<section-ref ref="s-responsible-help-checks" />
+<section-ref ref="s-responsible-help-judgement" />
+<p class="src2"><a href="evidence-technical.html#proof-responsible-help">What the proofs cover</a> · <a href="source.html#source-theory%2Fproofs.xml">Case XML</a> · <a href="source.html#source-encounter%2Fmodules%2Fcare.encounter">Encounter rules</a></p>
+<p class="src2"><a href="frontier-technical.html#s-disputed-care-review">When two people disagree about whether help respected a choice</a></p>
+<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="care-technical.html#s-church-ai-handover">How does the same idea apply when AI helps?</a></li></ul></nav>
+
+<section-ref ref="s-kingdom" />
+<p><a href="https://www.biblegateway.com/passage/?search=1+Samuel+8&amp;version=NRSVUE">Read 1 Samuel 8</a> ·
+<a href="applications-technical.html#app-kingdom">Kingdom</a> · <a href="applications-technical.html#app-the-field">The Field</a> ·
+<a href="https://github.com/aaron-alderman/spin23-relational-geometry/blob/main/applications/the-field-household/corpus/programmes/the-field/household-dynamics-v2.md">Published household model</a> · <a href="#s-ai-care">FKC and AI Care</a></p></page>
+  <page file="corrections.html" title="Why am I still being charged after I cancelled?" group="">
+    <reader-ref ref="reader-corrections" />
+
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="corrections-technical.html#s-billing-guarantee">See how a billing system could prevent this</a></li><li><a href="source.html#source-encounter%2Fmodules%2Frecords.encounter">Inspect the rules for following up and recording repair</a></li></ul></nav>
+
+</page>
+  <page file="corrections-technical.html" title="Corrections and Remedies" group="">
+    <nav class="page-menu" aria-label="Reading depth">
+      <ul>
+        <li>
+          <a href="corrections.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-encounter%2Fmodules%2Frecords.encounter">Inspect the rules for following up and recording repair</a>
+        </li>
+      </ul>
+    </nav>
+<guarantee-ref ref="s-billing-guarantee" />
+
+<section-ref ref="s-ombuds" />
+<section-ref ref="s-duty-after-change" />
+<p class="src2"><a href="https://www.fcfcoa.gov.au/news-and-media-centre/fla2023">Australian court guidance</a> · <a href="https://www.legislation.gov.au/C2023A00087/asmade/2023-11-06/text/1/pdf#page=75">Statutory review provision</a></p>
+<section-ref ref="s-duty-to-remedy" />
+<p class="src2"><a href="https://www.fcfcoa.gov.au/fl/children/changing-arrangements">Australian court guidance on changing parenting orders</a></p>
+<section-ref ref="s-remedy-deadlines" />
+<p><a href="evidence-technical.html#proof-kenotic-records">Three tested cases</a> · <a href="evidence-technical.html#proof-rule-change-follow-up">Test of proactive follow-up</a> · <a href="evidence-technical.html#proof-duty-to-remedy">Test of a remedy without an appeal</a> · <a href="evidence-technical.html#proof-remedy-deadlines">Test of automatic escalation</a></p></page>
+</landing-pages>

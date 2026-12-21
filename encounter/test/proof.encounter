@@ -3330,6 +3330,9 @@ process fixture.addressableWorkBoards:
       roots = [garden]
       connections = links
     })
+    serializer = serializer
+    harborboard = harbor
+    indirectConnections = indirect
     unrelated = linux
   }
 
@@ -3530,6 +3533,702 @@ process proof.cafeLifecycle:
     otherwise "unplug is refused when the reference inventory is incomplete"
   let result = true
 
+process fixture.traceAddress:
+  let result = {
+    scope = eventInput.scope
+    handle = eventInput.handle
+    version = eventInput.version
+  }
+
+process fixture.workBoardsTraceCase:
+  let e = eventInput
+  let request = fixture.traceAddress({ scope = "harborboard"
+    handle = "WB-SERIALIZER"
+    version = "board-17" })
+  let unit = fixture.traceAddress({ scope = "work-boards"
+    handle = "serializer-dependencies"
+    version = "unit-1" })
+  let definition = fixture.traceAddress({ scope = "authoring"
+    handle = "serializer-selection"
+    version = "definition-1" })
+  let basis = fixture.traceAddress({ scope = "rendering"
+    handle = "dependency-index"
+    version = "fixture-1" })
+  let sourceContract = fixture.traceAddress({ scope = "rendering"
+    handle = "contract/html-serialize-v1"
+    version = "fact-1" })
+  let sourceModule = fixture.traceAddress({ scope = "rendering"
+    handle = "module/algebra/html/html.serialize"
+    version = "fact-1" })
+  let serializerResult = fixture.traceAddress({ scope = "work-boards"
+    handle = "serializer-selection.rel"
+    version = "output-1" })
+  let review = fixture.traceAddress({ scope = "work-boards"
+    handle = "serializer-review"
+    version = "output-1" })
+  let receipt = fixture.traceAddress({ scope = "verification"
+    handle = "serializer-trace"
+    version = "check-1" })
+  let checker = fixture.traceAddress({ scope = "verification"
+    handle = "trace-profile"
+    version = "checker-1" })
+  let declaration = {
+    request = request
+    requirement = "Identify the Work Boards serializer contract and its implementation on the reviewed dependency index."
+    unit = unit
+    definition = definition
+    basis = basis
+    meaning = "Which shared rendering definitions does Work Boards use?"
+    selector = "Work Boards AND (serializer contract OR serializer module)"
+    orientation = "requires-forward"
+    outputs = [
+      { address = serializerResult
+        kind = "rel-selection"
+        sources = [sourceContract, sourceModule] },
+      { address = review
+        kind = "review-report"
+        sources = [sourceContract, sourceModule] }
+    ]
+  }
+  let originRows = [
+    { output = serializerResult
+      source = sourceContract
+      rule = "select-contract" },
+    { output = serializerResult
+      source = sourceModule
+      rule = "select-implementation" },
+    { output = review
+      source = sourceContract
+      rule = "explain-contract" },
+    { output = review
+      source = sourceModule
+      rule = "explain-implementation" }
+  ]
+  let retained = fold originRows as row using kept = []:
+    yield if(and(e.variant == "missing-source", row.rule == "explain-implementation"), kept, append(kept, row))
+  let origins = if(e.variant == "duplicate-source", append(retained, at(originRows, 0)), retained)
+  let witnessedOrigins = if(e.variant == "changed-rule", [
+    { output = serializerResult
+      source = sourceContract
+      rule = "different-rule" },
+    at(originRows, 1), at(originRows, 2), at(originRows, 3)
+  ], origins)
+  let changedUnit = fixture.traceAddress({ scope = unit.scope
+    handle = unit.handle
+    version = "unit-2" })
+  let supplied = {
+    request = if(e.variant == "missing-request", null, request)
+    requirement = declaration.requirement
+    unit = if(e.variant == "changed-unit", changedUnit, unit)
+    definition = if(e.variant == "changed-definition", fixture.traceAddress({ scope = definition.scope
+      handle = definition.handle
+      version = "definition-2" }), definition)
+    basis = if(e.variant == "changed-basis", fixture.traceAddress({ scope = basis.scope
+      handle = basis.handle
+      version = "fixture-2" }), basis)
+    meaning = declaration.meaning
+    selector = declaration.selector
+    orientation = if(e.variant == "wrong-orientation", "requires-backward", declaration.orientation)
+    outputs = declaration.outputs
+  }
+  let verified = trace.open({
+    declaration = supplied
+    origins = origins
+    verification = if(e.variant == "no-verification", null, {
+      declaration = declaration
+      origins = witnessedOrigins
+      checker = checker
+      receipt = receipt
+      passed = e.variant != "failed-verification"
+    })
+  })
+  let requestKey = fixture.traceAddress({ scope = if(e.variant == "wrong-scope", "other-board", request.scope)
+    handle = request.handle
+    version = if(e.variant == "changed-request", "board-18", request.version) })
+  let outputKey = fixture.traceAddress({ scope = review.scope
+    handle = review.handle
+    version = if(e.variant == "changed-output", "output-2", review.version) })
+  let result = {
+    variant = e.variant
+    verdict = verified.verdict
+    declaration = declaration
+    forward = trace.byRequest({ rows = verified.rows
+      key = requestKey })
+    reverse = trace.byOutput({ rows = verified.rows
+      key = outputKey })
+  }
+
+process fixture.workBoardsTrace:
+  let cases = ["exact", "missing-source", "duplicate-source", "changed-rule", "changed-unit", "missing-request", "wrong-orientation", "no-verification", "failed-verification", "wrong-scope", "changed-request", "changed-output", "changed-definition", "changed-basis"]
+  let result = fold cases as variant using cases = []:
+    yield append(cases, fixture.workBoardsTraceCase({ variant = variant }))
+
+process proof.semanticTrace:
+  let cases = fixture.workBoardsTrace({})
+  let verdicts = fold cases as row using seen = []:
+    yield append(seen, row.verdict)
+  assert verdicts == ["verified", "origin-mismatch", "origin-mismatch", "verification-mismatch", "verification-mismatch", "invalid-declaration", "invalid-declaration", "verification-mismatch", "verification-mismatch", "verified", "verified", "verified", "verification-mismatch", "verification-mismatch"]
+    otherwise "a complete exact trace opens and broken or unverified provenance is refused"
+  let exact = at(cases, 0)
+  let contractOrigin = at(exact.reverse, 0)
+  let moduleOrigin = at(exact.reverse, 1)
+  assert and(count(exact.forward) == 4, count(exact.reverse) == 2, includes(exact.forward, contractOrigin),
+    includes(exact.forward, moduleOrigin), contractOrigin.source.handle == "contract/html-serialize-v1",
+    moduleOrigin.source.handle == "module/algebra/html/html.serialize", contractOrigin.verification == moduleOrigin.verification)
+    otherwise "opening a review report returns both original rows and their receipt"
+  let wrongScope = at(cases, 9)
+  let newerRequest = at(cases, 10)
+  let newerOutput = at(cases, 11)
+  let deniedEmpty = fold cases as row using ok = true:
+    yield and(ok, or(row.verdict == "verified", and(count(row.forward) == 0, count(row.reverse) == 0)))
+  assert and(deniedEmpty, count(wrongScope.forward) == 0, count(newerRequest.forward) == 0,
+    count(newerOutput.reverse) == 0, newerOutput.forward == exact.forward)
+    otherwise "refusals expose no qualified rows and new scopes or revisions do not retarget old traces"
+  let result = true
+
+process fixture.cafeRetentionAt:
+  let e = eventInput
+  let s = e.state
+  let take = {
+    scope = "repair-cafe"
+    handle = "opening-day-training"
+    version = "take-1"
+  }
+  let shot = {
+    scope = "repair-cafe"
+    handle = "opening-shot"
+    version = "asset-list-1"
+  }
+  let preview = {
+    scope = "repair-cafe"
+    handle = "catalogue-preview"
+    version = "preview-1"
+  }
+  let previewRoot = {
+    version = preview
+    reason = "Published catalogue preview"
+  }
+  let roomRoot = {
+    version = s.binding.consumer
+    reason = "Current room placement"
+  }
+  let takeRoot = {
+    version = take
+    reason = "Active training take"
+  }
+  let base = [previewRoot, roomRoot]
+  let roots = if(s.take.active == true, append(base, takeRoot), base)
+  let previewEdge = {
+    consumer = preview
+    target = e.original
+    effect = "observing"
+    slot = "thumbnail reference"
+  }
+  let takeEdge = {
+    consumer = take
+    target = shot
+    effect = "retaining"
+    slot = "shot asset list"
+  }
+  let shotEdge = {
+    consumer = shot
+    target = s.take.target
+    effect = "retaining"
+    slot = "exact machine model"
+  }
+  let links = if(s.take == null, [previewEdge, s.binding], [previewEdge, s.binding, shotEdge, takeEdge])
+  let result = addressability.whyKept({
+    roots = roots
+    connections = links
+    target = e.target
+    basis = concat("cafe-room-", s.revision)
+    coverage = e.coverage
+  })
+
+process fixture.cafeRetention:
+  let demo = fixture.cafeLifecycle({ coverage = true })
+  let original = demo.original
+  let replacement = demo.replacement
+  let steps = [
+    {
+      index = 1
+      coverage = true
+      target = original
+    },
+    {
+      index = 3
+      coverage = true
+      target = original
+    },
+    {
+      index = 3
+      coverage = false
+      target = original
+    },
+    {
+      index = 8
+      coverage = true
+      target = original
+    },
+    {
+      index = 8
+      coverage = false
+      target = original
+    },
+    {
+      index = 8
+      coverage = true
+      target = replacement
+    }
+  ]
+  let result = fold steps as step using answers = []:
+    let saved = at(demo.rows, step.index)
+    let answer = fixture.cafeRetentionAt({ state = saved.state
+      original = original
+      target = step.target
+      coverage = step.coverage })
+    yield append(answers, answer)
+
+process proof.cafeRetention:
+  let answers = fixture.cafeRetention({})
+  let verdicts = fold answers as answer using seen = []:
+    yield append(seen, answer.verdict)
+  let both = at(answers, 0)
+  let afterReplace = at(answers, 1)
+  let partial = at(answers, 2)
+  let ended = at(answers, 3)
+  let uncertain = at(answers, 4)
+  let newer = at(answers, 5)
+  let witness = at(afterReplace.witnesses, 0)
+  let first = at(witness.steps, 0)
+  let second = at(witness.steps, 1)
+  assert verdicts == ["kept", "kept", "kept", "unretained", "unknown", "kept"]
+    otherwise "an incomplete inventory can still show a path but cannot establish its absence"
+  assert and(count(both.witnesses) == 2, count(afterReplace.witnesses) == 1,
+    count(witness.steps) == 2, first.consumer == witness.root.version, first.target == second.consumer,
+    second.target == afterReplace.target, partial.witnesses == afterReplace.witnesses,
+    ended.witnesses == [], uncertain.witnesses == [], count(newer.witnesses) == 1)
+    otherwise "the take path survives replacement, and observation of the old version alone does not keep it"
+  let result = true
+
+process fixture.collectionContract:
+  let version = eventInput.version
+  let result = { name = "AddressableCollection"
+    version = version
+    allowsEmpty = version != "3"
+    ordered = version != "1" }
+
+process fixture.collectionSource:
+  let e = eventInput
+  let m = e.shape == "sim-museum"
+  let c = e.shape == "claimipedia"
+  let world = e.shape == "worldwright"
+  let collection = fixture.traceAddress({ scope = e.shape
+    handle = if(c, "claims", if(world, "story", if(m, "exhibits", "release-catalogue")))
+    version = "collection-1" })
+  let labels = if(c, ["claim-17", "claim-22"], if(world, ["arrival", "review"],
+    if(m, ["Harbour", "Estuary"], ["queue", "evidence"])))
+  let members = fold labels as name using rows = []:
+    let member = fixture.traceAddress({ scope = e.shape
+      handle = name
+      version = "member-1" })
+    let origin = fixture.traceAddress({ scope = e.shape
+      handle = concat("fact-", name)
+      version = "source-1" })
+    let position = if(e.variant == "missing-order", null,
+      if(or(e.variant == "duplicate-order", name == "Estuary"), 10, if(e.variant == "invalid-order", -1, 20)))
+    let rel = { predicate = if(c, "member of", if(world, "S.Content", "catalogueEntry"))
+      subject = if(and(c, e.variant != "wrong-direction"), member, collection)
+      object = if(and(c, e.variant != "wrong-direction"), collection, member)
+      origin = origin }
+    let edge = { predicate = "parent/child"
+      parent = collection
+      child = member
+      order = position
+      origin = origin }
+    yield append(rows, if(m, edge, rel))
+  let result = { collection = collection
+    rows = if(e.variant == "empty", [], if(e.variant == "duplicate-member", append(members, at(members, 0)), members)) }
+
+process fixture.collectionFit:
+  let e = eventInput
+  let source = fixture.collectionSource(e)
+  let result = collections.adapt({ shape = e.shape
+    collection = source.collection
+    rows = source.rows
+    operation = e.operation
+    contract = fixture.collectionContract({ version = e.version }) })
+
+process fixture.collectionAdoption:
+  let e = eventInput
+  let prior = fixture.collectionContract({ version = "1" })
+  let candidate = fixture.collectionContract({ version = e.version })
+  let consumer = fixture.traceAddress({ scope = "portfolio"
+    handle = "exhibit-browser"
+    version = "consumer-1" })
+  let source = fixture.collectionSource({ shape = e.shape
+    variant = "normal" })
+  let approval = { consumer = consumer
+    prior = prior
+    candidate = candidate
+    operation = e.operation }
+  let migration = { receipt = fixture.traceAddress({ scope = "portfolio"
+      handle = "collection-migration"
+      version = "receipt-1" })
+    binding = if(e.approval == "wrong-migration", null, approval) }
+  let result = collections.adopt({ prior = prior
+    candidate = candidate
+    consumer = consumer
+    shape = e.shape
+    collection = source.collection
+    rows = source.rows
+    operation = e.operation
+    approval = if(e.approval == "none", null, approval)
+    migration = if(includes(["migration", "wrong-migration"], e.approval), migration, null) })
+
+process fixture.collectionWalkthrough:
+  let shapes = ["claimipedia", "worldwright", "harborboard", "sim-museum"]
+  let fits = fold shapes as shape using rows = []:
+    yield append(rows, { shape = shape
+      inventory = fixture.collectionFit({ shape = shape
+        version = "1"
+        operation = "inventory" })
+      ordered = fixture.collectionFit({ shape = shape
+        version = "2"
+        operation = "ordered" }) })
+  let prior = fixture.collectionContract({ version = "1" })
+  let extended = fixture.collectionContract({ version = "2" })
+  let narrowed = fixture.collectionContract({ version = "3" })
+  let reused = { name = prior.name
+    version = prior.version
+    allowsEmpty = prior.allowsEmpty
+    ordered = true }
+  let badOrdinals = fold ["missing-order", "duplicate-order", "invalid-order"] as variant using outcomes = []:
+    yield append(outcomes, fixture.collectionFit({ shape = "sim-museum"
+      variant = variant
+      version = "2"
+      operation = "ordered" }))
+  let adoptionSpecs = [
+    { shape = "sim-museum"
+      version = "1"
+      operation = "inventory"
+      approval = "none" },
+    { shape = "sim-museum"
+      version = "2"
+      operation = "ordered"
+      approval = "none" },
+    { shape = "sim-museum"
+      version = "2"
+      operation = "ordered"
+      approval = "grant" },
+    { shape = "claimipedia"
+      version = "2"
+      operation = "ordered"
+      approval = "grant" },
+    { shape = "sim-museum"
+      version = "3"
+      operation = "inventory"
+      approval = "grant" },
+    { shape = "sim-museum"
+      version = "3"
+      operation = "inventory"
+      approval = "wrong-migration" },
+    { shape = "sim-museum"
+      version = "3"
+      operation = "inventory"
+      approval = "migration" }
+  ]
+  let adoptions = fold adoptionSpecs as spec using rows = []:
+    yield append(rows, fixture.collectionAdoption(spec))
+  let result = { fits = fits
+    badOrdinals = badOrdinals
+    oldOrdered = fixture.collectionFit({ shape = "sim-museum"
+      version = "1"
+      operation = "ordered" })
+    oldEmpty = fixture.collectionFit({ shape = "sim-museum"
+      version = "1"
+      variant = "empty"
+      operation = "inventory" })
+    newEmpty = fixture.collectionFit({ shape = "sim-museum"
+      version = "3"
+      variant = "empty"
+      operation = "inventory" })
+    wrongDirection = fixture.collectionFit({ shape = "claimipedia"
+      version = "1"
+      variant = "wrong-direction"
+      operation = "inventory" })
+    duplicateMember = fixture.collectionFit({ shape = "worldwright"
+      version = "1"
+      variant = "duplicate-member"
+      operation = "inventory" })
+    changedInPlace = collections.evolve({ prior = prior
+      candidate = reused })
+    extension = collections.evolve({ prior = prior
+      candidate = extended })
+    breaking = collections.evolve({ prior = extended
+      candidate = narrowed })
+    adoptions = adoptions }
+
+process proof.collectionAdapters:
+  let witness = fixture.collectionWalkthrough({})
+  let ordered = fold witness.fits as result using ok = []:
+    assert and(result.inventory.verdict == "adapted", count(result.inventory.members) == 2)
+      otherwise "all four declared shapes fit the inventory profile"
+    yield append(ok, result.ordered.verdict)
+  let museum = at(witness.fits, 3)
+  let first = at(museum.ordered.members, 0)
+  let second = at(museum.ordered.members, 1)
+  let claimipedia = at(witness.fits, 0)
+  let claim = at(claimipedia.inventory.members, 0)
+  assert and(ordered == ["order-unverified", "order-unverified", "order-unverified", "adapted"],
+    first.member.handle == "Estuary", first.ordinal == 10, second.member.handle == "Harbour", second.ordinal == 20,
+    claim.source.predicate == "member of", claim.source.subject == claim.member, claim.ordinal == null)
+    otherwise "only the Sim Museum ordinal witness establishes order, and original relation direction survives"
+  let refused = fold witness.badOrdinals as outcome using good = true:
+    yield and(good, outcome.verdict == "order-unverified", outcome.members == [])
+  assert and(refused, witness.oldOrdered.verdict == "contract-has-no-order", witness.oldEmpty.verdict == "adapted",
+    witness.newEmpty.verdict == "invalid-membership", witness.wrongDirection.verdict == "invalid-membership",
+    witness.duplicateMember.verdict == "invalid-membership", witness.changedInPlace == "new-version-required",
+    witness.extension == "compatible-extension", witness.breaking == "breaking-change")
+    otherwise "missing or invalid ordinal evidence and an in-place change both fail closed"
+  let decisions = fold witness.adoptions as outcome using seen = []:
+    yield append(seen, outcome.verdict)
+  let versions = fold witness.adoptions as outcome using seen = []:
+    yield append(seen, outcome.contract.version)
+  assert and(decisions == ["pinned", "approval-required", "adopted", "fit-refused", "migration-required", "migration-required", "adopted"],
+    versions == ["1", "1", "2", "1", "1", "1", "3"])
+    otherwise "a compatible extension still needs consumer approval, and a breaking change needs a matching migration"
+  let result = true
+
+process fixture.serializerReviewCase:
+  let trace = fixture.workBoardsTraceCase({ variant = "exact" })
+  let graph = fixture.addressableWorkBoards({})
+  let contract = at(trace.reverse, 0)
+  let module = at(trace.reverse, 1)
+  let original = {
+    id = "finding-direct-link"
+    by = "original-reviewer"
+    value = "clear"
+    reason = "The direct link is gone, so Harborboard is clear of serializer impact."
+  }
+  let c = { id = "WB-SERIALIZER-REVIEW"
+    basis = trace.declaration.basis
+    output = contract.output
+    contractSource = contract.source
+    moduleSource = module.source
+    serializer = graph.serializer
+    consumer = graph.harborboard
+    connections = graph.indirectConnections
+    affected = ["harborboard-maintainer"]
+    original = original
+    dependants = [
+      {
+        id = "rollout"
+        title = "Work Boards rollout"
+        owner = "rollout-owner"
+        dependsOn = ["harborboard"]
+        value = "hold-for-qa"
+      },
+      {
+        id = "harborboard"
+        title = "Harborboard recheck"
+        owner = "harborboard-maintainer"
+        dependsOn = [original.id]
+        value = "skip-recheck"
+      },
+      {
+        id = "browser"
+        title = "WorkGarden browser review"
+        owner = "workgarden-maintainer"
+        dependsOn = [original.id]
+        value = "no-follow-up"
+      },
+      {
+        id = "linux"
+        title = "WorkGarden Linux surface"
+        owner = "linux-maintainer"
+        dependsOn = []
+        value = "continue"
+      }
+    ] }
+  let state = {
+    case = c
+    objection = null
+    correction = null
+    reassessments = []
+  }
+  let objection = {
+    id = "objection-indirect-path"
+    by = "harborboard-maintainer"
+    case = c.id
+    finding = original.id
+    basis = c.basis
+    evidence = contract.verification
+    reason = "Harborboard still uses the serializer through its contract."
+  }
+  let result = {
+    state = state
+    objection = objection
+    evidence = {
+      verdict = trace.verdict
+      rows = trace.forward
+      basis = c.basis
+      connections = c.connections
+    }
+  }
+
+process fixture.serializerCorrection:
+  let e = eventInput
+  let c = e.state.case
+  let o = e.state.objection
+  let actor = if(e.variant == "author", c.original.by, if(e.variant == "objector", o.by, "assigned-reviewer"))
+  let assignment = {
+    id = "assignment-1"
+    reviewer = actor
+    case = c.id
+    finding = c.original.id
+    basis = if(e.variant == "wrong-basis", null, c.basis)
+    active = e.variant != "expired"
+    conflicted = if(e.variant == "conflict", [actor], [])
+  }
+  let result = serializerReview.correct({
+    state = e.state
+    actor = actor
+    assignment = assignment
+    evidence = if(e.variant == "missing-evidence", null, if(e.variant == "wrong-graph", {
+      verdict = e.evidence.verdict
+      rows = e.evidence.rows
+      basis = e.evidence.basis
+      connections = []
+    }, e.evidence))
+    decision = {
+      id = "finding-indirect-path"
+      by = actor
+      supersedes = c.original.id
+      objection = o.id
+      assignment = assignment.id
+      evidence = o.evidence
+      value = "affected"
+      reason = "The verified contract-to-module path still reaches Harborboard."
+    }
+  })
+
+process fixture.serializerReassessment:
+  let e = eventInput
+  let harbor = e.variant != "rollout"
+  let owner = if(harbor, "harborboard-maintainer", "rollout-owner")
+  let actor = if(e.variant == "wrong-owner", "assigned-reviewer", owner)
+  let result = serializerReview.reassess({
+    state = e.state
+    actor = actor
+    decision = {
+      id = if(harbor, "review-harborboard", "review-rollout")
+      by = actor
+      decision = if(harbor, "harborboard", "rollout")
+      correction = if(e.variant == "stale", "earlier-finding", "finding-indirect-path")
+      before = if(harbor, "skip-recheck", "hold-for-qa")
+      after = if(harbor, "rerun-required", "hold-for-qa")
+      evidence = fixture.traceAddress({ scope = "verification"
+        handle = if(harbor, "harborboard-recheck", "rollout-reassessment")
+        version = "local-1" })
+      reason = if(harbor, "The indirect dependency puts Harborboard back in the recheck set.", "The existing QA hold still covers the required recheck.") }
+  })
+
+process fixture.serializerReviewWalkthrough:
+  let seed = fixture.serializerReviewCase({})
+  let filed = serializerReview.file({
+    state = seed.state
+    actor = seed.objection.by
+    objection = seed.objection
+  })
+  let wrongFiling = serializerReview.file({
+    state = seed.state
+    actor = "other-reader"
+    objection = seed.objection
+  })
+  let corrected = fixture.serializerCorrection({
+    state = filed.state
+    evidence = seed.evidence
+    variant = "independent"
+  })
+  let retry = fixture.serializerCorrection({
+    state = corrected.state
+    evidence = seed.evidence
+    variant = "independent"
+  })
+  let rejected = fold ["author", "objector", "wrong-basis", "expired", "conflict", "missing-evidence", "wrong-graph"] as variant using seen = []:
+    let result = fixture.serializerCorrection({
+      state = filed.state
+      evidence = seed.evidence
+      variant = variant
+    })
+    yield append(seen, result.verdict)
+  let beforeReview = serializerReview.status(corrected.state)
+  let early = fixture.serializerReassessment({
+    state = filed.state
+    variant = "harborboard"
+  })
+  let wrongOwner = fixture.serializerReassessment({
+    state = corrected.state
+    variant = "wrong-owner"
+  })
+  let stale = fixture.serializerReassessment({
+    state = corrected.state
+    variant = "stale"
+  })
+  let harbor = fixture.serializerReassessment({
+    state = corrected.state
+    variant = "harborboard"
+  })
+  let reviewRetry = fixture.serializerReassessment({
+    state = harbor.state
+    variant = "harborboard"
+  })
+  let final = fixture.serializerReassessment({
+    state = harbor.state
+    variant = "rollout"
+  })
+  let result = {
+    filed = filed
+    wrongFiling = wrongFiling.verdict
+    corrected = corrected
+    retry = retry
+    rejected = rejected
+    beforeReview = beforeReview
+    early = early.verdict
+    wrongOwner = wrongOwner.verdict
+    stale = stale.verdict
+    harbor = harbor.verdict
+    reviewRetry = reviewRetry
+    final = final
+    afterReview = serializerReview.status(final.state)
+  }
+
+process proof.serializerReview:
+  let w = fixture.serializerReviewWalkthrough({})
+  assert and(w.filed.verdict == "filed", w.wrongFiling == "refused", w.filed.state.correction == null,
+    w.corrected.verdict == "corrected", w.corrected.state.case == w.filed.state.case,
+    w.corrected.state.objection == w.filed.state.objection, w.corrected.state.reassessments == [])
+    otherwise "the objection and original are preserved and correction records no downstream reassessment"
+  assert and(w.retry.verdict == "already-corrected", w.retry.state == w.corrected.state,
+    w.rejected == ["refused", "refused", "refused", "refused", "refused", "refused", "refused"],
+    w.early == "refused", w.wrongOwner == "refused", w.stale == "refused")
+    otherwise "review requires separation, exact current authority and evidence, and exact retry is safe"
+  let before = fold w.beforeReview as row using seen = []:
+    yield append(seen, row.status)
+  let after = fold w.afterReview as row using seen = []:
+    yield append(seen, row.status)
+  let values = fold w.afterReview as row using seen = []:
+    yield append(seen, row.current)
+  assert and(before == ["reopened", "reopened", "reopened", "unaffected"],
+    after == ["confirmed", "changed", "reopened", "unaffected"],
+    values == ["hold-for-qa", "rerun-required", "no-follow-up", "continue"],
+    w.harbor == "reassessed", w.final.verdict == "reassessed", w.reviewRetry.verdict == "already-reassessed",
+    count(w.final.state.reassessments) == 2, w.final.state.case == w.filed.state.case,
+    w.final.state.objection == w.filed.state.objection, w.final.state.correction == w.corrected.state.correction)
+    otherwise "owners record changed and confirmed outcomes separately from open and unaffected decisions"
+  let result = true
+
 process proof.all:
   let result = {
     science = proof.science({ run = true })
@@ -3556,6 +4255,10 @@ process proof.all:
     photoAlbumAccess = proof.photoAlbumAccess({ run = true })
     addressability = proof.addressability({ run = true })
     cafeLifecycle = proof.cafeLifecycle({ run = true })
+    semanticTrace = proof.semanticTrace({ run = true })
+    cafeRetention = proof.cafeRetention({ run = true })
+    collectionAdapters = proof.collectionAdapters({ run = true })
+    serializerReview = proof.serializerReview({ run = true })
     relational = proof.relational({ run = true })
     aster = proof.aster({ run = true })
     attest = proof.attest({ run = true })

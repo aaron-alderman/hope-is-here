@@ -1,0 +1,76 @@
+process-module "temple/surface-process-module/1"
+
+process harborboard.readSection:
+  port file.readBytes { path = "theory/authoring.xml"; encoding = "utf8" } → authoring
+  port xml.read { xml = $authoring } → events
+  fold $events as event; state starts { phase = "before"; title = ""; paragraphs = list(); text = "" }:
+    let next = $state
+    let target = and(eq($event.kind, "start"), eq($event.name, "section"), eq($event.attributes.id, $input))
+    when $target:
+      assert eq($state.phase, "before")
+        otherwise "Expected a single Harborboard section"
+      let next = { phase = "section"; title = $event.attributes.title; paragraphs = list(); text = "" }
+    when and(not($target), eq($state.phase, "section")):
+      when eq($event.kind, "start"):
+        assert eq($event.name, "p")
+          otherwise "Expected a paragraph in the Harborboard section"
+        let next = { phase = "paragraph"; title = $state.title; paragraphs = $state.paragraphs; text = "" }
+      when eq($event.kind, "end"):
+        let next = { phase = "done"; title = $state.title; paragraphs = $state.paragraphs; text = "" }
+    when eq($state.phase, "paragraph"):
+      assert not(eq($event.kind, "start"))
+        otherwise "Expected plain text in the Harborboard paragraph"
+      when eq($event.kind, "text"):
+        let next = { phase = "paragraph"; title = $state.title; paragraphs = $state.paragraphs; text = concat($state.text, $event.value) }
+      when eq($event.kind, "end"):
+        let next = { phase = "section"; title = $state.title; paragraphs = append($state.paragraphs, list($state.text)); text = "" }
+    yield $next → section
+  assert and(eq($section.phase, "done"), not(eq($section.title, "")), not(eq(count($section.paragraphs), 0)))
+    otherwise "The Harborboard walkthrough is missing a title or paragraphs"
+  let result = $section
+
+process harborboard.fact:
+  let matches = filter($input.rows, "row", and(eq($row.s, $input.subject), eq($row.p, $input.predicate), eq($row.pol, "is")))
+  assert eq(count($matches), 1)
+    otherwise "The Harborboard receipt must contain exactly one value for a displayed fact"
+  let matched = at($matches, 0)
+  let result = $matched.o
+
+process harborboard.view:
+  let anchor = "s-work-boards-local-recheck"
+  let input = $anchor
+  call harborboard.readSection
+  let section = $result
+  port application.data { name = "receipt" } → receipt
+  let input = { rows = $receipt; subject = "test.harborboardRecheck"; predicate = "outcome" }
+  call harborboard.fact
+  let outcome = $result
+  let input = { rows = $receipt; subject = "rollout"; predicate = "after" }
+  call harborboard.fact
+  let rollout = $result
+  let input = { rows = $receipt; subject = "rollout"; predicate = "independentReplayAndFindingSignOff" }
+  call harborboard.fact
+  let signOff = $result
+  let input = { rows = $receipt; subject = "loopback-smoke"; predicate = "status" }
+  call harborboard.fact
+  let status = $result
+  assert and(eq($outcome, "pass"), eq($rollout, "hold-for-qa"), eq($signOff, "open"), eq($status, "200"))
+    otherwise "The receipt changed; review the walkthrough against the new result before rendering"
+  fold $section.paragraphs as text; nodes starts list():
+    yield append($nodes, list({ tag = { kind = "element"; name = "p" }; attrs = list(); children = list($text) })) → paragraphs
+  let heading = { tag = { kind = "element"; name = "h2" }; attrs = list(
+    { kind = "attribute"; name = "id"; value = $anchor }, { kind = "attribute"; name = "tabindex"; value = "-1" }); children = list($section.title) }
+  let summary = list({ label = "Local recheck"; value = concat("Passed. Harborboard returned HTTP ", $status, ".") },
+    { label = "Rollout"; value = "Hold for QA" }, { label = "Independent replay and sign-off"; value = "Open" })
+  fold $summary as item; nodes starts list():
+    let term = { tag = { kind = "element"; name = "dt" }; attrs = list(); children = list($item.label) }
+    let definition = { tag = { kind = "element"; name = "dd" }; attrs = list(); children = list($item.value) }
+    yield append($nodes, list($term, $definition)) → terms
+  let facts = { tag = { kind = "element"; name = "dl" }; attrs = list(); children = $terms }
+  let sources = list({ label = "REL receipt"; path = "source.html#source-encounter%2Fqa%2Fharborboard-recheck%2Freceipt.rel" },
+    { label = "Encounter walkthrough source"; path = "source.html#source-encounter%2Fsite%2Fharborboard.encounter" })
+  fold $sources as item; nodes starts list():
+    let link = { tag = { kind = "element"; name = "a" }; attrs = list({ kind = "attribute"; name = "href"; value = $item.path }); children = list($item.label) }
+    yield append($nodes, list(if(eq(count($nodes), 0), "", " · "), $link)) → links
+  let references = { tag = { kind = "element"; name = "p" }; attrs = list({ kind = "attribute"; name = "class"; value = "src2" }); children = $links }
+  let result = list($heading, $facts, $paragraphs, $references)

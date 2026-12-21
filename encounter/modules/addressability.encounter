@@ -66,6 +66,54 @@ process addressability.retained:
       yield if(and(link.effect == "retaining", includes(reached, link.consumer), not(includes(reached, link.target))), append(reached, link.target), reached)
     yield next
 
+# The index keeps one path per reached node, separately for each active root.
+process addressability.pathFrom:
+  let e = eventInput
+  let start = { node = e.root.version
+    steps = [] }
+  let reached = fold e.connections as pass using known = [start]:
+    let next = fold e.connections as edge using paths = known:
+      let from = fold paths as path using found = null:
+        yield if(path.node == edge.consumer, path, found)
+      let exists = fold paths as path using found = false:
+        yield or(found, path.node == edge.target)
+      let successor = { node = edge.target
+        steps = append(if(from == null, [], from.steps), edge) }
+      yield if(and(edge.effect == "retaining", from != null, not(exists)), append(paths, successor), paths)
+    yield next
+  let result = fold reached as path using found = null:
+    yield if(path.node == e.target, path.steps, found)
+
+process addressability.walkEnd:
+  let e = eventInput
+  let result = fold e.steps as edge using atNode = e.start:
+    yield if(and(atNode != null, edge.consumer == atNode, edge.effect == "retaining",
+      includes(e.connections, edge)), edge.target, null)
+
+process addressability.whyKept:
+  let e = eventInput
+  let evidence = fold e.roots as root using results = []:
+    let steps = addressability.pathFrom({ root = root
+      target = e.target
+      connections = e.connections })
+    let witness = { root = root
+      steps = steps }
+    let end = if(steps == null, null, addressability.walkEnd({ start = root.version
+      steps = steps
+      connections = e.connections }))
+    yield if(and(end != null, end == e.target), append(results, witness), results)
+  let rootVersions = fold e.roots as root using versions = []:
+    yield append(versions, root.version)
+  let reachable = addressability.retained({ roots = rootVersions
+    connections = e.connections })
+  let verdict = if(count(evidence) > 0, "kept",
+    if(and(e.coverage == true, not(includes(reachable, e.target))), "unretained", "unknown"))
+  let result = { target = e.target
+    basis = e.basis
+    coverage = e.coverage == true
+    verdict = verdict
+    witnesses = evidence }
+
 # One managed slot. The room revision is both the check-before-write basis and
 # the namespace for the operation journal. Availability describes new uses.
 process addressability.lifecycleBinding:

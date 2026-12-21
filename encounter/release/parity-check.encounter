@@ -1,0 +1,97 @@
+process-module "temple/surface-process-module/1"
+
+process parityCheck.uniqueInputs:
+  let suffix = $input.suffix
+  port value.string { value = $suffix } → count
+  let pattern = concat("\\A(.*)(?:,[^,]*){", $count, "}\\z")
+  fold $input.rows as row; keys starts list():
+    port text.match { value = $row; pattern = $pattern } → parts
+    assert not(eq($parts, null))
+      otherwise "A parity row has no input key"
+    yield append($keys, list(at($parts.groups, 0))) → inputs
+  assert eq(count(distinct($inputs)), count($inputs))
+    otherwise "A parity matrix repeats an input"
+
+process parityCheck.coverage:
+  let matrix = $input.matrix
+  let rows = $input.rows
+  let records = $input.records
+  when eq($matrix, "FrontierParity"):
+    let intake = filter($rows, "row", eq(at($row, 0), "i"))
+    let replay = filter($rows, "row", eq(at($row, 0), "r"))
+    let input = { rows = $records; s = $matrix; p = "intakeRows" }
+    call release.one
+    port value.string { value = count($intake) } → intakeCount
+    assert eq($intakeCount, $result)
+      otherwise "Frontier intake coverage differs from its declaration"
+    let input = { rows = $records; s = $matrix; p = "replayRows" }
+    call release.one
+    port value.string { value = count($replay) } → replayCount
+    assert and(eq($replayCount, $result), eq(count($rows), add(count($intake), count($replay))))
+      otherwise "Frontier replay coverage differs from its declaration"
+    let input = { rows = $intake; suffix = 2 }
+    call parityCheck.uniqueInputs
+    fold $replay as row; streams starts list():
+      port text.match { value = $row; pattern = "^replay,([^,]+)," } → match
+      assert not(eq($match, null))
+        otherwise "A Frontier replay row has no stream name"
+      yield append($streams, list(at($match.groups, 0))) → streamNames
+    let streams = distinct($streamNames)
+    let input = { rows = $records; s = $matrix; p = "replayStreams" }
+    call release.one
+    port value.string { value = count($streams) } → streamCount
+    assert and(eq($streamCount, $result), every($streams, "name",
+      eq(count(filter($streamNames, "stream", eq($stream, $name))), 6)))
+      otherwise "Frontier must cover every six-step replay stream"
+  when eq($matrix, "CareParity"):
+    let input = { rows = $rows; suffix = 1 }
+    call parityCheck.uniqueInputs
+  when eq($matrix, "SharingParity"):
+    let access = filter($rows, "row", includes($row, "access,"))
+    let proposals = filter($rows, "row", not(includes($row, "access,")))
+    let input = { rows = $records; s = $matrix; p = "proposalRows" }
+    call release.one
+    port value.string { value = count($proposals) } → proposalCount
+    assert eq($proposalCount, $result)
+      otherwise "Photo album proposal coverage differs from its declaration"
+    let input = { rows = $records; s = $matrix; p = "accessRows" }
+    call release.one
+    port value.string { value = count($access) } → accessCount
+    assert eq($accessCount, $result)
+      otherwise "Photo album access coverage differs from its declaration"
+    let input = { rows = $proposals; suffix = 1 }
+    call parityCheck.uniqueInputs
+    let input = { rows = $access; suffix = 2 }
+    call parityCheck.uniqueInputs
+
+process parityCheck.verify:
+  port application.data { name = "parity-matrices" } → dataset
+  let records = filter($dataset, "row", eq($row.pol, "is"))
+  let declarations = filter($records, "row", eq($row.p, "rows"))
+  let names = map($declarations, "row", $row.s)
+  assert and(eq(count($names), 9), eq(count(distinct($names)), count($names)))
+    otherwise "Expected the nine distinct parity matrices"
+  fold $declarations as matrix; total starts 0:
+    let name = $matrix.s
+    port file.readBytes { path = concat("native-proof/parity/", $name, ".txt"); encoding = "utf8" } → actual
+    port file.readBytes { path = concat("lean-check/parity/", $name, ".txt"); encoding = "utf8" } → expected
+    port text.split { value = $actual; pattern = "\\r?\\n" } → nativeLines
+    port text.split { value = $expected; pattern = "\\r?\\n" } → leanLines
+    let rowCount = add(count($nativeLines), -1)
+    port value.string { value = $rowCount } → size
+    when not(and(eq($size, $matrix.o), eq(count($nativeLines), count($leanLines)),
+      eq(at($nativeLines, $rowCount), ""), eq(at($leanLines, $rowCount), ""))):
+      let refused = raise(concat($name, ": output coverage differs from the declared ", $matrix.o, " rows"))
+    let indices = range($rowCount)
+    when not(eq($actual, $expected)):
+      let differences = filter($indices, "ordinal", not(eq(at($nativeLines, add($ordinal, -1)), at($leanLines, add($ordinal, -1)))))
+      let first = at($differences, 0)
+      let refused = raise(concat($name, ": Encounter and Lean outputs differ", if($first, concat(" at row ", $first), " in line endings")))
+    let rows = map($indices, "ordinal", at($nativeLines, add($ordinal, -1)))
+    assert every($rows, "row", not(eq($row, "")))
+      otherwise "A parity matrix contains an empty row"
+    let input = { matrix = $name; rows = $rows; records = $records }
+    call parityCheck.coverage
+    yield add($total, $rowCount) → total
+  port value.string { value = $total } → count
+  let result = concat("Encounter–Lean parity: ", $count, " rows agree across 9 matrices; Frontier restart checks passed for 12 streams")

@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>What happens when someone finds a mistake? · Hope is here</title>
-<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Hope is here">
-<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="description">
+<meta content="website" property="og:type">
+<meta content="Hope is here" property="og:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." property="og:description">
 <meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/frontier.html">
-<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@TanksAaron">
-<meta name="twitter:creator" content="@TanksAaron">
-<meta name="twitter:title" content="Hope is here">
-<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="A bright star over a hillside town with amber-lit windows at dawn" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@TanksAaron" name="twitter:site">
+<meta content="@TanksAaron" name="twitter:creator">
+<meta content="Hope is here" name="twitter:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="twitter:description">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" name="twitter:image">
 <link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/frontier.html">
 <style>
 @font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -106,6 +106,27 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
 .walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
+.retention-reasons{list-style:none;margin:0;padding:0}
+.retention-reasons>li+li{margin-top:.7rem}
+.retention-path{list-style:none;margin:.2rem 0 0 .25rem;padding:0 0 0 .7rem;border-left:2px solid var(--line)}
+.retention-path li{overflow-wrap:anywhere}
+.retention-path li span{display:block;color:var(--dim);font-size:.83em}
+.trace-diagram{margin:1.2rem 0 1.5rem}
+.trace-diagram figcaption{margin-bottom:.55rem;color:var(--ink);font-weight:600}
+.trace-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;list-style:none;padding:0;margin:0}
+.trace-flow li{position:relative;min-width:0;border:1px solid var(--line);border-radius:8px;padding:.65rem;background:var(--card);overflow-wrap:anywhere}
+.trace-flow li a{font-weight:600}
+.trace-flow li div{margin-top:.3rem;font-size:.83rem}
+.trace-flow li+li::before{content:"";position:absolute;left:-1rem;top:1.1rem;width:.55rem;height:.55rem;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+.trace-timeline{table-layout:fixed;font:400 .88rem/1.4 system-ui,sans-serif}
+.trace-timeline th:first-child{width:34%}
+.trace-timeline tbody th{color:var(--ink);text-transform:none;letter-spacing:normal;background:none}
+.trace-timeline th,.trace-timeline td{overflow-wrap:anywhere}
+.trace-timeline td,.trace-timeline thead th:not(:first-child){text-align:center;padding:.48rem .28rem}
+.trace-timeline td{border-left:1px solid var(--line)}
+.trace-timeline thead span:first-child{color:var(--dim);margin-right:.14rem}
+.trace-stage-mark{display:block;border-radius:4px;padding:.22rem .15rem;background:rgba(231,196,107,.14);color:var(--gold);text-decoration:underline}
+.trace-stage-compact{display:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -150,7 +171,13 @@ tr:last-child td{border-bottom:0}
 nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:650px){
+  .trace-flow{grid-template-columns:minmax(0,1fr)}
+  .trace-flow li+li::before{left:1.1rem;top:-1rem;transform:rotate(135deg)}
+}
 @media (max-width:480px){
+  .trace-stage-label{display:none}
+  .trace-stage-compact{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .walkthrough-table{overflow:visible}
   .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
   .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -166,41 +193,39 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<nav class="toc" aria-label="Main navigation"><ul>
+<nav aria-label="Main navigation" class="toc"><ul>
 <li><a href="index.html#questions">Questions</a></li><li><a href="theory.html" class="nav-section">Theory</a></li><li><a href="authoring.html">Authoring</a></li><li><a href="assurance.html">Assurance</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">What happens when someone finds a mistake?</h1></header>
+
 <main id="main-content" tabindex="-1">
 
-<article class="reader-intro" id="reader-frontier">
 
-<p>When you read “proved”, you’d expect someone to have checked the proof. A reviewer tried an earlier version of our software and found it would mark an obviously wrong equation as proved if the person submitting it simply called their submission a proof.</p><p>A reader would have seen the result of a check that never happened. We changed the software so a submission can wait for review without changing what the reader is told has been established.</p>
-<h2>Our answer</h2><p>Mistakes happen. When someone points one out, hear them out, check what happened, and tell people what changed. If someone was harmed, find out what it cost them and what could still go wrong. Put it right and offer fair compensation where it’s due.</p>
-<h2>Why do we care?</h2>
-<p>A reader shouldn’t have to double-check the meaning of every label before using the site. Once we knew our label could mislead people, it was our job to change the rule and say which claims still needed checking.</p>
-</article>
-<nav class="reading-links" aria-label="Read a related story"><ul><li><a href="corrections.html#reader-corrections">Why should you have to complain before someone fixes it?</a></li></ul></nav>
-<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="frontier-technical.html#s-correction-guarantee">See how we handle challenges and what still needs work</a></li><li><a href="source.html#source-encounter%2Fmodules%2Ffrontier.encounter">Inspect the evidence checks in the code</a></li></ul></nav>
+    <article id="reader-frontier" class="reader-intro"><p>When you read “proved”, you’d expect someone to have checked the proof. A reviewer tried an earlier version of our software and found it would mark an obviously wrong equation as proved if the person submitting it simply called their submission a proof.</p><p>A reader would have seen the result of a check that never happened. We changed the software so a submission can wait for review without changing what the reader is told has been established.</p><h2>Our answer</h2><p>Mistakes happen. When someone points one out, hear them out, check what happened, and tell people what changed. If someone was harmed, find out what it cost them and what could still go wrong. Put it right and offer fair compensation where it’s due.</p><h2>Why do we care?</h2><p>A reader shouldn’t have to double-check the meaning of every label before using the site. Once we knew our label could mislead people, it was our job to change the rule and say which claims still needed checking.</p></article>
+<nav aria-label="Read a related story" class="reading-links"><ul><li><a href="corrections.html#reader-corrections">Why should you have to complain before someone fixes it?</a></li></ul></nav>
+<nav aria-label="Reading depth" class="page-menu"><ul><li><a href="frontier-technical.html#s-correction-guarantee">See how we handle challenges and what still needs work</a></li><li><a href="source.html#source-encounter%2Fmodules%2Ffrontier.encounter">Inspect the evidence checks in the code</a></li></ul></nav>
 <h2 id="s-qa-real-correction">How one observation came to count three times</h2><p>A reviewer trying the published software challenged the way it counted evidence. They sent the same observation three times. The count went from zero to three, even though they had made only one observation. The project changed the rule in v0.4.8. The count now stays at one, and the record still shows all three submissions.</p>
 <p class="src2"><a href="frontier-technical.html#s-qa-correction-downstream">See what changed and who can check it</a> · <a href="frontier-technical.html#s-disputed-care-review">Follow the fictional care dispute</a></p>
+
 <p class="moved-anchor" id="s-correction-guarantee"><a href="frontier-technical.html#s-correction-guarantee">Continue in Challenges and corrections</a></p><p class="moved-anchor" id="s-frontier"><a href="frontier-technical.html#s-frontier">Continue in Challenges and corrections</a></p><p class="moved-anchor" id="s-l1-correction"><a href="frontier-technical.html#s-l1-correction">Continue in Challenges and corrections</a></p><p class="moved-anchor" id="s-qa-correction-downstream"><a href="frontier-technical.html#s-qa-correction-downstream">Continue in Challenges and corrections</a></p><p class="moved-anchor" id="s-qa-correction-review"><a href="frontier-technical.html#s-qa-correction-review">Continue in Challenges and corrections</a></p><p class="moved-anchor" id="s-qa-correction-replay"><a href="frontier-technical.html#s-qa-correction-replay">Continue in Challenges and corrections</a></p><p class="moved-anchor" id="s-disputed-care-review"><a href="frontier-technical.html#s-disputed-care-review">Continue in Challenges and corrections</a></p><p class="moved-anchor" id="s-disputed-care-checks"><a href="frontier-technical.html#s-disputed-care-checks">Continue in Challenges and corrections</a></p><p class="moved-anchor" id="s-disputed-care-limits"><a href="frontier-technical.html#s-disputed-care-limits">Continue in Challenges and corrections</a></p><p class="moved-anchor" id="s-distributed-admission"><a href="frontier-technical.html#s-distributed-admission">Continue in Challenges and corrections</a></p><p class="moved-anchor" id="s-sealing-and-grace"><a href="frontier-technical.html#s-sealing-and-grace">Continue in Challenges and corrections</a></p><p class="moved-anchor" id="reader-corrections"><a href="corrections.html#reader-corrections">Continue in Why am I still being charged after I cancelled?</a></p><p class="moved-anchor" id="s-billing-guarantee"><a href="corrections-technical.html#s-billing-guarantee">Continue in Corrections and Remedies</a></p><p class="moved-anchor" id="s-ombuds"><a href="corrections-technical.html#s-ombuds">Continue in Corrections and Remedies</a></p><p class="moved-anchor" id="s-duty-after-change"><a href="corrections-technical.html#s-duty-after-change">Continue in Corrections and Remedies</a></p><p class="moved-anchor" id="s-duty-to-remedy"><a href="corrections-technical.html#s-duty-to-remedy">Continue in Corrections and Remedies</a></p><p class="moved-anchor" id="s-remedy-deadlines"><a href="corrections-technical.html#s-remedy-deadlines">Continue in Corrections and Remedies</a></p>
 </main>
 <footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
-function openLinkedSection() {
+function followMethodLink() {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.classList.contains('moved-anchor')) {
     location.replace(target.querySelector('a').href);
     return;
   }
   const disclosure = target?.closest('details.app, details.home-reading');
-  if (disclosure && !disclosure.open) {
+  if (!disclosure) return;
+  if (!disclosure.open) {
     disclosure.open = true;
     if (disclosure !== target) target.scrollIntoView();
   }
 }
-openLinkedSection();
-window.addEventListener('hashchange', openLinkedSection);
+followMethodLink();
+window.addEventListener('hashchange', followMethodLink);
 </script>
 </body>
 </html>

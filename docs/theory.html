@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Theory · Hope is here</title>
-<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Hope is here">
-<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="description">
+<meta content="website" property="og:type">
+<meta content="Hope is here" property="og:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." property="og:description">
 <meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/theory.html">
-<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@TanksAaron">
-<meta name="twitter:creator" content="@TanksAaron">
-<meta name="twitter:title" content="Hope is here">
-<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="A bright star over a hillside town with amber-lit windows at dawn" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@TanksAaron" name="twitter:site">
+<meta content="@TanksAaron" name="twitter:creator">
+<meta content="Hope is here" name="twitter:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="twitter:description">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" name="twitter:image">
 <link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/theory.html">
 <style>
 @font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -106,6 +106,27 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
 .walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
+.retention-reasons{list-style:none;margin:0;padding:0}
+.retention-reasons>li+li{margin-top:.7rem}
+.retention-path{list-style:none;margin:.2rem 0 0 .25rem;padding:0 0 0 .7rem;border-left:2px solid var(--line)}
+.retention-path li{overflow-wrap:anywhere}
+.retention-path li span{display:block;color:var(--dim);font-size:.83em}
+.trace-diagram{margin:1.2rem 0 1.5rem}
+.trace-diagram figcaption{margin-bottom:.55rem;color:var(--ink);font-weight:600}
+.trace-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;list-style:none;padding:0;margin:0}
+.trace-flow li{position:relative;min-width:0;border:1px solid var(--line);border-radius:8px;padding:.65rem;background:var(--card);overflow-wrap:anywhere}
+.trace-flow li a{font-weight:600}
+.trace-flow li div{margin-top:.3rem;font-size:.83rem}
+.trace-flow li+li::before{content:"";position:absolute;left:-1rem;top:1.1rem;width:.55rem;height:.55rem;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+.trace-timeline{table-layout:fixed;font:400 .88rem/1.4 system-ui,sans-serif}
+.trace-timeline th:first-child{width:34%}
+.trace-timeline tbody th{color:var(--ink);text-transform:none;letter-spacing:normal;background:none}
+.trace-timeline th,.trace-timeline td{overflow-wrap:anywhere}
+.trace-timeline td,.trace-timeline thead th:not(:first-child){text-align:center;padding:.48rem .28rem}
+.trace-timeline td{border-left:1px solid var(--line)}
+.trace-timeline thead span:first-child{color:var(--dim);margin-right:.14rem}
+.trace-stage-mark{display:block;border-radius:4px;padding:.22rem .15rem;background:rgba(231,196,107,.14);color:var(--gold);text-decoration:underline}
+.trace-stage-compact{display:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -150,7 +171,13 @@ tr:last-child td{border-bottom:0}
 nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:650px){
+  .trace-flow{grid-template-columns:minmax(0,1fr)}
+  .trace-flow li+li::before{left:1.1rem;top:-1rem;transform:rotate(135deg)}
+}
 @media (max-width:480px){
+  .trace-stage-label{display:none}
+  .trace-stage-compact{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .walkthrough-table{overflow:visible}
   .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
   .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -166,47 +193,39 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<nav class="toc" aria-label="Main navigation"><ul>
+<nav aria-label="Main navigation" class="toc"><ul>
 <li><a href="index.html#questions">Questions</a></li><li><a href="theory.html" aria-current="page">Theory</a></li><li><a href="authoring.html">Authoring</a></li><li><a href="assurance.html">Assurance</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Theory</h1></header>
+
 <main id="main-content" tabindex="-1">
 
-<nav class="theory-overview" aria-label="Theory sections">
-<ul><li>
-<a href="theory-foundations-technical.html">Foundations and physics</a><p>What a “theory of everything” could mean here, the ideas it starts with, and how it draws on the Spin23 physics programme.</p></li><li>
-<a href="theory-claims-technical.html">Claims and commitments</a><p>The seven claims about AI, flourishing, faith, and correction. See the status of each claim and what would count against it.</p></li><li>
-<a href="theory-connections-technical.html">Connections across fields</a><p>Where the theory draws parallels between physics, life, and governance, and where those parallels still need testing.</p></li><li>
-<a href="model-technical.html">Models and predictions</a><p>What the current model predicts, what it leaves open, and what a study would need to show to rule out a shared mechanism.</p></li><li>
-<a href="frontier-technical.html">Challenges and corrections</a><p>How new evidence challenges a claim, how changes are recorded, and who is responsible for putting harm right.</p></li></ul>
-</nav><article class="reader-intro" id="reader-theory">
-<h2>Who gets a say when a decision affects them?</h2>
-<p>Your manager moves the last shift back half an hour so there are enough people to close. At home, half an hour is the difference between collecting your child and arriving after the doors are locked.</p><p>From the manager’s desk, there’s a real staffing gap. From where you stand, a shift you could work has become one you might have to give up. There may be someone who would happily start and finish later. Nobody asked before the new timetable went out.</p>
-<h2>Our answer</h2><p>Anyone who will bear the cost should have a way to be heard while there’s still time to change the decision. The manager may still have to choose a shift pattern. They should explain whose needs they considered and give people a way to challenge it.</p>
-<h2>Why do we care?</h2>
-<p>If the new hours mean you’ll have to pay someone to collect your child, that cost belongs in the decision even if it never appears on the manager’s timetable. You need a way to raise it before your only option is to turn down the work.</p>
-</article>
-<nav class="reading-links" aria-label="Read a related story"><ul><li><a href="method.html#reader-hidden-defaults">How do I decide who can see my photos, and for how long?</a></li></ul></nav>
-<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="theory-technical.html#s-affected-voice">See what a fair decision process needs</a></li><li><a href="source.html#source-theory%2Ftheory.xml">Inspect the principles and supporting references</a></li></ul></nav>
+
+    <nav class="theory-overview" aria-label="Theory sections"><ul><li><a href="theory-foundations-technical.html">Foundations and physics</a><p>What a “theory of everything” could mean here, the ideas it starts with, and how it draws on the Spin23 physics programme.</p></li><li><a href="theory-claims-technical.html">Claims and commitments</a><p>The seven claims about AI, flourishing, faith, and correction. See the status of each claim and what would count against it.</p></li><li><a href="theory-connections-technical.html">Connections across fields</a><p>Where the theory draws parallels between physics, life, and governance, and where those parallels still need testing.</p></li><li><a href="model-technical.html">Models and predictions</a><p>What the current model predicts, what it leaves open, and what a study would need to show to rule out a shared mechanism.</p></li><li><a href="frontier-technical.html">Challenges and corrections</a><p>How new evidence challenges a claim, how changes are recorded, and who is responsible for putting harm right.</p></li></ul></nav>
+    <article id="reader-theory" class="reader-intro"><h2>Who gets a say when a decision affects them?</h2><p>Your manager moves the last shift back half an hour so there are enough people to close. At home, half an hour is the difference between collecting your child and arriving after the doors are locked.</p><p>From the manager’s desk, there’s a real staffing gap. From where you stand, a shift you could work has become one you might have to give up. There may be someone who would happily start and finish later. Nobody asked before the new timetable went out.</p><h2>Our answer</h2><p>Anyone who will bear the cost should have a way to be heard while there’s still time to change the decision. The manager may still have to choose a shift pattern. They should explain whose needs they considered and give people a way to challenge it.</p><h2>Why do we care?</h2><p>If the new hours mean you’ll have to pay someone to collect your child, that cost belongs in the decision even if it never appears on the manager’s timetable. You need a way to raise it before your only option is to turn down the work.</p></article>
+<nav aria-label="Read a related story" class="reading-links"><ul><li><a href="method.html#reader-hidden-defaults">How do I decide who can see my photos, and for how long?</a></li></ul></nav>
+<nav aria-label="Reading depth" class="page-menu"><ul><li><a href="theory-technical.html#s-affected-voice">See what a fair decision process needs</a></li><li><a href="source.html#source-theory%2Ftheory.xml">Inspect the principles and supporting references</a></li></ul></nav>
+
 
 <p class="moved-anchor" id="s-affected-voice"><a href="theory-technical.html#s-affected-voice">Continue in Theory</a></p><p class="moved-anchor" id="s-help-outcome"><a href="theory-technical.html#s-help-outcome">Continue in Theory</a></p><p class="moved-anchor" id="s-programme"><a href="theory-claims-technical.html#s-programme">Continue in Claims and commitments</a></p><p class="moved-anchor" id="programme-ai"><a href="theory-claims-technical.html#programme-ai">Continue in Claims and commitments</a></p><p class="moved-anchor" id="programme-safety"><a href="theory-claims-technical.html#programme-safety">Continue in Claims and commitments</a></p><p class="moved-anchor" id="programme-civilization"><a href="theory-claims-technical.html#programme-civilization">Continue in Claims and commitments</a></p><p class="moved-anchor" id="programme-flourishing"><a href="theory-claims-technical.html#programme-flourishing">Continue in Claims and commitments</a></p><p class="moved-anchor" id="programme-kenosis"><a href="theory-claims-technical.html#programme-kenosis">Continue in Claims and commitments</a></p><p class="moved-anchor" id="programme-correction"><a href="theory-claims-technical.html#programme-correction">Continue in Claims and commitments</a></p><p class="moved-anchor" id="programme-hope"><a href="theory-claims-technical.html#programme-hope">Continue in Claims and commitments</a></p><p class="moved-anchor" id="s-organizational-care"><a href="theory-claims-technical.html#s-organizational-care">Continue in Claims and commitments</a></p><p class="moved-anchor" id="s-kinds"><a href="theory-claims-technical.html#s-kinds">Continue in Claims and commitments</a></p><p class="moved-anchor" id="s-meta"><a href="theory-foundations-technical.html#s-meta">Continue in Foundations and physics</a></p><p class="moved-anchor" id="s-relational-model"><a href="theory-foundations-technical.html#s-relational-model">Continue in Foundations and physics</a></p><p class="moved-anchor" id="theory-core-terms"><a href="theory-foundations-technical.html#theory-core-terms">Continue in Foundations and physics</a></p><p class="moved-anchor" id="theory-principles"><a href="theory-foundations-technical.html#theory-principles">Continue in Foundations and physics</a></p><p class="moved-anchor" id="M1"><a href="theory-foundations-technical.html#M1">Continue in Foundations and physics</a></p><p class="moved-anchor" id="M2"><a href="theory-foundations-technical.html#M2">Continue in Foundations and physics</a></p><p class="moved-anchor" id="M3"><a href="theory-foundations-technical.html#M3">Continue in Foundations and physics</a></p><p class="moved-anchor" id="M4"><a href="theory-foundations-technical.html#M4">Continue in Foundations and physics</a></p><p class="moved-anchor" id="M5"><a href="theory-foundations-technical.html#M5">Continue in Foundations and physics</a></p><p class="moved-anchor" id="M6"><a href="theory-foundations-technical.html#M6">Continue in Foundations and physics</a></p><p class="moved-anchor" id="M7"><a href="theory-foundations-technical.html#M7">Continue in Foundations and physics</a></p><p class="moved-anchor" id="M8"><a href="theory-foundations-technical.html#M8">Continue in Foundations and physics</a></p><p class="moved-anchor" id="M9"><a href="theory-foundations-technical.html#M9">Continue in Foundations and physics</a></p><p class="moved-anchor" id="M10"><a href="theory-foundations-technical.html#M10">Continue in Foundations and physics</a></p><p class="moved-anchor" id="M11"><a href="theory-foundations-technical.html#M11">Continue in Foundations and physics</a></p><p class="moved-anchor" id="M12"><a href="theory-foundations-technical.html#M12">Continue in Foundations and physics</a></p><p class="moved-anchor" id="theory-limit-cases"><a href="theory-foundations-technical.html#theory-limit-cases">Continue in Foundations and physics</a></p><p class="moved-anchor" id="s-bridges"><a href="theory-connections-technical.html#s-bridges">Continue in Connections across fields</a></p><p class="moved-anchor" id="reader-model"><a href="model.html#reader-model">Continue in What would make us change our minds?</a></p><p class="moved-anchor" id="s-change-our-minds"><a href="model-technical.html#s-change-our-minds">Continue in Models and predictions</a></p><p class="moved-anchor" id="s-candidate"><a href="model-technical.html#s-candidate">Continue in Models and predictions</a></p><p class="moved-anchor" id="s-burden-accounting"><a href="model-technical.html#s-burden-accounting">Continue in Models and predictions</a></p><p class="moved-anchor" id="s-falsification"><a href="model-technical.html#s-falsification">Continue in Models and predictions</a></p><p class="moved-anchor" id="P1"><a href="model-technical.html#P1">Continue in Models and predictions</a></p><p class="moved-anchor" id="P2"><a href="model-technical.html#P2">Continue in Models and predictions</a></p><p class="moved-anchor" id="P3"><a href="model-technical.html#P3">Continue in Models and predictions</a></p><p class="moved-anchor" id="P4"><a href="model-technical.html#P4">Continue in Models and predictions</a></p><p class="moved-anchor" id="P5"><a href="model-technical.html#P5">Continue in Models and predictions</a></p><p class="moved-anchor" id="P6"><a href="model-technical.html#P6">Continue in Models and predictions</a></p><p class="moved-anchor" id="s-remainder"><a href="model-technical.html#s-remainder">Continue in Models and predictions</a></p><p class="moved-anchor" id="s-levels"><a href="model-technical.html#s-levels">Continue in Models and predictions</a></p><p class="moved-anchor" id="s-covenants"><a href="model-technical.html#s-covenants">Continue in Models and predictions</a></p>
 </main>
 <footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
-function openLinkedSection() {
+function followMethodLink() {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.classList.contains('moved-anchor')) {
     location.replace(target.querySelector('a').href);
     return;
   }
   const disclosure = target?.closest('details.app, details.home-reading');
-  if (disclosure && !disclosure.open) {
+  if (!disclosure) return;
+  if (!disclosure.open) {
     disclosure.open = true;
     if (disclosure !== target) target.scrollIntoView();
   }
 }
-openLinkedSection();
-window.addEventListener('hashchange', openLinkedSection);
+followMethodLink();
+window.addEventListener('hashchange', followMethodLink);
 </script>
 </body>
 </html>

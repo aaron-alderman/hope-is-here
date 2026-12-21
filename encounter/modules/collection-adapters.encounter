@@ -1,0 +1,100 @@
+process-module "temple/surface-process-module/2"
+
+process collections.validContract:
+  let c = eventInput
+  let result = and(c.name == "AddressableCollection", core.named(c.version), c.version != "latest",
+    includes([false, true], c.allowsEmpty), includes([false, true], c.ordered))
+
+# Orient a source row into collection → member. Keep the unmodified source row
+# as its witness, including direction, vocabulary and any declared ordinal.
+process collections.orient:
+  let e = eventInput
+  let row = e.row
+  let shape = e.shape
+  let museum = shape == "sim-museum"
+  let reverse = shape == "claimipedia"
+  let predicate = if(reverse, "member of", if(shape == "worldwright", "S.Content", "catalogueEntry"))
+  let collection = if(museum, row.parent, if(reverse, row.object, row.subject))
+  let member = if(museum, row.child, if(reverse, row.subject, row.object))
+  let valid = and(addressability.exact(member), addressability.exact(row.origin), collection == e.collection,
+    if(museum, row.predicate == "parent/child", row.predicate == predicate))
+  let result = { valid = valid
+    member = member
+    ordinal = if(museum, row.order, null)
+    source = row }
+
+process collections.validOrdinal:
+  let n = eventInput
+  let result = if(core.finiteNumber(n), and(n >= 1, n <= 9007199254740991, (n % 1) == 0), false)
+
+process collections.adapt:
+  let e = eventInput
+  let rows = if(isArray(e.rows), e.rows, [])
+  let known = includes(["claimipedia", "worldwright", "harborboard", "sim-museum"], e.shape)
+  let valid = and(known, collections.validContract(e.contract), addressability.exact(e.collection),
+    isArray(e.rows), includes(["inventory", "ordered"], e.operation))
+  let entries = fold rows as row using members = []:
+    yield append(members, collections.orient({ row = row
+      shape = e.shape
+      collection = e.collection }))
+  let checked = fold entries as entry using seen = { valid = true
+    members = []
+    origins = []
+    ordered = true
+    ordinals = [] }:
+    yield {
+      valid = and(seen.valid, entry.valid, not(includes(seen.members, entry.member)), not(includes(seen.origins, entry.source.origin)))
+      members = append(seen.members, entry.member)
+      origins = append(seen.origins, entry.source.origin)
+      ordered = and(seen.ordered, collections.validOrdinal(entry.ordinal), not(includes(seen.ordinals, entry.ordinal)))
+      ordinals = append(seen.ordinals, entry.ordinal)
+    }
+  let wantsOrder = e.operation == "ordered"
+  let rowsValid = and(checked.valid, or(count(entries) > 0, e.contract.allowsEmpty == true))
+  let verdict = if(not(valid), "invalid-request", if(not(rowsValid), "invalid-membership",
+    if(and(wantsOrder, e.contract.ordered != true), "contract-has-no-order",
+    if(and(wantsOrder, not(and(e.shape == "sim-museum", checked.ordered))), "order-unverified", "adapted"))))
+  let ordered = fold if(and(verdict == "adapted", wantsOrder), entries, []) as pass using output = []:
+    let next = fold entries as entry using best = null:
+      yield if(and(not(includes(output, entry)), or(best == null, entry.ordinal < best.ordinal)), entry, best)
+    yield append(output, next)
+  let accepted = if(verdict == "adapted", if(wantsOrder, ordered, entries), [])
+  let projection = fold accepted as entry using projected = []:
+    yield append(projected, { member = entry.member
+      ordinal = if(wantsOrder, entry.ordinal, null)
+      source = entry.source })
+  let result = { verdict = verdict
+    members = projection }
+
+# Changing an existing promise is breaking. Ordered traversal can be added as
+# a separate operation without changing the inventory promise.
+process collections.evolve:
+  let a = eventInput.prior
+  let b = eventInput.candidate
+  let sameInventory = a.allowsEmpty == b.allowsEmpty
+  let sameOrder = a.ordered == b.ordered
+  let valid = and(collections.validContract(a), collections.validContract(b))
+  let result = if(not(valid), "invalid-contract",
+    if(a.version == b.version, if(and(sameInventory, sameOrder), "unchanged", "new-version-required"),
+    if(not(and(sameInventory, or(a.ordered == false, b.ordered == true))), "breaking-change",
+    if(sameOrder, "equivalent-version", "compatible-extension"))))
+
+process collections.adopt:
+  let e = eventInput
+  let change = collections.evolve({ prior = e.prior
+    candidate = e.candidate })
+  let approval = e.approval
+  let bindingApproved = and(addressability.exact(e.consumer), approval.consumer == e.consumer,
+    approval.prior == e.prior, approval.candidate == e.candidate, approval.operation == e.operation)
+  let migrated = and(addressability.exact(e.migration.receipt), e.migration.binding == approval)
+  let fit = collections.adapt({ shape = e.shape
+    collection = e.collection
+    rows = e.rows
+    contract = e.candidate
+    operation = e.operation })
+  let verdict = if(includes(["invalid-contract", "new-version-required"], change), change,
+    if(change == "unchanged", "pinned", if(not(bindingApproved), "approval-required",
+    if(fit.verdict != "adapted", "fit-refused",
+    if(and(change == "breaking-change", not(migrated)), "migration-required", "adopted")))))
+  let result = { verdict = verdict
+    contract = if(verdict == "adopted", e.candidate, e.prior) }

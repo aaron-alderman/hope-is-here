@@ -1,0 +1,46 @@
+// Stage application.rel and recheck.encounter together with the exact captured
+// dependency index at inputs/dependency-index.rel and the captured Harborboard
+// declaration at inputs/harborboard.rel. Preserve the original bytes.
+// Run: encounter test --declaration <staging-root> application.rel
+// The six upstream tests run against the captured source tree separately:
+// encounter test --declaration <captured-root> shared/rendering/assurance/application.rel
+// Product smoke uses the native runtime, its admitted module closure and a disposable store.
+
+("harborboard-recheck", "basis", "captured aaron-dev Work Boards working source")
+("harborboard-recheck", "headContext", "2c84bd7c364cf35d23ec5ef2d19ed5d6244688d8")
+("harborboard-recheck", "archiveSha256", "2603ac3abe6b1f55434df06e0a858c8a3775dadcb8d447627e19414ad8fb3bf2")
+("harborboard-recheck", "declarationSha256", "3e767a8f292fefdf14fc7a9cca7a1ad796e5537d8aa0e4208db02d90ae312181")
+("harborboard-recheck", "dependencyIndexSha256", "25749c3fc3f3fca59173faa7964945a3e375d64dcc0c83608f99a20e08357309")
+("harborboard-recheck", "assuranceDeclarationSha256", "1f9bd1b6ba82a724711f5ad905ca7c37ac25e8f9c732ae1e2df7a8e351932812")
+("harborboard-recheck", "serializerSha256", "107029b25b51b7b62a33a522a313111be11064fe716a1e84535b92c75940f4d5")
+("runtime.portable", "version", "0.1.15 portable RELB")
+("runtime.portable", "sha256", "3e5faccc37663b016ebcac8faedc5222993284564142a49d334d9f5e94db43dc")
+("runtime.native", "version", "0.1.7 Windows native")
+("runtime.native", "sha256", "0a32c405f7164c8166e4c90cd72f2c1f087b4fd0c20f639af82484477895f865")
+("captured-source", "verifiedIndexedInputs", "29")
+("captured-source", "verifiedProductModules", "8")
+("test.harborboardRecheck", "outcome", "pass")
+("test.rendererConsumerCoverage", "outcome", "pass")
+("test.rendererSelectorCoverage", "outcome", "pass")
+("test.rendererV1Output", "outcome", "pass")
+("test.rendererV1Refusals", "outcome", "pass")
+("test.rendererV1Adoption", "outcome", "pass")
+("test.rendererTypedTree", "outcome", "pass")
+("dependency-index", "subjects", "33")
+("dependency-index", "requiresEdges", "110")
+("dependency-index", "affectedDeclarations", "15")
+("dependency-index", "harborboardDirectSerializerEdge", "present")
+("simulation.removeDirectEdge", "path", "consumer-harborboard -> caller/work-boards-ui -> contract/html-serialize-v1 -> module/algebra/html/html.serialize")
+("simulation.removeDirectAndCallerEdges", "path", "none")
+("native-admission", "admittedEntry", "app.newSession")
+("native-admission", "admittedEntry", "app.request")
+("native-admission", "admittedEntry", "ui.styles")
+("loopback-smoke", "status", "200")
+("loopback-smoke", "expectedPageContent", "matched")
+("loopback-smoke", "comparison", "both captures match after masking hidden _csrf and _operation values")
+("loopback-smoke", "normalizedHtmlSha256", "60dd2cadf9ba4ba68df8ef4a26e653e972377ff4f7567ecd33c789f9a77683e4")
+("rollout", "before", "hold-for-qa")
+("rollout", "after", "hold-for-qa")
+("rollout", "independentReplayAndFindingSignOff", "open")
+("rollout", "intendedEnvironmentEvidence", "open")
+("rollout", "candidateOwnerDecision", "open")

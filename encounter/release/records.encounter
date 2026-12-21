@@ -1,0 +1,29 @@
+process-module "temple/surface-process-module/1"
+
+process release.fact:
+  port json.stringify { value = $input.s } → subject
+  port json.stringify { value = $input.p } → predicate
+  port json.stringify { value = $input.o } → object
+  let result = concat("(", $subject, ", ", $predicate, ", ", $object, ")\n")
+
+process release.records:
+  port file.readBytes { path = concat("candidate/", $input); encoding = "utf8" } → source
+  let input = $source
+  call release.parseRecords
+
+process release.parseRecords:
+  port text.split { value = $input; pattern = "\\r?\\n" } → lines
+  fold $lines as line; rows starts list():
+    port text.matches { value = $line; pattern = "^\\s*(?:#|//|$)" } → comment
+    let next = $rows
+    when not($comment):
+      port text.match { value = $line; pattern = "^\\(\"([^\"\\\\]*)\", \"([^\"\\\\]*)\", \"([^\"\\\\]*)\"\\)$" } → hit
+      assert not(eq($hit, null))
+        otherwise "Expected a canonical positive fact in the release input"
+      let fields = $hit.groups
+      let next = append($rows, list({ s = at($fields, 0); p = at($fields, 1); o = at($fields, 2) }))
+    yield $next → result
+
+process release.one:
+  let rows = filter($input.rows, "row", and(eq($row.s, $input.s), eq($row.p, $input.p)))
+  let result = if(eq(count($rows), 1), at(at($rows, 0), "o"), null)

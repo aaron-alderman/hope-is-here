@@ -6,6 +6,10 @@ import Care
 import Sharing
 import Addressability
 import BindingLifecycle
+import SemanticTrace
+import Retention
+import CollectionAdapters
+import SerializerReview
 
 #print axioms Formation.guard_refuse_iff
 #print axioms Formation.guard_admit_all_ok
@@ -107,3 +111,32 @@ import BindingLifecycle
 #print axioms BindingLifecycle.clear_unplug_changes_only_availability
 #print axioms BindingLifecycle.cafe_lifecycle_verdicts
 #print axioms BindingLifecycle.cafe_unplug_preserves_history
+#print axioms SemanticTrace.verified_requires_coverage
+#print axioms SemanticTrace.changed_basis_refuses_verification
+#print axioms SemanticTrace.changed_definition_refuses_verification
+#print axioms SemanticTrace.changed_origin_refuses_verification
+#print axioms SemanticTrace.verified_rows_preserve_all_origins
+#print axioms SemanticTrace.request_to_output_round_trip
+#print axioms SemanticTrace.output_to_request_round_trip
+#print axioms SemanticTrace.different_version_does_not_match
+#print axioms SemanticTrace.work_boards_review_has_both_origins
+#print axioms Retention.walk_uses_only_retaining_graph_edges
+#print axioms Retention.emitted_witness_is_a_checked_walk
+#print axioms Retention.incomplete_without_witness_is_unknown
+#print axioms Retention.witness_keeps_version_even_with_incomplete_coverage
+#print axioms Retention.unretained_requires_complete_coverage
+#print axioms Retention.cafe_why_kept_examples
+#print axioms CollectionAdapters.inventory_has_no_order_promise
+#print axioms CollectionAdapters.ordered_fit_requires_declared_unique_ordinals
+#print axioms CollectionAdapters.reverse_membership_preserves_source
+#print axioms CollectionAdapters.changed_promise_cannot_reuse_version
+#print axioms CollectionAdapters.compatible_extension_preserves_inventory
+#print axioms CollectionAdapters.unapproved_consumer_stays_pinned
+#print axioms CollectionAdapters.breaking_version_requires_migration
+#print axioms CollectionAdapters.four_inventories_one_explicit_order
+#print axioms SerializerReview.original_author_cannot_correct
+#print axioms SerializerReview.objector_cannot_correct
+#print axioms SerializerReview.correction_preserves_case_objection_and_reassessments
+#print axioms SerializerReview.reopening_keeps_prior_value
+#print axioms SerializerReview.change_requires_recorded_reassessment
+#print axioms SerializerReview.work_boards_reopens_and_tracks_outcomes

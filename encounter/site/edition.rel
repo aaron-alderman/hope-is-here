@@ -1,0 +1,37 @@
+// Build the presentation with the same XML-capable Encounter seed runtime
+// used by method.rel. In a clean stage, bring the declared shared renderer
+// modules, the sources in catalogue-records.rel, and the DocBook XML under
+// docs/encounter-guide/help. Leave out the generated HTML.
+// For each build, run:
+// encounter-portable run --declaration <stage> <declaration> <arguments...>
+// Collect method.html and method-technical.html from the stage root and
+// collect every other page from out/. Verify before copying into docs/.
+("edition", "build", "landing")
+("edition", "build", "method")
+("edition", "build", "theory")
+("edition", "build", "assurance")
+("edition", "build", "authoring")
+("edition", "build", "guide-cookbook")
+("edition", "build", "guide-remaining")
+("edition", "build", "guide-institutions")
+("edition", "build", "guide-training")
+("edition", "build", "catalogue")
+("landing", "declaration", "encounter/site/landing.rel")
+("method", "declaration", "encounter/site/method.rel")
+("theory", "declaration", "encounter/site/theory.rel")
+("assurance", "declaration", "encounter/site/assurance.rel")
+("authoring", "declaration", "encounter/site/authoring.rel")
+("authoring", "argument", "pages")
+("guide-cookbook", "declaration", "encounter/site/authoring.rel")
+("guide-cookbook", "argument", "guide")
+("guide-cookbook", "argument", "cookbook")
+("guide-remaining", "declaration", "encounter/site/authoring.rel")
+("guide-remaining", "argument", "guide")
+("guide-remaining", "argument", "remaining")
+("guide-institutions", "declaration", "encounter/site/authoring.rel")
+("guide-institutions", "argument", "guide")
+("guide-institutions", "argument", "encounter-guide-minicrypt-institutions")
+("guide-training", "declaration", "encounter/site/authoring.rel")
+("guide-training", "argument", "guide")
+("guide-training", "argument", "encounter-guide-minicrypt-training")
+("catalogue", "declaration", "encounter/site/catalogue.rel")

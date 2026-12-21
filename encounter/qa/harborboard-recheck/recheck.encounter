@@ -1,0 +1,44 @@
+process-module "temple/surface-process-module/1"
+
+process recheck.sourcesReaching:
+  let edges = $input.edges
+  # Each pass adds immediate predecessors. The vertex count bounds the longest simple path.
+  fold $input.vertices as vertex; reached starts list($input.target):
+    fold $edges as edge; next starts $reached:
+      yield if(and(some($reached, "id", eq($id, $edge.o)), not(some($next, "id", eq($id, $edge.s)))), append($next, list($edge.s)), $next) → predecessors
+    yield $predecessors → result
+
+process test.harborboardRecheck:
+  port application.data { name = "index" } → graph
+  port application.data { name = "harborboard" } → profile
+  let harborboard = "consumer-harborboard"
+  let caller = "caller/work-boards-ui"
+  let contract = "contract/html-serialize-v1"
+  let serializer = "module/algebra/html/html.serialize"
+  let vertices = filter($graph, "row", and(eq($row.pol, "is"), eq($row.p, "kind")))
+  let edges = filter($graph, "row", and(eq($row.pol, "is"), eq($row.p, "requires")))
+  let direct = filter($edges, "edge", and(eq($edge.s, $harborboard), eq($edge.o, $serializer)))
+  let remaining = filter($edges, "edge", not(and(eq($edge.s, $harborboard), eq($edge.o, $serializer))))
+  let withoutCaller = filter($remaining, "edge", not(and(eq($edge.s, $harborboard), eq($edge.o, $caller))))
+  assert and(eq(count($vertices), 33), eq(count($edges), 110), eq(count($direct), 1))
+    otherwise "The captured index must retain its original vertices, edges and direct Harborboard dependency."
+  let modules = filter($profile, "row", and(eq($row.pol, "is"), eq($row.s, "application"), eq($row.p, "module")))
+  assert and(eq(count($modules), 8), some($modules, "row", eq($row.o, "source/products/shared/work-ui.encounter")), some($modules, "row", eq($row.o, "algebra/html/html.serialize.encounter")))
+    otherwise "The pinned application must select the Work Boards caller and serializer."
+  assert and(some($remaining, "edge", and(eq($edge.s, $harborboard), eq($edge.o, $caller))), some($remaining, "edge", and(eq($edge.s, $caller), eq($edge.o, $contract))), some($remaining, "edge", and(eq($edge.s, $contract), eq($edge.o, $serializer))))
+    otherwise "The counterfactual must retain each edge of the claimed indirect path."
+  let input = { edges = $edges; vertices = $vertices; target = $serializer }
+  call recheck.sourcesReaching
+  let affected = $result
+  let input = { edges = $remaining; vertices = $vertices; target = $serializer }
+  call recheck.sourcesReaching
+  let retained = $result
+  let input = { edges = $withoutCaller; vertices = $vertices; target = $serializer }
+  call recheck.sourcesReaching
+  let disconnected = $result
+  let declarations = filter($vertices, "row", and(eq($row.o, "declaration"), some($affected, "id", eq($id, $row.s))))
+  assert and(eq(count($declarations), 15), not(some($affected, "id", eq($id, "consumer-workgarden-linux-surface"))))
+    otherwise "The captured graph must identify the same fifteen declarations and leave the Linux surface outside the impact."
+  assert and(some($retained, "id", eq($id, $harborboard)), not(some($disconnected, "id", eq($id, $harborboard))))
+    otherwise "Removing only the direct edge must preserve impact; removing the remaining caller link must disconnect Harborboard."
+  let result = true

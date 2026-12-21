@@ -1,0 +1,135 @@
+process-module "temple/surface-process-module/1"
+
+# The input matrices are enumerated here, independently of Lean's output.
+process parity.product:
+  fold $input as axis; rows starts list(list()):
+    fold $rows as row; expanded starts list():
+      let tails = map($axis, "item", append($row, list($item)))
+      yield append($expanded, $tails) → next
+    yield $next → result
+
+process parity.frontierIntake:
+  let input = list(
+    list("established", "result", "conditional", "conjecture", "analogy", "obstruction", "indeterminate", "norm"),
+    list("proof", "replication", "observation", "counterexample", "premise", "review", "invalidation", "candidate"),
+    list("claim", "premise", "unrelated"), list(true, false), list(-1, 0, 1, 1000))
+  call parity.product
+  fold $result as row; lines starts list():
+    let kind = at($row, 0)
+    port kernel.invoke { query = "frontier.slot"; input = { id = "claim"; kind = $kind; deps = list("premise") } } → slot
+    let documented = at($row, 3)
+    let evidence = { slot = at($row, 2); type = at($row, 1); record = if($documented, "artifact reference", " "); sign = at($row, 4) }
+    port kernel.invoke { query = "frontier.assess"; input = { slot = $slot; evidence = $evidence } } → assessment
+    assert eq($assessment.slot.kind, $kind)
+      otherwise "Frontier intake unexpectedly changed the claim kind"
+    let fields = append(append(list("intake"), $row), list($assessment.disposition, $assessment.slot.support))
+    port text.join { values = $fields; separator = "," } → line
+    yield append($lines, list($line)) → result
+
+process parity.frontierReplay:
+  let input = list(list("conjecture", "conditional", "established"), list(-1, 1), list(-1, 1))
+  call parity.product
+  fold $result as row; lines starts list():
+    let kind = at($row, 0)
+    let firstSign = at($row, 1)
+    let secondSign = at($row, 2)
+    port text.join { values = $row; separator = "/" } → stream
+    port kernel.invoke { query = "frontier.slot"; input = { id = "claim"; kind = $kind } } → slot
+    let first = { slot = "claim"; type = "observation"; record = "A"; sign = $firstSign }
+    let second = { slot = "claim"; type = "observation"; record = "B"; sign = $secondSign }
+    let flipped = { slot = "claim"; type = "observation"; record = "A"; sign = if(eq($firstSign, 1), -1, 1) }
+    let early = list($first, $first, $second)
+    let late = list($flipped, $first, $second)
+    let events = append($early, $late)
+    port kernel.invoke { query = "frontier.audit"; input = { slots = list($slot); evidence = $events } } → batch
+    assert and(eq($batch.verdict, "admit"), eq(count($batch.decisions), count($events)))
+      otherwise "Frontier did not admit the stream with one decision per step"
+    port kernel.invoke { query = "frontier.audit"; input = { slots = list($slot); evidence = $early } } → partial
+    port json.stringify { value = $partial.slots } → bytes
+    port json.parse { text = $bytes } → saved
+    port kernel.invoke { query = "frontier.audit"; input = { slots = $saved; evidence = $late } } → restarted
+    when not(and(eq(append($partial.decisions, $restarted.decisions), $batch.decisions), eq($restarted.slots, $batch.slots))):
+      let refused = raise(concat("Frontier restart changed decisions or the final snapshot for ", $stream))
+    fold range(count($events)) as ordinal; streamLines starts $lines:
+      let offset = add($ordinal, -1)
+      let item = at($events, $offset)
+      let decision = at($batch.decisions, $offset)
+      let fields = list("replay", $stream, $decision.slot.kind, $item.record, $item.sign, $decision.disposition, $decision.slot.support)
+      port text.join { values = $fields; separator = "," } → line
+      yield append($streamLines, list($line)) → replay
+    yield $replay → result
+
+process parity.frontier:
+  call parity.frontierIntake
+  let intake = $result
+  call parity.frontierReplay
+  let result = append($intake, $result)
+
+process parity.care:
+  let boolean = list(false, true)
+  let input = list(list("unable", "learning", "ready"), list("ordinary", "unfair-transfer", "unnecessary"),
+    list("parent-carries", "carry-together", "supported-attempt", "child-carries", "intervene", "remove"),
+    $boolean, $boolean, $boolean, $boolean, $boolean)
+  call parity.product
+  fold $result as row; lines starts list():
+    let help = { capacity = at($row, 0); burden = at($row, 1); response = at($row, 2);
+      affectedNeedsConsidered = at($row, 3); protectedRefusalPreserved = at($row, 4);
+      withinRole = at($row, 5); servesAffected = at($row, 6); preservesAgency = at($row, 7) }
+    port kernel.invoke { query = "care.responsibleHelp"; input = $help } → outcome
+    assert includes(list("admit", "refuse"), $outcome.verdict)
+      otherwise "Care returned a verdict outside the parity contract"
+    port text.join { values = append($row, list(eq($outcome.verdict, "admit"))); separator = "," } → line
+    yield append($lines, list($line)) → result
+
+process parity.albumProposals:
+  let audiences = list("missing", "private", "two-friends", "reordered", "different-friends", "duplicate", "blank-name", "anyone-with-link")
+  let input = list($audiences, $audiences, list("current", "stale", "other-album", "declined"))
+  call parity.product
+  let rows = $result
+  let requests = map($rows, "row", { choice = at($row, 0); permission = at($row, 1); record = at($row, 2) })
+  port kernel.invoke { query = "fixture.photoAlbumMatrix"; input = { cases = $requests } } → decisions
+  assert eq(count($decisions), count($rows))
+    otherwise "Photo album did not return one decision per proposal"
+  fold range(count($rows)) as ordinal; lines starts list():
+    let index = add($ordinal, -1)
+    let decision = at($decisions, $index)
+    let verdict = $decision.verdict
+    when eq($verdict, "share"):
+      port text.join { values = $decision.audience.people; separator = "/" } → people
+      let verdict = concat("share:", $decision.audience.kind, ":", $people)
+    when not(eq($decision.verdict, "share")):
+      assert eq($decision.audience, null)
+        otherwise "An album that cannot be shared returned an audience"
+    port text.join { values = append(at($rows, $index), list($verdict)); separator = "," } → line
+    yield append($lines, list($line)) → result
+
+process parity.albumAccess:
+  let states = list("before", "start", "active", "expiry", "expired", "revoked", "missing-status",
+    "stale-state", "missing-grant", "replaced-grant", "changed-album", "private-now", "wrong-purpose", "missing-clock")
+  let audiences = list(list("two-friends", "Lee", "no"), list("two-friends", "Jo", "yes"),
+    list("anyone-with-link", "", "yes"), list("anyone-with-link", "", "no"))
+  let input = list($states, $audiences, list("view-only", "view-download"), list("view", "download"), list("no", "yes"))
+  call parity.product
+  let rows = $result
+  let requests = map($rows, "row", { state = at($row, 0); audience = at(at($row, 1), 0); viewer = at(at($row, 1), 1);
+    hasLink = at(at($row, 1), 2); actions = at($row, 2); action = at($row, 3); savedCopy = at($row, 4) })
+  port kernel.invoke { query = "fixture.albumAccessMatrix"; input = { cases = $requests } } → decisions
+  assert eq(count($decisions), count($requests))
+    otherwise "Photo album did not return one decision per access request"
+  fold range(count($requests)) as ordinal; lines starts list():
+    let index = add($ordinal, -1)
+    let request = at($requests, $index)
+    let decision = at($decisions, $index)
+    port record.entries { value = $decision } → fields
+    assert and(eq(count($fields), 2), includes(list("permit", "refuse"), $decision.verdict),
+      includes(list("outside-service", "none-reported"), $decision.savedCopy))
+      otherwise "Album access returned a result outside the parity contract"
+    port text.join { values = list("access", $request.state, $request.audience, $request.viewer, $request.hasLink,
+      $request.actions, $request.action, $request.savedCopy, $decision.verdict, $decision.savedCopy); separator = "," } → line
+    yield append($lines, list($line)) → result
+
+process parity.sharing:
+  call parity.albumProposals
+  let proposals = $result
+  call parity.albumAccess
+  let result = append($proposals, $result)

@@ -1,0 +1,135 @@
+process-module "temple/surface-process-module/1"
+
+process proofPrepare.layerIndex:
+  port file.readBytes { path = "candidate/theory/theory.rel"; encoding = "utf8" } → theory
+  port text.matchAll { value = $theory;
+    pattern = "^\\(\"module\\.level\", \"([^\"\\\\]+)\", \"(?:L([0-9]+)|(outside))\"\\)$"; flags = "m" } → declarations
+  fold $declarations as declaration; entries starts list():
+    let file = at($declaration.groups, 0)
+    let outside = at($declaration.groups, 2)
+    let number = 99
+    when not(eq($outside, "outside")):
+      port number.parse { value = at($declaration.groups, 1) } → number
+    yield append($entries, list(list($file, $number))) → pairs
+  let names = map($pairs, "pair", at($pair, 0))
+  assert eq(count($names), count(distinct($names)))
+    otherwise "A Formation module has more than one level"
+  port record.fromEntries { entries = $pairs } → index
+  let result = { names = $names; index = $index }
+
+process proofPrepare.admit:
+  let request = $input
+  let names = map($request.processes, "process", $process.name)
+  assert eq(count($names), count(distinct($names)))
+    otherwise "A Formation process is declared more than once"
+  assert every($names, "name", not(or(eq($name, "cli.main"), eq($name, "test.nativeAdmission"), includes($name, "proofCompat."))))
+    otherwise "A Formation process uses a reserved runner or adapter name"
+  let entries = map($request.processes, "process", list($process.name, $process))
+  port record.fromEntries { entries = $entries } → index
+  assert includes($names, "proof.all")
+    otherwise "The declared proof.all process is missing"
+  fold $request.processes as process; checked starts 0:
+    fold $process.ports as port; visited starts 0:
+      when not(includes($request.grants, $port)):
+        let refused = raise(concat($process.file, " ", $process.name, ": ungranted port ", $port))
+      when not(includes(list("number.calculate", "text.trim"), $port)):
+        let refused = raise(concat($process.file, " ", $process.name, ": unsupported direct Formation port ", $port))
+      yield $visited → visited
+    when not(eq(count($process.maths), 0)):
+      when not(includes($request.grants, "math.pure")):
+        let refused = raise(concat($process.file, " ", $process.name, ": ungranted math.pure operation"))
+      let unknown = filter($process.maths, "op", not(includes(list("abs", "clamp", "hash", "max", "min", "pow"), $op)))
+      when not(eq(count($unknown), 0)):
+        let refused = raise(concat($process.file, " ", $process.name, ": no native lowering for math.", at($unknown, 0)))
+    when and(not(eq(count($process.calls), 0)), not(includes($request.grants, "kernel.invoke"))):
+      let refused = raise(concat($process.file, " ", $process.name, ": ungranted kernel.invoke call"))
+    fold $process.calls as name; edges starts $checked:
+      let target = at($index, $name)
+      when eq($target, at({}, "missing")):
+        let refused = raise(concat($process.file, " ", $process.name, ": unknown process ", $name))
+      port number.calculate { operation = "greater"; values = list($target.level, $process.level) } → above
+      when $above:
+        let refused = raise(concat($process.file, " ", $process.name, " calls ", $name,
+          ": a lower level may not depend on a higher one"))
+      yield add($edges, 1) → edges
+    yield $edges → edges
+  let result = { names = $names; edges = $edges }
+
+process proofPrepare.copy:
+  port file.readBytes { path = concat("encounter/release/", $input); encoding = "utf8" } → source
+  port file.writeBytes { path = concat("native-proof/", $input); executable = false; createParents = true;
+    parts = list({ encoding = "utf8"; data = $source }) } → result
+
+process proofPrepare.declare:
+  let request = $input
+  let facts = list({ s = "application"; p = "stateProfile"; o = $request.profile },
+    { s = "application"; p = "module"; o = "proof-compat.encounter" },
+    { s = "application"; p = "module"; o = "proof-run.encounter" },
+    { s = "application"; p = "module"; o = "parity-matrices.encounter" },
+    { s = "application"; p = "module"; o = "parity-walkthroughs.encounter" },
+    { s = "application"; p = "entry"; o = "cli.main" },
+    { s = "application"; p = "entry"; o = "test.nativeAdmission" },
+    { s = "application"; p = "dataset"; o = "proof-groups" },
+    { s = "data.proof-groups"; p = "source"; o = "proof-groups.rel" },
+    { s = "data.proof-groups"; p = "format"; o = "rel-facts" },
+    { s = "data.proof-groups"; p = "sha256"; o = $request.groups })
+  let modules = map($request.modules, "file", { s = "application"; p = "module"; o = concat("modules/", $file) })
+  let grants = distinct(append($request.grants, list("application.data", "record.entries", "text.join", "value.type",
+    "json.parse", "json.stringify")))
+  let ports = map($grants, "grant", { s = "application"; p = "grant"; o = $grant })
+  let roots = map($request.names, "name", { s = "application"; p = "entry"; o = $name })
+  fold append(append(append($facts, $modules), $ports), $roots) as row; lines starts list():
+    let input = $row
+    call release.fact
+    yield append($lines, list($result)) → body
+  port text.join { values = $body; separator = "" } → declaration
+  port file.writeBytes { path = "native-proof/application.rel"; executable = false; createParents = true;
+    parts = list({ encoding = "utf8"; data = $declaration }) } → result
+
+process cli.main:
+  assert eq(count($eventInput), 0)
+    otherwise "Prepare the declared Formation proof modules from the staged candidate"
+  let input = "encounter/application.rel"
+  call release.records
+  let application = filter($result, "row", eq($row.s, "application"))
+  let modules = map(filter($application, "row", eq($row.p, "module")), "row", $row.o)
+  let grants = map(filter($application, "row", eq($row.p, "grant")), "row", $row.o)
+  let profiles = map(filter($application, "row", eq($row.p, "stateProfile")), "row", $row.o)
+  let entries = map(filter($application, "row", eq($row.p, "entry")), "row", $row.o)
+  assert and(eq(count($profiles), 1), at($profiles, 0), eq($entries, list("proof.all")))
+    otherwise "Formation needs one state profile and its proof.all entry"
+  assert and(not(eq(count($modules), 0)), eq(count($modules), count(distinct($modules))))
+    otherwise "Formation needs a nonempty, unique declared module inventory"
+  call proofPrepare.layerIndex
+  let levels = $result
+  assert and(eq(count($modules), count($levels.names)), every($modules, "file", includes($levels.names, $file)))
+    otherwise "The Formation module inventory differs from the sealed theory levels"
+  call proofProject.lexicon
+  let context = $result
+  fold $modules as file; processes starts list():
+    let input = { file = $file; context = $context; level = at($levels.index, $file) }
+    call proofProject.module
+    yield append($processes, $result) → processes
+  let input = { processes = $processes; grants = $grants }
+  call proofPrepare.admit
+  let graph = $result
+  fold list("proof-run.encounter", "proof-compat.encounter", "proof-groups.rel",
+    "parity-matrices.encounter", "parity-walkthroughs.encounter") as file; copied starts 0:
+    let input = $file
+    call proofPrepare.copy
+    yield add($copied, 1) → copied
+  port file.sha256 { path = "native-proof/proof-groups.rel" } → groups
+  let input = { profile = at($profiles, 0); modules = $modules; grants = $grants; names = $graph.names; groups = $groups }
+  call proofPrepare.declare
+  port file.sha256 { path = "candidate/seal.rel" } → seal
+  port value.string { value = count($modules) } → moduleCount
+  port value.string { value = count($processes) } → processCount
+  port value.string { value = $graph.edges } → callCount
+  let fields = list(list("candidateSeal", $seal), list("modules", $moduleCount), list("processes", $processCount), list("calls", $callCount))
+  fold $fields as field; receipt starts "":
+    let input = { s = "native-proof"; p = at($field, 0); o = at($field, 1) }
+    call release.fact
+    yield concat($receipt, $result) → receipt
+  port file.writeBytes { path = "native-proof/admission.rel"; executable = false; createParents = true;
+    parts = list({ encoding = "utf8"; data = $receipt }) } → written
+  let result = concat("Formation layering checked: ", $moduleCount, " modules, ", $processCount, " processes, ", $callCount, " calls")

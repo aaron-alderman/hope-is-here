@@ -1,0 +1,79 @@
+process-module "temple/surface-process-module/1"
+
+process site.lower:
+  let input = $eventInput.node
+  call site.element
+
+process catalogue.inventory:
+  let records = $input
+  fold filter($records, "row", and(eq($row.s, "//catalogue"), eq($row.p, "section"))) as section; groups starts list():
+    let key = $section.o
+    let fields = filter($records, "row", eq($row.s, $key))
+    let title = at(filter($fields, "row", eq($row.p, "title")), 0)
+    fold filter($fields, "row", eq($row.p, "file")) as file; files starts list():
+      yield append($files, list($file.o)) → files
+    yield append($groups, list({ id = $key; title = $title.o; files = $files })) → result
+
+process catalogue.entry:
+  let file = $input.file
+  let aliases = filter($input.records, "row", and(eq($row.s, $file), eq($row.p, "formerName")))
+  port file.readBytes { path = $file; encoding = "utf8" } → text
+  let input = { name = "code"; attrs = {}; children = list($file) }
+  call site.element
+  let input = { name = "summary"; attrs = {}; children = list($result) }
+  call site.element
+  let summary = $result
+  let input = { name = "code"; attrs = {}; children = list($text) }
+  call site.element
+  let input = { name = "pre"; attrs = {}; children = list($result) }
+  call site.element
+  let input = { name = "details"; attrs = { id = concat("source-", $file) }; children = list($summary, $result) }
+  call site.element
+  let details = $result
+  port text.replaceAll { value = $file; search = "/"; replacement = "%2F" } → encoded
+  fold $aliases as alias; links starts list():
+    let input = { name = "a"; attrs = { class = "former-source"; id = concat("source-", $alias.o); href = concat("#source-", $encoded) };
+      children = list(concat("Open ", $file)) }
+    call site.element
+    yield append($links, list($result)) → links
+  port kernel.invoke { query = "html.serializeTypedTree"; input = list($links, $details) } → result
+
+process catalogue.render:
+  let records = $input
+  let input = $records
+  call catalogue.inventory
+  let groups = filter($result, "group", not(eq(count($group.files), 0)))
+  let input = { lower = "catalogue.layout"; path = "theory/source-layout.xml"; scope = {} }
+  call site.readXml
+  port kernel.invoke { query = "html.serializeTypedTree"; input = $result } → layout
+  port text.split { value = $layout; pattern = "catalogue-nav-slot" } → before
+  let body = at($before, 1)
+  port text.split { value = $body; pattern = "catalogue-entries-slot" } → after
+  assert and(eq(count($before), 2), eq(count($after), 2))
+    otherwise "The source catalogue layout needs one navigation and one content slot"
+  fold $groups as group; links starts list():
+    let input = { name = "a"; attrs = { href = concat("#", $group.id) }; children = list($group.title) }
+    call site.element
+    yield append($links, list(if(eq(count($links), 0), "", " "), $result)) → links
+  port kernel.invoke { query = "html.serializeTypedTree"; input = $links } → navigation
+  let prefix = concat("<!DOCTYPE html>\n", at($before, 0), $navigation, at($after, 0))
+  fold $groups as group; parts starts list({ encoding = "utf8"; data = $prefix }):
+    let input = { name = "h2"; attrs = {}; children = list($group.title) }
+    call site.element
+    let input = { name = "section"; attrs = { id = $group.id }; children = list($result, "catalogue-group-slot") }
+    call site.element
+    port kernel.invoke { query = "html.serializeTypedTree"; input = $result } → html
+    port text.split { value = $html; pattern = "catalogue-group-slot" } → groupWrapper
+    fold $group.files as file; entries starts list({ encoding = "utf8"; data = at($groupWrapper, 0) }):
+      let input = { file = $file; records = $records }
+      call catalogue.entry
+      yield append($entries, list({ encoding = "utf8"; data = $result })) → entries
+    yield append($parts, append($entries, list({ encoding = "utf8"; data = at($groupWrapper, 1) }))) → parts
+  let file = append($parts, list({ encoding = "utf8"; data = concat(at($after, 1), "\n") }))
+  port file.writeBytes { path = "out/source.html"; executable = false; createParents = true; parts = $file } → result
+
+process cli.main:
+  port application.data { name = "catalogue-records" } → records
+  let input = filter($records, "row", eq($row.pol, "is"))
+  call catalogue.render
+  let result = "Rendered the source catalogue from the declared files"

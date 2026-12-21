@@ -1,0 +1,41 @@
+// Stage the three encounter/site modules declared here, authoring-records.rel,
+// the four shared renderer modules, and these authored XML inputs:
+// theory/method-layout.xml, theory/authoring-pages.xml, theory/site-structure.xml,
+// theory/applications.xml, theory/walkthrough.xml, docs/encounter-guide/help/*.xml.
+// encounter-portable run --declaration <stage> encounter/site/authoring.rel pages
+// encounter-portable run --declaration <stage> encounter/site/authoring.rel guide cookbook
+// encounter-portable run --declaration <stage> encounter/site/authoring.rel guide remaining
+// encounter-portable run --declaration <stage> encounter/site/authoring.rel guide encounter-guide-minicrypt-institutions
+// encounter-portable run --declaration <stage> encounter/site/authoring.rel guide encounter-guide-minicrypt-training
+// With the shared seed runtime, site-relative output is created under out/.
+// Use guide <chapter-name> to build just one chapter.
+("application", "stateProfile", "hope-is-here/authoring-site/1")
+("application", "module", "encounter/site/page.encounter")
+("application", "module", "encounter/site/authoring.encounter")
+("application", "module", "encounter/site/guide.encounter")
+("application", "module", "shared/rendering/algebra/html/html.serializeTypedTree.encounter")
+("application", "module", "shared/rendering/algebra/html/html.serialize.encounter")
+("application", "module", "shared/rendering/algebra/html/html.escape.encounter")
+("application", "module", "shared/rendering/algebra/html/html.cssText.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "application.data")
+("application", "grant", "file.readBytes")
+("application", "grant", "file.list")
+("application", "grant", "file.writeBytes")
+("application", "grant", "xml.read")
+("application", "grant", "text.matches")
+("application", "grant", "text.startsWith")
+("application", "grant", "text.trim")
+("application", "grant", "text.split")
+("application", "grant", "kernel.invoke")
+("application", "grant", "value.describe")
+("application", "grant", "value.string")
+("application", "grant", "value.type")
+("application", "grant", "record.entries")
+("application", "grant", "record.put")
+("application", "grant", "text.replaceAll")
+("application", "grant", "text.join")
+("application", "dataset", "authoring-records")
+("data.authoring-records", "source", "encounter/site/authoring-records.rel")
+("data.authoring-records", "format", "rel-facts")
+("data.authoring-records", "sha256", "2f5a8ab08d56a56af557cc5933936b9205d53e03925f88bc5f2eef5e214cdf82")

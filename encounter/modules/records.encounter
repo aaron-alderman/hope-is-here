@@ -42,7 +42,7 @@ process records.review:
 
 # Follow declared dependencies from superseded decision IDs. Each pass can reach
 # another edge, so one pass per supplied dependant is enough, even with cycles.
-process records.careReviewDependants:
+process records.reviewDependants:
   let e = eventInput
   let roots = fold e.decisions as item using ids = []:
     yield if(item.supersedes == null, ids, append(ids, item.supersedes))
@@ -60,6 +60,9 @@ process records.careReviewDependants:
 
 # The host must separately authenticate the reviewer and supply a trusted grant.
 # This transition binds that grant and the replacement to the current decision.
+process records.careReviewDependants:
+  let result = records.reviewDependants(eventInput)
+
 process records.correctCare:
   let e = eventInput
   let s = e.snapshot

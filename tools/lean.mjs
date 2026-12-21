@@ -12,7 +12,7 @@ import { checkCareParity } from './care-parity.mjs';
 const repo = fileURLToPath(new URL('..', import.meta.url));
 const dir = path.join(repo, 'lean');
 const lean = process.env.LEAN || 'lean';
-const ORDER = ['Formation', 'Frontier', 'Covenant', 'Forgiveness', 'Care', 'Sharing', 'Addressability', 'BindingLifecycle'];
+const ORDER = ['Formation', 'Frontier', 'Covenant', 'Forgiveness', 'Care', 'Sharing', 'Addressability', 'BindingLifecycle', 'SemanticTrace', 'Retention', 'CollectionAdapters', 'SerializerReview'];
 
 let version;
 try { version = execFileSync(lean, ['--version'], { encoding: 'utf8' }).trim(); }
@@ -37,6 +37,10 @@ let sharingCases;
 let albumAccessCases;
 let addressabilityCases;
 let lifecycleCases;
+let traceCases;
+let retentionCases;
+let collectionCases;
+let reviewCases;
 try {
   for (const f of ORDER) {
     execFileSync(lean, ['-o', path.join(tmp, `${f}.olean`), path.join(dir, `${f}.lean`)], { env });
@@ -99,6 +103,26 @@ try {
   assert.equal(lifecycleExpected.length, 24);
   assert.deepEqual([true, false].flatMap(cafeLifecycleRows), lifecycleExpected, 'Binding lifecycle disagrees between Encounter and Lean');
   lifecycleCases = lifecycleExpected.length;
+  const traceRows = execFileSync(lean, ['--run', path.join(dir, 'SemanticTraceParity.lean')], { encoding: 'utf8', env });
+  const traceExpected = traceRows.replace(/\r?\n$/, '').split(/\r?\n/);
+  assert.equal(traceExpected.length, 14);
+  assert.deepEqual(semanticTraceRows(), traceExpected, 'Semantic trace disagrees between Encounter and Lean');
+  traceCases = traceExpected.length;
+  const retentionRows = execFileSync(lean, ['--run', path.join(dir, 'RetentionParity.lean')], { encoding: 'utf8', env });
+  const retentionExpected = retentionRows.replace(/\r?\n$/, '').split(/\r?\n/);
+  assert.equal(retentionExpected.length, 6);
+  assert.deepEqual(cafeRetentionRows(), retentionExpected, 'Why-kept paths disagree between Encounter and Lean');
+  retentionCases = retentionExpected.length;
+  const collectionRows = execFileSync(lean, ['--run', path.join(dir, 'CollectionAdaptersParity.lean')], { encoding: 'utf8', env });
+  const collectionExpected = collectionRows.replace(/\r?\n$/, '').split(/\r?\n/);
+  assert.equal(collectionExpected.length, 26);
+  assert.deepEqual(collectionAdapterRows(), collectionExpected, 'Collection adapters disagree between Encounter and Lean');
+  collectionCases = collectionExpected.length;
+  const reviewRows = execFileSync(lean, ['--run', path.join(dir, 'SerializerReviewParity.lean')], { encoding: 'utf8', env });
+  const reviewExpected = reviewRows.trimEnd().split(/\r?\n/);
+  assert.equal(reviewExpected.length, 25);
+  assert.deepEqual(serializerReviewRows(), reviewExpected, 'Serializer QA-005 disagrees between Encounter and Lean');
+  reviewCases = reviewExpected.length;
 } finally {
   for (const f of ORDER) fs.rmSync(path.join(tmp, `${f}.olean`), { force: true });
   fs.rmdirSync(tmp);
@@ -132,6 +156,61 @@ function cafeLifecycleRows(coverage) {
     receipt ? `${receipt.command.id}:${receipt.revision}` : '-', state.receipts.map(({ command }) => command.id).join('/')].join(','));
 }
 
+function semanticTraceRows() {
+  const run = spawnSync(process.execPath, ['encounter/run.mjs', 'fixture.workBoardsTrace'], { cwd: repo, encoding: 'utf8' });
+  if (run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
+  const cases = JSON.parse(run.stdout.slice(run.stdout.indexOf('\n') + 1));
+  const address = ({ scope, handle, version }) => `${scope}/${handle}@${version}`;
+  const encode = (row) => [row.request, row.unit, row.definition, row.basis, row.output, row.source, row.verification, row.checker]
+    .map(address).concat(row.rule).join('|');
+  return cases.map(({ variant, verdict, forward, reverse }) =>
+    [variant, verdict, forward.map(encode).join(';'), reverse.map(encode).join(';')].join('\t'));
+}
+
+function cafeRetentionRows() {
+  const run = spawnSync(process.execPath, ['encounter/run.mjs', 'fixture.cafeRetention'], { cwd: repo, encoding: 'utf8' });
+  if (run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
+  const answers = JSON.parse(run.stdout.slice(run.stdout.indexOf('\n') + 1));
+  const coordinate = ({ scope, handle, version }) => `${scope}/${handle}@${version}`;
+  return answers.map(({ basis, target, coverage, verdict, witnesses }) => [basis, coordinate(target), coverage, verdict,
+    witnesses.map(({ root, steps }) => [root.reason, coordinate(root.version),
+      ...steps.map((edge) => `${edge.slot} → ${coordinate(edge.target)}`)].join('|')).join(';')].join('\t'));
+}
+
+function collectionAdapterRows() {
+  const run = spawnSync(process.execPath, ['encounter/run.mjs', 'fixture.collectionWalkthrough'], { cwd: repo, encoding: 'utf8' });
+  if (run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
+  const result = JSON.parse(run.stdout.slice(run.stdout.indexOf('\n') + 1));
+  const coordinate = ({ scope, handle, version }) => `${scope}/${handle}@${version}`;
+  const projection = (name, { verdict, members }) => [name, verdict, members.map(({ member, ordinal, source }) => [
+    coordinate(member), ordinal ?? '-', source.predicate, coordinate(source.subject ?? source.parent),
+    coordinate(source.object ?? source.child), coordinate(source.origin), source.order ?? '-',
+  ].join('|')).join(';')].join('\t');
+  return [
+    ...result.fits.flatMap(({ shape, inventory, ordered }) => [projection(`${shape}-inventory`, inventory), projection(`${shape}-ordered`, ordered)]),
+    ...['missing-order', 'duplicate-order', 'invalid-order'].map((label, i) => projection(label, result.badOrdinals[i])),
+    projection('old-ordered', result.oldOrdered), projection('old-empty', result.oldEmpty), projection('new-empty', result.newEmpty),
+    projection('wrong-direction', result.wrongDirection), projection('duplicate-member', result.duplicateMember),
+    ...['changedInPlace', 'extension', 'breaking'].map((key) => `${key}\t${result[key]}`),
+    ...result.adoptions.map(({ verdict, contract }) => `adoption\t${verdict}\t${contract.version}`),
+  ];
+}
+
+function serializerReviewRows() {
+  const run = spawnSync(process.execPath, ['encounter/run.mjs', 'fixture.serializerReviewWalkthrough'], { cwd: repo, encoding: 'utf8' });
+  if (run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
+  const w = JSON.parse(run.stdout.slice(run.stdout.indexOf('\n') + 1));
+  const row = (stage, { record, reopened, status, current, reassessment }) =>
+    [stage, record.id, reopened, status, record.value, current, reassessment?.id ?? '-'].join('\t');
+  const rejected = ['author', 'objector', 'wrong-basis', 'expired', 'conflict', 'missing-evidence', 'wrong-graph'];
+  return [
+    ['filed', w.filed.verdict], ['wrongFiling', w.wrongFiling], ['corrected', w.corrected.verdict], ['retry', w.retry.verdict],
+    ...rejected.map((key, index) => [key, w.rejected[index]]), ['early', w.early], ['wrongOwner', w.wrongOwner],
+    ['stale', w.stale], ['harbor', w.harbor], ['reviewRetry', w.reviewRetry.verdict], ['final', w.final.verdict],
+  ].map((entry) => entry.join('\t')).concat(w.beforeReview.map((entry) => row('reopened', entry)),
+    w.afterReview.map((entry) => row('reviewed', entry)));
+}
+
 const facts = [['lean', 'version', (version.match(/version ([\d.]+)/) || [, version])[1]]];
 for (const line of out.trim().split('\n')) {
   const m = /^'([\w.]+)' (does not depend on any axioms|depends on axioms: \[(.*)\])$/.exec(line.trim());
@@ -145,7 +224,7 @@ const target = path.join(dir, 'audit.rel');
 const n = facts.filter((f) => f[1] === 'a').length;
 if (process.argv.includes('--check')) {
   const same = fs.existsSync(target) && fs.readFileSync(target, 'utf8') === body;
-  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? 'matches' : 'DIFFERS FROM'} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases.intake} intake cases and ${frontierCases.replaySteps} steps across ${frontierCases.streams} replay streams; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} proposal cases and ${albumAccessCases} access cases; Addressability agrees in ${addressabilityCases} binding and graph checks and ${lifecycleCases} lifecycle steps`);
+  console.log(`lean: ${n} theorems, no sorry, no declared axioms; ${same ? 'matches' : 'DIFFERS FROM'} lean/audit.rel; Frontier agrees with Encounter in ${frontierCases.intake} intake cases and ${frontierCases.replaySteps} steps across ${frontierCases.streams} replay streams; Care agrees in ${careCases} cases; Sharing agrees in ${sharingCases} proposal cases and ${albumAccessCases} access cases; Addressability agrees in ${addressabilityCases} binding and graph checks and ${lifecycleCases} lifecycle steps; Semantic trace agrees in ${traceCases} cases; Retention agrees in ${retentionCases} cases; Collection adapters agree in ${collectionCases} cases; Serializer QA-005 agrees in ${reviewCases} checks`);
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(target, body);

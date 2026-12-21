@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Care, Kingdom and The Field · Hope is here</title>
-<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Hope is here">
-<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="description">
+<meta content="website" property="og:type">
+<meta content="Hope is here" property="og:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." property="og:description">
 <meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/care-technical.html">
-<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@TanksAaron">
-<meta name="twitter:creator" content="@TanksAaron">
-<meta name="twitter:title" content="Hope is here">
-<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="A bright star over a hillside town with amber-lit windows at dawn" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@TanksAaron" name="twitter:site">
+<meta content="@TanksAaron" name="twitter:creator">
+<meta content="Hope is here" name="twitter:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="twitter:description">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" name="twitter:image">
 <link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/care-technical.html">
 <style>
 @font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -106,6 +106,27 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
 .walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
+.retention-reasons{list-style:none;margin:0;padding:0}
+.retention-reasons>li+li{margin-top:.7rem}
+.retention-path{list-style:none;margin:.2rem 0 0 .25rem;padding:0 0 0 .7rem;border-left:2px solid var(--line)}
+.retention-path li{overflow-wrap:anywhere}
+.retention-path li span{display:block;color:var(--dim);font-size:.83em}
+.trace-diagram{margin:1.2rem 0 1.5rem}
+.trace-diagram figcaption{margin-bottom:.55rem;color:var(--ink);font-weight:600}
+.trace-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;list-style:none;padding:0;margin:0}
+.trace-flow li{position:relative;min-width:0;border:1px solid var(--line);border-radius:8px;padding:.65rem;background:var(--card);overflow-wrap:anywhere}
+.trace-flow li a{font-weight:600}
+.trace-flow li div{margin-top:.3rem;font-size:.83rem}
+.trace-flow li+li::before{content:"";position:absolute;left:-1rem;top:1.1rem;width:.55rem;height:.55rem;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+.trace-timeline{table-layout:fixed;font:400 .88rem/1.4 system-ui,sans-serif}
+.trace-timeline th:first-child{width:34%}
+.trace-timeline tbody th{color:var(--ink);text-transform:none;letter-spacing:normal;background:none}
+.trace-timeline th,.trace-timeline td{overflow-wrap:anywhere}
+.trace-timeline td,.trace-timeline thead th:not(:first-child){text-align:center;padding:.48rem .28rem}
+.trace-timeline td{border-left:1px solid var(--line)}
+.trace-timeline thead span:first-child{color:var(--dim);margin-right:.14rem}
+.trace-stage-mark{display:block;border-radius:4px;padding:.22rem .15rem;background:rgba(231,196,107,.14);color:var(--gold);text-decoration:underline}
+.trace-stage-compact{display:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -150,7 +171,13 @@ tr:last-child td{border-bottom:0}
 nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:650px){
+  .trace-flow{grid-template-columns:minmax(0,1fr)}
+  .trace-flow li+li::before{left:1.1rem;top:-1rem;transform:rotate(135deg)}
+}
 @media (max-width:480px){
+  .trace-stage-label{display:none}
+  .trace-stage-compact{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .walkthrough-table{overflow:visible}
   .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
   .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -166,47 +193,40 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<nav class="toc" aria-label="Main navigation"><ul>
+<nav aria-label="Main navigation" class="toc"><ul>
 <li><a href="index.html#questions">Questions</a></li><li><a href="theory.html">Theory</a></li><li><a href="authoring.html">Authoring</a></li><li><a href="assurance.html">Assurance</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Care, Kingdom and The Field</h1></header>
+
 <main id="main-content" tabindex="-1">
 
-<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="care.html">Back to the plain-language overview</a></li><li><a href="source.html#source-encounter%2Fmodules%2Fcare.encounter">Inspect the rules for AI help and handover</a></li></ul></nav>
-<section aria-labelledby="s-ai-editing-guarantee">
-<h2 id="s-ai-editing-guarantee">From an AI suggestion to work a person can edit</h2>
-<h3>Commitment</h3>
-<p>Encounter /2 is designed as a human-authorable language for expressing work across domains. An authored option should show its decomposition, the assumptions and context attached to each part, and the checks that govern what happens when it changes. A person should be able to inspect the source, edit it and rerun it.</p>
-<h3>What we can show today</h3>
-<p>In the Church on the Air camera workbench, an AI-assisted rehearsal replayed the pinned shot, edited a copy, and restored the original movement. Lean proves that the modeled handover requires an accepted trial on the same task with the originating AI absent. Encounter refused handover on the rehearsal record alone.</p>
-<ul><li><a href="evidence-technical.html#proof-church-ai-help">AI assistance needs a scoped grant and stepping back needs a human trial</a></li></ul>
-<h3>What still needs work</h3>
-<p>Have an independently witnessed operator trace a choice to its assumptions, explain it, edit and rerun the draft, and recover the original without the originating AI. Repeat on other kinds of work to test the broader language and authoring claim.</p>
-</section>
-<section aria-labelledby="s-help-without-debt">
-<h2 id="s-help-without-debt">Offer help with a real choice</h2>
-<h3>Commitment</h3>
-<p>Let the recipient accept, decline or ask for a different form of help without incurring an obligation to the helper. Choose among doing the task, working together and leaving room for the person to try, based on the person’s capacity for that task.</p>
-<h3>What we can show today</h3>
-<p>In the parent–child model, Lean and Encounter allow both working together and letting the learner lead with backup under the stated conditions. The checks block responses that override protected refusal or take away agency.</p>
-<ul><li><a href="evidence-technical.html#proof-responsible-help">More than one response can pass, and capacity can change which responses pass</a></li><li><a href="care-technical.html#s-responsible-help">See the parent–child examples</a></li></ul>
-<h3>What still needs work</h3>
-<p>Ask recipients whether they actually feel free to say no, ask again, or choose someone else. Check for pressure or dependence over time, including among people who stopped asking.</p>
-</section>
+
+    <nav aria-label="Reading depth" class="page-menu">
+      <ul>
+        <li>
+          <a href="care.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-encounter%2Fmodules%2Fcare.encounter">Inspect the rules for AI help and handover</a>
+        </li>
+      </ul>
+    </nav>
+<section aria-labelledby="s-ai-editing-guarantee"><h2 id="s-ai-editing-guarantee">From an AI suggestion to work a person can edit</h2><h3>Commitment</h3><p>Encounter /2 is designed as a human-authorable language for expressing work across domains. An authored option should show its decomposition, the assumptions and context attached to each part, and the checks that govern what happens when it changes. A person should be able to inspect the source, edit it and rerun it.</p><h3>What we can show today</h3><p>In the Church on the Air camera workbench, an AI-assisted rehearsal replayed the pinned shot, edited a copy, and restored the original movement. Lean proves that the modeled handover requires an accepted trial on the same task with the originating AI absent. Encounter refused handover on the rehearsal record alone.</p><ul><li><a href="evidence-technical.html#proof-church-ai-help">AI assistance needs a scoped grant and stepping back needs a human trial</a></li></ul><h3>What still needs work</h3><p>Have an independently witnessed operator trace a choice to its assumptions, explain it, edit and rerun the draft, and recover the original without the originating AI. Repeat on other kinds of work to test the broader language and authoring claim.</p></section>
+<section aria-labelledby="s-help-without-debt"><h2 id="s-help-without-debt">Offer help with a real choice</h2><h3>Commitment</h3><p>Let the recipient accept, decline or ask for a different form of help without incurring an obligation to the helper. Choose among doing the task, working together and leaving room for the person to try, based on the person’s capacity for that task.</p><h3>What we can show today</h3><p>In the parent–child model, Lean and Encounter allow both working together and letting the learner lead with backup under the stated conditions. The checks block responses that override protected refusal or take away agency.</p><ul><li><a href="evidence-technical.html#proof-responsible-help">More than one response can pass, and capacity can change which responses pass</a></li><li><a href="care-technical.html#s-responsible-help">See the parent–child examples</a></li></ul><h3>What still needs work</h3><p>Ask recipients whether they actually feel free to say no, ask again, or choose someone else. Check for pressure or dependence over time, including among people who stopped asking.</p></section>
 
 <h2 id="s-ai-care">FKC and AI Care</h2><p>FKC is the project’s proposed way to limit what an AI can do, name the person responsible for its actions, and have someone else check the result. The First Factory experiment puts that proposal to work on a software build. An AI starts the build within agreed limits, then a separate evaluator compares a rebuild and inspects the result. The development records cover parts of that design. Complete independent self-rebuild and safety across deployments remain research claims.</p><p>The FKC qualification records give two concrete examples of independent checks. A BIOS fixture ran a small nested payload across three cases, and two pinned Encounter compiler profiles reproduced the same payload bytes. A separate release-bastion witness staged a worker request and a steward review as separate roles. In the witness the blocked review exposed no decision action and the guest owned no deployment authority. These are qualified component results with explicit boundaries.</p><p>AI Care applies the wider duty of accountable care to people affected by AI. Preserve meaningful choices and the ability to decline. Disclose influence, make authority and effects reviewable by the people affected, and retain the evidence needed to repair harm. The deploying organisation owns the work of correction, including failures found through its own monitoring. Independent oversight retains a floor even when past behaviour supports greater delegation.</p><p>The Encounter models connect these obligations to concrete checks. Aster exercises separate spending and concurrency limits and checks a tool call against its declaration, grant and argument provenance. Regard checks whether declared options are preserved and whether the people affected can judge an exercise of power. Trust models a minimum verification rate. The model checks supply evidence for these controls. The claim that the whole architecture can provide reliable AI safety remains Aaron’s design programme.</p>
 <p class="src2"><a href="#s-church-ai-handover">Church on the Air handover</a></p>
 <h2 id="s-church-ai-handover">Church on the Air · When the AI should step back</h2><p>The question was whether someone could take over work on a camera shot from the AI. For this test, the AI had permission to work on a draft. Changing the original shot or publishing the result would require a separate decision. The handover asks who has permission to work on the shot, who is responsible for it, and what the next person can do with the tools available to them.</p>
-<nav class="page-menu" aria-label="Handover evidence"><ul><li><a href="#s-church-rehearsal">Observed rehearsal</a></li><li><a href="#s-church-human-trial">Witnessed human trial still needed</a></li></ul></nav>
+<nav aria-label="Handover evidence" class="page-menu"><ul><li><a href="#s-church-rehearsal">Observed rehearsal</a></li><li><a href="#s-church-human-trial">Witnessed human trial still needed</a></li></ul></nav>
 <h2 id="s-church-rehearsal">What the AI-assisted rehearsal showed</h2><p>We used a camera shot in a simulated café. Maya is the fictional café owner in that example. The AI tested a change to the camera’s movement in a practice copy, then restored the original movement. The replay passed ten checks, including reproducing frame 108 and turning down edits based on an old copy or in conflict with another change. That was a test of the tool. The other rows below use invented situations to check how the rules respond.</p>
 <div class="table"><table><thead><tr><th>Case</th><th>Encounter decision</th></tr></thead><tbody><tr><td><strong>Observed · AI-assisted rehearsal</strong><br>The technical checks passed. Human capacity and acceptance of custody still needed evidence.</td><td><span class="kind k-obstruction">Refused</span></td></tr><tr><td><strong>Control · AI does the bounded work</strong><br>When the operator cannot yet carry the task, the AI can run the approved draft checks under a named human owner and a task-specific grant. The owner retains review authority.</td><td><span class="kind k-established">Pass</span></td></tr><tr><td><strong>Control · AI and operator work together</strong><br>The operator identifies the revision, leads the edit and explains the recovery step. The AI can guide the rehearsal while the operator makes and reviews the choices.</td><td><span class="kind k-established">Pass</span></td></tr><tr><td><strong>Control · AI steps back</strong><br>The operator completes the scoped trial without the originating AI, keeps the necessary support, and accepts custody. A separate reviewer records the observation.</td><td><span class="kind k-established">Pass</span></td></tr><tr><td><strong>Control · Recovery is missing</strong><br>A successful render leaves an open question about whether the operator can restore the authored curve after a failed edit.</td><td><span class="kind k-obstruction">Refused</span></td></tr></tbody></table></div>
 <h2 id="s-church-human-trial">What would show the operator can carry on</h2><p>Withdrawal is still pending. The record contains no independently witnessed trial of the operator completing this task with the originating AI absent, and no acceptance of custody by the operator.</p><p>With the originating AI absent, have the operator identify the pinned scene and draft revisions, inspect the shot, and reproduce frame 108. Have them revise a disposable draft and explain which checks refuse stale or conflicting work. Then have them restore the authored curve, check the restored state and explain what they would do if the pinned inputs changed.</p><p>A reviewer distinct from both the operator and the originating AI records the actual actions and the support still needed. The operator accepts or declines custody for that task. The reviewer checks the grant separately. A failed withdrawal check leaves custody open for an authorized person to resolve. It grants no authority for the AI to keep acting.</p>
 <p class="src2"><a href="evidence-technical.html#proof-church-ai-help">Lean and Encounter proofs</a> · <a href="source.html#source-theory%2Fproofs.xml">Case XML</a></p>
-<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="evidence-technical.html#proof-church-ai-help">What can the handover rules actually prove?</a></li><li><a href="care-technical.html#s-responsible-help">How does help change as someone learns?</a></li></ul></nav>
+<nav aria-label="Continue exploring" class="reading-links"><ul><li><a href="evidence-technical.html#proof-church-ai-help">What can the handover rules actually prove?</a></li><li><a href="care-technical.html#s-responsible-help">How does help change as someone learns?</a></li></ul></nav>
 <p class="src2"><a href="#s-care-comparison">Compare the two Encounter cases</a> · <a href="theory-claims-technical.html#s-organizational-care">The general principle of organizational care</a></p>
 <h2 id="s-care-comparison">One care test, two institutions</h2><p>Read across each row to compare the same change to both traces. Encounter supplies both verdicts and names the check that refused a trace. These synthetic cases show how the rule works. They make no finding about an actual AI service or Australian court.</p>
-<div class="table"><table class="care-comparison" aria-labelledby="s-care-comparison">
-<thead><tr><th scope="col">Encounter trace</th><th scope="col" id="ai-incorrect-benefit-record"><strong>AI-assisted service</strong><span class="care-note">Monitoring finds an incorrect benefit record. The service operator opens the case and an authorized service lead can correct the record.</span></th><th scope="col" id="family-law-follow-up"><strong>Australian Family Court example</strong><span class="care-note">A reform office finds harm in follow-up. It carries the case to a body with lawful authority to make a binding decision.</span></th></tr></thead>
+<div class="table"><table aria-labelledby="s-care-comparison" class="care-comparison">
+<thead><tr><th scope="col">Encounter trace</th><th id="ai-incorrect-benefit-record" scope="col"><strong>AI-assisted service</strong><span class="care-note">Monitoring finds an incorrect benefit record. The service operator opens the case and an authorized service lead can correct the record.</span></th><th id="family-law-follow-up" scope="col"><strong>Australian Family Court example</strong><span class="care-note">A reform office finds harm in follow-up. It carries the case to a body with lawful authority to make a binding decision.</span></th></tr></thead>
 <tbody><tr id="care-complete"><th scope="row"><strong>The institution carries the correction through</strong><span class="care-note">Monitoring finds harm, the institution starts the response, a missed deadline triggers escalation, and delivery is independently verified.</span></th><td><span class="kind k-established">Pass</span></td><td><span class="kind k-established">Pass</span></td></tr>
 <tr id="care-missed-harm"><th scope="row"><strong>Monitoring misses the harm</strong><span class="care-note">There is no verified detection through monitoring.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>monitoring found verified harm without waiting for a complaint</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>monitoring found verified harm without waiting for a complaint</li></ul></td></tr>
 <tr id="care-complaint-only"><th scope="row"><strong>A complaint is the only trigger</strong><span class="care-note">The institution only notices because someone complains.</span></th><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>monitoring found verified harm without waiting for a complaint</li></ul></td><td><span class="kind k-obstruction">Fail</span><ul class="care-refusals"><li>monitoring found verified harm without waiting for a complaint</li></ul></td></tr>
@@ -223,32 +243,31 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <h2 id="s-responsible-help-judgement">What people still need to judge</h2><p>People must establish what this child can do in this task, who else bears the effects, what refusal is protected, and who has authority to act. Those judgements may change as the child learns or the circumstances shift. When several responses pass, choosing among them still requires listening to the child and weighing the situation with those responsible. The examples use declared inputs, with no observations from an actual family.</p>
 <p class="src2"><a href="evidence-technical.html#proof-responsible-help">What the proofs cover</a> · <a href="source.html#source-theory%2Fproofs.xml">Case XML</a> · <a href="source.html#source-encounter%2Fmodules%2Fcare.encounter">Encounter rules</a></p>
 <p class="src2"><a href="frontier-technical.html#s-disputed-care-review">When two people disagree about whether help respected a choice</a></p>
-<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="care-technical.html#s-church-ai-handover">How does the same idea apply when AI helps?</a></li></ul></nav>
+<nav aria-label="Continue exploring" class="reading-links"><ul><li><a href="care-technical.html#s-church-ai-handover">How does the same idea apply when AI helps?</a></li></ul></nav>
 
 <h2 id="s-kingdom">Kingdom, The Field, and who may exercise power</h2><p>In 1 Samuel 8, the elders seek a king after Samuel’s sons take bribes and distort justice. Before the people entrust a king with power, Samuel names what that power can take: their children’s service, land, crops, and flocks. They persist and the request is granted. Aaron reads this as a design question for the suite: who gains authority, who bears its costs, and what can the people affected still refuse or review?</p><p>Kingdom explores those questions at the scale of a Christian commons. Its design distinguishes the King, the Way and the Kingdom and keeps human authority bounded. The Field puts a different context in view: requests, consent, workload, rupture and repair within a household. Its synthetic models make changes in order, orientation and feedback inspectable. The two pieces share questions about power and relationship while retaining their own scales and purposes.</p><p>The Field offers a bounded check of what can survive a change in context. The adaptive model reproduces all twenty earlier material trajectories when feedback is disabled and requests receive respectful responses with full implementation. A separate 100-case symmetry audit found 28 order-sensitive trajectories even though the local arithmetic is exchange-symmetric. Both results are about authored, synthetic cases.</p><p>The same question travels through Ground Zero, Factory Zero, SuperCRM, Church on the Air, One World and Worldwright. Each gives people a way to act or coordinate, and each must say which authority it gives to whom. FKC and AI Care apply that question directly to agent action and the people it affects.</p>
 <p><a href="https://www.biblegateway.com/passage/?search=1+Samuel+8&amp;version=NRSVUE">Read 1 Samuel 8</a> ·
 <a href="applications-technical.html#app-kingdom">Kingdom</a> · <a href="applications-technical.html#app-the-field">The Field</a> ·
 <a href="https://github.com/aaron-alderman/spin23-relational-geometry/blob/main/applications/the-field-household/corpus/programmes/the-field/household-dynamics-v2.md">Published household model</a> · <a href="#s-ai-care">FKC and AI Care</a></p>
 
-
-
 </main>
 <footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
-function openLinkedSection() {
+function followMethodLink() {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.classList.contains('moved-anchor')) {
     location.replace(target.querySelector('a').href);
     return;
   }
   const disclosure = target?.closest('details.app, details.home-reading');
-  if (disclosure && !disclosure.open) {
+  if (!disclosure) return;
+  if (!disclosure.open) {
     disclosure.open = true;
     if (disclosure !== target) target.scrollIntoView();
   }
 }
-openLinkedSection();
-window.addEventListener('hashchange', openLinkedSection);
+followMethodLink();
+window.addEventListener('hashchange', followMethodLink);
 </script>
 </body>
 </html>

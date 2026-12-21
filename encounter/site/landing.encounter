@@ -1,0 +1,156 @@
+process-module "temple/surface-process-module/1"
+
+process site.lower:
+  let lower = $eventInput.lower
+  assert includes(list("landing.raw", "landing.content", "site.layout"), $lower)
+    otherwise "Unknown landing page XML projection"
+  when eq($lower, "landing.raw"):
+    let result = $eventInput.node
+  when eq($lower, "landing.content"):
+    port kernel.invoke { query = "landing.content"; input = $eventInput } → result
+  when eq($lower, "site.layout"):
+    port kernel.invoke { query = "landing.layout"; input = $eventInput } → result
+
+process landing.layout:
+  let node = $eventInput.node
+  let scope = $eventInput.scope
+  let home = eq($scope.file, "index.html")
+  let hero = and($home, eq($node.name, "header"), eq($node.attrs.class, "lead"))
+  let title = and($home, eq($node.name, "title"))
+  let questions = and($home, eq($node.name, "a"), eq($node.attrs.href, "index.html#questions"))
+  when $hero:
+    let result = $scope.hero
+  when $title:
+    let input = { name = "title"; attrs = {}; children = list(concat("Hope is here · ", $scope.projectTitle)) }
+    call site.element
+  when $questions:
+    let input = { name = "a"; attrs = { href = "#questions"; "aria-current" = "page" }; children = $node.children }
+    call site.element
+  when not(or($hero, $title, $questions)):
+    port kernel.invoke { query = "site.layout"; input = $eventInput } → result
+
+process landing.questions:
+  let rows = $input
+  let groups = filter($rows, "row", eq($row.name, "homeQuestionGroup"))
+  fold $groups as group; ids starts list():
+    port text.split { value = $group.attrs.questions; pattern = "\\s+" } → entries
+    yield append($ids, $entries) → entries
+  let questions = filter($rows, "row", includes(list("readerEntry", "readerScene"), $row.name))
+  assert and(eq(count($entries), count($questions)),
+    not(some($questions, "question", not(includes($entries, $question.attrs.id)))))
+    otherwise "Each plain-language question needs exactly one place on Home"
+  fold $groups as group; sections starts list():
+    let a = $group.attrs
+    port text.split { value = $a.questions; pattern = "\\s+" } → ids
+    fold $ids as id; links starts list():
+      let input = { rows = $rows; id = $id }
+      call corpus.record
+      let question = $result.attrs
+      let href = $question.page
+      when eq($href, "index.html"):
+        let href = concat("#", $id)
+      when eq($href, "theory.html"):
+        let href = concat($href, "#", $id)
+      when not(eq($question.entry, at({}, "missing"))):
+        let input = { rows = $rows; id = $question.entry }
+        call corpus.record
+        let href = concat($result.attrs.page, "#", $id)
+      let input = { name = "a"; attrs = { href = $href }; children = list($question.question) }
+      call site.element
+      let input = { name = "li"; attrs = {}; children = list($result) }
+      call site.element
+      yield append($links, list($result)) → links
+    let input = { name = "ul"; attrs = {}; children = $links }
+    call site.element
+    let list = $result
+    let input = { name = "h3"; attrs = { id = $a.id }; children = list($a.title) }
+    call site.element
+    let input = { name = "section"; attrs = { "aria-labelledby" = $a.id }; children = list($result, $list) }
+    call site.element
+    yield append($sections, list($result)) → sections
+  let input = { name = "div"; attrs = { class = "question-groups" }; children = $sections }
+  call site.element
+  let groups = $result
+  let input = { name = "h2"; attrs = { id = "questions" }; children = list("Start with a question") }
+  call site.element
+  let input = { name = "nav"; attrs = { class = "question-index"; "aria-labelledby" = "questions" }; children = list($result, $groups) }
+  call site.element
+
+process landing.content:
+  let node = $eventInput.node
+  let scope = $eventInput.scope
+  let name = $node.name
+  when includes(list("section-ref", "reader-ref", "guarantee-ref"), $name):
+    let input = { rows = $scope.rows; id = $node.attrs.ref }
+    call corpus.record
+    let record = $result
+    when eq($name, "section-ref"):
+      let input = { name = "h2"; attrs = { id = $record.attrs.id }; children = list($record.attrs.title) }
+      call site.element
+      let heading = $result
+      let input = $record
+      call corpus.paragraphs
+      let result = list($heading, $result)
+    when eq($name, "reader-ref"):
+      let input = $record
+      call corpus.reader
+    when eq($name, "guarantee-ref"):
+      let input = { record = $record; rows = $scope.rows }
+      call corpus.guarantee
+  when eq($name, "question-index"):
+    let input = $scope.rows
+    call landing.questions
+  when eq($name, "project-credit"):
+    let input = { name = "a"; attrs = { href = "stewardship.html" }; children = list("Authorship and stewardship") }
+    call site.element
+    let input = { name = "p"; attrs = { class = "src2 home-credit" };
+      children = list(concat($scope.project.authors, " · Version ", $scope.project.version, " · "), $result) }
+    call site.element
+  when not(includes(list("section-ref", "reader-ref", "guarantee-ref", "question-index", "project-credit"), $name)):
+    let input = $node
+    call site.element
+
+process cli.main:
+  port application.data { name = "landing-records" } → dataset
+  let records = filter($dataset, "row", eq($row.pol, "is"))
+  each filter($records, "row", eq($row.p, "fixtureSourceSha256")) as pin:
+    port file.sha256 { path = $pin.s } → hash
+    assert eq($hash, $pin.o)
+      otherwise "A recorded Care fixture changed; review its page evidence before building"
+  let site = at(filter($records, "row", and(eq($row.s, "site"), eq($row.p, "base"))), 0)
+  let base = $site.o
+  let sources = filter($records, "row", and(eq($row.s, "landing"), eq($row.p, "source")))
+  let kinds = list("section", "readerEntry", "readerScene", "readerGuarantee", "proofClaim", "homeQuestionGroup")
+  fold $sources as source; records starts { rows = list(); project = {} }:
+    let input = { lower = "landing.raw"; path = $source.o; scope = {} }
+    call site.readXml
+    let root = $result
+    yield { rows = append($records.rows, filter($root.children, "row", includes($kinds, at($row, "name"))));
+      project = if(eq($root.name, "theory"), $root.attrs, $records.project) } → corpus
+  let input = { lower = "landing.content"; path = "theory/landing-pages.xml"; scope = $corpus }
+  call site.readXml
+  let root = $result
+  let pages = filter($root.children, "page", eq(at(at($page, "tag"), "name"), "page"))
+  let hero = at(filter($root.children, "node", eq(at(at($node, "tag"), "name"), "hero-content")), 0)
+  assert eq(count($pages), 7)
+    otherwise "Expected the seven Home, Why, Care, and Corrections routes"
+  each $pages as page:
+    let input = { node = $page; key = "file" }
+    call site.attr
+    let file = $result
+    port text.matches { value = $file; pattern = "^(index|(why|care|corrections)(-technical)?)\\.html$" } → valid
+    assert $valid
+      otherwise "Unsupported landing page route"
+    let input = { node = $page; key = "title" }
+    call site.attr
+    let title = $result
+    let input = { node = $page; key = "group" }
+    call site.attr
+    let group = $result
+    let input = { records = $records; file = $file }
+    call site.legacy
+    let input = { file = $file; title = $title; root = ""; content = $page.children; legacy = $result;
+      primaryGroup = $group; hideAuthoringMenu = true; hero = $hero.children; projectTitle = $corpus.project.title;
+      path = concat("out/", $file); url = if(eq($file, "index.html"), $base, concat($base, $file)) }
+    call site.write
+  let result = "Rendered Home, Why, Care, and Corrections from XML and REL"

@@ -1,0 +1,182 @@
+process-module "temple/surface-process-module/1"
+
+process site.lower:
+  let mode = $eventInput.lower
+  assert includes(list("site.raw", "site.publication", "authoring.content", "site.layout", "guide.lower"), $mode)
+    otherwise "Unknown Authoring XML projection"
+  when eq($mode, "site.raw"):
+    let result = $eventInput.node
+  when eq($mode, "site.publication"):
+    port kernel.invoke { query = "site.publication"; input = $eventInput } → result
+  when eq($mode, "authoring.content"):
+    port kernel.invoke { query = "authoring.content"; input = $eventInput } → result
+  when eq($mode, "site.layout"):
+    port kernel.invoke { query = "site.layout"; input = $eventInput } → result
+  when eq($mode, "guide.lower"):
+    port kernel.invoke { query = "guide.lower"; input = $eventInput } → result
+
+process authoring.related:
+  let apps = $input.apps
+  let base = $input.base
+  port text.split { value = $input.ids; pattern = "\\s+" } → ids
+  fold $ids as id; links starts list():
+    let matches = filter($apps, "app", eq($app.attrs.id, $id))
+    assert eq(count($matches), 1)
+      otherwise "An application reference must name one catalogue entry"
+    let app = at($matches, 0)
+    let input = { name = "a"; attrs = { href = concat($base, "#", $id) }; children = list($app.attrs.title) }
+    call site.element
+    yield append($links, list(if(eq(count($links), 0), "", " · "), $result)) → result
+
+process authoring.application:
+  let app = $input.app
+  let apps = $input.apps
+  let input = { name = "strong"; attrs = {}; children = list($app.attrs.title) }
+  call site.element
+  let title = $result
+  let input = { name = "span"; attrs = {}; children = list($app.attrs.stage) }
+  call site.element
+  let input = { name = "summary"; attrs = {}; children = list($title, $result) }
+  call site.element
+  let summary = $result
+  let input = { name = "p"; attrs = {}; children = $app.children }
+  call site.element
+  let description = $result
+  let source = list()
+  when not(eq(or($app.attrs.url, ""), "")):
+    let input = { name = "a"; attrs = { href = $app.attrs.url }; children = list("Public source") }
+    call site.element
+    let source = list(" · ", $result)
+  let input = { name = "p"; attrs = { class = "src2" }; children = list(concat("Evidence · ", $app.attrs.evidence), $source) }
+  call site.element
+  let evidence = $result
+  let related = list()
+  when not(eq(or($app.attrs.related, ""), "")):
+    let input = { apps = $apps; base = ""; ids = $app.attrs.related }
+    call authoring.related
+    let input = { name = "p"; attrs = { class = "src2" }; children = list("Related · ", $result) }
+    call site.element
+    let related = $result
+  let input = { name = "div"; attrs = { class = "app-body" }; children = list($description, $evidence, $related) }
+  call site.element
+  let input = { name = "details"; attrs = { class = "app"; id = $app.attrs.id }; children = list($summary, $result) }
+  call site.element
+
+process authoring.families:
+  let apps = $input.apps
+  fold $input.groups as group; families starts list():
+    let input = { name = "h3"; attrs = {}; children = list($group.attrs.title) }
+    call site.element
+    let title = $result
+    let input = { name = "p"; attrs = {}; children = $group.children }
+    call site.element
+    let description = $result
+    fold filter($apps, "app", eq($app.attrs.group, $group.attrs.id)) as app; entries starts list():
+      let input = { app = $app; apps = $apps }
+      call authoring.application
+      yield append($entries, list($result)) → list
+    let input = { name = "div"; attrs = { class = "app-list" }; children = $list }
+    call site.element
+    let input = { name = "section"; attrs = { id = $group.attrs.id; class = "app-family" };
+      children = list($title, $description, $result) }
+    call site.element
+    yield append($families, list($result)) → result
+
+process authoring.journeys:
+  let apps = $input.apps
+  fold $input.paths as path; nodes starts list():
+    let input = { name = "h3"; attrs = {}; children = list($path.attrs.title) }
+    call site.element
+    let title = $result
+    let input = { name = "p"; attrs = {}; children = $path.children }
+    call site.element
+    let description = $result
+    let facts = list({ name = "dt"; text = "What carries forward" }, { name = "dd"; text = $path.attrs.handoff },
+      { name = "dt"; text = "Evidence and scope" }, { name = "dd"; text = $path.attrs.status })
+    fold $facts as fact; terms starts list():
+      let input = { name = $fact.name; attrs = {}; children = list($fact.text) }
+      call site.element
+      yield append($terms, list($result)) → terms
+    let input = { name = "dl"; attrs = {}; children = $terms }
+    call site.element
+    let details = $result
+    let input = { apps = $apps; base = "applications-technical.html"; ids = $path.attrs.applications }
+    call authoring.related
+    let input = { name = "p"; attrs = { class = "src2" }; children = $result }
+    call site.element
+    let input = { name = "article"; attrs = { class = "case-study"; id = $path.attrs.id }; children = list($title, $description, $details, $result) }
+    call site.element
+    yield append($nodes, list($result)) → result
+
+process authoring.content:
+  let node = $eventInput.node
+  let scope = $eventInput.scope
+  let name = $node.name
+  when eq($name, "publication-ref"):
+    let matches = filter($scope.publications, "section", and(eq(at(at($section, "tag"), "name"), "section"),
+      some($section.attrs, "attr", and(eq($attr.name, "aria-labelledby"), eq($attr.value, $node.attrs.ref)))))
+    assert eq(count($matches), 1)
+      otherwise "A publication reference must name one document"
+    let result = at($matches, 0)
+  when includes(list("catalogue-intro", "journey-intro"), $name):
+    let section = if(eq($name, "catalogue-intro"), $scope.catalogue, $scope.journey)
+    let input = { name = "h2"; attrs = { id = $section.attrs.id }; children = list($section.attrs.title) }
+    call site.element
+    let heading = $result
+    fold filter($section.children, "p", eq(at($p, "name"), "p")) as p; paragraphs starts list($heading):
+      let input = { name = "p"; attrs = {}; children = $p.children }
+      call site.element
+      yield append($paragraphs, list($result)) → result
+  when includes(list("catalogue-menu", "journey-menu"), $name):
+    let groups = if(eq($name, "catalogue-menu"), $scope.groups, $scope.paths)
+    fold $groups as group; links starts list():
+      yield append($links, list({ href = concat("#", $group.attrs.id); label = $group.attrs.title })) → links
+    let input = { label = if(eq($name, "catalogue-menu"), "Application families", "Explore the application relationships"); links = $links }
+    call site.menu
+  when eq($name, "catalogue-families"):
+    let input = { apps = $scope.apps; groups = $scope.groups }
+    call authoring.families
+  when eq($name, "journey-paths"):
+    let input = { apps = $scope.apps; paths = $scope.paths }
+    call authoring.journeys
+  when not(includes(list("publication-ref", "catalogue-intro", "journey-intro", "catalogue-menu",
+    "journey-menu", "catalogue-families", "journey-paths"), $name)):
+    let input = $node
+    call site.element
+
+process authoring.pages:
+  let records = $input.records
+  let base = $input.base
+  let input = { lower = "site.publication"; path = "theory/site-structure.xml"; scope = {} }
+  call site.readXml
+  let publications = $result.children
+  let input = { lower = "site.raw"; path = "theory/applications.xml"; scope = {} }
+  call site.readXml
+  let catalogue = $result.children
+  let input = { lower = "site.raw"; path = "theory/walkthrough.xml"; scope = {} }
+  call site.readXml
+  let walkthrough = $result.children
+  let scope = { publications = $publications; catalogue = at(filter($catalogue, "node", eq(at($node, "name"), "section")), 0);
+    journey = at(filter($walkthrough, "node", eq(at($node, "name"), "section")), 0);
+    apps = filter($catalogue, "node", eq(at($node, "name"), "application"));
+    groups = filter($catalogue, "node", eq(at($node, "name"), "appGroup"));
+    paths = filter($walkthrough, "node", eq(at($node, "name"), "suitePath")) }
+  let input = { lower = "authoring.content"; path = "theory/authoring-pages.xml"; scope = $scope }
+  call site.readXml
+  let pages = filter($result.children, "page", eq(at(at($page, "tag"), "name"), "page"))
+  each $pages as page:
+    let input = { node = $page; key = "file" }
+    call site.attr
+    let file = $result
+    port text.matches { value = $file; pattern = "^(authoring(-introduction|-languages)?|(applications|walkthrough)(-technical)?)\\.html$" } → valid
+    assert $valid
+      otherwise "Unsupported Authoring page route"
+    let input = { node = $page; key = "title" }
+    call site.attr
+    let title = $result
+    let input = { records = $records; file = $file }
+    call site.legacy
+    let input = { file = $file; root = ""; title = $title; content = $page.children; legacy = $result;
+      path = concat("out/", $file); url = concat($base, $file) }
+    call site.write
+  let result = "Rendered the Authoring pages"

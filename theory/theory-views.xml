@@ -1,0 +1,64 @@
+<tables>
+  <table kind="kind">
+    <column label="Kind" badge="id" alias="alias" />
+    <column label="Meaning" field="text" />
+    <column label="How it moves" field="moves" />
+  </table>
+  <table kind="primitive">
+    <column label="Primitive" field="id" remove="-rule -p" />
+    <column label="Meaning" field="text" />
+  </table>
+  <table kind="distinction">
+    <column label="Principle" field="of" />
+    <column label="Is not" field="from" badge="kind" />
+    <column label="Because" field="text" />
+    <column label="Proved by" proofs="true" />
+  </table>
+  <table kind="bridge">
+    <column label="From" field="from" />
+    <column label="To" field="to" />
+    <column label="Kind" badge="kind" />
+    <column label="Bridge" field="text" />
+    <column label="Source" field="source" />
+  </table>
+  <table kind="correspondence">
+    <column label="Design principle (Ostrom 1990)" field="principle" />
+    <column label="Formation norm" field="norm" />
+  </table>
+  <table kind="scale">
+    <column label="Scale" field="name" />
+    <column label="Admission" field="admission" />
+    <column label="Maintenance against loss" field="maintenance" />
+    <column label="Record" field="record" />
+  </table>
+  <table kind="level">
+    <column label="Level" field="id" />
+    <column label="Choir" field="choir" class="choir" />
+    <column label="Name" field="name" />
+    <column label="What it is" field="text" />
+  </table>
+  <table kind="face">
+    <column label="Level" field="id" remove="f-" />
+    <column label="Update" field="update" />
+    <column label="Composition" field="composition" />
+    <column label="Observation" field="observation" />
+    <column label="Integrity" field="integrity" />
+  </table>
+  <table kind="system">
+    <column label="System" field="text" />
+    <column label="Level" field="level" />
+    <column label="Role" field="relation" />
+  </table>
+  <table kind="covenant">
+    <column label="Covenant" field="id" />
+    <column label="Terms" field="terms" source="like" badge="kind" />
+    <column label="Breach" field="breach" source="like" />
+    <column label="Sign" field="sign" />
+    <column label="Text" field="text" from-attribute="true" />
+  </table>
+  <table kind="evidence">
+    <column label="Evidence" field="id" remove="e-" />
+    <column label="What it can do" field="does" />
+    <column label="Proved by" proofs="true" />
+  </table>
+</tables>

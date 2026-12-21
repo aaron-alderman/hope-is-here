@@ -1,0 +1,100 @@
+process-module "temple/surface-process-module/1"
+
+process corpus.record:
+  let matches = filter($input.rows, "row", eq(at(at($row, "attrs"), "id"), $input.id))
+  assert eq(count($matches), 1)
+    otherwise "A Theory reference must name exactly one XML record"
+  let result = at($matches, 0)
+
+process corpus.prose:
+  let parts = filter($input.children, "part", eq(at($part, "name"), at({}, "missing")))
+  port text.join { values = $parts; separator = "" } → joined
+  port text.trim { value = $joined } → trimmed
+  port text.replace { value = $trimmed; pattern = "\\s+"; replacement = " "; flags = "g" } → result
+
+process corpus.paragraphs:
+  fold filter($input.children, "part", eq(at($part, "name"), "p")) as paragraph; nodes starts list():
+    let input = $paragraph
+    call corpus.prose
+    let input = { name = "p"; attrs = {}; children = list($result) }
+    call site.element
+    yield append($nodes, list($result)) → result
+
+process corpus.proofs:
+  let sources = $input.sources
+  let refs = filter($input.record.children, "child", eq(at($child, "name"), "proof"))
+  let result = list()
+  when not(eq(count($refs), 0)):
+    fold $refs as proof; links starts list():
+      let ref = $proof.attrs.ref
+      let matches = filter($sources, "source", eq($source.s, $ref))
+      assert eq(count($matches), 1)
+        otherwise "A displayed Theory proof is missing its source link"
+      let source = at($matches, 0)
+      port text.split { value = $ref; pattern = ":" } → parts
+      let name = at($parts, 1)
+      port text.split { value = $name; pattern = "^[^.]+\\." } → label
+      let input = { name = "a"; attrs = { class = "proof"; href = $source.o; title = $ref };
+        children = list(concat(if(eq(at($parts, 0), "lean"), "Lean", "Encounter"), " · ", at($label, add(count($label), -1)))) }
+      call site.element
+      yield append($links, list($result)) → links
+    let input = { name = "div"; attrs = { class = "proofs" }; children = $links }
+    call site.element
+
+process corpus.reader:
+  let record = $input
+  let intro = list()
+  when includes(list("reader-theory", "reader-home"), $record.attrs.id):
+    let input = { name = "h2"; attrs = {}; children = list($record.attrs.question) }
+    call site.element
+    let intro = list($result)
+  let input = $record
+  call corpus.paragraphs
+  let opening = $result
+  let items = list({ name = "h2"; text = "Our answer" }, { name = "p"; text = $record.attrs.answer },
+    { name = "h2"; text = "Why do we care?" }, { name = "p"; text = $record.attrs.why })
+  fold $items as item; nodes starts list($intro, $opening):
+    let input = { name = $item.name; attrs = {}; children = list($item.text) }
+    call site.element
+    yield append($nodes, list($result)) → children
+  let input = { name = "article"; attrs = { id = $record.attrs.id; class = "reader-intro" }; children = $children }
+  call site.element
+
+process corpus.guarantee:
+  let record = $input.record
+  let rows = $input.rows
+  let a = $record.attrs
+  let input = { name = "h2"; attrs = { id = $a.id }; children = list($a.title) }
+  call site.element
+  let heading = $result
+  let items = list({ name = "h3"; text = "Commitment" }, { name = "p"; text = $a.commitment },
+    { name = "h3"; text = "What we can show today" }, { name = "p"; text = $a.verified })
+  fold $items as item; nodes starts list($heading):
+    let input = { name = $item.name; attrs = {}; children = list($item.text) }
+    call site.element
+    yield append($nodes, list($result)) → overview
+  let refs = list()
+  when not(eq($a.artifact, at({}, "missing"))):
+    port text.split { value = $a.artifact; pattern = "\\s+" } → ids
+    fold $ids as id; refs starts list():
+      let input = { rows = $rows; id = $id }
+      call corpus.record
+      yield append($refs, list({ href = concat("evidence-technical.html#", $id); label = $result.attrs.title })) → refs
+  when not(eq($a.recordHref, at({}, "missing"))):
+    let refs = append($refs, list({ href = $a.recordHref; label = $a.recordLabel }))
+  fold $refs as ref; links starts list():
+    let input = { name = "a"; attrs = { href = $ref.href }; children = list($ref.label) }
+    call site.element
+    let input = { name = "li"; attrs = {}; children = list($result) }
+    call site.element
+    yield append($links, list($result)) → links
+  let input = { name = "ul"; attrs = {}; children = $links }
+  call site.element
+  let evidence = $result
+  let input = { name = "h3"; attrs = {}; children = list("What still needs work") }
+  call site.element
+  let pending = $result
+  let input = { name = "p"; attrs = {}; children = list($a.pending) }
+  call site.element
+  let input = { name = "section"; attrs = { "aria-labelledby" = $a.id }; children = list($overview, $evidence, $pending, $result) }
+  call site.element

@@ -1,0 +1,161 @@
+<theory-pages>
+  <page file="theory.html" title="Theory">
+    <theory-menu mode="overview" file="theory.html" />
+    <reader-ref ref="reader-theory" />
+<nav class="reading-links" aria-label="Read a related story"><ul><li><a href="method.html#reader-hidden-defaults">How do I decide who can see my photos, and for how long?</a></li></ul></nav>
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="theory-technical.html#s-affected-voice">See what a fair decision process needs</a></li><li><a href="source.html#source-theory%2Ftheory.xml">Inspect the principles and supporting references</a></li></ul></nav>
+
+</page>
+  <page file="theory-technical.html" title="Theory">
+    <nav class="page-menu" aria-label="Reading depth">
+      <ul>
+        <li>
+          <a href="theory.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-theory%2Ftheory.xml">Inspect the principles and supporting references</a>
+        </li>
+      </ul>
+    </nav>
+<guarantee-ref ref="s-affected-voice" />
+<guarantee-ref ref="s-help-outcome" />
+<theory-menu mode="sections" file="theory-technical.html" />
+
+</page>
+  <page file="theory-claims-technical.html" title="Claims and commitments">
+    <theory-menu mode="sections" file="theory-claims-technical.html" />
+<section-ref ref="s-programme" />
+<nav class="page-menu" aria-label="On this page"><ul><li><a href="#s-kinds">How the claims are classified</a></li><li><a href="#s-organizational-care">Organizational care and correction</a></li></ul></nav>
+<record-cards kind="claim" />
+
+<section-ref ref="s-organizational-care" />
+<p class="src2"><a href="evidence-technical.html#proof-organizational-care">Shared Encounter test</a> · <a href="care-technical.html#s-ai-care">AI example and evidence</a> · <a href="corrections-technical.html#s-duty-after-change">Australian family law example and proposed duties</a></p>
+
+<section-ref ref="s-kinds" />
+<record-table kind="kind" /></page>
+  <page file="theory-foundations-technical.html" title="Foundations and physics">
+    <theory-menu mode="sections" file="theory-foundations-technical.html" />
+<section-ref ref="s-meta" />
+<p class="src2"><a href="https://aaron-alderman.github.io/spin23-relational-geometry/">Explore the Spin23 physics programme</a></p>
+<nav class="page-menu" aria-label="On this page"><ul><li><a href="#s-relational-model">The relational model</a></li><li><a href="#theory-core-terms">Core concepts</a></li><li><a href="#theory-principles">Principles</a></li><li><a href="#theory-limit-cases">Limits of M11 and M12</a></li></ul></nav>
+<div class="loop">distinctions → admission → relations → motion → histories → detection → records → revised bounds → distinctions</div>
+<section-ref ref="s-relational-model" />
+<h2 id="theory-core-terms">Core concepts</h2>
+<record-table kind="primitive" />
+<h2 id="theory-principles">Principles</h2>
+<record-cards kind="principle" />
+<h2 id="theory-limit-cases">Limits of M11 and M12</h2>
+<record-table kind="distinction" /></page>
+  <page file="theory-connections-technical.html" title="Connections across fields">
+    <theory-menu mode="sections" file="theory-connections-technical.html" />
+<section-ref ref="s-bridges" />
+<record-table kind="bridge" />
+<h2>Ostrom's design principles and the formation norms</h2>
+<record-table kind="correspondence" /></page>
+  <page file="model.html" title="What would make us change our minds?">
+    <reader-ref ref="reader-model" />
+
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="model-technical.html#s-change-our-minds">See what would count against the theory</a></li><li><a href="source.html#source-theory%2Ftheory.xml">Inspect the predictions and conditions for rejecting them</a></li></ul></nav>
+
+</page>
+  <page file="model-technical.html" title="Models and predictions">
+    <nav class="page-menu" aria-label="Reading depth">
+      <ul>
+        <li>
+          <a href="model.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-theory%2Ftheory.xml">Inspect the predictions and conditions for rejecting them</a>
+        </li>
+      </ul>
+    </nav>
+<guarantee-ref ref="s-change-our-minds" />
+<theory-menu mode="sections" file="model-technical.html" />
+<section-ref ref="s-candidate" />
+<section-ref ref="s-burden-accounting" />
+<section-ref ref="s-falsification" />
+<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="evidence-technical.html#s-independent-verification">What evidence would put the claims on firmer ground?</a></li></ul></nav>
+<record-table kind="scale" />
+<record-cards kind="prediction" />
+
+<section-ref ref="s-remainder" />
+<record-list kind="remainder" />
+
+<section-ref ref="s-levels" />
+<p class="src2">The naming is an anchor of meaning, not a claim about angels. Source: Pseudo-Dionysius, The Celestial Hierarchy, c. 500.</p>
+<record-table kind="level" />
+<h3>Four faces at every level</h3>
+<record-table kind="face" />
+<h3>Where the systems sit</h3>
+<record-table kind="system" />
+<h3>E8</h3>
+<p>Promoting the E8 relation from analogy to conjecture needs a typed map from profiles and their compositions to roots and root sums, in which composition matches root addition, and a test that an arbitrary relabelling would fail. Until then the E8 relation stays an analogy. The standard is one object with several proved readings, not matching numbers.</p>
+
+<section-ref ref="s-covenants" />
+<record-table kind="covenant" /></page>
+  <page file="frontier.html" title="What happens when someone finds a mistake?">
+    <reader-ref ref="reader-frontier" />
+<nav class="reading-links" aria-label="Read a related story"><ul><li><a href="corrections.html#reader-corrections">Why should you have to complain before someone fixes it?</a></li></ul></nav>
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="frontier-technical.html#s-correction-guarantee">See how we handle challenges and what still needs work</a></li><li><a href="source.html#source-encounter%2Fmodules%2Ffrontier.encounter">Inspect the evidence checks in the code</a></li></ul></nav>
+<section-ref ref="s-qa-real-correction" />
+<p class="src2"><a href="frontier-technical.html#s-qa-correction-downstream">See what changed and who can check it</a> · <a href="frontier-technical.html#s-disputed-care-review">Follow the fictional care dispute</a></p>
+</page>
+  <page file="frontier-technical.html" title="Challenges and corrections">
+    <nav class="page-menu" aria-label="Reading depth">
+      <ul>
+        <li>
+          <a href="frontier.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-encounter%2Fmodules%2Ffrontier.encounter">Inspect the evidence checks in the code</a>
+        </li>
+      </ul>
+    </nav>
+<guarantee-ref ref="s-correction-guarantee" />
+<theory-menu mode="sections" file="frontier-technical.html" />
+<p class="src2"><a href="#s-qa-real-correction">A real correction from the v0.4.7 review</a> · <a href="#s-qa-correction-downstream">What changed</a> · <a href="#s-qa-correction-review">Who can sign off</a></p>
+<section-ref ref="s-frontier" />
+<record-table kind="evidence" />
+<section-ref ref="s-l1-correction" />
+<p class="src2"><a href="evidence-technical.html#s-intake-checks">v0.4.8 QA fixes and what the checks establish</a></p>
+<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="evidence-technical.html#s-independent-verification">Which claims still need independent verification?</a></li><li><a href="model-technical.html#s-falsification">What would count against the wider theory?</a></li></ul></nav>
+<section-ref ref="s-qa-real-correction" />
+<section-ref ref="s-qa-correction-downstream" />
+<section-ref ref="s-qa-correction-review" />
+<section-ref ref="s-qa-correction-replay" />
+<record-table kind="_replay" />
+<p>Old tally without its observation history · <code><replay-decision /></code></p>
+<p class="src2"><a href="source.html#source-encounter%2Fqa%2Freplay.rel">Replay inputs and expected results</a> · <a href="source.html#source-encounter%2Fqa%2Freplay-result.rel">Recorded run</a> · <a href="source.html#source-tools%2Fqa-replay.mjs">Run the replay tool</a></p>
+<p class="src2"><a href="https://github.com/aaron-alderman/hope-is-here/commit/ac46d5e25387a8d4c877521f8fc18ddd7cdeb31453d752e622b927b38a6b744a">Original v0.4.7 source</a> · <a href="https://github.com/aaron-alderman/hope-is-here/releases/tag/v0.4.8">v0.4.8 correction</a> · <a href="evidence-technical.html#proof-frontier-replay">Encounter and Lean checks</a></p>
+<section-ref ref="s-disputed-care-review" />
+<h3>Both accounts stay on the record</h3>
+<p><strong>Morgan.</strong> I thought Riley was relieved when I took over the volunteer calls. I understood no reply in the group chat to mean they were happy for me to go ahead.</p>
+<p><strong>Riley.</strong> I asked Morgan to wait because I wanted to make the calls myself. Once my name came off the rota, I felt the decision had already been made.</p>
+<h3>What changed</h3>
+<p><strong>Original finding, retained.</strong> Morgan recorded that Riley was free to keep the task.</p>
+<p><strong>Objection accepted for review.</strong> Riley’s account was attached to the finding. The finding stayed in place while the objection waited for review.</p>
+<p><strong>Self-review refused.</strong> Encounter refused Morgan’s attempt to resolve the dispute.</p>
+<p><strong>Current finding, recorded by Sam.</strong> Riley’s message asking to keep the calls arrived before the rota was changed. Both accounts were heard. Riley’s refusal was not respected in this handover.</p>
+<h3>What reopened</h3>
+<div class="table walkthrough-table">
+<table role="table" aria-labelledby="s-disputed-care-review">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Decision</th><th role="columnheader" scope="col">What it depended on</th><th role="columnheader" scope="col">After the correction</th></tr></thead>
+<tbody role="rowgroup"><tr role="row">
+<th role="rowheader" scope="row">Next week’s rota</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">What it depended on</span>Standing arrangement for volunteer calls</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After the correction</span>Reopened for review</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Standing arrangement for volunteer calls</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">What it depended on</span>Original finding</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After the correction</span>Reopened for review</td>
+</tr><tr role="row">
+<th role="rowheader" scope="row">Training session time</th><td role="cell"><span class="walkthrough-label" aria-hidden="true">What it depended on</span>No link to the finding</td><td role="cell"><span class="walkthrough-label" aria-hidden="true">After the correction</span>Unchanged</td>
+</tr></tbody></table></div>
+<section-ref ref="s-disputed-care-checks" />
+<section-ref ref="s-disputed-care-limits" />
+<p class="src2"><a href="evidence-technical.html#proof-disputed-care-correction">See the Encounter checks</a></p>
+
+<section-ref ref="s-distributed-admission" />
+
+<section-ref ref="s-sealing-and-grace" />
+<nav class="page-menu" aria-label="Continue reading"><ul><li><a href="corrections.html">Corrections and remedies</a></li></ul></nav></page>
+  <page file="glossary.html" title="Glossary">
+    <glossary-entries />
+  </page>
+</theory-pages>

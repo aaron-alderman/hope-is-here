@@ -1,0 +1,174 @@
+process-module "temple/surface-process-module/1"
+
+process siteCheck.routes:
+  port application.data { name = "release-policy" } → records
+  let definitions = filter($records, "row", and(eq($row.pol, "is"), eq($row.s, "site"), eq($row.p, "definition")))
+  assert not(eq(count($definitions), 0))
+    otherwise "The site has no XML route definitions"
+  fold $definitions as definition; routes starts list():
+    port file.readBytes { path = concat("candidate/", $definition.o); encoding = "utf8" } → xml
+    port xml.read { xml = $xml } → events
+    fold $events as event; state starts { depth = 0; pages = $routes }:
+      let pages = $state.pages
+      when and(eq($event.kind, "start"), eq($state.depth, 1), eq($event.name, "page")):
+        let route = $event.attributes.file
+        port text.matches { value = or($route, " "); pattern = "\\A(?!.*(?:^|/)\\.{1,2}(?:/|$))(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\\.html\\z" } → valid
+        assert $valid
+          otherwise "A page definition needs a relative HTML route"
+        let pages = append($pages, list($route))
+      let depth = add($state.depth, if(eq($event.kind, "start"), 1, if(eq($event.kind, "end"), -1, 0)))
+      yield { depth = $depth; pages = $pages } → document
+    yield $document.pages → pages
+  port file.list { path = "candidate/docs/encounter-guide/help"; recursive = false } → guide
+  fold $guide as file; routes starts list():
+    port text.match { value = $file; pattern = "\\Acandidate/docs/encounter-guide/help/([^/]+)\\.xml\\z" } → entry
+    yield if(eq($entry, null), $routes, append($routes, list(concat("encounter-guide/docs/", at($entry.groups, 0), ".html")))) → chapters
+  let pages = append($pages, list("source.html"))
+  let all = append($pages, $chapters)
+  assert eq(count(distinct($all)), count($all))
+    otherwise "Duplicate declared site route"
+  let result = { pages = $pages; guide = $chapters }
+
+process siteCheck.inventory:
+  port file.list { path = "candidate/docs"; recursive = true } → paths
+  fold $paths as file; entries starts { files = list(); folders = list(list("", true)) }:
+    port text.slice { value = $file; start = count("candidate/docs/") } → relative
+    port text.split { value = $relative; pattern = "/" } → parts
+    fold range(add(count($parts), -1)) as ordinal; prefixes starts { path = ""; entries = $entries.folders }:
+      let part = at($parts, add($ordinal, -1))
+      let folder = if(eq($prefixes.path, ""), $part, concat($prefixes.path, "/", $part))
+      yield { path = $folder; entries = append($prefixes.entries, list(list($folder, true))) } → parents
+    yield { files = append($entries.files, list(list($relative, true))); folders = $parents.entries } → entries
+  port record.fromEntries { entries = $entries.files } → files
+  port record.fromEntries { entries = $entries.folders } → folders
+  let result = { files = $files; folders = $folders }
+
+process siteCheck.page:
+  let route = $input
+  port file.readBytes { path = concat("candidate/docs/", $route); encoding = "utf8" } → html
+  # Recognize complete opening tags, including quoted >, and consume comments
+  # and raw-text bodies so markup examples inside them do not enter the graph.
+  let attrs = "((?:[^\"'<>]++|\"[^\"]*\"|'[^']*')*)"
+  let pattern = concat("<!--.*?(?:-->|\\z)|(?|<(script|style|textarea|title)(?=[\\s/>])", $attrs,
+    ">.*?(?:</\\1\\s*>|\\z)|<([a-z][a-z0-9:-]*)(?=[\\s/>])", $attrs, ">)")
+  port text.matchAll { value = $html; pattern = $pattern; flags = "is" } → tags
+  fold $tags as tag; state starts { ids = list(); links = list() }:
+    let next = $state
+    when at($tag.groups, 0):
+      port text.lowerCase { value = at($tag.groups, 0) } → element
+      let linkTag = includes(list("a", "img", "source", "video"), $element)
+      port text.matchAll { value = at($tag.groups, 1);
+        pattern = "\\s+([^\\s=/>]+)(?:\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'=<>\\x60]+)))?" } → fields
+      fold $fields as field; stored starts $state:
+        port text.lowerCase { value = at($field.groups, 0) } → name
+        let raw = or(at($field.groups, 1), at($field.groups, 2), at($field.groups, 3))
+        let keep = and($raw, or(eq($name, "id"), and($linkTag, includes(list("href", "src", "poster"), $name))))
+        let next = $stored
+        when $keep:
+          let input = $raw
+          call siteLinks.markup
+          let next = if(eq($name, "id"), { ids = append($stored.ids, list($result)); links = $stored.links },
+            { ids = $stored.ids; links = append($stored.links, list($result)) })
+        yield $next → observed
+      let next = $observed
+    yield $next → found
+  when not(eq(count(distinct($found.ids)), count($found.ids))):
+    let refused = raise(concat($route, " contains duplicate anchors"))
+  port record.fromEntries { entries = map($found.ids, "id", list($id, true)) } → ids
+  let result = { route = $route; ids = $ids; links = $found.links }
+
+process siteCheck.link:
+  let href = $input.href
+  let route = $input.route
+  let site = $input.site
+  let anchors = $input.anchors
+  port text.matches { value = $href; pattern = "^(?:[a-z]+:|//)"; flags = "i" } → external
+  let result = 0
+  when not($external):
+    port text.split { value = $href; pattern = "#" } → parts
+    let input = at($parts, 0)
+    call siteLinks.uri
+    let target = $result
+    let input = if(eq(count($parts), 1), "", at($parts, 1))
+    call siteLinks.uri
+    let fragment = $result
+    let input = { route = $route; target = $target }
+    call siteLinks.resolve
+    let resolved = $result
+    let path = $resolved.path
+    let directory = eq(at($site.folders, $path), true)
+    let trailingSlash = and(not(eq($target, "")), eq(at($target, add(count($target), -1)), "/"))
+    let valid = if(eq($fragment, ""), or($directory, and(not($trailingSlash), eq(at($site.files, $path), true))),
+      and(not($trailingSlash), eq(at(at($anchors, $path), $fragment), true)))
+    when not(and($resolved.inside, $valid)):
+      let refused = raise(concat($route, " has a broken local link to ", $href))
+    let result = 1
+
+process siteCheck.scan:
+  let group = $input.group
+  let routes = $input.routes
+  port file.list { path = "candidate/docs"; recursive = true } → paths
+  fold $routes as route; pages starts list():
+    when not(includes($paths, concat("candidate/docs/", $route))):
+      let refused = raise(concat("Missing declared site route ", $route))
+    let input = $route
+    call siteCheck.page
+    yield append($pages, list($result)) → pages
+  port file.sha256 { path = "candidate/seal.rel" } → seal
+  port json.stringify { value = { seal = $seal; pages = $pages } } → inventory
+  port file.writeBytes { path = concat("site-check/", $group, ".json"); executable = false; createParents = true;
+    parts = list({ encoding = "utf8"; data = $inventory }) } → written
+  port value.string { value = count($pages) } → count
+  let result = concat("Inspected HTML for ", $count, " routes (", $group, ")")
+
+process siteCheck.load:
+  let request = $input
+  port file.readBytes { path = concat("site-check/", $request.group, ".json"); encoding = "utf8" } → inventory
+  port json.parse { text = $inventory } → parsed
+  assert eq($parsed.seal, $request.seal)
+    otherwise "Site observations belong to a different seal"
+  assert eq(map($parsed.pages, "page", $page.route), $request.routes)
+    otherwise "Site observations do not cover every declared route"
+  let result = $parsed.pages
+
+process siteCheck.verify:
+  let routes = $input
+  port file.sha256 { path = "candidate/seal.rel" } → seal
+  let input = { group = "pages"; routes = $routes.pages; seal = $seal }
+  call siteCheck.load
+  let main = $result
+  let input = { group = "guide"; routes = $routes.guide; seal = $seal }
+  call siteCheck.load
+  let pages = append($main, $result)
+  call siteCheck.inventory
+  let site = $result
+  port record.fromEntries { entries = map($pages, "page", list($page.route, $page.ids)) } → anchors
+  fold $pages as page; count starts 0:
+    fold $page.links as href; local starts $count:
+      let input = { href = $href; route = $page.route; anchors = $anchors; site = $site }
+      call siteCheck.link
+      yield add($local, $result) → checked
+    yield $checked → total
+  port value.string { value = count($pages) } → routeCount
+  port value.string { value = $total } → linkCount
+  let facts = list(list("candidateSeal", $seal), list("routes", $routeCount), list("localReferences", $linkCount))
+  fold $facts as fact; lines starts "":
+    let input = { s = "site-check"; p = at($fact, 0); o = at($fact, 1) }
+    call release.fact
+    yield concat($lines, $result) → receipt
+  port file.writeBytes { path = "site-check/routes.rel"; executable = false; createParents = true;
+    parts = list({ encoding = "utf8"; data = $receipt }) } → written
+  let result = concat("Site routes: ", $routeCount, " pages and ", $linkCount, " local references checked")
+
+process cli.main:
+  let mode = at($eventInput, 0)
+  assert and(eq(count($eventInput), 1), includes(list("pages", "guide", "verify"), $mode))
+    otherwise "Scan the pages and guide routes, then verify their local references"
+  call siteCheck.routes
+  let routes = $result
+  when includes(list("pages", "guide"), $mode):
+    let input = { group = $mode; routes = at($routes, $mode) }
+    call siteCheck.scan
+  when eq($mode, "verify"):
+    let input = $routes
+    call siteCheck.verify

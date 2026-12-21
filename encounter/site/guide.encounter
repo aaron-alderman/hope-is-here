@@ -1,0 +1,152 @@
+process-module "temple/surface-process-module/1"
+
+process guide.lower:
+  let node = $eventInput.node
+  let name = $node.name
+  let scope = $eventInput.scope
+  let tags = { article = "article"; info = "info"; releaseinfo = "releaseinfo"; section = "section";
+    para = "p"; code = "code"; filename = "code"; phrase = "span"; figure = "figure";
+    orderedlist = "ol"; itemizedlist = "ul"; thead = "thead"; tbody = "tbody";
+    tr = "tr"; th = "th"; td = "td"; variablelist = "dl"; varlistentry = "div"; term = "dt" }
+  let attrs = { id = or(at($node.attrs, "xml:id"), null); scope = or($node.attrs.scope, null); colspan = or($node.attrs.colspan, null) }
+  when eq($name, "title"):
+    let heading = if(eq($eventInput.parent, "figure"), "figcaption",
+      if(eq($eventInput.parent, "info"), "title", at(list("h2", "h2", "h3", "h4", "h5", "h6"), $eventInput.depth)))
+    let input = { name = $heading; attrs = {}; children = $node.children }
+    call site.element
+  when eq($name, "link"):
+    let href = at($node.attrs, "xlink:href")
+    port text.matches { value = $href; pattern = "^(https://|#|(\\.\\./downloads/)?[\\w.-]+(#[\\w.-]+)?$)" } → valid
+    assert $valid
+      otherwise "Unsupported link in the Encounter Language Guide"
+    let matches = filter($scope.packages, "link", eq($link.s, $href))
+    let target = $href
+    when eq(count($matches), 1):
+      let link = at($matches, 0)
+      let target = concat($scope.packageBase, $link.o)
+    let input = { name = "a"; attrs = { href = $target }; children = $node.children }
+    call site.element
+  when eq($name, "listitem"):
+    let input = { name = if(eq($eventInput.parent, "varlistentry"), "dd", "li"); attrs = {}; children = $node.children }
+    call site.element
+  when eq($name, "emphasis"):
+    let input = { name = if(eq($node.attrs.role, "bold"), "strong", "em"); attrs = {}; children = $node.children }
+    call site.element
+  when includes(list("programlisting", "screen", "literallayout"), $name):
+    let language = at($node.attrs, "language")
+    let hasLanguage = not(includes(list("", null, at({}, "missing")), $language))
+    let label = if($hasLanguage, concat($language, " source"), if(eq($name, "screen"), "Example output", "Example"))
+    let input = { name = "code"; attrs = {}; children = $node.children }
+    call site.element
+    let input = { name = "pre"; attrs = { tabindex = "0"; "aria-label" = $label }; children = list($result) }
+    call site.element
+  when eq($name, "informaltable"):
+    let input = { name = "table"; attrs = {}; children = $node.children }
+    call site.element
+    let input = { name = "div"; attrs = { class = "table" }; children = list($result) }
+    call site.element
+  when not(includes(list("title", "link", "listitem", "emphasis", "programlisting", "screen", "literallayout", "informaltable"), $name)):
+    let tag = at($tags, $name)
+    assert not(eq($tag, at({}, "missing")))
+      otherwise "Unsupported DocBook element"
+    let input = { name = $tag; attrs = $attrs; children = $node.children }
+    call site.element
+
+process guide.article:
+  let scope = $input.scope
+  port file.readBytes { path = $input.path; encoding = "utf8" } → source
+  port xml.read { xml = $source } → events
+  let roots = filter($events, "event", eq($event.kind, "start"))
+  let root = at($roots, 0)
+  assert eq($root.name, "article")
+    otherwise "Expected a DocBook article"
+  # Project each top-level element separately so the XML fold never carries
+  # completed sections while reading a later section of a large chapter.
+  fold $events as event; annotated starts list():
+    let prior = if(eq(count($annotated), 0), null, at($annotated, add(count($annotated), -1)))
+    let before = or(at($prior, "depth"), 0)
+    let first = and(eq($event.kind, "start"), eq($before, 1))
+    let group = add(or(at($prior, "group"), 0), if($first, 1, 0))
+    let depth = add($before, if(eq($event.kind, "start"), 1, if(eq($event.kind, "end"), -1, 0)))
+    yield append($annotated, list({ event = $event; depth = $depth; group = $group; first = $first; inside = or($first, not(includes(list(0, 1), $before))) })) → annotated
+  fold filter($annotated, "row", $row.first) as boundary; children starts list():
+    fold filter($annotated, "row", and($row.inside, eq($row.group, $boundary.group))) as row; chunk starts list():
+      yield append($chunk, list($row.event)) → events
+    let input = { lower = "guide.lower"; scope = $scope; events = $events }
+    call site.projectXml
+    yield append($children, list($result)) → result
+
+process guide.chapter:
+  let chapter = $input.chapter
+  let siteBase = $input.base
+  let scope = $input.scope
+  port text.matches { value = $chapter; pattern = "^encounter-guide([a-z0-9-]*)$" } → valid
+  assert $valid
+    otherwise "Unsupported Encounter guide chapter route"
+  let input = { path = concat("docs/encounter-guide/help/", $chapter, ".xml"); scope = $scope }
+  call guide.article
+  let article = $result
+  let info = at(filter($article, "child", eq(at(at($child, "tag"), "name"), "info")), 0)
+  let titleNode = at(filter($info.children, "child", eq(at(at($child, "tag"), "name"), "title")), 0)
+  port kernel.invoke { query = "site.text"; input = $titleNode } → titleText
+  port text.trim { value = $titleText } → title
+  let sections = filter($article, "child", eq(at(at($child, "tag"), "name"), "section"))
+  fold $sections as section; links starts list():
+    let input = { node = $section; key = "id" }
+    call site.attr
+    let id = $result
+    let heading = at(filter($section.children, "child", eq(at(at($child, "tag"), "name"), "h2")), 0)
+    port kernel.invoke { query = "site.text"; input = $heading } → label
+    port text.trim { value = $label } → trimmed
+    yield append($links, list({ href = concat("#", $id); label = $trimmed })) → links
+  let input = { label = "On this page"; links = $links }
+  call site.menu
+  let menu = $result
+  let input = { name = "a"; attrs = { href = "encounter-guide.html"; "aria-current" = if(eq($chapter, "encounter-guide"), "page", null) };
+    children = list("Encounter Language Guide") }
+  call site.element
+  let index = $result
+  let input = { name = "a"; attrs = { href = concat("../help/", $chapter, ".xml"); download = true }; children = list("Download chapter XML") }
+  call site.element
+  let input = { name = "p"; attrs = { class = "src2" }; children = list($index, " · ", $result) }
+  call site.element
+  let input = { name = "div"; attrs = { class = "guide-chapter" }; children = list($result, $menu, $sections) }
+  call site.element
+  let file = concat("encounter-guide/docs/", $chapter, ".html")
+  let input = { file = $file; root = "../../"; title = $title; content = list($result); legacy = list();
+    path = concat("out/", $file); url = concat($siteBase, $file) }
+  call site.write
+
+process cli.main:
+  port application.data { name = "authoring-records" } → data
+  let records = filter($data, "row", eq($row.pol, "is"))
+  let site = at(filter($records, "row", and(eq($row.s, "site"), eq($row.p, "base"))), 0)
+  let package = at(filter($records, "row", and(eq($row.s, "guide"), eq($row.p, "packageBase"))), 0)
+  let mode = if(eq(count($eventInput), 0), "pages", at($eventInput, 0))
+  assert includes(list("pages", "guide"), $mode)
+    otherwise "Use pages, or guide followed by cookbook, remaining, or a chapter name"
+  when eq($mode, "pages"):
+    let input = { records = $records; base = $site.o }
+    call authoring.pages
+  when eq($mode, "guide"):
+    assert eq(count($eventInput), 2)
+      otherwise "Choose cookbook, remaining, or a declared Guide chapter"
+    let selection = at($eventInput, 1)
+    let chapters = filter($records, "row", and(eq($row.s, "guide"), eq($row.p, "chapter")))
+    let batch = includes(list("cookbook", "remaining"), $selection)
+    assert or($batch, some($chapters, "row", eq($row.o, $selection)))
+      otherwise "No declared Guide chapter matches the request"
+    port file.list { path = "docs/encounter-guide/help"; recursive = false } → sources
+    assert eq(count($sources), count($chapters))
+      otherwise "The bundled DocBook inventory and Guide routes differ"
+    let scope = { packageBase = $package.o; packages = filter($records, "row", eq($row.p, "packageTarget")) }
+    each $chapters as chapter:
+      assert includes($sources, concat("docs/encounter-guide/help/", $chapter.o, ".xml"))
+        otherwise "A declared Guide chapter is missing its DocBook source"
+      port text.startsWith { value = $chapter.o; search = "encounter-guide-cookbook" } → cookbook
+      let separate = some($records, "row", and(eq($row.s, "guide"), eq($row.p, "separateChapter"), eq($row.o, $chapter.o)))
+      when or(eq($selection, $chapter.o), and($cookbook, eq($selection, "cookbook")),
+        and(not($cookbook), not($separate), eq($selection, "remaining"))):
+        let input = { chapter = $chapter.o; base = $site.o; scope = $scope }
+        call guide.chapter
+  let result = "Rendered the requested Authoring pages from XML and REL"

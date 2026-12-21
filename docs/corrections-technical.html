@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Corrections and Remedies · Hope is here</title>
-<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Hope is here">
-<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="description">
+<meta content="website" property="og:type">
+<meta content="Hope is here" property="og:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." property="og:description">
 <meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/corrections-technical.html">
-<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@TanksAaron">
-<meta name="twitter:creator" content="@TanksAaron">
-<meta name="twitter:title" content="Hope is here">
-<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="A bright star over a hillside town with amber-lit windows at dawn" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@TanksAaron" name="twitter:site">
+<meta content="@TanksAaron" name="twitter:creator">
+<meta content="Hope is here" name="twitter:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="twitter:description">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" name="twitter:image">
 <link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/corrections-technical.html">
 <style>
 @font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -106,6 +106,27 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
 .walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
+.retention-reasons{list-style:none;margin:0;padding:0}
+.retention-reasons>li+li{margin-top:.7rem}
+.retention-path{list-style:none;margin:.2rem 0 0 .25rem;padding:0 0 0 .7rem;border-left:2px solid var(--line)}
+.retention-path li{overflow-wrap:anywhere}
+.retention-path li span{display:block;color:var(--dim);font-size:.83em}
+.trace-diagram{margin:1.2rem 0 1.5rem}
+.trace-diagram figcaption{margin-bottom:.55rem;color:var(--ink);font-weight:600}
+.trace-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;list-style:none;padding:0;margin:0}
+.trace-flow li{position:relative;min-width:0;border:1px solid var(--line);border-radius:8px;padding:.65rem;background:var(--card);overflow-wrap:anywhere}
+.trace-flow li a{font-weight:600}
+.trace-flow li div{margin-top:.3rem;font-size:.83rem}
+.trace-flow li+li::before{content:"";position:absolute;left:-1rem;top:1.1rem;width:.55rem;height:.55rem;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+.trace-timeline{table-layout:fixed;font:400 .88rem/1.4 system-ui,sans-serif}
+.trace-timeline th:first-child{width:34%}
+.trace-timeline tbody th{color:var(--ink);text-transform:none;letter-spacing:normal;background:none}
+.trace-timeline th,.trace-timeline td{overflow-wrap:anywhere}
+.trace-timeline td,.trace-timeline thead th:not(:first-child){text-align:center;padding:.48rem .28rem}
+.trace-timeline td{border-left:1px solid var(--line)}
+.trace-timeline thead span:first-child{color:var(--dim);margin-right:.14rem}
+.trace-stage-mark{display:block;border-radius:4px;padding:.22rem .15rem;background:rgba(231,196,107,.14);color:var(--gold);text-decoration:underline}
+.trace-stage-compact{display:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -150,7 +171,13 @@ tr:last-child td{border-bottom:0}
 nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:650px){
+  .trace-flow{grid-template-columns:minmax(0,1fr)}
+  .trace-flow li+li::before{left:1.1rem;top:-1rem;transform:rotate(135deg)}
+}
 @media (max-width:480px){
+  .trace-stage-label{display:none}
+  .trace-stage-compact{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .walkthrough-table{overflow:visible}
   .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
   .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -166,23 +193,25 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<nav class="toc" aria-label="Main navigation"><ul>
+<nav aria-label="Main navigation" class="toc"><ul>
 <li><a href="index.html#questions">Questions</a></li><li><a href="theory.html">Theory</a></li><li><a href="authoring.html">Authoring</a></li><li><a href="assurance.html">Assurance</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Corrections and Remedies</h1></header>
+
 <main id="main-content" tabindex="-1">
 
-<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="corrections.html">Back to the plain-language overview</a></li><li><a href="source.html#source-encounter%2Fmodules%2Frecords.encounter">Inspect the rules for following up and recording repair</a></li></ul></nav>
-<section aria-labelledby="s-billing-guarantee">
-<h2 id="s-billing-guarantee">One cancellation state for confirmation and billing</h2>
-<h3>Commitment</h3>
-<p>Represent the cancellation and its effective time in one authoritative subscription state. At compile time, check that recurring billing paths require evidence of a billable subscription and service period. At runtime, recheck that condition against current state when authorizing each charge. Keep the confirmation tied to that state.</p>
-<h3>What we can show today</h3>
-<p>The Encounter records fixture demonstrates a related rule for a cancelled admission. Either delivery order leaves the admission inactive after both events are validated, and a stale replica is blocked from authorizing fresh action in the fixture. A separate remedy fixture checks that a finding can open a case without an appeal.</p>
-<ul><li><a href="evidence-technical.html#proof-kenotic-records">Three cases from the kenotic review</a></li><li><a href="evidence-technical.html#proof-duty-to-remedy">A harm finding starts a remedy without an appeal</a></li></ul>
-<h3>What still needs work</h3>
-<p>Implement and verify these compile-time and runtime checks in a billing system. Test simultaneous cancellation and billing, retries, delayed updates, and payments already in flight. Check that a wrongly collected payment is refunded and that the same fault is investigated for other customers.</p>
-</section>
+
+    <nav aria-label="Reading depth" class="page-menu">
+      <ul>
+        <li>
+          <a href="corrections.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-encounter%2Fmodules%2Frecords.encounter">Inspect the rules for following up and recording repair</a>
+        </li>
+      </ul>
+    </nav>
+<section aria-labelledby="s-billing-guarantee"><h2 id="s-billing-guarantee">One cancellation state for confirmation and billing</h2><h3>Commitment</h3><p>Represent the cancellation and its effective time in one authoritative subscription state. At compile time, check that recurring billing paths require evidence of a billable subscription and service period. At runtime, recheck that condition against current state when authorizing each charge. Keep the confirmation tied to that state.</p><h3>What we can show today</h3><p>The Encounter records fixture demonstrates a related rule for a cancelled admission. Either delivery order leaves the admission inactive after both events are validated, and a stale replica is blocked from authorizing fresh action in the fixture. A separate remedy fixture checks that a finding can open a case without an appeal.</p><ul><li><a href="evidence-technical.html#proof-kenotic-records">Three cases from the kenotic review</a></li><li><a href="evidence-technical.html#proof-duty-to-remedy">A harm finding starts a remedy without an appeal</a></li></ul><h3>What still needs work</h3><p>Implement and verify these compile-time and runtime checks in a billing system. Test simultaneous cancellation and billing, retries, delayed updates, and payments already in flight. Check that a wrongly collected payment is refunded and that the same fault is investigated for other customers.</p></section>
 
 <h2 id="s-ombuds">Ombuds and the right to be heard</h2><p>People affected by a decision need a route to submit and challenge evidence, receive a decision, and appeal. When the publisher is implicated, the review route must be independent of it. An ombud meets published standards for independence, conflicts, confidentiality and use of access. Inspection is limited to the assigned case and purpose, with a recorded reason and an independent route to contest it. Access ends with that responsibility.</p><p>A handover requires an accepting successor who can inspect, operate, maintain and recover the same task while the original steward is absent and necessary support remains available. The public app carries the policy and synthetic cases. Real cases require their own protected custody and appeal process.</p>
 <h2 id="s-duty-after-change">The duty to follow up after the rules change</h2><p>Power serves. When an institution changes a rule that can alter the course of a person’s life, the burden of finding out what happened belongs to the institution with the power. Before and after the change, name an accountable office, identify the groups and cases that may be affected, study outcomes against a stated baseline, and follow up safely with people in cases that may require attention. An appeal can bring evidence forward. The duty to look for harm starts with the change itself.</p><p>Where decisions shape the safety, care or relationships of children, higher power calls for higher accountability. Provide safe, age-appropriate ways for children to be heard and for families to report effects without increasing risk. A serious safety signal calls for prompt independent review. Offer a safe alternative if direct contact could put someone at risk. Publish aggregate findings, unknowns and corrective actions, with private case details protected. Keep monitoring, outreach and any decision to alter an order within the authority each actually requires.</p><p>Australia’s family law parenting reforms illustrate the distinction. Most changes under the Family Law Amendment Act 2023 commenced on 6 May 2024. Schedule 10 provides for a review of the operation of most amendments. The proposal here is for ongoing oversight alongside periodic review, including safe case-level follow-up where effects or serious risks emerge. It states an institutional norm for this programme. The legislation and court guidance describe the duties and transitional rules that actually apply.</p>
@@ -192,24 +221,24 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <h2 id="s-remedy-deadlines">Deadlines and automatic escalation</h2><p>When the remedy case opens, the responsible institution records deadlines for safety triage, a remedy decision and delivery. Set them according to the risk of harm, especially to a child. A clock check flags a missed milestone and routes it to a named recipient with lawful power over that step. Immediate safety risks take the urgent route without waiting for the ordinary deadline. A family’s silence never stops the clock.</p><p>Keep the original deadline visible. A referral, a change of staff or a request for documents leaves it in place. Any extension needs its own recorded reason, independent review and a safe update to the people affected. The current owner remains responsible until an authorized recipient accepts the same case and action. A sent referral or an accepted handover leaves the remedy open until delivery is verified.</p><p>When staffing or funding prevents timely action, escalate the capacity failure to a person who can allocate resources or arrange another provider, alongside escalation to the person who can act on the case. Keep reporting delay and missed deadlines in protected case records and publish aggregate findings. If there is no authorized recipient, record and escalate the authority gap through independent oversight while the institution retains the case. Families keep a safe way to participate, challenge or decline contact. The institution carries the file, sends safe updates and pursues the next action.</p>
 <p><a href="evidence-technical.html#proof-kenotic-records">Three tested cases</a> · <a href="evidence-technical.html#proof-rule-change-follow-up">Test of proactive follow-up</a> · <a href="evidence-technical.html#proof-duty-to-remedy">Test of a remedy without an appeal</a> · <a href="evidence-technical.html#proof-remedy-deadlines">Test of automatic escalation</a></p>
 
-
 </main>
 <footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
-function openLinkedSection() {
+function followMethodLink() {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.classList.contains('moved-anchor')) {
     location.replace(target.querySelector('a').href);
     return;
   }
   const disclosure = target?.closest('details.app, details.home-reading');
-  if (disclosure && !disclosure.open) {
+  if (!disclosure) return;
+  if (!disclosure.open) {
     disclosure.open = true;
     if (disclosure !== target) target.scrollIntoView();
   }
 }
-openLinkedSection();
-window.addEventListener('hashchange', openLinkedSection);
+followMethodLink();
+window.addEventListener('hashchange', followMethodLink);
 </script>
 </body>
 </html>

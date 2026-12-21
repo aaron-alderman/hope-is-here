@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Models and predictions · Hope is here</title>
-<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Hope is here">
-<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="description">
+<meta content="website" property="og:type">
+<meta content="Hope is here" property="og:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." property="og:description">
 <meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/model-technical.html">
-<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@TanksAaron">
-<meta name="twitter:creator" content="@TanksAaron">
-<meta name="twitter:title" content="Hope is here">
-<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="A bright star over a hillside town with amber-lit windows at dawn" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@TanksAaron" name="twitter:site">
+<meta content="@TanksAaron" name="twitter:creator">
+<meta content="Hope is here" name="twitter:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="twitter:description">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" name="twitter:image">
 <link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/model-technical.html">
 <style>
 @font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -106,6 +106,27 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
 .walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
+.retention-reasons{list-style:none;margin:0;padding:0}
+.retention-reasons>li+li{margin-top:.7rem}
+.retention-path{list-style:none;margin:.2rem 0 0 .25rem;padding:0 0 0 .7rem;border-left:2px solid var(--line)}
+.retention-path li{overflow-wrap:anywhere}
+.retention-path li span{display:block;color:var(--dim);font-size:.83em}
+.trace-diagram{margin:1.2rem 0 1.5rem}
+.trace-diagram figcaption{margin-bottom:.55rem;color:var(--ink);font-weight:600}
+.trace-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;list-style:none;padding:0;margin:0}
+.trace-flow li{position:relative;min-width:0;border:1px solid var(--line);border-radius:8px;padding:.65rem;background:var(--card);overflow-wrap:anywhere}
+.trace-flow li a{font-weight:600}
+.trace-flow li div{margin-top:.3rem;font-size:.83rem}
+.trace-flow li+li::before{content:"";position:absolute;left:-1rem;top:1.1rem;width:.55rem;height:.55rem;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+.trace-timeline{table-layout:fixed;font:400 .88rem/1.4 system-ui,sans-serif}
+.trace-timeline th:first-child{width:34%}
+.trace-timeline tbody th{color:var(--ink);text-transform:none;letter-spacing:normal;background:none}
+.trace-timeline th,.trace-timeline td{overflow-wrap:anywhere}
+.trace-timeline td,.trace-timeline thead th:not(:first-child){text-align:center;padding:.48rem .28rem}
+.trace-timeline td{border-left:1px solid var(--line)}
+.trace-timeline thead span:first-child{color:var(--dim);margin-right:.14rem}
+.trace-stage-mark{display:block;border-radius:4px;padding:.22rem .15rem;background:rgba(231,196,107,.14);color:var(--gold);text-decoration:underline}
+.trace-stage-compact{display:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -150,7 +171,13 @@ tr:last-child td{border-bottom:0}
 nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:650px){
+  .trace-flow{grid-template-columns:minmax(0,1fr)}
+  .trace-flow li+li::before{left:1.1rem;top:-1rem;transform:rotate(135deg)}
+}
 @media (max-width:480px){
+  .trace-stage-label{display:none}
+  .trace-stage-compact{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .walkthrough-table{overflow:visible}
   .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
   .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -166,37 +193,32 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<nav class="toc" aria-label="Main navigation"><ul>
+<nav aria-label="Main navigation" class="toc"><ul>
 <li><a href="index.html#questions">Questions</a></li><li><a href="theory.html" class="nav-section">Theory</a></li><li><a href="authoring.html">Authoring</a></li><li><a href="assurance.html">Assurance</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Models and predictions</h1></header>
+
 <main id="main-content" tabindex="-1">
 
-<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="model.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Ftheory.xml">Inspect the predictions and conditions for rejecting them</a></li></ul></nav>
-<section aria-labelledby="s-change-our-minds">
-<h2 id="s-change-our-minds">Say in advance what could overturn a claim</h2>
-<h3>Commitment</h3>
-<p>Define the outcome, eligible cases, time window, rival explanations, and criteria for changing the claim before collecting results. Keep cases that leave the process visible, and hold out a setting to test whether a shared rule adds predictive value.</p>
-<h3>What we can show today</h3>
-<p>The project specifies a test that could rule out the proposed shared mechanism. Separately, Lean proves that frontier intake preserves claim classification and sends a documented counterexample to an established claim for review.</p>
-<ul><li><a href="evidence-technical.html#proof-frontier">Submitted evidence cannot decide a claim’s classification</a></li><li><a href="model-technical.html#s-falsification">Read the proposed test of the theory</a></li></ul>
-<h3>What still needs work</h3>
-<p>Preregister and run the proposed study independently. Check the measurements and alternatives in the held-out setting. Report results even if they count against the shared mechanism.</p>
-</section>
+
+    <nav aria-label="Reading depth" class="page-menu">
+      <ul>
+        <li>
+          <a href="model.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-theory%2Ftheory.xml">Inspect the predictions and conditions for rejecting them</a>
+        </li>
+      </ul>
+    </nav>
+<section aria-labelledby="s-change-our-minds"><h2 id="s-change-our-minds">Say in advance what could overturn a claim</h2><h3>Commitment</h3><p>Define the outcome, eligible cases, time window, rival explanations, and criteria for changing the claim before collecting results. Keep cases that leave the process visible, and hold out a setting to test whether a shared rule adds predictive value.</p><h3>What we can show today</h3><p>The project specifies a test that could rule out the proposed shared mechanism. Separately, Lean proves that frontier intake preserves claim classification and sends a documented counterexample to an established claim for review.</p><ul><li><a href="evidence-technical.html#proof-frontier">Submitted evidence cannot decide a claim’s classification</a></li><li><a href="model-technical.html#s-falsification">Read the proposed test of the theory</a></li></ul><h3>What still needs work</h3><p>Preregister and run the proposed study independently. Check the measurements and alternatives in the held-out setting. Report results even if they count against the shared mechanism.</p></section>
 <nav class="page-menu" aria-label="Theory sections"><ul><li><a href="theory.html">Theory overview</a></li><li><a href="theory-foundations-technical.html">Foundations and physics</a></li><li><a href="theory-claims-technical.html">Claims and commitments</a></li><li><a href="theory-connections-technical.html">Connections across fields</a></li><li><a href="model-technical.html" aria-current="page">Models and predictions</a></li><li><a href="frontier-technical.html">Challenges and corrections</a></li></ul></nav>
 <h2 id="s-candidate">Part II: the first lightning strike</h2><p>The maintained-admission conjecture associates persistence with admission, maintenance against loss and a record. The scales below supply proposed mappings, with a test needed to tell whether the mappings share a mechanism.</p>
 <h2 id="s-burden-accounting">Burden accounting and its limits</h2><p>The original thesis proposes that sacrifice only moves. Treat that as an open claim. A ledger can track a transfer where the unit and the system boundary are fixed. In a service queue, for example, staff minutes moved from one task to another can be counted in the same unit and time window. The formation budget theorem applies to its own defined ledger.</p><p>For a chosen burden and interval, B(t+1) = B(t) + created − removed + imported − exported. Internal transfers cancel in a closed total with comparable units. Cooperation may remove work, escalation may create work, and prevention changes the burden relative to a stated counterfactual. Time, risk and experienced distress need separate measures unless a published conversion rule can be defended. The publication supplies no validated scale for total sacrifice across people.</p><p>Voluntary cost-bearing is an ethical commitment with conditions. A meaningful refusal needs viable alternatives and freedom from retaliation. Silence can protect safety or confidentiality. Direct encounter can help, harm or leave judgement unchanged. Forgiveness can coexist with separation. Local care and enforceable institutional protections can each help preserve the ability to refuse.</p>
 <h2 id="s-falsification">A test that could rule out a shared mechanism</h2><p>Before collecting outcomes, fix the eligible classes of system, the persistence horizon, and what measurements constitute admission, maintenance and a record. Specify which conditions are necessary, what would count as their absence, and which interventions can vary a condition independently. Have a reviewer check the coding without access to the outcomes. Hold out an entire setting when fitting or choosing the rules.</p><p>Compare a single cross-setting rule with ordinary persistence baselines and models fitted separately to each setting. The necessity claim fails if a predesignated eligible case persists through the fixed horizon after a stipulated necessary condition is independently shown absent. This judgement uses the original definitions. If the common rule adds no preregistered out-of-setting predictive value against the alternatives, report that the study supports a shared vocabulary at most.</p><p>A local prediction can fail while this necessity claim remains open. For P2, compare elapsed time against alternatives based on exposure quality, prior history and opportunities for reflection. Define accuracy against observed outcomes and measure harmful, helpful and neutral contact separately. The simulation implements its starting assumptions. An empirical test would need independent design, preregistration and observations collected with consent.</p>
-<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="evidence-technical.html#s-independent-verification">What evidence would put the claims on firmer ground?</a></li></ul></nav>
+<nav aria-label="Continue exploring" class="reading-links"><ul><li><a href="evidence-technical.html#s-independent-verification">What evidence would put the claims on firmer ground?</a></li></ul></nav>
 <div class="table"><table><thead><tr><th>Scale</th><th>Admission</th><th>Maintenance against loss</th><th>Record</th></tr></thead><tbody><tr><td>physics</td><td>which states coexist (Jordan admission, in Spin23)</td><td>dynamics that conserve (Noether)</td><td>detection, decoherence</td></tr><tr><td>computation</td><td>types and capability grants</td><td>metering; conservation of budget</td><td>logs, digests, attestation</td></tr><tr><td>life</td><td>membranes, receptors</td><td>metabolism</td><td>genome, immune memory</td></tr><tr><td>mind</td><td>attention</td><td>encounter, which keeps proxies open</td><td>memory, habit</td></tr><tr><td>society</td><td>rules of membership and power</td><td>care, which regenerates trust; covenant, which holds commitment across time</td><td>institutions, law, reputation, covenant signs</td></tr><tr><td>meaning</td><td>orientation</td><td>practice, discernment</td><td>tradition, scripture, story</td></tr></tbody></table></div>
-<div class="grid">
-<div class="card" id="P1"><div class="id">P1<span class="kind k-conjecture">conjecture</span></div><h3>Hidden depletion</h3><p>Lower oversight may let measured reliance lag independently assessed reliability. Ordinary delays in the discovery or reporting of failures could produce the same pattern.</p><div class="src2"><b>Test:</b> Preregister oversight strata, a minimum lag and effect size, and compare reliance to reliability scored by an external audit<br><b>Kill:</b> No preregistered excess lag relative to a reporting-delay baseline</div></div>
-<div class="card" id="P2"><div class="id">P2<span class="kind k-conjecture">conjecture</span></div><h3>Ossification without encounter</h3><p>Longer absence may make some proxy judgements harder to revise. Contact quality, reflection during absence and the quality of earlier records are competing explanations.</p><div class="src2"><b>Test:</b> Compare held-out judgement accuracy and revision after consensual contact against elapsed-time, exposure-quality and prior-history alternatives<br><b>Kill:</b> The admission model adds no preregistered predictive gain, or later contact revises judgement as readily as earlier contact under matched conditions</div></div>
-<div class="card" id="P3"><div class="id">P3<span class="kind k-conjecture">conjecture</span></div><h3>Leader-exchange symmetry predicts lower abuse</h3><p>Continuity across a change of leader may predict reduced misconduct. A correlation would leave direction of causation and differences in reporting open.</p><div class="src2"><b>Test:</b> Measure continuity before succession and compare misconduct outcomes against a baseline accounting for sector, prior incidents and detection coverage<br><b>Kill:</b> Continuity adds no preregistered predictive value after accounting for those factors</div></div>
-<div class="card" id="P4"><div class="id">P4<span class="kind k-conjecture">conjecture</span></div><h3>Admission before motion, in physics</h3><p>Where rival mechanisms give the same record, a detector that preserves the erased distinction separates them.</p><div class="src2"><b>Test:</b> the Spin23 detector bundles<br><b>Kill:</b> the distinction cannot be restored without changing the admitted state space</div></div>
-<div class="card" id="P5"><div class="id">P5<span class="kind k-conjecture">conjecture</span></div><h3>Bounded institutional ledgers</h3><p>A rule that reconciles committed and remaining capacity may limit overcommitment in a bounded programme. This prediction concerns an accountable quantity inside a specified ledger.</p><div class="src2"><b>Test:</b> Compare matched programmes with a fixed accounting unit and budget boundary, measuring the rate of commitments beyond authorized capacity<br><b>Kill:</b> The ledger rule gives no preregistered reduction relative to the comparison programmes</div></div>
-<div class="card" id="P6"><div class="id">P6<span class="kind k-conjecture">conjecture</span></div><h3>Observed commitments and formation</h3><p>Observed conduct may help predict how children come to approach commitments. Prior context, selection and measurement can also explain an association.</p><div class="src2"><b>Test:</b> In an independently designed longitudinal study, compare predictive value of observed commitments against stated values and a baseline that includes family context<br><b>Kill:</b> Observed commitments add no preregistered predictive value to the baseline</div></div>
-</div>
+<div class="grid"><div id="P1" class="card"><div class="id">P1<span class="kind k-conjecture">conjecture</span></div><h3>Hidden depletion</h3><p>Lower oversight may let measured reliance lag independently assessed reliability. Ordinary delays in the discovery or reporting of failures could produce the same pattern.</p><div class="src2"><b>Test:</b> Preregister oversight strata, a minimum lag and effect size, and compare reliance to reliability scored by an external audit<br><b>Kill:</b> No preregistered excess lag relative to a reporting-delay baseline</div></div><div id="P2" class="card"><div class="id">P2<span class="kind k-conjecture">conjecture</span></div><h3>Ossification without encounter</h3><p>Longer absence may make some proxy judgements harder to revise. Contact quality, reflection during absence and the quality of earlier records are competing explanations.</p><div class="src2"><b>Test:</b> Compare held-out judgement accuracy and revision after consensual contact against elapsed-time, exposure-quality and prior-history alternatives<br><b>Kill:</b> The admission model adds no preregistered predictive gain, or later contact revises judgement as readily as earlier contact under matched conditions</div></div><div id="P3" class="card"><div class="id">P3<span class="kind k-conjecture">conjecture</span></div><h3>Leader-exchange symmetry predicts lower abuse</h3><p>Continuity across a change of leader may predict reduced misconduct. A correlation would leave direction of causation and differences in reporting open.</p><div class="src2"><b>Test:</b> Measure continuity before succession and compare misconduct outcomes against a baseline accounting for sector, prior incidents and detection coverage<br><b>Kill:</b> Continuity adds no preregistered predictive value after accounting for those factors</div></div><div id="P4" class="card"><div class="id">P4<span class="kind k-conjecture">conjecture</span></div><h3>Admission before motion, in physics</h3><p>Where rival mechanisms give the same record, a detector that preserves the erased distinction separates them.</p><div class="src2"><b>Test:</b> the Spin23 detector bundles<br><b>Kill:</b> the distinction cannot be restored without changing the admitted state space</div></div><div id="P5" class="card"><div class="id">P5<span class="kind k-conjecture">conjecture</span></div><h3>Bounded institutional ledgers</h3><p>A rule that reconciles committed and remaining capacity may limit overcommitment in a bounded programme. This prediction concerns an accountable quantity inside a specified ledger.</p><div class="src2"><b>Test:</b> Compare matched programmes with a fixed accounting unit and budget boundary, measuring the rate of commitments beyond authorized capacity<br><b>Kill:</b> The ledger rule gives no preregistered reduction relative to the comparison programmes</div></div><div id="P6" class="card"><div class="id">P6<span class="kind k-conjecture">conjecture</span></div><h3>Observed commitments and formation</h3><p>Observed conduct may help predict how children come to approach commitments. Prior context, selection and measurement can also explain an association.</p><div class="src2"><b>Test:</b> In an independently designed longitudinal study, compare predictive value of observed commitments against stated values and a baseline that includes family context<br><b>Kill:</b> Observed commitments add no preregistered predictive value to the baseline</div></div></div>
 
 <h2 id="s-remainder">The remainder</h2><p>What the candidate does not explain, by its own count.</p>
 <ul><li>Why there is an admission rule at all, rather than nothing: the ground (M10).</li><li>The values of the physical constants: indeterminate inputs.</li><li>Consciousness: the decomposition describes attention, not experience.</li><li>Whether maintained admission is one thing across scales or a family resemblance. It is a conjecture and could be demoted to an analogy.</li></ul>
@@ -214,24 +236,24 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <h2 id="s-covenants">Covenants</h2><p>Each biblical covenant is a typed reading (assumption, reviewed; rival readings exist), instanced from one of three shapes. Marriage is a norm whose exceptions are owned by each tradition: some name none, some name infidelity, some also name abandonment. Reconciliation is always open; release needs a named exception and a choice; the exception permits release and never forces it.</p>
 <div class="table"><table><thead><tr><th>Covenant</th><th>Terms</th><th>Breach</th><th>Sign</th><th>Text</th></tr></thead><tbody><tr><td>noahic</td><td>unconditional<span class="kind k-assumption">assumption</span></td><td>the promise stands</td><td>the bow in the cloud</td><td>Genesis 9:8-17</td></tr><tr><td>abrahamic</td><td>unconditional<span class="kind k-assumption">assumption</span></td><td>the promise stands</td><td>circumcision</td><td>Genesis 12; 15; 17</td></tr><tr><td>sinai</td><td>conditional<span class="kind k-assumption">assumption</span></td><td>the stated consequences</td><td>the sabbath</td><td>Exodus 19-24; Deuteronomy 28</td></tr><tr><td>davidic</td><td>disciplined<span class="kind k-assumption">assumption</span></td><td>correction, never dissolution</td><td>the throne established for ever</td><td>2 Samuel 7; Psalm 89</td></tr><tr><td>new</td><td>unconditional<span class="kind k-assumption">assumption</span></td><td>the promise stands</td><td>the bread and the cup</td><td>Jeremiah 31:31-34; Luke 22:20; Hebrews 8</td></tr><tr><td>marriage</td><td>disciplined<span class="kind k-norm">norm</span></td><td>correction, never dissolution</td><td>the vows and the ring</td><td>Matthew 19:9</td></tr></tbody></table></div>
 
-
 </main>
 <footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
-function openLinkedSection() {
+function followMethodLink() {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.classList.contains('moved-anchor')) {
     location.replace(target.querySelector('a').href);
     return;
   }
   const disclosure = target?.closest('details.app, details.home-reading');
-  if (disclosure && !disclosure.open) {
+  if (!disclosure) return;
+  if (!disclosure.open) {
     disclosure.open = true;
     if (disclosure !== target) target.scrollIntoView();
   }
 }
-openLinkedSection();
-window.addEventListener('hashchange', openLinkedSection);
+followMethodLink();
+window.addEventListener('hashchange', followMethodLink);
 </script>
 </body>
 </html>

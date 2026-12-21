@@ -1,0 +1,133 @@
+process-module "temple/surface-process-module/1"
+
+process proofProject.format:
+  let context = $input.context
+  let grammar = $context.grammar
+  port text.matchAll { value = $input.text; pattern = concat($grammar, "\\\\.|\\{\\{|\\}\\}|(?&braced)|[^\\\\{}]+|.") } → tokens
+  fold $tokens as token; state starts { text = ""; calls = list(); ports = list(); maths = list() }:
+    let word = $token.text
+    let next = { text = $word; calls = list(); ports = list(); maths = list() }
+    when and(eq(at($word, 0), "{"), not(eq($word, "{{"))):
+      port text.slice { value = $word; start = 1; end = -1 } → inside
+      let input = { text = $inside; context = $context }
+      call proofProject.fragment
+      let fragment = $result
+      let next = { text = concat("{", $fragment.text, "}"); calls = $fragment.calls; ports = $fragment.ports; maths = $fragment.maths }
+    yield { text = concat($state.text, $next.text); calls = append($state.calls, $next.calls);
+      ports = append($state.ports, $next.ports); maths = append($state.maths, $next.maths) } → result
+
+process proofProject.fragment:
+  let context = $input.context
+  port text.matchAll { value = $input.text; pattern = $context.lexer } → tokens
+  fold $tokens as token; state starts { text = ""; frame = null; calls = list(); ports = list(); maths = list() }:
+    let word = $token.text
+    let first = at($word, 0)
+    let last = at($word, add(count($word), -1))
+    let frame = $state.frame
+    let piece = $word
+    let calls = $state.calls
+    let ports = $state.ports
+    let maths = $state.maths
+    let literal = or(eq($first, "\""), eq($first, "#"), and(eq($first, "f"), eq(at($word, 1), "\"")))
+    when and(eq(at($frame, "mode"), "math"), not(includes(list(")", ","), $word)), not(eq($first, "#"))):
+      port text.matches { value = $word; pattern = "\\S" } → tokenPresent
+      when $tokenPresent:
+        let frame = { end = ")"; parent = $frame.parent; mode = "math"; op = $frame.op; commas = $frame.commas; seen = true }
+    when and($literal, eq($first, "f")):
+      let input = { text = $word; context = $context }
+      call proofProject.format
+      let piece = $result.text
+      let calls = append($calls, $result.calls)
+      let ports = append($ports, $result.ports)
+      let maths = append($maths, $result.maths)
+    when and(not($literal), eq($last, "(")):
+      let parent = $frame
+      let frame = { end = ")"; parent = $frame; mode = "ordinary" }
+      when not(eq($word, "(")):
+        port text.match { value = $word; pattern = "^([A-Za-z_][\\w.]*)(\\s*)\\($" } → call
+        let name = at($call.groups, 0)
+        port text.startsWith { value = $name; search = "math." } → math
+        when $math:
+          port text.slice { value = $name; start = 5 } → op
+          let piece = concat("proofCompat.", $op, at($call.groups, 1), "([")
+          let frame = { end = ")"; parent = $parent; mode = "math"; op = $op; commas = 0; seen = false }
+          let maths = append($maths, list($op))
+        when eq($name, "append"):
+          let frame = { end = ")"; parent = $parent; mode = "append" }
+        when eq($name, "add"):
+          let piece = concat("proofCompat.sum", at($call.groups, 1), "([")
+          let frame = { end = ")"; parent = $parent; mode = "packed" }
+        when eq($name, "count"):
+          let piece = concat("proofCompat.count", at($call.groups, 1), "(")
+        when and(not($math), not(includes($context.builtins, $name))):
+          let calls = append($calls, list($name))
+    when includes(list("[", "{"), $word):
+      let frame = { end = if(eq($word, "["), "]", "}"); parent = $frame; mode = "ordinary" }
+    when includes(list(")", "]", "}"), $word):
+      assert and(not(eq($frame, null)), eq(at($frame, "end"), $word))
+        otherwise "Unbalanced delimiter in a Formation process"
+      when eq($frame.mode, "math"):
+        let arity = if(eq($frame.op, "clamp"), 3, if(includes(list("pow", "min", "max"), $frame.op), 2, 1))
+        when not(and($frame.seen, eq($arity, add($frame.commas, 1)))):
+          let refused = raise(concat("Wrong arity for Formation math.", $frame.op))
+      let piece = if(includes(list("math", "packed"), $frame.mode), "])", if(eq($frame.mode, "append"), ", [])", $word))
+      let frame = $frame.parent
+    when and(eq($word, ","), eq(at($frame, "mode"), "math")):
+      let frame = { end = ")"; parent = $frame.parent; mode = "math"; op = $frame.op; commas = add($frame.commas, 1); seen = $frame.seen }
+    when and(eq($word, ","), eq(at($frame, "mode"), "append")):
+      let piece = ", ["
+      let frame = { end = ")"; parent = $frame.parent; mode = "packed" }
+    when and(not($literal), not(eq($last, "(")), or(eq($first, "p"), includes($word, "."))):
+      port text.match { value = $word; pattern = "^port[ \\t]+([A-Za-z_][\\w.]*)$" } → port
+      when not(eq($port, null)):
+        let ports = append($ports, list(at($port.groups, 0)))
+      when eq($port, null):
+        port text.matches { value = $word; pattern = "^[A-Za-z_]\\w*(?:\\.[A-Za-z_]\\w*)+$" } → path
+        when $path:
+          port text.split { value = $word; pattern = "\\." } → fields
+          let root = at($fields, 0)
+          port text.join { values = $fields; separator = "\", \"" } → names
+          port text.slice { value = $names; start = add(count($root), 4) } → tail
+          let piece = concat("proofCompat.path([", $root, ", \"", $tail, "\"])")
+    yield { text = concat($state.text, $piece); frame = $frame; calls = $calls; ports = $ports; maths = $maths } → done
+  assert eq($done.frame, null)
+    otherwise "Unclosed delimiter in a Formation process"
+  let result = $done
+
+process proofProject.lexicon:
+  let grammar = "(?(DEFINE)(?<quoted>\"(?:\\\\[^\\r\\n]|[^\"\\\\\\r\\n])*\")(?<braced>\\{(?:(?&quoted)|(?&braced)|[^{}\"\\r\\n])*\\})(?<format>f\"(?:\\\\[^\\r\\n]|\\{\\{|\\}\\}|(?&braced)|[^\"\\\\{}\\r\\n])*\"))"
+  let name = "[A-Za-z_]\\w*(?:\\.[A-Za-z_]\\w*)*"
+  let lexer = concat($grammar, "(?&format)|(?&quoted)|#[^\\r\\n]*|\\bport[ \\t]+", $name, "|\\b", $name,
+    "\\s*\\(|\\b[A-Za-z_]\\w*(?:\\.[A-Za-z_]\\w*)+|[A-Za-z_]\\w*|[0-9]+(?:\\.[0-9]+)?|\\s+|.")
+  let result = { grammar = $grammar; lexer = $lexer; builtins = list("add", "and", "append", "at", "concat", "count",
+    "distinct", "eq", "if", "includes", "isArray", "list", "not", "or", "raise", "range",
+    "assert", "otherwise", "yield", "when", "fold", "each") }
+
+process proofProject.module:
+  let file = $input.file
+  let context = $input.context
+  let inputLevel = $input.level
+  port file.readBytes { path = concat("candidate/encounter/", $file); encoding = "utf8" } → source
+  port text.split { value = $source; pattern = "(?m)(?=^process[ \\t]+)" } → parts
+  let header = at($parts, 0)
+  port text.matches { value = $header; pattern = "(?m)^process-module \"temple/surface-process-module/2\"\\r?$" } → version
+  assert $version
+    otherwise "A declared Formation module must use the project /2 profile"
+  let bodies = filter($parts, "part", not(eq($part, $header)))
+  fold $bodies as body; module starts { processes = list(); pieces = list({ encoding = "utf8"; data = $header }) }:
+    port text.match { value = $body; pattern = "^process[ \\t]+([A-Za-z_][\\w.]*)[ \\t]*:" } → declaration
+    assert not(eq($declaration, null))
+      otherwise "Malformed Formation process declaration"
+    let head = $declaration.text
+    let name = at($declaration.groups, 0)
+    port text.slice { value = $body; start = count($head) } → rest
+    let input = { context = $context; text = $rest }
+    call proofProject.fragment
+    let process = { name = $name; file = $file; level = $inputLevel; calls = $result.calls; ports = $result.ports; maths = $result.maths }
+    let piece = { encoding = "utf8"; data = concat($head, $result.text) }
+    yield { processes = append($module.processes, list($process)); pieces = append($module.pieces, list($piece)) } → projected
+  assert not(eq(count($projected.processes), 0))
+    otherwise "A declared Formation module has no processes"
+  port file.writeBytes { path = concat("native-proof/modules/", $file); executable = false; createParents = true;
+    parts = $projected.pieces } → written
+  let result = $projected.processes

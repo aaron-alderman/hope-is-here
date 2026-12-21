@@ -1,0 +1,88 @@
+process-module "temple/surface-process-module/1"
+
+# These lowerings serve the sealed Formation source profile. They are outside
+# the authored dependency graph, and the native linker checks their own grants.
+process proofCompat.path:
+  let args = $eventInput
+  fold $args as key; state starts { first = true; value = null }:
+    let value = if($state.first, $key, at($state.value, $key))
+    yield { first = false; value = if(eq($value, at({}, "missing")), null, $value) } → answer
+  let result = $answer.value
+
+process proofCompat.count:
+  let datum = $eventInput
+  port value.type { value = $datum } → type
+  let result = 0
+  when includes(list("string", "array"), $type):
+    let result = count($datum)
+  when and(eq($type, "object"), not(eq($datum, null)), not(eq($datum, at({}, "missing")))):
+    port record.entries { value = $datum } → keys
+    let result = count($keys)
+
+process proofCompat.sum:
+  fold $eventInput as item; total starts 0:
+    yield add($total, $item) → result
+
+process proofCompat.pow:
+  port number.calculate { operation = "power"; values = $eventInput } → result
+
+process proofCompat.abs:
+  port number.calculate { operation = "abs"; values = $eventInput } → result
+
+process proofCompat.max:
+  port number.calculate { operation = "max"; values = $eventInput } → result
+
+process proofCompat.min:
+  port number.calculate { operation = "min"; values = $eventInput } → result
+
+process proofCompat.clamp:
+  let args = $eventInput
+  port number.calculate { operation = "max"; values = list(at($args, 0), at($args, 1)) } → lo
+  port number.calculate { operation = "min"; values = list($lo, at($args, 2)) } → result
+
+# Round to binary32 before the simulation's fixed-point conversion. For
+# magnitudes at or above 2^45, the scaled binary32 value is a multiple of 2^32.
+process proofCompat.modelWord:
+  let value = $input
+  port number.calculate { operation = "abs"; values = list($value) } → magnitude
+  port number.calculate { operation = "less"; values = list($magnitude, 35184372088832) } → fits
+  let result = 0
+  when $fits:
+    fold range(8) as unused; window starts { lo = -126; hi = 45 }:
+      port number.calculate { operation = "divide"; values = list(add($window.lo, $window.hi), 2) } → midpoint
+      port number.calculate { operation = "floor"; values = list($midpoint) } → exponent
+      port number.calculate { operation = "power"; values = list(2, $exponent) } → power
+      port number.calculate { operation = "less"; values = list($magnitude, $power) } → below
+      yield if($below, { lo = $window.lo; hi = $exponent }, { lo = $exponent; hi = $window.hi }) → exponent
+    port number.calculate { operation = "power"; values = list(2, add($exponent.lo, -23)) } → unit
+    port number.calculate { operation = "divide"; values = list($magnitude, $unit) } → units
+    port number.calculate { operation = "floor"; values = list($units) } → whole
+    port number.calculate { operation = "subtract"; values = list($units, $whole) } → fraction
+    port number.calculate { operation = "remainder"; values = list($whole, 2) } → odd
+    port number.calculate { operation = "greater"; values = list($fraction, 0.5) } → up
+    port number.calculate { operation = "less"; values = list($value, 0) } → negative
+    let rounded = if(or($up, and(eq($fraction, 0.5), eq($odd, 1))), add($whole, 1), $whole)
+    port number.calculate { operation = "multiply"; values = list($rounded, $unit, if($negative, -1024, 1024)) } → scaled
+    port number.calculate { operation = "floor"; values = list($scaled) } → floored
+    port number.calculate { operation = "uint32"; values = list($floored) } → result
+
+process proofCompat.hash:
+  let input = at($eventInput, 0)
+  call proofCompat.modelWord
+  let input = { word = $result; shift = 16; low = 13613; high = 32747 }
+  call proofCompat.mixWord
+  let input = { word = $result; shift = 15; low = 42635; high = 33900 }
+  call proofCompat.mixWord
+  port number.calculate { operation = "uint32ShiftRight"; values = list($result, 16) } → upper
+  port number.calculate { operation = "uint32Xor"; values = list($result, $upper) } → final
+  port number.calculate { operation = "uint32ShiftRight"; values = list($final, 8) } → bits
+  port number.calculate { operation = "divide"; values = list($bits, 16777216) } → result
+
+process proofCompat.mixWord:
+  port number.calculate { operation = "uint32ShiftRight"; values = list($input.word, $input.shift) } → high
+  port number.calculate { operation = "uint32Xor"; values = list($input.word, $high) } → x
+  # Split the multiplier into two 16-bit halves so both products are exact.
+  port number.calculate { operation = "remainder"; values = list($x, 65536) } → bottom
+  port number.calculate { operation = "multiply"; values = list($bottom, $input.high, 65536) } → factor
+  port number.calculate { operation = "multiply"; values = list($x, $input.low) } → base
+  port number.calculate { operation = "uint32"; values = list(add($base, $factor)) } → result

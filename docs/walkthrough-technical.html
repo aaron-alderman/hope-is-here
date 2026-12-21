@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Walkthrough · Hope is here</title>
-<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Hope is here">
-<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="description">
+<meta content="website" property="og:type">
+<meta content="Hope is here" property="og:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." property="og:description">
 <meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/walkthrough-technical.html">
-<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@TanksAaron">
-<meta name="twitter:creator" content="@TanksAaron">
-<meta name="twitter:title" content="Hope is here">
-<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="A bright star over a hillside town with amber-lit windows at dawn" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@TanksAaron" name="twitter:site">
+<meta content="@TanksAaron" name="twitter:creator">
+<meta content="Hope is here" name="twitter:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="twitter:description">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" name="twitter:image">
 <link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/walkthrough-technical.html">
 <style>
 @font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -106,6 +106,27 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
 .walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
+.retention-reasons{list-style:none;margin:0;padding:0}
+.retention-reasons>li+li{margin-top:.7rem}
+.retention-path{list-style:none;margin:.2rem 0 0 .25rem;padding:0 0 0 .7rem;border-left:2px solid var(--line)}
+.retention-path li{overflow-wrap:anywhere}
+.retention-path li span{display:block;color:var(--dim);font-size:.83em}
+.trace-diagram{margin:1.2rem 0 1.5rem}
+.trace-diagram figcaption{margin-bottom:.55rem;color:var(--ink);font-weight:600}
+.trace-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;list-style:none;padding:0;margin:0}
+.trace-flow li{position:relative;min-width:0;border:1px solid var(--line);border-radius:8px;padding:.65rem;background:var(--card);overflow-wrap:anywhere}
+.trace-flow li a{font-weight:600}
+.trace-flow li div{margin-top:.3rem;font-size:.83rem}
+.trace-flow li+li::before{content:"";position:absolute;left:-1rem;top:1.1rem;width:.55rem;height:.55rem;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+.trace-timeline{table-layout:fixed;font:400 .88rem/1.4 system-ui,sans-serif}
+.trace-timeline th:first-child{width:34%}
+.trace-timeline tbody th{color:var(--ink);text-transform:none;letter-spacing:normal;background:none}
+.trace-timeline th,.trace-timeline td{overflow-wrap:anywhere}
+.trace-timeline td,.trace-timeline thead th:not(:first-child){text-align:center;padding:.48rem .28rem}
+.trace-timeline td{border-left:1px solid var(--line)}
+.trace-timeline thead span:first-child{color:var(--dim);margin-right:.14rem}
+.trace-stage-mark{display:block;border-radius:4px;padding:.22rem .15rem;background:rgba(231,196,107,.14);color:var(--gold);text-decoration:underline}
+.trace-stage-compact{display:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -150,7 +171,13 @@ tr:last-child td{border-bottom:0}
 nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:650px){
+  .trace-flow{grid-template-columns:minmax(0,1fr)}
+  .trace-flow li+li::before{left:1.1rem;top:-1rem;transform:rotate(135deg)}
+}
 @media (max-width:480px){
+  .trace-stage-label{display:none}
+  .trace-stage-compact{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .walkthrough-table{overflow:visible}
   .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
   .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -166,13 +193,24 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<nav class="toc" aria-label="Main navigation"><ul>
+<nav aria-label="Main navigation" class="toc"><ul>
 <li><a href="index.html#questions">Questions</a></li><li><a href="theory.html">Theory</a></li><li><a href="authoring.html" class="nav-section">Authoring</a></li><li><a href="assurance.html">Assurance</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Walkthrough</h1></header>
+
 <main id="main-content" tabindex="-1">
-<nav class="page-menu" aria-label="Authoring sections"><ul><li><a href="authoring.html">Authoring overview</a></li><li><a href="authoring-introduction.html">Introduction to Authoring</a></li><li><a href="authoring-languages.html">Encounter, XML, REL and Lean</a></li><li><a href="applications.html">Application Suite</a></li></ul></nav>
-<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="walkthrough.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Fwalkthrough.xml">Inspect the application relationships in XML</a></li></ul></nav>
+<nav aria-label="Authoring sections" class="page-menu"><ul><li><a href="authoring.html">Authoring overview</a></li><li><a href="authoring-introduction.html">Introduction to Authoring</a></li><li><a href="authoring-languages.html">Encounter, XML, REL and Lean</a></li><li><a href="applications.html">Application Suite</a></li></ul></nav>
+
+    <nav aria-label="Reading depth" class="page-menu">
+      <ul>
+        <li>
+          <a href="walkthrough.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-theory%2Fwalkthrough.xml">Inspect the application relationships in XML</a>
+        </li>
+      </ul>
+    </nav>
 <section aria-labelledby="s-keeping-the-context">
 <h2 id="s-keeping-the-context">Carry the conditions into the next tool</h2>
 <h3>Commitment</h3>
@@ -193,38 +231,29 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <h3>What still needs work</h3>
 <p>Have an operator repeat the route with an independent witness and without the originating AI. Retain enough of the run for someone else to see the steps, any failure, and the recovery.</p>
 </section>
-<h2 id="s-walkthrough">How the applications fit together</h2><p>Begin with a situation, an outcome someone needs, and the people who can act on it. The method asks what must carry forward when work moves to another application. An asset can keep its identity across two views. A proposed change can carry its source and reviewer into a production decision. The authority to act still comes from the receiving context.</p>
-<nav class="page-menu" aria-label="Explore the application relationships"><ul><li><a href="#suite-authoring">From an intention to an inspectable change</a></li><li><a href="#suite-worlds">From a place to an asset to a production decision</a></li><li><a href="#suite-service">From a service request to a decision someone owns</a></li><li><a href="#suite-care">From an offer of help to a result someone can check</a></li></ul></nav>
-<article class="case-study" id="suite-authoring"><h3>From an intention to an inspectable change</h3><p>Usewords scopes a matter and checks a proposal against its brief. Encounter Authoring makes the source change explicit and reviewable. The Semantic Compiler gives a reviewer a way to inspect how a named operation reaches a target in a particular context.</p>
-<dl><dt>What carries forward</dt><dd>The scoped proposal, source revision, declared effects and anyone entitled to accept them.</dd><dt>Evidence and scope</dt><dd>Encounter Authoring and Usewords have bounded examples of review and revision. The compiler catalogue records routes, contracts and coverage.</dd></dl>
-<p class="src2"><a href="applications-technical.html#app-usewords-lightning">Usewords · First Lightning</a> · <a href="applications-technical.html#app-encounter">Encounter Authoring</a> · <a href="applications-technical.html#app-semantic-compiler">Semantic Compiler</a></p></article><article class="case-study" id="suite-worlds"><h3>From a place to an asset to a production decision</h3><p>Ground Zero gives someone a place to begin. Sim Warehouse puts assets and simulations into an inspectable context. Church on the Air uses named material and review decisions in production. Worldwright explores how named places, relationships and features can be composed into a world.</p>
-<dl><dt>What carries forward</dt><dd>The place or asset identity, the context that gives it meaning, and the decision the receiving application must make.</dd><dt>Evidence and scope</dt><dd>The case studies give the scope of the retained checks, including the limits of the rendering and production paths.</dd></dl>
-<p class="src2"><a href="applications-technical.html#app-ground-zero">Ground Zero</a> · <a href="applications-technical.html#app-sim-warehouse">Sim Warehouse</a> · <a href="applications-technical.html#app-church-on-the-air">Church on the Air</a> · <a href="applications-technical.html#app-worldwright">Worldwright Unified</a></p></article><article class="case-study" id="suite-service"><h3>From a service request to a decision someone owns</h3><p>SuperCRM records who made the request and what they need. Harborboard gives the work a place to be assigned and followed. A steward handover asks what another person would need to inspect the record, act on it, and recover if something goes wrong.</p>
-<dl><dt>What carries forward</dt><dd>The request, the relevant source, the person responsible for deciding, and any question that remains open.</dd><dt>Evidence and scope</dt><dd>This is a proposed workflow for a generic service request.</dd></dl>
-<p class="src2"><a href="applications-technical.html#app-super-crm">SuperCRM</a> · <a href="applications-technical.html#app-harborboard">Harborboard</a> · <a href="applications-technical.html#app-steward-handover">Steward handover</a></p></article><article class="case-study" id="suite-care"><h3>From an offer of help to a result someone can check</h3><p>Temple3 supplies witnessed transitions. FKC explores how that discipline can bound agent work, and AI Care asks whether the person receiving help retains a meaningful choice. Claimipedia makes claims and their grounds available for inspection. The Field and Kingdom explore how those questions arise in households and communities.</p>
-<dl><dt>What carries forward</dt><dd>The granted scope, the witnessed effect, any refusal, and the evidence people need to correct the record.</dd><dt>Evidence and scope</dt><dd>The proofs cover specific rules for credit, witness independence and handover. Wider safety and flourishing claims remain open to testing.</dd></dl>
-<p class="src2"><a href="applications-technical.html#app-temple3">Temple3</a> · <a href="applications-technical.html#app-fkc">FKC</a> · <a href="applications-technical.html#app-ai-care">AI Care</a> · <a href="applications-technical.html#app-claimipedia">Claimipedia</a> · <a href="applications-technical.html#app-the-field">The Field</a> · <a href="applications-technical.html#app-kingdom">Kingdom</a></p></article>
-<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="method-technical.html#s-authoring">How do you author an application this way?</a></li><li><a href="care-technical.html#s-church-ai-handover">Follow one handover from rehearsal to review</a></li></ul></nav>
+<h2 id="s-walkthrough">How the applications fit together</h2><p>Begin with a situation, an outcome someone needs, and the people who can act on it. The method asks what must carry forward when work moves to another application. An asset can keep its identity across two views. A proposed change can carry its source and reviewer into a production decision. The authority to act still comes from the receiving context.</p><nav class="page-menu" aria-label="Explore the application relationships"><ul><li><a href="#suite-authoring">From an intention to an inspectable change</a></li><li><a href="#suite-worlds">From a place to an asset to a production decision</a></li><li><a href="#suite-service">From a service request to a decision someone owns</a></li><li><a href="#suite-care">From an offer of help to a result someone can check</a></li></ul></nav>
+<article class="case-study" id="suite-authoring"><h3>From an intention to an inspectable change</h3><p>Usewords scopes a matter and checks a proposal against its brief. Encounter Authoring makes the source change explicit and reviewable. The Semantic Compiler gives a reviewer a way to inspect how a named operation reaches a target in a particular context.</p><dl><dt>What carries forward</dt><dd>The scoped proposal, source revision, declared effects and anyone entitled to accept them.</dd><dt>Evidence and scope</dt><dd>Encounter Authoring and Usewords have bounded examples of review and revision. The compiler catalogue records routes, contracts and coverage.</dd></dl><p class="src2"><a href="applications-technical.html#app-usewords-lightning">Usewords · First Lightning</a> · <a href="applications-technical.html#app-encounter">Encounter Authoring</a> · <a href="applications-technical.html#app-semantic-compiler">Semantic Compiler</a></p></article><article class="case-study" id="suite-worlds"><h3>From a place to an asset to a production decision</h3><p>Ground Zero gives someone a place to begin. Sim Warehouse puts assets and simulations into an inspectable context. Church on the Air uses named material and review decisions in production. Worldwright explores how named places, relationships and features can be composed into a world.</p><dl><dt>What carries forward</dt><dd>The place or asset identity, the context that gives it meaning, and the decision the receiving application must make.</dd><dt>Evidence and scope</dt><dd>The case studies give the scope of the retained checks, including the limits of the rendering and production paths.</dd></dl><p class="src2"><a href="applications-technical.html#app-ground-zero">Ground Zero</a> · <a href="applications-technical.html#app-sim-warehouse">Sim Warehouse</a> · <a href="applications-technical.html#app-church-on-the-air">Church on the Air</a> · <a href="applications-technical.html#app-worldwright">Worldwright Unified</a></p></article><article class="case-study" id="suite-service"><h3>From a service request to a decision someone owns</h3><p>SuperCRM records who made the request and what they need. Harborboard gives the work a place to be assigned and followed. A steward handover asks what another person would need to inspect the record, act on it, and recover if something goes wrong.</p><dl><dt>What carries forward</dt><dd>The request, the relevant source, the person responsible for deciding, and any question that remains open.</dd><dt>Evidence and scope</dt><dd>This is a proposed workflow for a generic service request.</dd></dl><p class="src2"><a href="applications-technical.html#app-super-crm">SuperCRM</a> · <a href="applications-technical.html#app-harborboard">Harborboard</a> · <a href="applications-technical.html#app-steward-handover">Steward handover</a></p></article><article class="case-study" id="suite-care"><h3>From an offer of help to a result someone can check</h3><p>Temple3 supplies witnessed transitions. FKC explores how that discipline can bound agent work, and AI Care asks whether the person receiving help retains a meaningful choice. Claimipedia makes claims and their grounds available for inspection. The Field and Kingdom explore how those questions arise in households and communities.</p><dl><dt>What carries forward</dt><dd>The granted scope, the witnessed effect, any refusal, and the evidence people need to correct the record.</dd><dt>Evidence and scope</dt><dd>The proofs cover specific rules for credit, witness independence and handover. Wider safety and flourishing claims remain open to testing.</dd></dl><p class="src2"><a href="applications-technical.html#app-temple3">Temple3</a> · <a href="applications-technical.html#app-fkc">FKC</a> · <a href="applications-technical.html#app-ai-care">AI Care</a> · <a href="applications-technical.html#app-claimipedia">Claimipedia</a> · <a href="applications-technical.html#app-the-field">The Field</a> · <a href="applications-technical.html#app-kingdom">Kingdom</a></p></article>
+<nav aria-label="Continue exploring" class="reading-links"><ul><li><a href="method-technical.html#s-authoring">How do you author an application this way?</a></li><li><a href="care-technical.html#s-church-ai-handover">Follow one handover from rehearsal to review</a></li></ul></nav>
 <p class="src2"><a href="applications.html">Full application catalogue</a></p>
-
 
 </main>
 <footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
-function openLinkedSection() {
+function followMethodLink() {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.classList.contains('moved-anchor')) {
     location.replace(target.querySelector('a').href);
     return;
   }
   const disclosure = target?.closest('details.app, details.home-reading');
-  if (disclosure && !disclosure.open) {
+  if (!disclosure) return;
+  if (!disclosure.open) {
     disclosure.open = true;
     if (disclosure !== target) target.scrollIntoView();
   }
 }
-openLinkedSection();
-window.addEventListener('hashchange', openLinkedSection);
+followMethodLink();
+window.addEventListener('hashchange', followMethodLink);
 </script>
 </body>
 </html>

@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Public Trail and References · Hope is here</title>
-<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Hope is here">
-<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="description">
+<meta content="website" property="og:type">
+<meta content="Hope is here" property="og:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." property="og:description">
 <meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/public-work-technical.html">
-<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@TanksAaron">
-<meta name="twitter:creator" content="@TanksAaron">
-<meta name="twitter:title" content="Hope is here">
-<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="A bright star over a hillside town with amber-lit windows at dawn" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@TanksAaron" name="twitter:site">
+<meta content="@TanksAaron" name="twitter:creator">
+<meta content="Hope is here" name="twitter:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="twitter:description">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" name="twitter:image">
 <link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/public-work-technical.html">
 <style>
 @font-face{font-family:Allura;src:url("fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -106,6 +106,27 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
 .walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
+.retention-reasons{list-style:none;margin:0;padding:0}
+.retention-reasons>li+li{margin-top:.7rem}
+.retention-path{list-style:none;margin:.2rem 0 0 .25rem;padding:0 0 0 .7rem;border-left:2px solid var(--line)}
+.retention-path li{overflow-wrap:anywhere}
+.retention-path li span{display:block;color:var(--dim);font-size:.83em}
+.trace-diagram{margin:1.2rem 0 1.5rem}
+.trace-diagram figcaption{margin-bottom:.55rem;color:var(--ink);font-weight:600}
+.trace-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;list-style:none;padding:0;margin:0}
+.trace-flow li{position:relative;min-width:0;border:1px solid var(--line);border-radius:8px;padding:.65rem;background:var(--card);overflow-wrap:anywhere}
+.trace-flow li a{font-weight:600}
+.trace-flow li div{margin-top:.3rem;font-size:.83rem}
+.trace-flow li+li::before{content:"";position:absolute;left:-1rem;top:1.1rem;width:.55rem;height:.55rem;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+.trace-timeline{table-layout:fixed;font:400 .88rem/1.4 system-ui,sans-serif}
+.trace-timeline th:first-child{width:34%}
+.trace-timeline tbody th{color:var(--ink);text-transform:none;letter-spacing:normal;background:none}
+.trace-timeline th,.trace-timeline td{overflow-wrap:anywhere}
+.trace-timeline td,.trace-timeline thead th:not(:first-child){text-align:center;padding:.48rem .28rem}
+.trace-timeline td{border-left:1px solid var(--line)}
+.trace-timeline thead span:first-child{color:var(--dim);margin-right:.14rem}
+.trace-stage-mark{display:block;border-radius:4px;padding:.22rem .15rem;background:rgba(231,196,107,.14);color:var(--gold);text-decoration:underline}
+.trace-stage-compact{display:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -150,7 +171,13 @@ tr:last-child td{border-bottom:0}
 nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:650px){
+  .trace-flow{grid-template-columns:minmax(0,1fr)}
+  .trace-flow li+li::before{left:1.1rem;top:-1rem;transform:rotate(135deg)}
+}
 @media (max-width:480px){
+  .trace-stage-label{display:none}
+  .trace-stage-compact{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .walkthrough-table{overflow:visible}
   .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
   .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -166,30 +193,27 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<nav class="toc" aria-label="Main navigation"><ul>
+<nav aria-label="Main navigation" class="toc"><ul>
 <li><a href="index.html#questions">Questions</a></li><li><a href="theory.html">Theory</a></li><li><a href="authoring.html">Authoring</a></li><li><a href="assurance.html" class="nav-section">Assurance</a></li><li><a href="why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Public Trail and References</h1></header>
+
 <main id="main-content" tabindex="-1">
 
-<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="public-work.html">Back to the plain-language overview</a></li><li><a href="source.html#source-theory%2Fevidence.xml">Inspect the records behind the links</a></li></ul></nav>
-<section aria-labelledby="s-project-origins">
-<h2 id="s-project-origins">Trace where the work came from</h2>
-<h3>Commitment</h3>
-<p>Keep dated source links, distinguish early wording from later revisions, credit contributors, and link to inspectable artifacts where they exist. Label an announcement as an announcement.</p>
-<h3>What we can show today</h3>
-<p>The published source trail identifies dated geometry, Monster Hunt and December posts. It links the December thesis to the theory and the Lean announcement to a specific care-credit result readers can inspect.</p>
-<ul><li><a href="public-work-technical.html#s-public-evidence">Browse the dated source trail</a></li></ul>
-<h3>What still needs work</h3>
-<p>Fill the gaps where contributing work or revisions lack a public artifact, and preserve a trace when earlier links or source records change.</p>
-</section>
+
+    <nav aria-label="Reading depth" class="page-menu">
+      <ul>
+        <li>
+          <a href="public-work.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-theory%2Fevidence.xml">Inspect the records behind the links</a>
+        </li>
+      </ul>
+    </nav>
+<section aria-labelledby="s-project-origins"><h2 id="s-project-origins">Trace where the work came from</h2><h3>Commitment</h3><p>Keep dated source links, distinguish early wording from later revisions, credit contributors, and link to inspectable artifacts where they exist. Label an announcement as an announcement.</p><h3>What we can show today</h3><p>The published source trail identifies dated geometry, Monster Hunt and December posts. It links the December thesis to the theory and the Lean announcement to a specific care-credit result readers can inspect.</p><ul><li><a href="public-work-technical.html#s-public-evidence">Browse the dated source trail</a></li></ul><h3>What still needs work</h3><p>Fill the gaps where contributing work or revisions lack a public artifact, and preserve a trace when earlier links or source records change.</p></section>
 <h2 id="s-public-evidence">The public trail on X</h2><p>These posts record when Aaron framed a question, invited participation, published a thesis or announced formal work. Follow the companion artifacts to inspect the work behind an announcement where available.</p>
-<ul class="refs"><li id="milestone-geometric-crystals"><b>Early geometric research</b> · 5 April 2026<br>A retained browser record traces an early geometric-crystals post. Spin23 is the companion research corpus for the geometry programme.
-<div class="src2"><a href="https://x.com/TanksAaron/status/2040761034223620136">Post on X</a> · <a href="https://github.com/aaron-alderman/spin23-relational-geometry">Spin23: the admissibility frontier</a></div></li><li id="milestone-monster-hunt"><b>Invitation to the Monster Hunt</b> · 27 October 2026<br>Aaron invited others into the research hunt. The accompanying site is a map of candidates to build, test, reproduce or rule out.
-<div class="src2"><a href="https://x.com/TanksAaron/status/2114944176295116977">Post on X</a> · <a href="https://aaron-alderman.github.io/halloween-monster-hunt/">Halloween Monster Hunt</a></div></li><li id="milestone-hope"><b>Hope is here</b> · 9 December 2026<br>The public post supplied the phrase and visual inspiration for this project.
-<div class="src2"><a href="https://x.com/TanksAaron/status/2130670658652934360">Post on X</a></div></li><li id="milestone-thesis"><b>The Relational Field Theory of Human Flourishing</b> · 15 December 2026<br>Aaron’s pinned X post presents the central thesis as a proposed account of relationships at several scales. The theory page describes the claims and their tests.
-<div class="src2"><a href="https://x.com/TanksAaron/status/2132807804734062768">Post on X</a></div></li><li id="milestone-lean"><b>Lean work announced</b> · 19 December 2026<br>The post records an announcement. The care-credit entry below gives an example of a scoped formal result with its Lean references.
-<div class="src2"><a href="https://x.com/TanksAaron/status/2134315736831287411">Post on X</a> · <a href="evidence-technical.html#proof-care-credit">Care earns one credit in the relationship where it was observed</a></div></li></ul>
+<ul class="refs"><li id="milestone-geometric-crystals"><b>Early geometric research</b> · 5 April 2026<br>A retained browser record traces an early geometric-crystals post. Spin23 is the companion research corpus for the geometry programme.<div class="src2"><a href="https://x.com/TanksAaron/status/2040761034223620136">Post on X</a> · <a href="https://github.com/aaron-alderman/spin23-relational-geometry">Spin23: the admissibility frontier</a></div></li><li id="milestone-monster-hunt"><b>Invitation to the Monster Hunt</b> · 27 October 2026<br>Aaron invited others into the research hunt. The accompanying site is a map of candidates to build, test, reproduce or rule out.<div class="src2"><a href="https://x.com/TanksAaron/status/2114944176295116977">Post on X</a> · <a href="https://aaron-alderman.github.io/halloween-monster-hunt/">Halloween Monster Hunt</a></div></li><li id="milestone-hope"><b>Hope is here</b> · 9 December 2026<br>The public post supplied the phrase and visual inspiration for this project.<div class="src2"><a href="https://x.com/TanksAaron/status/2130670658652934360">Post on X</a></div></li><li id="milestone-thesis"><b>The Relational Field Theory of Human Flourishing</b> · 15 December 2026<br>Aaron’s pinned X post presents the central thesis as a proposed account of relationships at several scales. The theory page describes the claims and their tests.<div class="src2"><a href="https://x.com/TanksAaron/status/2132807804734062768">Post on X</a></div></li><li id="milestone-lean"><b>Lean work announced</b> · 19 December 2026<br>The post records an announcement. The care-credit entry below gives an example of a scoped formal result with its Lean references.<div class="src2"><a href="https://x.com/TanksAaron/status/2134315736831287411">Post on X</a> · <a href="evidence-technical.html#proof-care-credit">Care earns one credit in the relationship where it was observed</a></div></li></ul>
 
 <h2 id="references">References</h2>
 <h3>Direct references</h3>
@@ -197,27 +221,27 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 <h3>Aaron's work</h3>
 <ul class="refs"><li><b><a href="https://x.com/TanksAaron/status/2132807804734062768">Main thesis (Key 1)</a></b><br>The Relational Field Theory of Human Flourishing, 15 December 2026.<div class="u">https://x.com/TanksAaron/status/2132807804734062768</div></li><li><b><a href="https://x.com/TanksAaron/status/2130670658652934360">Hope is here (Key 2)</a></b><br>The 9 December 2026 post that inspired the new site artwork.<div class="u">https://x.com/TanksAaron/status/2130670658652934360</div></li><li><b><a href="https://x.com/TanksAaron">Aaron on X</a></b><br>Dad, Dev, Sim, Crypto, Physics, AI. Love + Boundaries + Power serves.<div class="u">https://x.com/TanksAaron</div></li><li><b><a href="https://aaronalderman.com">aaronalderman.com</a></b><br>Inside the mind of a modern-day sourcerer.<div class="u">https://aaronalderman.com</div></li><li><b><a href="https://github.com/aaron-alderman">Aaron on GitHub</a></b><div class="u">https://github.com/aaron-alderman</div></li><li><b><a href="https://github.com/aaron-alderman/spin23-relational-geometry">Spin23: the admissibility frontier</a></b><br>The physics programme this theory's admission loop comes from; its corpus links are harvested into theory/links.rel.<div class="u">https://github.com/aaron-alderman/spin23-relational-geometry</div></li><li><b><a href="https://github.com/aaron-alderman/temple3">Temple3</a></b><br>The Rust library and CLI for witnessed state transitions.<div class="u">https://github.com/aaron-alderman/temple3</div></li><li><b><a href="https://aaron-alderman.github.io/spin23-relational-geometry/">Relational Geometry Programme (site)</a></b><div class="u">https://aaron-alderman.github.io/spin23-relational-geometry/</div></li><li><b><a href="https://aaron-alderman.github.io/halloween-monster-hunt/">Halloween Monster Hunt</a></b><br>The open research map: take one carrier, theorem or experiment; prove it, build it, reproduce it or kill it.<div class="u">https://aaron-alderman.github.io/halloween-monster-hunt/</div></li><li><b><a href="https://x.com/TanksAaron/status/2114944176295116977">Come Join the Monster Hunt</a></b><br>Aaron's public invitation, 27 October 2026.<div class="u">https://x.com/TanksAaron/status/2114944176295116977</div></li><li><b><a href="https://www.linkedin.com/in/aaron-alderman/">Aaron on LinkedIn</a></b><div class="u">https://www.linkedin.com/in/aaron-alderman/</div></li><li><b><a href="https://worldwright.io/">Worldwright</a></b><div class="u">https://worldwright.io/</div></li><li><b><a href="https://github.com/sourcerytech">sourcerytech on GitHub</a></b><br>SourceryOS, Claimipedia and the programme algebra repositories cited by the corpus.<div class="u">https://github.com/sourcerytech</div></li></ul>
 <h3>Cited by the Spin23 corpus</h3>
-<p>1,603 external links from 272 hosts, harvested from spin23-relational-geometry@c5e57aa into <a href="source.html#source-theory%2Flinks.rel">theory/links.rel</a>. The most cited hosts:</p>
-<div class="hosts"><div><span>arxiv.org</span> 738</div><div><span>doi.org</span> 284</div><div><span>github.com</span> 40</div><div><span>www.nature.com</span> 33</div><div><span>pubmed.ncbi.nlm.nih.gov</span> 28</div><div><span>pmc.ncbi.nlm.nih.gov</span> 25</div><div><span>journals.aps.org</span> 24</div><div><span>x.com</span> 13</div><div><span>vizier.cds.unistra.fr</span> 11</div><div><span>link.springer.com</span> 10</div><div><span>brauer.maths.qmul.ac.uk</span> 9</div><div><span>www.biblegateway.com</span> 9</div><div><span>www.math.rwth-aachen.de</span> 9</div><div><span>academic.oup.com</span> 8</div><div><span>uu.open.care.snd.se</span> 8</div><div><span>www.nu-fit.org</span> 8</div><div><span>zenodo.org</span> 8</div><div><span>aaronalderman.com</span> 6</div><div><span>journals.sagepub.com</span> 5</div><div><span>pdg.lbl.gov</span> 5</div><div><span>service.earthscope.org</span> 5</div><div><span>aeraweb.org</span> 4</div><div><span>gea.esac.esa.int</span> 4</div><div><span>pbs.twimg.com</span> 4</div><div><span>plato.stanford.edu</span> 4</div><div><span>tex.stackexchange.com</span> 4</div><div><span>classic.net.bible.org</span> 3</div><div><span>dlmf.nist.gov</span> 3</div><div><span>link.aps.org</span> 3</div><div><span>pangea.stanford.edu</span> 3</div></div>
+<p>1,603 external links from 272 hosts, harvested from spin23-relational-geometry@c5e57aa into <a href="source.html#source-theory%2Flinks.rel">theory/links.rel</a>. The most cited hosts:</p><div class="hosts"><div><span>arxiv.org</span> 738</div><div><span>doi.org</span> 284</div><div><span>github.com</span> 40</div><div><span>www.nature.com</span> 33</div><div><span>pubmed.ncbi.nlm.nih.gov</span> 28</div><div><span>pmc.ncbi.nlm.nih.gov</span> 25</div><div><span>journals.aps.org</span> 24</div><div><span>x.com</span> 13</div><div><span>vizier.cds.unistra.fr</span> 11</div><div><span>link.springer.com</span> 10</div><div><span>brauer.maths.qmul.ac.uk</span> 9</div><div><span>www.biblegateway.com</span> 9</div><div><span>www.math.rwth-aachen.de</span> 9</div><div><span>academic.oup.com</span> 8</div><div><span>uu.open.care.snd.se</span> 8</div><div><span>www.nu-fit.org</span> 8</div><div><span>zenodo.org</span> 8</div><div><span>aaronalderman.com</span> 6</div><div><span>journals.sagepub.com</span> 5</div><div><span>pdg.lbl.gov</span> 5</div><div><span>service.earthscope.org</span> 5</div><div><span>aeraweb.org</span> 4</div><div><span>gea.esac.esa.int</span> 4</div><div><span>pbs.twimg.com</span> 4</div><div><span>plato.stanford.edu</span> 4</div><div><span>tex.stackexchange.com</span> 4</div><div><span>classic.net.bible.org</span> 3</div><div><span>dlmf.nist.gov</span> 3</div><div><span>link.aps.org</span> 3</div><div><span>pangea.stanford.edu</span> 3</div></div>
 
 
 </main>
 <footer>Hope is here · <a href="glossary.html">Glossary</a> · <a href="stewardship.html">Credits and licence</a> · <a href="source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
-function openLinkedSection() {
+function followMethodLink() {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.classList.contains('moved-anchor')) {
     location.replace(target.querySelector('a').href);
     return;
   }
   const disclosure = target?.closest('details.app, details.home-reading');
-  if (disclosure && !disclosure.open) {
+  if (!disclosure) return;
+  if (!disclosure.open) {
     disclosure.open = true;
     if (disclosure !== target) target.scrollIntoView();
   }
 }
-openLinkedSection();
-window.addEventListener('hashchange', openLinkedSection);
+followMethodLink();
+window.addEventListener('hashchange', followMethodLink);
 </script>
 </body>
 </html>

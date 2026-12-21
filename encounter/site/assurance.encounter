@@ -1,0 +1,113 @@
+process-module "temple/surface-process-module/1"
+
+process site.lower:
+  let lower = $eventInput.lower
+  assert includes(list("assurance.raw", "assurance.content", "site.publication", "site.layout"), $lower)
+    otherwise "Unknown Assurance XML projection"
+  when eq($lower, "assurance.raw"):
+    let result = $eventInput.node
+  when eq($lower, "assurance.content"):
+    port kernel.invoke { query = "assurance.content"; input = $eventInput } → result
+  when eq($lower, "site.publication"):
+    let node = $eventInput.node
+    when eq($node.name, "a"):
+      let routes = filter($eventInput.scope.destinations, "route", eq($route.s, $node.attrs.href))
+      assert not(some($routes, "route", not(eq($route.o, at(at($routes, 0), "o")))))
+        otherwise "A publication link has conflicting destinations"
+      when not(eq(count($routes), 0)):
+        let route = at($routes, 0)
+        let node = { name = "a"; attrs = { href = $route.o }; children = $node.children }
+    port kernel.invoke { query = "site.publication"; input = { node = $node } } → result
+  when eq($lower, "site.layout"):
+    port kernel.invoke { query = "site.layout"; input = $eventInput } → result
+
+process assurance.content:
+  let node = $eventInput.node
+  let scope = $eventInput.scope
+  let name = $node.name
+  when eq($name, "publication-ref"):
+    let found = filter($scope.publications, "section", and(eq(at(at($section, "tag"), "name"), "section"),
+      some($section.attrs, "attr", and(eq($attr.name, "aria-labelledby"), eq($attr.value, $node.attrs.ref)))))
+    assert eq(count($found), 1)
+      otherwise "An Assurance publication reference must name one document"
+    let result = at($found, 0)
+  when includes(list("section-ref", "reader-ref", "guarantee-ref"), $name):
+    let input = { rows = $scope.rows; id = $node.attrs.ref }
+    call corpus.record
+    let record = $result
+    when eq($name, "section-ref"):
+      let input = { name = "h2"; attrs = { id = $record.attrs.id }; children = list($record.attrs.title) }
+      call site.element
+      let heading = $result
+      let input = $record
+      call corpus.paragraphs
+      let result = list($heading, $result)
+    when eq($name, "reader-ref"):
+      let input = $record
+      call corpus.reader
+    when eq($name, "guarantee-ref"):
+      let input = { record = $record; rows = $scope.rows }
+      call corpus.guarantee
+  when eq($name, "proof-catalogue"):
+    let input = { rows = $scope.rows; sources = $scope.proofSources; handoverLinks = $node.children }
+    call assurance.proofCatalogue
+  when eq($name, "public-milestones"):
+    let input = $scope.rows
+    call assurance.milestones
+  when eq($name, "reference-list"):
+    let input = { rows = $scope.rows; group = $node.attrs.group }
+    call assurance.references
+  when eq($name, "corpus-summary"):
+    let input = $scope.metrics.corpus
+    call assurance.corpusSummary
+  when eq($name, "verification-facts"):
+    let input = $scope.metrics
+    call assurance.verification
+  when eq($name, "lean-version"):
+    let result = $scope.metrics.lean
+  when not(includes(list("publication-ref", "section-ref", "reader-ref", "guarantee-ref", "proof-catalogue",
+    "public-milestones", "reference-list", "corpus-summary", "verification-facts", "lean-version"), $name)):
+    let input = $node
+    call site.element
+
+process cli.main:
+  port application.data { name = "assurance-records" } → dataset
+  let records = filter($dataset, "row", eq($row.pol, "is"))
+  let base = at(filter($records, "row", and(eq($row.s, "site"), eq($row.p, "base"))), 0)
+  let sources = filter($records, "row", and(eq($row.s, "assurance"), eq($row.p, "source")))
+  let kinds = list("section", "readerEntry", "readerGuarantee", "proofClaim", "reference", "publicMilestone")
+  fold $sources as source; rows starts list():
+    let input = { lower = "assurance.raw"; path = $source.o; scope = {} }
+    call site.readXml
+    yield append($rows, filter($result.children, "row", includes($kinds, at($row, "name")))) → rows
+  let publicationSources = filter($records, "row", and(eq($row.s, "assurance"), eq($row.p, "publication")))
+  let destinations = filter($records, "row", eq($row.p, "target"))
+  fold $publicationSources as source; rendered starts list():
+    let input = { lower = "site.publication"; path = $source.o; scope = { destinations = $destinations } }
+    call site.readXml
+    yield append($rendered, $result.children) → publications
+  call assurance.metrics
+  let scope = { rows = $rows; publications = $publications; metrics = $result;
+    proofSources = filter($records, "row", eq($row.p, "proofSource")) }
+  let input = { lower = "assurance.content"; path = "theory/assurance-pages.xml"; scope = $scope }
+  call site.readXml
+  let pages = filter($result.children, "page", eq(at(at($page, "tag"), "name"), "page"))
+  assert eq(count($pages), 9)
+    otherwise "Expected the nine Assurance routes"
+  each $pages as page:
+    let input = { node = $page; key = "file" }
+    call site.attr
+    let file = $result
+    port text.matches { value = $file; pattern = "^(assurance|verification|captures|(evidence|public-work|stewardship)(-technical)?)\\.html$" } → valid
+    assert $valid
+      otherwise "Unsupported Assurance page route"
+    let input = { node = $page; key = "title" }
+    call site.attr
+    let title = $result
+    let input = { records = $records; file = $file }
+    call site.legacy
+    let input = { file = $file; root = ""; title = $title; content = $page.children; legacy = $result;
+      primaryGroup = if(includes(list("stewardship.html", "stewardship-technical.html"), $file), "", "assurance.html");
+      hideAuthoringMenu = true; path = concat("out/", $file); url = concat($base.o, $file) }
+    call site.write
+  let result = "Rendered all nine Assurance routes from XML and REL"

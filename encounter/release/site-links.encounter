@@ -1,0 +1,112 @@
+process-module "temple/surface-process-module/1"
+
+# Decode HTML references once, before splitting the URL. Use the same named
+# references as the source catalogue and preserve literal percent signs until
+# the URI component decoder sees them.
+process siteLinks.markup:
+  let entities = { amp = "&"; lt = "<"; gt = ">"; quot = "\""; apos = "'"; "#39" = "'"; "#x27" = "'" }
+  port text.split { value = $input; pattern = "&(amp|lt|gt|quot|apos|#39|#x27);" } → pieces
+  fold $pieces as piece; state starts { value = ""; entity = false }:
+    let value = if($state.entity, at($entities, $piece), $piece)
+    yield { value = concat($state.value, $value); entity = not($state.entity) } → decoded
+  let result = $decoded.value
+
+process siteLinks.hexUnit:
+  fold list(4096, 256, 16, 1) as base; state starts { digits = ""; value = $input }:
+    port number.calculate { operation = "divide"; values = list($state.value, $base) } → number
+    port number.calculate { operation = "floor"; values = list($number) } → digit
+    port number.calculate { operation = "remainder"; values = list($state.value, $base) } → rest
+    yield { digits = concat($state.digits, at("0123456789abcdef", $digit)); value = $rest } → encoded
+  let result = concat("\\u", $encoded.digits)
+
+process siteLinks.scalar:
+  let code = $input
+  port number.calculate { operation = "less"; values = list($code, 65536) } → basic
+  when $basic:
+    call siteLinks.hexUnit
+  when not($basic):
+    let offset = add($code, -65536)
+    port number.calculate { operation = "divide"; values = list($offset, 1024) } → upper
+    port number.calculate { operation = "floor"; values = list($upper) } → high
+    port number.calculate { operation = "remainder"; values = list($offset, 1024) } → low
+    let input = add(55296, $high)
+    call siteLinks.hexUnit
+    let first = $result
+    let input = add(56320, $low)
+    call siteLinks.hexUnit
+    let result = concat($first, $result)
+  port json.parse { text = concat("\"", $result, "\"") } → result
+
+process siteLinks.uri:
+  let result = $input
+  when includes($input, "%"):
+    port text.matchAll { value = $input; pattern = "%[0-9a-fA-F]{2}|%|[^%]+" } → tokens
+    fold $tokens as token; state starts { value = ""; remaining = 0; code = 0; minimum = 0 }:
+      let word = $token.text
+      let next = $state
+      when not(eq(at($word, 0), "%")):
+        assert eq($state.remaining, 0)
+          otherwise "Incomplete UTF-8 escape in local link"
+        let next = { value = concat($state.value, $word); remaining = 0; code = 0; minimum = 0 }
+      when eq(at($word, 0), "%"):
+        assert eq(count($word), 3)
+          otherwise "Malformed percent escape in local link"
+        port text.slice { value = $word; start = 1 } → digits
+        port number.parse { value = $digits; radix = 16 } → byte
+        port number.calculate { operation = "less"; values = list($byte, 128) } → ascii
+        when eq($state.remaining, 0):
+          when $ascii:
+            let input = $byte
+            call siteLinks.scalar
+            let next = { value = concat($state.value, $result); remaining = 0; code = 0; minimum = 0 }
+          when not($ascii):
+            port number.calculate { operation = "less"; values = list($byte, 194) } → tooLow
+            port number.calculate { operation = "greater"; values = list($byte, 244) } → tooHigh
+            assert not(or($tooLow, $tooHigh))
+              otherwise "Invalid UTF-8 lead byte in local link"
+            port number.calculate { operation = "less"; values = list($byte, 224) } → two
+            port number.calculate { operation = "less"; values = list($byte, 240) } → three
+            let next = { value = $state.value; remaining = if($two, 1, if($three, 2, 3));
+              code = if($two, add($byte, -192), if($three, add($byte, -224), add($byte, -240)));
+              minimum = if($two, 128, if($three, 2048, 65536)) }
+        when not(eq($state.remaining, 0)):
+          port number.calculate { operation = "less"; values = list($byte, 192) } → continuation
+          assert and(not($ascii), $continuation)
+            otherwise "Invalid UTF-8 continuation byte in local link"
+          port number.calculate { operation = "multiply"; values = list($state.code, 64) } → shifted
+          let code = add(add($shifted, $byte), -128)
+          let remaining = add($state.remaining, -1)
+          let next = { value = $state.value; remaining = $remaining; code = $code; minimum = $state.minimum }
+          when eq($remaining, 0):
+            port number.calculate { operation = "less"; values = list($code, $state.minimum) } → overlong
+            port number.calculate { operation = "greater"; values = list($code, 1114111) } → high
+            port number.calculate { operation = "greaterEqual"; values = list($code, 55296) } → above
+            port number.calculate { operation = "lessEqual"; values = list($code, 57343) } → below
+            assert not(or($overlong, $high, and($above, $below)))
+              otherwise "Invalid UTF-8 code point in local link"
+            let input = $code
+            call siteLinks.scalar
+            let next = { value = concat($state.value, $result); remaining = 0; code = 0; minimum = 0 }
+      yield $next → decoded
+    assert eq($decoded.remaining, 0)
+      otherwise "Incomplete UTF-8 escape in local link"
+    let result = $decoded.value
+
+# Resolve against the route's directory using slash-separated components.
+# The linked stack preserves root escapes instead of silently clamping them.
+process siteLinks.resolve:
+  let route = $input.route
+  let target = $input.target
+  let result = { path = $route; inside = true }
+  when not(eq($target, "")):
+    port text.replace { value = $route; pattern = "[^/]+$"; replacement = "" } → directory
+    port text.split { value = concat($directory, $target); pattern = "/" } → parts
+    fold $parts as part; state starts { top = null; escaped = false }:
+      let next = $state
+      when eq($part, ".."):
+        let next = { top = at($state.top, "parent"); escaped = or($state.escaped, eq($state.top, null)) }
+      when not(includes(list("", ".", ".."), $part)):
+        let path = if($state.top, concat($state.top.path, "/", $part), $part)
+        let next = { top = { path = $path; parent = $state.top }; escaped = $state.escaped }
+      yield $next → normalized
+    let result = { path = if($normalized.top, $normalized.top.path, ""); inside = not($normalized.escaped) }

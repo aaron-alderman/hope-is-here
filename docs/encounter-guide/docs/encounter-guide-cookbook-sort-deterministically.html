@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Sort deterministically · Hope is here</title>
-<meta name="description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Hope is here">
-<meta property="og:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="description">
+<meta content="website" property="og:type">
+<meta content="Hope is here" property="og:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." property="og:description">
 <meta property="og:url" content="https://aaron-alderman.github.io/hope-is-here/encounter-guide/docs/encounter-guide-cookbook-sort-deterministically.html">
-<meta property="og:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A bright star over a hillside town with amber-lit windows at dawn">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@TanksAaron">
-<meta name="twitter:creator" content="@TanksAaron">
-<meta name="twitter:title" content="Hope is here">
-<meta name="twitter:description" content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing.">
-<meta name="twitter:image" content="https://aaron-alderman.github.io/hope-is-here/social.jpg">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="A bright star over a hillside town with amber-lit windows at dawn" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@TanksAaron" name="twitter:site">
+<meta content="@TanksAaron" name="twitter:creator">
+<meta content="Hope is here" name="twitter:title">
+<meta content="Explore a proposed “theory of everything”, a physics programme, an operating system, and tools for authoring and inspectable AI. Follow how radical kenosis connects the work and its hope for human flourishing." name="twitter:description">
+<meta content="https://aaron-alderman.github.io/hope-is-here/social.jpg" name="twitter:image">
 <link rel="canonical" href="https://aaron-alderman.github.io/hope-is-here/encounter-guide/docs/encounter-guide-cookbook-sort-deterministically.html">
 <style>
 @font-face{font-family:Allura;src:url("../../fonts/Allura-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -106,6 +106,27 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(231,196,107,.06)}
 .walkthrough-table tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-transform:none;background:none}
+.retention-reasons{list-style:none;margin:0;padding:0}
+.retention-reasons>li+li{margin-top:.7rem}
+.retention-path{list-style:none;margin:.2rem 0 0 .25rem;padding:0 0 0 .7rem;border-left:2px solid var(--line)}
+.retention-path li{overflow-wrap:anywhere}
+.retention-path li span{display:block;color:var(--dim);font-size:.83em}
+.trace-diagram{margin:1.2rem 0 1.5rem}
+.trace-diagram figcaption{margin-bottom:.55rem;color:var(--ink);font-weight:600}
+.trace-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;list-style:none;padding:0;margin:0}
+.trace-flow li{position:relative;min-width:0;border:1px solid var(--line);border-radius:8px;padding:.65rem;background:var(--card);overflow-wrap:anywhere}
+.trace-flow li a{font-weight:600}
+.trace-flow li div{margin-top:.3rem;font-size:.83rem}
+.trace-flow li+li::before{content:"";position:absolute;left:-1rem;top:1.1rem;width:.55rem;height:.55rem;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+.trace-timeline{table-layout:fixed;font:400 .88rem/1.4 system-ui,sans-serif}
+.trace-timeline th:first-child{width:34%}
+.trace-timeline tbody th{color:var(--ink);text-transform:none;letter-spacing:normal;background:none}
+.trace-timeline th,.trace-timeline td{overflow-wrap:anywhere}
+.trace-timeline td,.trace-timeline thead th:not(:first-child){text-align:center;padding:.48rem .28rem}
+.trace-timeline td{border-left:1px solid var(--line)}
+.trace-timeline thead span:first-child{color:var(--dim);margin-right:.14rem}
+.trace-stage-mark{display:block;border-radius:4px;padding:.22rem .15rem;background:rgba(231,196,107,.14);color:var(--gold);text-decoration:underline}
+.trace-stage-compact{display:none}
 tr:last-child td{border-bottom:0}
 .care-comparison{table-layout:fixed}
 .care-comparison th{font-size:13px;text-transform:none;letter-spacing:normal}
@@ -150,7 +171,13 @@ tr:last-child td{border-bottom:0}
 nav.toc [aria-current],nav.toc .nav-section,.page-menu [aria-current]{color:var(--gold);text-decoration:underline}
 footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif;padding:30px 20px 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){body{font-size:16px}nav.toc{position:relative}.home-path-grid,.question-groups{grid-template-columns:minmax(0,1fr)}.hero{object-position:47% 42%}.stewardship{padding:18px}[id]{scroll-margin-top:12px}}
+@media (max-width:650px){
+  .trace-flow{grid-template-columns:minmax(0,1fr)}
+  .trace-flow li+li::before{left:1.1rem;top:-1rem;transform:rotate(135deg)}
+}
 @media (max-width:480px){
+  .trace-stage-label{display:none}
+  .trace-stage-compact{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .walkthrough-table{overflow:visible}
   .walkthrough-table table,.walkthrough-table tbody,.walkthrough-table tbody tr,.walkthrough-table tbody th,.walkthrough-table td{display:block}
   .walkthrough-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -171,21 +198,18 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<nav class="toc" aria-label="Main navigation"><ul>
+<nav aria-label="Main navigation" class="toc"><ul>
 <li><a href="../../index.html#questions">Questions</a></li><li><a href="../../theory.html">Theory</a></li><li><a href="../../authoring.html" class="nav-section">Authoring</a></li><li><a href="../../assurance.html">Assurance</a></li><li><a href="../../why.html">About</a></li>
 </ul></nav>
 <header class="lead"><h1 class="paper-title">Sort deterministically</h1></header>
+
 <main id="main-content" tabindex="-1">
-<nav class="page-menu" aria-label="Authoring sections"><ul><li><a href="../../authoring.html">Authoring overview</a></li><li><a href="../../authoring-introduction.html">Introduction to Authoring</a></li><li><a href="../../authoring-languages.html">Encounter, XML, REL and Lean</a></li><li><a href="../../applications.html">Application Suite</a></li></ul></nav>
-<div class="guide-chapter">
-<p class="src2"><a href="encounter-guide.html">Encounter Language Guide</a> · <a href="../help/encounter-guide-cookbook-sort-deterministically.xml" download>Download chapter XML</a></p>
-<nav class="page-menu" aria-label="On this page"><ul><li><a href="#pattern">Pattern</a></li><li><a href="#capabilities">Required host capabilities</a></li><li><a href="#example-v2">Run the Encounter /2 example</a></li><li><a href="#related">Related recipes</a></li></ul></nav>
-<section id="pattern">
+<nav aria-label="Authoring sections" class="page-menu"><ul><li><a href="../../authoring.html">Authoring overview</a></li><li><a href="../../authoring-introduction.html">Introduction to Authoring</a></li><li><a href="../../authoring-languages.html">Encounter, XML, REL and Lean</a></li><li><a href="../../applications.html">Application Suite</a></li></ul></nav>
+<div class="guide-chapter"><p class="src2"><a href="encounter-guide.html">Encounter Language Guide</a> · <a href="../help/encounter-guide-cookbook-sort-deterministically.xml" download="">Download chapter XML</a></p><nav class="page-menu" aria-label="On this page"><ul><li><a href="#pattern">Pattern</a></li><li><a href="#capabilities">Required host capabilities</a></li><li><a href="#example-v2">Run the Encounter /2 example</a></li><li><a href="#related">Related recipes</a></li></ul></nav><section id="pattern">
     <h2>Pattern</h2>
     <p>Define a tie-breaker for rows that share a sort key.</p>
     <p>Order by numeric priority, then by text id. The example selects the next row with a fold, removes it by unique id, and repeats. This small-list algorithm scans the remaining rows on each pass.</p>
-  </section>
-<section id="capabilities">
+  </section><section id="capabilities">
     <h2>Required host capabilities</h2>
     <div class="table"><table>
       <thead>
@@ -208,8 +232,7 @@ footer{text-align:center;color:var(--dim);font:500 13px/1.6 system-ui,sans-serif
         </tr>
       </tbody>
     </table></div>
-  </section>
-<section id="example-v2">
+  </section><section id="example-v2">
     <h2>Run the Encounter /2 example</h2>
     <p>Save the first block as <code>main.encounter</code> and the second as <code>application.rel</code>. Run <code>encounter run --declaration . application.rel</code> in that directory. The final block shows the expected output.</p>
     <pre tabindex="0" aria-label="encounter source"><code>process-module &quot;temple/surface-process-module/2&quot;
@@ -254,8 +277,7 @@ process repair.order:
 (&quot;application&quot;, &quot;grant&quot;, &quot;number.calculate&quot;)
 (&quot;application&quot;, &quot;grant&quot;, &quot;text.compare&quot;)</code></pre>
     <pre tabindex="0" aria-label="Example output"><code>b,c,a</code></pre>
-  </section>
-<section id="related">
+  </section><section id="related">
     <h2>Related recipes</h2>
     <ul>
       <li>
@@ -269,26 +291,26 @@ process repair.order:
         </p>
       </li>
     </ul>
-  </section>
-</div>
+  </section></div>
 
 </main>
 <footer>Hope is here · <a href="../../glossary.html">Glossary</a> · <a href="../../stewardship.html">Credits and licence</a> · <a href="../../source.html">Application source</a> · <a href="https://github.com/aaron-alderman/hope-is-here">Repository</a> · <a href="https://x.com/TanksAaron">@TanksAaron</a></footer>
 <script>
-function openLinkedSection() {
+function followMethodLink() {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.classList.contains('moved-anchor')) {
     location.replace(target.querySelector('a').href);
     return;
   }
   const disclosure = target?.closest('details.app, details.home-reading');
-  if (disclosure && !disclosure.open) {
+  if (!disclosure) return;
+  if (!disclosure.open) {
     disclosure.open = true;
     if (disclosure !== target) target.scrollIntoView();
   }
 }
-openLinkedSection();
-window.addEventListener('hashchange', openLinkedSection);
+followMethodLink();
+window.addEventListener('hashchange', followMethodLink);
 </script>
 </body>
 </html>

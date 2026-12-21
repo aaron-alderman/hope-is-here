@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Hope is here: the admission theory. This file is canonical: structure and prose. The thesis is quoted as Aaron wrote it.
-     tools/flatten.mjs turns it into positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
+     Encounter replays it as positive s/p/o facts (theory.rel). Absence of a fact means unknown, never false.
      Proofs: lean/ (the language of proof). Executable model: encounter/. Site: docs/ (generated). Seal: seal.rel. -->
-<theory id="admission" version="0.4.13" date="2026-12-19" authors="Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok" direction="An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review." title="Admission: a meta-theory, and a first candidate">
+<theory id="admission" version="0.4.14" date="2026-12-20" authors="Aaron Alderman, Claude, ChatGPT (OpenAI), and Grok" direction="An ongoing collaboration directed by Aaron Alderman, with a panel of AI agents and language models contributing research, drafting, implementation, and independent review." title="Admission: a meta-theory, and a first candidate">
 
   <section id="s-preface" title="What this is">
     <p>Admission is not a “theory of everything.” It is a theory of how any theory, including itself, earns the right to say something.</p>
@@ -198,6 +198,9 @@
   <module file="modules/care.encounter" level="L4"/>
   <module file="modules/sharing.encounter" level="L4"/>
   <module file="modules/addressability.encounter" level="L3"/>
+  <module file="modules/semantic-trace.encounter" level="L3"/>
+  <module file="modules/collection-adapters.encounter" level="L3"/>
+  <module file="modules/serializer-review.encounter" level="L4"/>
   <module file="modules/regard.encounter" level="L4"/>
   <module file="modules/covenant.encounter" level="L4"/>
   <module file="modules/forgive.encounter" level="L4"/>
@@ -276,7 +279,7 @@
 
   <!-- ============================================================ how to check it -->
   <section id="s-check" title="How to check it">
-    <p>node tools/verify.mjs checks the XML, REL, Encounter proofs and layering, source catalog, and file seal. It compares the recorded Lean audit when Lean is installed. Release verification requires Lean and runs the application's stewardship gate before publication.</p>
+    <p>The full local release gate runs without Node. Encounter checks two XML-to-REL replays, the native proof suite and module layering, the site and source catalogue, the file seal, and stewardship. Lean is built and run independently. Encounter compares the two systems' results across all nine parity matrices.</p>
     <p>The seal cannot attest itself (M4). Record the verified root digest in the commit and release notes, where others can compare it.</p>
   </section>
 </theory>

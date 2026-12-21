@@ -1,0 +1,125 @@
+<assurance-pages>
+  <page file="assurance.html" title="Assurance">
+    <nav class="page-menu" aria-label="What can I check?">
+      <ul>
+        <li>
+          <a href="#assurance-permission">Permission and boundaries</a>
+        </li>
+        <li>
+          <a href="#assurance-care">Care and handover</a>
+        </li>
+        <li>
+          <a href="#assurance-corrections">Challenges and corrections</a>
+        </li>
+        <li>
+          <a href="#assurance-reproduction">Reproduction and proofs</a>
+        </li>
+        <li>
+          <a href="#assurance-research">Claims and research</a>
+        </li>
+      </ul>
+    </nav>
+<publication-ref ref="assurance-permission" />
+<publication-ref ref="assurance-care" />
+<publication-ref ref="assurance-corrections" />
+<publication-ref ref="assurance-reproduction" />
+<publication-ref ref="assurance-research" /></page>
+  <page file="evidence.html" title="How can I tell what actually works?">
+    <p class="src2">
+      <a href="assurance.html">Explore Assurance by what you want to check</a>
+    </p>
+    <reader-ref ref="reader-evidence" />
+
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="evidence-technical.html#s-what-works">Read what the project checked and what remains open</a></li><li><a href="verification.html">Inspect the checks and how to run them</a></li></ul></nav>
+<nav class="page-menu" aria-label="Worked examples and verification"><ul><li><a href="method-technical.html#s-photo-album-access">v0.4.10 photo album walkthrough</a></li><li><a href="method-technical.html#s-photo-album-live-enforcement">What a live photo service still needs to enforce</a></li><li><a href="method-technical.html#s-addressability">How the Repair Café and Work Boards connect things</a></li><li><a href="method-technical.html#s-cafe-binding-lifecycle">What happens to the old machine and training take</a></li><li><a href="method-technical.html#s-cafe-why-kept">Why the original machine version is still kept</a></li><li><a href="method-technical.html#s-work-boards-trace">Trace the Work Boards serializer from request to report and back</a></li><li><a href="method-technical.html#s-work-boards-correction">Work Boards QA-005 · follow a finding through correction</a></li><li><a href="method-technical.html#s-work-boards-local-recheck">Harborboard serializer recheck and rollout status</a></li><li><a href="method-technical.html#s-collection-adapters">Compare four collection adapters and their contract versions</a></li><li><a href="frontier-technical.html#s-qa-real-correction">A real correction from the v0.4.7 review</a></li><li><a href="frontier-technical.html#s-disputed-care-review">v0.4.9 disputed-care walkthrough</a></li><li><a href="frontier-technical.html#s-disputed-care-limits">What the case still needs verified</a></li><li><a href="evidence-technical.html#s-intake-checks">v0.4.8 QA fixes and checks</a></li><li><a href="evidence-technical.html#s-independent-verification">What still needs independent verification</a></li></ul></nav>
+</page>
+  <page file="evidence-technical.html" title="Proofs and Verification">
+    <nav class="page-menu" aria-label="Reading depth">
+      <ul>
+        <li>
+          <a href="evidence.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="verification.html">Inspect the checks and how to run them</a>
+        </li>
+      </ul>
+    </nav>
+<guarantee-ref ref="s-what-works" />
+<p class="src2"><a href="assurance.html#assurance-reproduction">Assurance overview and ways to check</a></p>
+<p class="src2"><a href="#proof-church-ai-help">Church on the Air handover proofs</a> · <a href="care-technical.html#s-church-human-trial">Witnessed human trial still needed</a></p>
+<p class="src2"><a href="#proof-responsible-help">Parent–child case proofs</a> · <a href="care-technical.html#s-responsible-help-judgement">What still needs human judgement</a></p>
+<section-ref ref="s-intake-checks" />
+<nav class="page-menu" aria-label="Evidence intake proofs"><ul><li><a href="#proof-experiment-intake">QA-001 and QA-004 · experiments and findings</a></li><li><a href="#proof-frontier-replay">QA-002 and QA-003 · replay and snapshot validation</a></li><li><a href="#s-independent-verification">What still needs independent verification</a></li></ul></nav>
+<section-ref ref="s-independent-verification" />
+<p class="src2"><a href="frontier-technical.html#s-qa-real-correction">QA-005 follow-up · a real correction and its review status</a> · <a href="frontier-technical.html#s-disputed-care-review">The fictional disputed-care walkthrough</a> · <a href="method-technical.html#s-work-boards-correction">Work Boards · correction and downstream decisions</a></p>
+<nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="evidence-technical.html#proof-church-ai-help">Inspect one proof and its limits</a></li></ul></nav>
+<section-ref ref="s-proofs" />
+<proof-catalogue><nav class="reading-links" aria-label="Continue exploring"><ul><li><a href="care-technical.html#s-church-ai-handover">What did the rehearsal observe?</a></li><li><a href="evidence-technical.html#s-independent-verification">What still needs an independent check?</a></li></ul></nav></proof-catalogue>
+
+</page>
+  <page file="verification.html" title="Verification specification">
+    <section-ref ref="s-check" />
+<verification-facts />
+<p class="src2">Run <code>tools/release-local.ps1 -Mode release</code> with the native Encounter runtimes, the shared renderer and Lean <lean-version />. Full local release admission runs without Node. Lean rebuilds independently and produces its own audit and parity outputs.</p>
+<p class="src2">For v0.4.14, Encounter checked all 170 site routes, including local links and page anchors. The source catalogue matched a fresh native rebuild. Compare the root digest in <code>seal.rel</code> with the digest in the release notes.</p>
+<p class="src2"><a href="stewardship-technical.html#christian-stewardship-covenant">Christian Stewardship Covenant</a> · <a href="source.html#licensing">Licensing source</a></p></page>
+  <page file="captures.html" title="Can I see what was actually tried?">
+    <section id="s-application-evidence">
+      <reader-ref ref="reader-captures" />
+
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="walkthrough-technical.html#s-what-was-tried">See the worked examples and what was tested</a></li><li><a href="source.html#source-theory%2Fproofs.xml">Inspect the descriptions of the tests</a></li></ul></nav>
+</section>
+  </page>
+  <page file="public-work.html" title="Where did this work come from?">
+    <reader-ref ref="reader-public-work" />
+
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="public-work-technical.html#s-project-origins">Follow the earlier writing and references</a></li><li><a href="source.html#source-theory%2Fevidence.xml">Inspect the records behind the links</a></li></ul></nav>
+
+</page>
+  <page file="public-work-technical.html" title="Public Trail and References">
+    <nav class="page-menu" aria-label="Reading depth">
+      <ul>
+        <li>
+          <a href="public-work.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-theory%2Fevidence.xml">Inspect the records behind the links</a>
+        </li>
+      </ul>
+    </nav>
+<guarantee-ref ref="s-project-origins" />
+<section-ref ref="s-public-evidence" />
+<public-milestones />
+
+<h2 id="references">References</h2>
+<h3>Direct references</h3>
+<reference-list group="direct" />
+<h3>Aaron's work</h3>
+<reference-list group="self" />
+<h3>Cited by the Spin23 corpus</h3>
+<corpus-summary />
+</page>
+  <page file="stewardship.html" title="Who made this, and can I use it?">
+    <reader-ref ref="reader-stewardship" />
+
+<nav class="page-menu" aria-label="Reading depth"><ul><li><a href="stewardship-technical.html#s-credit-and-reuse">Read the authorship, covenant and permissions</a></li><li><a href="source.html#source-legal%2Fpublication.xml">Read the publication and licence records</a></li></ul></nav>
+
+</page>
+  <page file="stewardship-technical.html" title="Stewardship and Authorship">
+    <nav class="page-menu" aria-label="Reading depth">
+      <ul>
+        <li>
+          <a href="stewardship.html">Back to the plain-language overview</a>
+        </li>
+        <li>
+          <a href="source.html#source-legal%2Fpublication.xml">Read the publication and licence records</a>
+        </li>
+      </ul>
+    </nav>
+<guarantee-ref ref="s-credit-and-reuse" />
+<publication-ref ref="christian-stewardship-covenant" />
+<p class="src2"><a href="https://github.com/aaron-alderman/spin23-relational-geometry/blob/main/CHRISTIAN_STEWARDSHIP_COVENANT.md">Original covenant</a> · <a href="source.html#source-legal%2Fpublication.xml">Publication XML</a></p>
+<publication-ref ref="license" />
+<publication-ref ref="provenance" />
+<publication-ref ref="reader-guide" /></page>
+</assurance-pages>

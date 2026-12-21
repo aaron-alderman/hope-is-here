@@ -1,0 +1,96 @@
+process-module "temple/surface-process-module/1"
+
+process site.lower:
+  let input = $eventInput
+  call method.expand
+
+process method.expand:
+  let name = $input.node.name
+  let node = $input.node
+  let scope = $input.scope
+  when eq($name, "page-title"):
+    let result = $scope.title
+  when eq($name, "page-canonical"):
+    let input = { name = "link"; attrs = { rel = "canonical"; href = $scope.url }; children = list() }
+    call site.element
+  when eq($name, "page-social-url"):
+    let input = { name = "meta"; attrs = { property = "og:url"; content = $scope.url }; children = list() }
+    call site.element
+  when eq($name, "page-content"):
+    let result = $scope.content
+  when eq($name, "guide-style"):
+    let result = ""
+  when eq($name, "harborboard-recheck"):
+    call harborboard.view
+  when eq($name, "theory-section"):
+    let matches = filter($scope.sections, "section", and(eq(at(at($section, "tag"), "name"), "section"),
+      some($section.attrs, "attr", and(eq($attr.name, "id"), eq($attr.value, $node.attrs.ref)))))
+    assert eq(count($matches), 1)
+      otherwise "A Method theory-section reference must name one authored section"
+    let section = at($matches, 0)
+    let input = { node = $section; key = "title" }
+    call site.attr
+    let input = { name = "h2"; attrs = { id = $node.attrs.ref }; children = list($result) }
+    call site.element
+    let result = list($result, $section.children)
+  when eq($name, "legacy-fragments"):
+    fold $scope.redirects as route; nodes starts list():
+      let input = { name = "a"; attrs = { href = concat("method-technical.html#", $route.o) };
+        children = list("Continue in Encounter and the Lightning Method") }
+      call site.element
+      let input = { name = "p"; attrs = { class = "moved-anchor"; id = $route.o }; children = list($result) }
+      call site.element
+      yield append($nodes, list($result)) → redirects
+    let result = $redirects
+  when not(includes(list("page-title", "page-canonical", "page-social-url", "page-content", "guide-style",
+    "harborboard-recheck", "theory-section", "legacy-fragments"), $name)):
+    let input = $node
+    call site.element
+
+process method.page:
+  let pages = $input.pages
+  let file = $input.file
+  let routes = $input.records
+  let base = $input.base
+  let definitions = filter($pages, "page", and(eq(at(at($page, "tag"), "name"), "page"),
+    some($page.attrs, "attr", and(eq($attr.name, "file"), eq($attr.value, $file)))))
+  assert eq(count($definitions), 1)
+    otherwise "Expected a unique Method page definition"
+  let page = at($definitions, 0)
+  let input = { node = $page; key = "title" }
+  call site.attr
+  let scope = { title = $result; url = concat($base, $file); content = $page.children;
+    redirects = filter($routes, "row", and(eq($row.s, $file), eq($row.p, "legacyFragment"), eq($row.pol, "is"))) }
+  let input = { lower = "method.expand"; path = "theory/method-layout.xml"; scope = $scope }
+  call site.readXml
+  port kernel.invoke { query = "html.serializeTypedTree"; input = $result } → html
+  let result = concat("<!DOCTYPE html>\n", $html, "\n")
+process cli.main:
+  port application.data { name = "method-records" } → records
+  each filter($records, "row", and(eq($row.p, "fixtureSourceSha256"), eq($row.pol, "is"))) as pin:
+    port file.sha256 { path = $pin.s } → hash
+    assert eq($hash, $pin.o)
+      otherwise "A recorded Method fixture source changed. Recheck the walkthrough snapshot and its pins."
+  let base = filter($records, "row", and(eq($row.s, "method"), eq($row.p, "base"), eq($row.pol, "is")))
+  assert eq(count($base), 1)
+    otherwise "Expected one Method canonical URL base"
+  let site = at($base, 0)
+  let input = { lower = "method.expand"; path = "theory/authoring.xml"; scope = {} }
+  call site.readXml
+  let sections = $result
+  let input = { lower = "method.expand"; path = "theory/method-pages.xml"; scope = { sections = $sections.children } }
+  call site.readXml
+  let pages = $result
+  let input = { pages = $pages.children; records = $records; base = $site.o; file = "method.html" }
+  call method.page
+  let basic = $result
+  let input = { pages = $pages.children; records = $records; base = $site.o; file = "method-technical.html" }
+  call method.page
+  let technical = $result
+  each filter($records, "row", and(eq($row.p, "legacyFragment"), eq($row.pol, "is"))) as route:
+    port text.matches { value = $technical; pattern = concat(" id=\"", $route.o, "\"") } → exists
+    assert $exists
+      otherwise "A legacy Method fragment has no technical destination"
+  port file.writeBytes { path = "method.html"; parts = list({ encoding = "utf8"; data = $basic }); executable = false } → basicBytes
+  port file.writeBytes { path = "method-technical.html"; parts = list({ encoding = "utf8"; data = $technical }); executable = false } → technicalBytes
+  let result = "Rendered Method and Method technical from XML and REL"

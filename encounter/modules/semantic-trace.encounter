@@ -1,0 +1,67 @@
+process-module "temple/surface-process-module/2"
+
+# The declaration fixes a reviewed request, unit, definition and source basis.
+# Each output in this profile declares exactly one witness per contributing source.
+process trace.validDeclaration:
+  let d = eventInput
+  let coordinates = and(addressability.exact(d.request), addressability.exact(d.unit),
+    addressability.exact(d.definition), addressability.exact(d.basis))
+  let outputIds = fold if(isArray(d.outputs), d.outputs, []) as output using ids = []:
+    yield append(ids, output.address)
+  let outputsValid = fold if(isArray(d.outputs), d.outputs, []) as output using good = true:
+    let sources = if(isArray(output.sources), output.sources, [])
+    let exactSources = fold sources as source using exact = true:
+      yield and(exact, addressability.exact(source))
+    yield and(good, addressability.exact(output.address), includes(["rel-selection", "review-report"], output.kind),
+      exactSources, count(sources) > 0, count(distinct(sources)) == count(sources))
+  let result = and(coordinates, core.named(d.requirement), core.named(d.meaning),
+    core.named(d.selector), d.orientation == "requires-forward", count(outputIds) > 0,
+    count(distinct(outputIds)) == count(outputIds), outputsValid)
+
+process trace.originCoverage:
+  let e = eventInput
+  let origins = if(isArray(e.origins), e.origins, [])
+  let expected = fold e.declaration.outputs as output using total = 0:
+    yield total + count(output.sources)
+  let covered = fold e.declaration.outputs as output using good = true:
+    let outputCovered = fold output.sources as source using complete = true:
+      let matches = fold origins as origin using hits = 0:
+        yield if(and(origin.output == output.address, origin.source == source, core.named(origin.rule)), hits + 1, hits)
+      yield and(complete, matches == 1)
+    yield and(good, outputCovered)
+  let result = and(covered, count(origins) == expected)
+
+process trace.open:
+  let e = eventInput
+  let d = e.declaration
+  let v = e.verification
+  let valid = trace.validDeclaration(d)
+  let covered = if(valid, trace.originCoverage(e), false)
+  let verified = and(addressability.exact(v.receipt), addressability.exact(v.checker), v.passed == true,
+    v.declaration == d, v.origins == e.origins)
+  let verdict = if(not(valid), "invalid-declaration", if(not(covered), "origin-mismatch", if(verified, "verified", "verification-mismatch")))
+  let rows = fold if(verdict == "verified", e.origins, []) as origin using records = []:
+    yield append(records, {
+      request = d.request
+      unit = d.unit
+      definition = d.definition
+      basis = d.basis
+      output = origin.output
+      source = origin.source
+      rule = origin.rule
+      verification = v.receipt
+      checker = v.checker
+    })
+  let result = { verdict = verdict
+    rows = rows }
+
+# Both projections use the same checked rows and compare complete coordinates.
+process trace.byRequest:
+  let e = eventInput
+  let result = fold e.rows as row using found = []:
+    yield if(row.request == e.key, append(found, row), found)
+
+process trace.byOutput:
+  let e = eventInput
+  let result = fold e.rows as row using found = []:
+    yield if(row.output == e.key, append(found, row), found)

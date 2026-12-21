@@ -1,0 +1,43 @@
+// Stage theory/method-layout.xml, theory/method-pages.xml, theory/authoring.xml,
+// this declaration, page.encounter, method.encounter, harborboard.encounter, method-records.rel,
+// the pinned Harborboard receipt, and the files named by fixtureSourceSha256.
+// Use the four shared rendering modules with these pins in module order below:
+// 24e9102d7f76c47fb2d1d4b1d5d7813ce73b2e2e27ff809ee05cb5c83f2e3db4
+// 107029b25b51b7b62a33a522a313111be11064fe716a1e84535b92c75940f4d5
+// adfd4d240461414f4087900d79f4186b5ef612255d8a47abf79d7a0465eb1471
+// 8f8a8b54bd925cc42762af128a51e403b218898d1ab8b3c616c7f7e488b8657c
+// encounter-portable run --declaration <stage> encounter/site/method.rel
+// Use the shared seed runtime with XML and file ports. Copy the create-new
+// method.html and method-technical.html outputs to docs/. No page shell is read.
+
+("application", "stateProfile", "hope-is-here/method-site/1")
+("application", "module", "encounter/site/method.encounter")
+("application", "module", "encounter/site/page.encounter")
+("application", "module", "encounter/site/harborboard.encounter")
+("application", "module", "shared/rendering/algebra/html/html.serializeTypedTree.encounter")
+("application", "module", "shared/rendering/algebra/html/html.serialize.encounter")
+("application", "module", "shared/rendering/algebra/html/html.escape.encounter")
+("application", "module", "shared/rendering/algebra/html/html.cssText.encounter")
+("application", "entry", "cli.main")
+("application", "grant", "application.data")
+("application", "grant", "file.readBytes")
+("application", "grant", "file.writeBytes")
+("application", "grant", "xml.read")
+("application", "grant", "text.matches")
+("application", "grant", "kernel.invoke")
+("application", "grant", "value.describe")
+("application", "grant", "value.string")
+("application", "grant", "value.type")
+("application", "grant", "record.entries")
+("application", "grant", "record.put")
+("application", "grant", "text.replaceAll")
+("application", "grant", "text.join")
+("application", "dataset", "receipt")
+("data.receipt", "source", "encounter/qa/harborboard-recheck/receipt.rel")
+("data.receipt", "format", "rel-facts")
+("data.receipt", "sha256", "6285132485041149655a73f9e767c6bde3c5d8112f8b39c0ddcd87d24b3bb255")
+("application", "grant", "file.sha256")
+("application", "dataset", "method-records")
+("data.method-records", "source", "encounter/site/method-records.rel")
+("data.method-records", "format", "rel-facts")
+("data.method-records", "sha256", "83b1a5f60d3fccc4e3fe355ffeff78d3853b8ff604fc6bfa2964382f856a9191")

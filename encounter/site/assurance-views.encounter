@@ -1,0 +1,152 @@
+process-module "temple/surface-process-module/1"
+
+process assurance.hosts:
+  port file.readBytes { path = "theory/links.rel"; encoding = "utf8" } → source
+  port text.matchAll { value = $source; pattern = "^\\(\"[^\"]+\", \"host\", \"([^\"]+)\"\\)$"; flags = "m" } → observations
+  fold $observations as observation; entries starts list():
+    yield append($entries, list(list(at($observation.groups, 0), true))) → entries
+  port value.groupTextPairs { entries = $entries } → hosts
+  fold $hosts as host; ranks starts list():
+    port number.calculate { operation = "subtract"; values = list(1000000000, count(at($host, 1))) } → rank
+    yield append($ranks, list(concat($rank, " ", at($host, 0)))) → ranks
+  port value.sort { values = $ranks; mode = "unicode" } → ordered
+  port list.take { values = $ordered; limit = 30 } → leaders
+  fold $leaders as leader; leading starts list():
+    port text.replace { value = $leader; pattern = "^\\d+ "; replacement = "" } → name
+    let entry = at(filter($hosts, "host", eq(at($host, 0), $name)), 0)
+    yield append($leading, list({ name = $name; count = count(at($entry, 1)) })) → leading
+  port text.match { value = $source; pattern = "\"citedIn\", \"([^\"]+)\"" } → citation
+  let result = { links = count($observations); hosts = count($hosts); citation = at($citation.groups, 0); leaders = $leading }
+
+process assurance.metrics:
+  call assurance.hosts
+  let corpus = $result
+  port file.readBytes { path = "theory/theory.rel"; encoding = "utf8" } → theory
+  port file.sha256 { path = "theory/theory.rel" } → digest
+  port text.matchAll { value = $theory; pattern = "^\\("; flags = "m" } → facts
+  port file.readBytes { path = "lean/audit.rel"; encoding = "utf8" } → audit
+  port text.matchAll { value = $audit; pattern = "\"a\", \"theorem\"" } → theorems
+  port text.matchAll { value = $audit; pattern = "\"restsOn\", \"nothing\"" } → axiomFree
+  port text.match { value = $audit; pattern = "\\(\"lean\", \"version\", \"([^\"]+)\"\\)" } → lean
+  port file.readBytes { path = "encounter/test/proof.encounter"; encoding = "utf8" } → proof
+  port text.matchAll { value = $proof; pattern = "^process proof\\.(?!all)"; flags = "m" } → groups
+  let result = { corpus = $corpus; facts = count($facts); digest = $digest;
+    theorems = count($theorems); axiomFree = count($axiomFree); lean = at($lean.groups, 0); groups = count($groups) }
+
+process assurance.verification:
+  let metrics = $input
+  let body = concat("theory/theory.xml  → ", $metrics.facts, " positive facts (theory/theory.rel)\n",
+    "theory.rel sha256  ", $metrics.digest, "\n",
+    "Lean ", $metrics.lean, "       ", $metrics.theorems, " theorems, no sorry, no declared axioms (", $metrics.axiomFree,
+    " rest on no axioms at all)\n", "Encounter          ", $metrics.groups, " proof groups; declared call edges checked for layering\n",
+    "corpus links       ", $metrics.corpus.links, " (theory/links.rel)\n\n",
+    "git clone https://github.com/aaron-alderman/hope-is-here\ncd hope-is-here\nnode tools/verify.mjs")
+  let input = { name = "div"; attrs = { class = "facts" }; children = list($body) }
+  call site.element
+
+process assurance.corpusSummary:
+  let corpus = $input
+  port text.replace { value = concat("", $corpus.links); pattern = "\\B(?=(\\d{3})+(?!\\d))"; replacement = ","; flags = "g" } → count
+  let input = { name = "a"; attrs = { href = "source.html#source-theory%2Flinks.rel" }; children = list("theory/links.rel") }
+  call site.element
+  let input = { name = "p"; attrs = {}; children = list(concat($count, " external links from ", $corpus.hosts,
+    " hosts, harvested from ", $corpus.citation, " into "), $result, ". The most cited hosts:") }
+  call site.element
+  let paragraph = $result
+  fold $corpus.leaders as host; nodes starts list():
+    let input = { name = "span"; attrs = {}; children = list($host.name) }
+    call site.element
+    let input = { name = "div"; attrs = {}; children = list($result, concat(" ", $host.count)) }
+    call site.element
+    yield append($nodes, list($result)) → nodes
+  let input = { name = "div"; attrs = { class = "hosts" }; children = $nodes }
+  call site.element
+  let result = list($paragraph, $result)
+
+process assurance.proofCatalogue:
+  let rows = $input.rows
+  let sources = $input.sources
+  let handoverLinks = $input.handoverLinks
+  fold filter($rows, "row", eq($row.name, "proofClaim")) as claim; cards starts list():
+    let a = $claim.attrs
+    let input = { name = "h3"; attrs = {}; children = list($a.title) }
+    call site.element
+    let heading = $result
+    let input = { name = "p"; attrs = { class = "src2 scope" }; children = list($a.scope) }
+    call site.element
+    let scope = $result
+    let input = $claim
+    call corpus.prose
+    let input = { name = "p"; attrs = {}; children = list($result) }
+    call site.element
+    let description = $result
+    let input = { record = $claim; sources = $sources }
+    call corpus.proofs
+    let input = { name = "article"; attrs = { class = "card proof-claim"; id = $a.id };
+      children = list($heading, $scope, $description, $result, if(eq($a.id, "proof-church-ai-help"), $handoverLinks, list())) }
+    call site.element
+    yield append($cards, list($result)) → cards
+  let input = { name = "div"; attrs = { class = "grid" }; children = $cards }
+  call site.element
+
+process assurance.milestones:
+  let rows = $input
+  fold filter($rows, "row", eq($row.name, "publicMilestone")) as milestone; items starts list():
+    let a = $milestone.attrs
+    let input = { rows = $rows; id = $a.reference }
+    call corpus.record
+    let record = $result
+    let input = { name = "a"; attrs = { href = $record.attrs.url }; children = list("Post on X") }
+    call site.element
+    let post = $result
+    let extra = list()
+    when not(eq($a.artifact, at({}, "missing"))):
+      let input = { rows = $rows; id = $a.artifact }
+      call corpus.record
+      let artifact = $result
+      let href = if(eq($artifact.attrs.url, at({}, "missing")), concat("evidence-technical.html#", $a.artifact), $artifact.attrs.url)
+      let input = { name = "a"; attrs = { href = $href }; children = list($artifact.attrs.title) }
+      call site.element
+      let extra = list(" · ", $result)
+    let input = { name = "div"; attrs = { class = "src2" }; children = list($post, $extra) }
+    call site.element
+    let evidence = $result
+    let input = { name = "b"; attrs = {}; children = list($a.title) }
+    call site.element
+    let title = $result
+    let input = { name = "br"; attrs = {}; children = list() }
+    call site.element
+    let line = $result
+    let input = $milestone
+    call corpus.prose
+    let input = { name = "li"; attrs = { id = $a.id }; children = list($title, concat(" · ", $a.date), $line, $result, $evidence) }
+    call site.element
+    yield append($items, list($result)) → items
+  let input = { name = "ul"; attrs = { class = "refs" }; children = $items }
+  call site.element
+
+process assurance.references:
+  let group = $input.group
+  fold filter($input.rows, "row", and(eq($row.name, "reference"), eq($row.attrs.group, $group))) as reference; items starts list():
+    let a = $reference.attrs
+    let input = { name = "a"; attrs = { href = $a.url }; children = list($a.title) }
+    call site.element
+    let input = { name = "b"; attrs = {}; children = list($result) }
+    call site.element
+    let link = $result
+    let input = $reference
+    call corpus.prose
+    let description = $result
+    let line = list()
+    when or(eq($group, "direct"), not(eq($description, ""))):
+      let input = { name = "br"; attrs = {}; children = list() }
+      call site.element
+      let line = list($result)
+    let author = if(and(eq($group, "direct"), not(eq($a.author, at({}, "missing")))), concat(" · ", $a.author), "")
+    let input = { name = "div"; attrs = { class = "u" }; children = list($a.url) }
+    call site.element
+    let input = { name = "li"; attrs = {}; children = list($link, $author, $line, $description, $result) }
+    call site.element
+    yield append($items, list($result)) → items
+  let input = { name = "ul"; attrs = { class = "refs" }; children = $items }
+  call site.element

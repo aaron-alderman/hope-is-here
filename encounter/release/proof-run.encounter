@@ -1,0 +1,47 @@
+process-module "temple/surface-process-module/1"
+
+process test.nativeAdmission:
+  let result = true
+
+process proofRun.groups:
+  port kernel.invoke { query = "proof.all"; input = {} } → proofs
+  port record.entries { value = $proofs } → groups
+  port application.data { name = "proof-groups" } → policy
+  let expected = map($policy, "row", $row.o)
+  assert eq(count($groups), count($expected))
+    otherwise "Unexpected number of native proof groups"
+  assert every($groups, "entry", and(includes($expected, at($entry, 0)), eq(at($entry, 1), true)))
+    otherwise "A required native Encounter proof group did not pass"
+  fold $groups as entry; lines starts list():
+    yield append($lines, list(concat("(\"proof.all\", \"passed\", \"", at($entry, 0), "\")"))) → rows
+  port text.join { values = $rows; separator = "\n" } → result
+
+process cli.main:
+  let count = count($eventInput)
+  let mode = at($eventInput, 0)
+  assert or(eq($count, 0), and(eq($count, 1), includes(list("FrontierParity", "CareParity", "SharingParity",
+    "AddressabilityParity", "BindingLifecycleParity", "SemanticTraceParity", "RetentionParity",
+    "CollectionAdaptersParity", "SerializerReviewParity"), $mode)))
+    otherwise "Run proof.all without arguments or choose a declared parity matrix"
+  when eq($count, 0):
+    call proofRun.groups
+  when eq($mode, "FrontierParity"):
+    call parity.frontier
+  when eq($mode, "CareParity"):
+    call parity.care
+  when eq($mode, "SharingParity"):
+    call parity.sharing
+  when eq($mode, "AddressabilityParity"):
+    call parity.addressability
+  when eq($mode, "BindingLifecycleParity"):
+    call parity.lifecycle
+  when eq($mode, "SemanticTraceParity"):
+    call parity.trace
+  when eq($mode, "RetentionParity"):
+    call parity.retention
+  when eq($mode, "CollectionAdaptersParity"):
+    call parity.collections
+  when eq($mode, "SerializerReviewParity"):
+    call parity.review
+  when eq($count, 1):
+    port text.join { values = $result; separator = "\n" } → result
